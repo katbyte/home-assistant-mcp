@@ -1,0 +1,39 @@
+{
+  "Name": "Immich",
+  "Tag": "immich",
+  "Operations": [
+    {
+      "Name": "GetImmichBySourceDirIdByLocation",
+      "OperationId": "get__immich_source_dir_id_location",
+      "Method": "GET",
+      "Path": "/immich/{source_dir_id}/{location}",
+      "Description": "Declared by ImmichMediaView at homeassistant/components/immich/media_source.py:484.",
+      "PathParameters": [
+        {
+          "Name": "source_dir_id",
+          "Argument": "sourceDirId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "location",
+          "Argument": "location",
+          "Type": {
+            "Type": "String"
+          },
+          "RestOfPath": true
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1510 @@
+{
+  "Name": "Config",
+  "Tag": "config",
+  "Operations": [
+    {
+      "Name": "DeleteConfigAutomationConfigByConfigKey",
+      "OperationId": "delete__api_config_automation_config_config_key",
+      "Method": "DELETE",
+      "Path": "/api/config/automation/config/{config_key}",
+      "Description": "Declared by EditAutomationConfigView at homeassistant/components/config/automation.py:53. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "config_key",
+          "Argument": "configKey",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DeleteConfigAutomationConfigByConfigKeyAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "DeleteConfigConfigEntriesEntryByEntryId",
+      "OperationId": "delete__api_config_config_entries_entry_entry_id",
+      "Method": "DELETE",
+      "Path": "/api/config/config_entries/entry/{entry_id}",
+      "Description": "Declared by ConfigManagerEntryResourceView at homeassistant/components/config/config_entries.py:101.",
+      "PathParameters": [
+        {
+          "Name": "entry_id",
+          "Argument": "entryId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DeleteConfigConfigEntriesEntryByEntryIdAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "DeleteConfigConfigEntriesFlowByFlowId",
+      "OperationId": "delete__api_config_config_entries_flow_flow_id",
+      "Method": "DELETE",
+      "Path": "/api/config/config_entries/flow/{flow_id}",
+      "Description": "Declared by ConfigManagerFlowResourceView at homeassistant/components/config/config_entries.py:240.",
+      "PathParameters": [
+        {
+          "Name": "flow_id",
+          "Argument": "flowId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DeleteConfigConfigEntriesFlowByFlowIdAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "DeleteConfigConfigEntriesOptionsFlowByFlowId",
+      "OperationId": "delete__api_config_config_entries_options_flow_flow_id",
+      "Method": "DELETE",
+      "Path": "/api/config/config_entries/options/flow/{flow_id}",
+      "Description": "Declared by OptionManagerFlowResourceView at homeassistant/components/config/config_entries.py:305.",
+      "PathParameters": [
+        {
+          "Name": "flow_id",
+          "Argument": "flowId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DeleteConfigConfigEntriesOptionsFlowByFlowIdAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "DeleteConfigConfigEntriesSubentriesFlowByFlowId",
+      "OperationId": "delete__api_config_config_entries_subentries_flow_flow_id",
+      "Method": "DELETE",
+      "Path": "/api/config/config_entries/subentries/flow/{flow_id}",
+      "Description": "Declared by SubentryManagerFlowResourceView at homeassistant/components/config/config_entries.py:368.",
+      "PathParameters": [
+        {
+          "Name": "flow_id",
+          "Argument": "flowId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DeleteConfigConfigEntriesSubentriesFlowByFlowIdAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "DeleteConfigSceneConfigByConfigKey",
+      "OperationId": "delete__api_config_scene_config_config_key",
+      "Method": "DELETE",
+      "Path": "/api/config/scene/config/{config_key}",
+      "Description": "Declared by EditSceneConfigView at homeassistant/components/config/scene.py:55. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "config_key",
+          "Argument": "configKey",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DeleteConfigSceneConfigByConfigKeyAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "DeleteConfigScriptConfigByConfigKey",
+      "OperationId": "delete__api_config_script_config_config_key",
+      "Method": "DELETE",
+      "Path": "/api/config/script/config/{config_key}",
+      "Description": "Declared by EditScriptConfigView at homeassistant/components/config/script.py:50. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "config_key",
+          "Argument": "configKey",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DeleteConfigScriptConfigByConfigKeyAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetConfig",
+      "OperationId": "get__api_config",
+      "Method": "GET",
+      "Path": "/api/config",
+      "Description": "Declared by APIConfigView at homeassistant/components/api/__init__.py:197.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetConfigAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetConfigAutomationConfigByConfigKey",
+      "OperationId": "get__api_config_automation_config_config_key",
+      "Method": "GET",
+      "Path": "/api/config/automation/config/{config_key}",
+      "Description": "Declared by EditAutomationConfigView at homeassistant/components/config/automation.py:53. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "config_key",
+          "Argument": "configKey",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetConfigAutomationConfigByConfigKeyAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetConfigConfigEntriesEntry",
+      "OperationId": "get__api_config_config_entries_entry",
+      "Method": "GET",
+      "Path": "/api/config/config_entries/entry",
+      "Description": "Declared by ConfigManagerEntryIndexView at homeassistant/components/config/config_entries.py:80.",
+      "Options": [
+        {
+          "Name": "domain",
+          "Field": "Domain",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "type",
+          "Field": "Type",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntry"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetConfigConfigEntriesFlowByFlowId",
+      "OperationId": "get__api_config_config_entries_flow_flow_id",
+      "Method": "GET",
+      "Path": "/api/config/config_entries/flow/{flow_id}",
+      "Description": "Declared by ConfigManagerFlowResourceView at homeassistant/components/config/config_entries.py:240. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "flow_id",
+          "Argument": "flowId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FlowResult"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetConfigConfigEntriesFlowHandlers",
+      "OperationId": "get__api_config_config_entries_flow_handlers",
+      "Method": "GET",
+      "Path": "/api/config/config_entries/flow_handlers",
+      "Description": "Declared by ConfigManagerAvailableFlowView at homeassistant/components/config/config_entries.py:270.",
+      "Options": [
+        {
+          "Name": "type",
+          "Field": "Type",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "String"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetConfigConfigEntriesOptionsFlowByFlowId",
+      "OperationId": "get__api_config_config_entries_options_flow_flow_id",
+      "Method": "GET",
+      "Path": "/api/config/config_entries/options/flow/{flow_id}",
+      "Description": "Declared by OptionManagerFlowResourceView at homeassistant/components/config/config_entries.py:305. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "flow_id",
+          "Argument": "flowId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FlowResult"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetConfigConfigEntriesSubentriesFlowByFlowId",
+      "OperationId": "get__api_config_config_entries_subentries_flow_flow_id",
+      "Method": "GET",
+      "Path": "/api/config/config_entries/subentries/flow/{flow_id}",
+      "Description": "Declared by SubentryManagerFlowResourceView at homeassistant/components/config/config_entries.py:368. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "flow_id",
+          "Argument": "flowId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FlowResult"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetConfigSceneConfigByConfigKey",
+      "OperationId": "get__api_config_scene_config_config_key",
+      "Method": "GET",
+      "Path": "/api/config/scene/config/{config_key}",
+      "Description": "Declared by EditSceneConfigView at homeassistant/components/config/scene.py:55. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "config_key",
+          "Argument": "configKey",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetConfigSceneConfigByConfigKeyAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetConfigScriptConfigByConfigKey",
+      "OperationId": "get__api_config_script_config_config_key",
+      "Method": "GET",
+      "Path": "/api/config/script/config/{config_key}",
+      "Description": "Declared by EditScriptConfigView at homeassistant/components/config/script.py:50. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "config_key",
+          "Argument": "configKey",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetConfigScriptConfigByConfigKeyAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostConfigAutomationConfigByConfigKey",
+      "OperationId": "post__api_config_automation_config_config_key",
+      "Method": "POST",
+      "Path": "/api/config/automation/config/{config_key}",
+      "Description": "Declared by EditAutomationConfigView at homeassistant/components/config/automation.py:53. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "config_key",
+          "Argument": "configKey",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostConfigAutomationConfigByConfigKeyAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostConfigConfigEntriesEntryByEntryIdReload",
+      "OperationId": "post__api_config_config_entries_entry_entry_id_reload",
+      "Method": "POST",
+      "Path": "/api/config/config_entries/entry/{entry_id}/reload",
+      "Description": "Declared by ConfigManagerEntryResourceReloadView at homeassistant/components/config/config_entries.py:132.",
+      "PathParameters": [
+        {
+          "Name": "entry_id",
+          "Argument": "entryId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostConfigConfigEntriesEntryByEntryIdReloadAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostConfigConfigEntriesFlow",
+      "OperationId": "post__api_config_config_entries_flow",
+      "Method": "POST",
+      "Path": "/api/config/config_entries/flow",
+      "Description": "Declared by ConfigManagerFlowIndexView at homeassistant/components/config/config_entries.py:180. For administrators only. The body takes any fields, and has to hold handler.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FlowResult"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostConfigConfigEntriesFlowByFlowId",
+      "OperationId": "post__api_config_config_entries_flow_flow_id",
+      "Method": "POST",
+      "Path": "/api/config/config_entries/flow/{flow_id}",
+      "Description": "Declared by ConfigManagerFlowResourceView at homeassistant/components/config/config_entries.py:240. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "flow_id",
+          "Argument": "flowId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FlowResult"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostConfigConfigEntriesOptionsFlow",
+      "OperationId": "post__api_config_config_entries_options_flow",
+      "Method": "POST",
+      "Path": "/api/config/config_entries/options/flow",
+      "Description": "Declared by OptionManagerFlowIndexView at homeassistant/components/config/config_entries.py:285. For administrators only. The body takes any fields, and has to hold handler.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FlowResult"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostConfigConfigEntriesOptionsFlowByFlowId",
+      "OperationId": "post__api_config_config_entries_options_flow_flow_id",
+      "Method": "POST",
+      "Path": "/api/config/config_entries/options/flow/{flow_id}",
+      "Description": "Declared by OptionManagerFlowResourceView at homeassistant/components/config/config_entries.py:305. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "flow_id",
+          "Argument": "flowId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FlowResult"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostConfigConfigEntriesSubentriesFlow",
+      "OperationId": "post__api_config_config_entries_subentries_flow",
+      "Method": "POST",
+      "Path": "/api/config/config_entries/subentries/flow",
+      "Description": "Declared by SubentryManagerFlowIndexView at homeassistant/components/config/config_entries.py:328. For administrators only. The body takes any fields, and has to hold handler.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FlowResult"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostConfigConfigEntriesSubentriesFlowByFlowId",
+      "OperationId": "post__api_config_config_entries_subentries_flow_flow_id",
+      "Method": "POST",
+      "Path": "/api/config/config_entries/subentries/flow/{flow_id}",
+      "Description": "Declared by SubentryManagerFlowResourceView at homeassistant/components/config/config_entries.py:368. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "flow_id",
+          "Argument": "flowId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FlowResult"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostConfigCoreCheckConfig",
+      "OperationId": "post__api_config_core_check_config",
+      "Method": "POST",
+      "Path": "/api/config/core/check_config",
+      "Description": "Declared by CheckConfigView at homeassistant/components/config/core.py:27. For administrators only.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostConfigCoreCheckConfigAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostConfigSceneConfigByConfigKey",
+      "OperationId": "post__api_config_scene_config_config_key",
+      "Method": "POST",
+      "Path": "/api/config/scene/config/{config_key}",
+      "Description": "Declared by EditSceneConfigView at homeassistant/components/config/scene.py:55. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "config_key",
+          "Argument": "configKey",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostConfigSceneConfigByConfigKeyAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostConfigScriptConfigByConfigKey",
+      "OperationId": "post__api_config_script_config_config_key",
+      "Method": "POST",
+      "Path": "/api/config/script/config/{config_key}",
+      "Description": "Declared by EditScriptConfigView at homeassistant/components/config/script.py:50. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "config_key",
+          "Argument": "configKey",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostConfigScriptConfigByConfigKeyAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ConfigEntry",
+      "SchemaName": "ConfigEntry",
+      "Fields": [
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DisabledBy",
+          "JsonName": "disabled_by",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ErrorReasonTranslationDomain",
+          "JsonName": "error_reason_translation_domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ErrorReasonTranslationKey",
+          "JsonName": "error_reason_translation_key",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ErrorReasonTranslationPlaceholders",
+          "JsonName": "error_reason_translation_placeholders",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ModifiedAt",
+          "JsonName": "modified_at",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NumSubentries",
+          "JsonName": "num_subentries",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PrefDisableNewEntities",
+          "JsonName": "pref_disable_new_entities",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PrefDisablePolling",
+          "JsonName": "pref_disable_polling",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Reason",
+          "JsonName": "reason",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Source",
+          "JsonName": "source",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportedSubentryTypes",
+          "JsonName": "supported_subentry_types",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ConfigEntrySupportedSubentryTypes"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportsOptions",
+          "JsonName": "supports_options",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportsReconfigure",
+          "JsonName": "supports_reconfigure",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportsRemoveDevice",
+          "JsonName": "supports_remove_device",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportsUnload",
+          "JsonName": "supports_unload",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntrySupportedSubentryTypes",
+      "Fields": [
+        {
+          "Name": "SupportsReconfigure",
+          "JsonName": "supports_reconfigure",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeleteConfigAutomationConfigByConfigKeyAnswer",
+      "Fields": [
+        {
+          "Name": "Result",
+          "JsonName": "result",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeleteConfigConfigEntriesEntryByEntryIdAnswer",
+      "Fields": [
+        {
+          "Name": "RequireRestart",
+          "JsonName": "require_restart",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeleteConfigConfigEntriesFlowByFlowIdAnswer",
+      "Fields": [
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeleteConfigConfigEntriesOptionsFlowByFlowIdAnswer",
+      "Fields": [
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeleteConfigConfigEntriesSubentriesFlowByFlowIdAnswer",
+      "Fields": [
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeleteConfigSceneConfigByConfigKeyAnswer",
+      "Fields": [
+        {
+          "Name": "Result",
+          "JsonName": "result",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeleteConfigScriptConfigByConfigKeyAnswer",
+      "Fields": [
+        {
+          "Name": "Result",
+          "JsonName": "result",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetConfigAnswer",
+      "Fields": [
+        {
+          "Name": "AllowlistExternalDirs",
+          "JsonName": "allowlist_external_dirs",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "AllowlistExternalUrls",
+          "JsonName": "allowlist_external_urls",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Components",
+          "JsonName": "components",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConfigDir",
+          "JsonName": "config_dir",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConfigSource",
+          "JsonName": "config_source",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Country",
+          "JsonName": "country",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Currency",
+          "JsonName": "currency",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Debug",
+          "JsonName": "debug",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Elevation",
+          "JsonName": "elevation",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ExternalUrl",
+          "JsonName": "external_url",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "InternalUrl",
+          "JsonName": "internal_url",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Latitude",
+          "JsonName": "latitude",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LocationName",
+          "JsonName": "location_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Logging",
+          "JsonName": "logging",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetConfigAnswerLogging"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Longitude",
+          "JsonName": "longitude",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Radius",
+          "JsonName": "radius",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RecoveryMode",
+          "JsonName": "recovery_mode",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SafeMode",
+          "JsonName": "safe_mode",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TimeZone",
+          "JsonName": "time_zone",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UnitSystem",
+          "JsonName": "unit_system",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetConfigAnswerUnitSystem"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "WhitelistExternalDirs",
+          "JsonName": "whitelist_external_dirs",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetConfigAnswerLogging",
+      "Fields": [
+        {
+          "Name": "LogFileDisabledReason",
+          "JsonName": "log_file_disabled_reason",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetConfigAnswerUnitSystem",
+      "Fields": [
+        {
+          "Name": "AccumulatedPrecipitation",
+          "JsonName": "accumulated_precipitation",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Area",
+          "JsonName": "area",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Length",
+          "JsonName": "length",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Mass",
+          "JsonName": "mass",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Pressure",
+          "JsonName": "pressure",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Temperature",
+          "JsonName": "temperature",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Volume",
+          "JsonName": "volume",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "WindSpeed",
+          "JsonName": "wind_speed",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetConfigAutomationConfigByConfigKeyAnswer",
+      "Fields": [
+        {
+          "Name": "Actions",
+          "JsonName": "actions",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Alias",
+          "JsonName": "alias",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Triggers",
+          "JsonName": "triggers",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "GetConfigAutomationConfigByConfigKeyAnswerTriggers"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetConfigAutomationConfigByConfigKeyAnswerTriggers",
+      "Fields": [
+        {
+          "Name": "EventType",
+          "JsonName": "event_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Trigger",
+          "JsonName": "trigger",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetConfigSceneConfigByConfigKeyAnswer",
+      "Fields": [
+        {
+          "Name": "Entities",
+          "JsonName": "entities",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetConfigScriptConfigByConfigKeyAnswer",
+      "Fields": [
+        {
+          "Name": "Alias",
+          "JsonName": "alias",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Sequence",
+          "JsonName": "sequence",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostConfigAutomationConfigByConfigKeyAnswer",
+      "Fields": [
+        {
+          "Name": "Result",
+          "JsonName": "result",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostConfigConfigEntriesEntryByEntryIdReloadAnswer",
+      "Fields": [
+        {
+          "Name": "RequireRestart",
+          "JsonName": "require_restart",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostConfigCoreCheckConfigAnswer",
+      "Fields": [
+        {
+          "Name": "Errors",
+          "JsonName": "errors",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Result",
+          "JsonName": "result",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Warnings",
+          "JsonName": "warnings",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostConfigSceneConfigByConfigKeyAnswer",
+      "Fields": [
+        {
+          "Name": "Result",
+          "JsonName": "result",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostConfigScriptConfigByConfigKeyAnswer",
+      "Fields": [
+        {
+          "Name": "Result",
+          "JsonName": "result",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

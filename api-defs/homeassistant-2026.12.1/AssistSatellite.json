@@ -1,0 +1,200 @@
+{
+  "Name": "AssistSatellite",
+  "Tag": "assist_satellite",
+  "Operations": [
+    {
+      "Name": "AssistSatelliteGetConfiguration",
+      "OperationId": "assist_satellite/get_configuration",
+      "Method": "CALL",
+      "Path": "assist_satellite/get_configuration",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "assist_satellite/get_configuration",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AssistSatelliteGetConfigurationFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AssistSatelliteInterceptWakeWord",
+      "OperationId": "assist_satellite/intercept_wake_word",
+      "Method": "CALL",
+      "Path": "assist_satellite/intercept_wake_word",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "assist_satellite/intercept_wake_word",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AssistSatelliteInterceptWakeWordFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AssistSatelliteSetWakeWords",
+      "OperationId": "assist_satellite/set_wake_words",
+      "Method": "CALL",
+      "Path": "assist_satellite/set_wake_words",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "assist_satellite/set_wake_words",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AssistSatelliteSetWakeWordsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AssistSatelliteTestConnection",
+      "OperationId": "assist_satellite/test_connection",
+      "Method": "CALL",
+      "Path": "assist_satellite/test_connection",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "assist_satellite/test_connection",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AssistSatelliteTestConnectionFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "AssistSatelliteGetConfigurationFields",
+      "SchemaName": "AssistSatelliteGetConfigurationFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AssistSatelliteInterceptWakeWordFields",
+      "SchemaName": "AssistSatelliteInterceptWakeWordFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AssistSatelliteSetWakeWordsFields",
+      "SchemaName": "AssistSatelliteSetWakeWordsFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "WakeWordIds",
+          "JsonName": "wake_word_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AssistSatelliteTestConnectionFields",
+      "SchemaName": "AssistSatelliteTestConnectionFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

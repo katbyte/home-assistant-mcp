@@ -1,0 +1,77 @@
+{
+  "Name": "LlmApi",
+  "Tag": "llm/api",
+  "Operations": [
+    {
+      "Name": "LlmApiList",
+      "OperationId": "llm/api/list",
+      "Method": "CALL",
+      "Path": "llm/api/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "LlmApiListResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "llm/api/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "LlmApiListResult",
+      "SchemaName": "LlmApiListResult",
+      "Fields": [
+        {
+          "Name": "Apis",
+          "JsonName": "apis",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "LlmApiListResultApisItem"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LlmApiListResultApisItem",
+      "SchemaName": "LlmApiListResultApisItem",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RequiresAdmin",
+          "JsonName": "requires_admin",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

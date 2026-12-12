@@ -1,0 +1,111 @@
+{
+  "Name": "MobileApp",
+  "Tag": "mobile_app",
+  "Operations": [
+    {
+      "Name": "MobileAppPushNotificationChannel",
+      "OperationId": "mobile_app/push_notification_channel",
+      "Method": "CALL",
+      "Path": "mobile_app/push_notification_channel",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "mobile_app/push_notification_channel",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MobileAppPushNotificationChannelFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MobileAppPushNotificationConfirm",
+      "OperationId": "mobile_app/push_notification_confirm",
+      "Method": "CALL",
+      "Path": "mobile_app/push_notification_confirm",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "mobile_app/push_notification_confirm",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MobileAppPushNotificationConfirmFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "MobileAppPushNotificationChannelFields",
+      "SchemaName": "MobileAppPushNotificationChannelFields",
+      "Fields": [
+        {
+          "Name": "SupportConfirm",
+          "JsonName": "support_confirm",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "WebhookId",
+          "JsonName": "webhook_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MobileAppPushNotificationConfirmFields",
+      "SchemaName": "MobileAppPushNotificationConfirmFields",
+      "Fields": [
+        {
+          "Name": "ConfirmId",
+          "JsonName": "confirm_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "WebhookId",
+          "JsonName": "webhook_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

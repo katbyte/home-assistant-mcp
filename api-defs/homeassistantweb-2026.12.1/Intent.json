@@ -1,0 +1,195 @@
+{
+  "Name": "Intent",
+  "Tag": "intent",
+  "Operations": [
+    {
+      "Name": "PostIntentHandle",
+      "OperationId": "post__api_intent_handle",
+      "Method": "POST",
+      "Path": "/api/intent/handle",
+      "Description": "Declared by IntentHandleView at homeassistant/components/intent/__init__.py:634.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostIntentHandleRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostIntentHandleAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "PostIntentHandleAnswer",
+      "Fields": [
+        {
+          "Name": "Card",
+          "JsonName": "card",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "PostIntentHandleAnswerData"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ResponseType",
+          "JsonName": "response_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Speech",
+          "JsonName": "speech",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostIntentHandleAnswerData",
+      "Fields": [
+        {
+          "Name": "Failed",
+          "JsonName": "failed",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Success",
+          "JsonName": "success",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "PostIntentHandleAnswerDataSuccess"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostIntentHandleAnswerDataSuccess",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostIntentHandleRequest",
+      "Fields": [
+        {
+          "Name": "Assistant",
+          "JsonName": "assistant",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SatelliteId",
+          "JsonName": "satellite_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        }
+      ]
+    }
+  ]
+}

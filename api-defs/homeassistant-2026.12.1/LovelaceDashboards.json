@@ -1,0 +1,332 @@
+{
+  "Name": "LovelaceDashboards",
+  "Tag": "lovelace/dashboards",
+  "Operations": [
+    {
+      "Name": "LovelaceDashboardsCreate",
+      "OperationId": "lovelace/dashboards/create",
+      "Method": "CALL",
+      "Path": "lovelace/dashboards/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "LovelaceDashboard"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lovelace/dashboards/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LovelaceDashboardsCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LovelaceDashboardsDelete",
+      "OperationId": "lovelace/dashboards/delete",
+      "Method": "CALL",
+      "Path": "lovelace/dashboards/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lovelace/dashboards/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LovelaceDashboardsDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LovelaceDashboardsList",
+      "OperationId": "lovelace/dashboards/list",
+      "Method": "CALL",
+      "Path": "lovelace/dashboards/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "LovelaceDashboard"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lovelace/dashboards/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "LovelaceDashboardsSubscribe",
+      "OperationId": "lovelace/dashboards/subscribe",
+      "Method": "CALL",
+      "Path": "lovelace/dashboards/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lovelace/dashboards/subscribe",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "LovelaceDashboardsUpdate",
+      "OperationId": "lovelace/dashboards/update",
+      "Method": "CALL",
+      "Path": "lovelace/dashboards/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "LovelaceDashboard"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lovelace/dashboards/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LovelaceDashboardsUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "LovelaceDashboard",
+      "SchemaName": "LovelaceDashboard",
+      "Fields": [
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Mode",
+          "JsonName": "mode",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RequireAdmin",
+          "JsonName": "require_admin",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ShowInSidebar",
+          "JsonName": "show_in_sidebar",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UrlPath",
+          "JsonName": "url_path",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LovelaceDashboardsCreateFields",
+      "SchemaName": "LovelaceDashboardsCreateFields",
+      "Fields": [
+        {
+          "Name": "AllowSingleWord",
+          "JsonName": "allow_single_word",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Mode",
+          "JsonName": "mode",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LovelaceDashboardsCreateFieldsMode"
+          }
+        },
+        {
+          "Name": "RequireAdmin",
+          "JsonName": "require_admin",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ShowInSidebar",
+          "JsonName": "show_in_sidebar",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UrlPath",
+          "JsonName": "url_path",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LovelaceDashboardsDeleteFields",
+      "SchemaName": "LovelaceDashboardsDeleteFields",
+      "Fields": [
+        {
+          "Name": "DashboardId",
+          "JsonName": "dashboard_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LovelaceDashboardsUpdateFields",
+      "SchemaName": "LovelaceDashboardsUpdateFields",
+      "Fields": [
+        {
+          "Name": "DashboardId",
+          "JsonName": "dashboard_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "RequireAdmin",
+          "JsonName": "require_admin",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ShowInSidebar",
+          "JsonName": "show_in_sidebar",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "LovelaceDashboardsCreateFieldsMode",
+      "SchemaName": "LovelaceDashboardsCreateFieldsMode",
+      "Values": [
+        {
+          "Name": "LovelaceDashboardsCreateFieldsModeStorage",
+          "Value": "storage"
+        }
+      ]
+    }
+  ]
+}

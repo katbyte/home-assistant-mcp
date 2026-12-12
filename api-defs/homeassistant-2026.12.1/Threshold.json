@@ -1,0 +1,88 @@
+{
+  "Name": "Threshold",
+  "Tag": "threshold",
+  "Operations": [
+    {
+      "Name": "ThresholdStartPreview",
+      "OperationId": "threshold/start_preview",
+      "Method": "CALL",
+      "Path": "threshold/start_preview",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "threshold/start_preview",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ThresholdStartPreviewFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ThresholdStartPreviewFields",
+      "SchemaName": "ThresholdStartPreviewFields",
+      "Fields": [
+        {
+          "Name": "FlowId",
+          "JsonName": "flow_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FlowType",
+          "JsonName": "flow_type",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ThresholdStartPreviewFieldsFlowType"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UserInput",
+          "JsonName": "user_input",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "ThresholdStartPreviewFieldsFlowType",
+      "SchemaName": "ThresholdStartPreviewFieldsFlowType",
+      "Values": [
+        {
+          "Name": "ThresholdStartPreviewFieldsFlowTypeConfigFlow",
+          "Value": "config_flow"
+        },
+        {
+          "Name": "ThresholdStartPreviewFieldsFlowTypeOptionsFlow",
+          "Value": "options_flow"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,855 @@
+{
+  "Name": "Backup",
+  "Tag": "backup",
+  "Operations": [
+    {
+      "Name": "BackupCanDecryptOnDownload",
+      "OperationId": "backup/can_decrypt_on_download",
+      "Method": "CALL",
+      "Path": "backup/can_decrypt_on_download",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "backup/can_decrypt_on_download",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BackupCanDecryptOnDownloadFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupDelete",
+      "OperationId": "backup/delete",
+      "Method": "CALL",
+      "Path": "backup/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "backup/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BackupDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupDetails",
+      "OperationId": "backup/details",
+      "Method": "CALL",
+      "Path": "backup/details",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "BackupDetailsResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "backup/details",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BackupDetailsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupEnd",
+      "OperationId": "backup/end",
+      "Method": "CALL",
+      "Path": "backup/end",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "backup/end",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "BackupGenerate",
+      "OperationId": "backup/generate",
+      "Method": "CALL",
+      "Path": "backup/generate",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "BackupGenerateResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "backup/generate",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BackupGenerateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupGenerateWithAutomaticSettings",
+      "OperationId": "backup/generate_with_automatic_settings",
+      "Method": "CALL",
+      "Path": "backup/generate_with_automatic_settings",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "backup/generate_with_automatic_settings",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "BackupInfo",
+      "OperationId": "backup/info",
+      "Method": "CALL",
+      "Path": "backup/info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "BackupInfoResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "backup/info",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "BackupRestore",
+      "OperationId": "backup/restore",
+      "Method": "CALL",
+      "Path": "backup/restore",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "backup/restore",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BackupRestoreFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupStart",
+      "OperationId": "backup/start",
+      "Method": "CALL",
+      "Path": "backup/start",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "backup/start",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "BackupSubscribeEvents",
+      "OperationId": "backup/subscribe_events",
+      "Method": "CALL",
+      "Path": "backup/subscribe_events",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "backup/subscribe_events",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "BackupCanDecryptOnDownloadFields",
+      "SchemaName": "BackupCanDecryptOnDownloadFields",
+      "Fields": [
+        {
+          "Name": "AgentId",
+          "JsonName": "agent_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackupId",
+          "JsonName": "backup_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupDeleteFields",
+      "SchemaName": "BackupDeleteFields",
+      "Fields": [
+        {
+          "Name": "BackupId",
+          "JsonName": "backup_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupDetailsFields",
+      "SchemaName": "BackupDetailsFields",
+      "Fields": [
+        {
+          "Name": "BackupId",
+          "JsonName": "backup_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupDetailsResult",
+      "SchemaName": "BackupDetailsResult",
+      "Fields": [
+        {
+          "Name": "AgentErrorTranslations",
+          "JsonName": "agent_error_translations",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "AgentErrors",
+          "JsonName": "agent_errors",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Backup",
+          "JsonName": "backup",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupGenerateFields",
+      "SchemaName": "BackupGenerateFields",
+      "Fields": [
+        {
+          "Name": "AgentIds",
+          "JsonName": "agent_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "IncludeAddons",
+          "JsonName": "include_addons",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "IncludeAllAddons",
+          "JsonName": "include_all_addons",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "IncludeDatabase",
+          "JsonName": "include_database",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "IncludeFolders",
+          "JsonName": "include_folders",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "IncludeHomeassistant",
+          "JsonName": "include_homeassistant",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupGenerateResult",
+      "SchemaName": "BackupGenerateResult",
+      "Fields": [
+        {
+          "Name": "BackupJobId",
+          "JsonName": "backup_job_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupInfoResult",
+      "SchemaName": "BackupInfoResult",
+      "Fields": [
+        {
+          "Name": "AgentErrorTranslations",
+          "JsonName": "agent_error_translations",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "AgentErrors",
+          "JsonName": "agent_errors",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Backups",
+          "JsonName": "backups",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "BackupInfoResultBackupsItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastActionEvent",
+          "JsonName": "last_action_event",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BackupInfoResultLastActionEvent"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "LastAttemptedAutomaticBackup",
+          "JsonName": "last_attempted_automatic_backup",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastCompletedAutomaticBackup",
+          "JsonName": "last_completed_automatic_backup",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NextAutomaticBackup",
+          "JsonName": "next_automatic_backup",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NextAutomaticBackupAdditional",
+          "JsonName": "next_automatic_backup_additional",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupInfoResultBackupsItem",
+      "SchemaName": "BackupInfoResultBackupsItem",
+      "Fields": [
+        {
+          "Name": "Addons",
+          "JsonName": "addons",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "BackupInfoResultBackupsItemAddonsItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Agents",
+          "JsonName": "agents",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "BackupInfoResultBackupsItemAgentsValue"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackupId",
+          "JsonName": "backup_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DatabaseIncluded",
+          "JsonName": "database_included",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Date",
+          "JsonName": "date",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ExtraMetadata",
+          "JsonName": "extra_metadata",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BackupInfoResultBackupsItemExtraMetadata"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FailedAddons",
+          "JsonName": "failed_addons",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "FailedAgentIds",
+          "JsonName": "failed_agent_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "FailedFolders",
+          "JsonName": "failed_folders",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Folders",
+          "JsonName": "folders",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "HomeassistantIncluded",
+          "JsonName": "homeassistant_included",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "HomeassistantVersion",
+          "JsonName": "homeassistant_version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "WithAutomaticSettings",
+          "JsonName": "with_automatic_settings",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupInfoResultBackupsItemAddonsItem",
+      "SchemaName": "BackupInfoResultBackupsItemAddonsItem",
+      "Fields": [
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Slug",
+          "JsonName": "slug",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupInfoResultBackupsItemAgentsValue",
+      "SchemaName": "BackupInfoResultBackupsItemAgentsValue",
+      "Fields": [
+        {
+          "Name": "Protected",
+          "JsonName": "protected",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Size",
+          "JsonName": "size",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupInfoResultBackupsItemExtraMetadata",
+      "SchemaName": "BackupInfoResultBackupsItemExtraMetadata",
+      "Fields": [
+        {
+          "Name": "InstanceId",
+          "JsonName": "instance_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "SupervisorBackupRequestDate",
+          "JsonName": "supervisor.backup_request_date",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "WithAutomaticSettings",
+          "JsonName": "with_automatic_settings",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "BackupInfoResultLastActionEvent",
+      "SchemaName": "BackupInfoResultLastActionEvent",
+      "Fields": [
+        {
+          "Name": "ManagerState",
+          "JsonName": "manager_state",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Reason",
+          "JsonName": "reason",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Stage",
+          "JsonName": "stage",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupRestoreFields",
+      "SchemaName": "BackupRestoreFields",
+      "Fields": [
+        {
+          "Name": "AgentId",
+          "JsonName": "agent_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackupId",
+          "JsonName": "backup_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "RestoreAddons",
+          "JsonName": "restore_addons",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "RestoreDatabase",
+          "JsonName": "restore_database",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "RestoreFolders",
+          "JsonName": "restore_folders",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "RestoreHomeassistant",
+          "JsonName": "restore_homeassistant",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "Name": "CloudGoogleAssistantEntities",
+  "Tag": "cloud/google_assistant/entities",
+  "Operations": [
+    {
+      "Name": "CloudGoogleAssistantEntitiesGet",
+      "OperationId": "cloud/google_assistant/entities/get",
+      "Method": "CALL",
+      "Path": "cloud/google_assistant/entities/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/google_assistant/entities/get",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CloudGoogleAssistantEntitiesGetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CloudGoogleAssistantEntitiesUpdate",
+      "OperationId": "cloud/google_assistant/entities/update",
+      "Method": "CALL",
+      "Path": "cloud/google_assistant/entities/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/google_assistant/entities/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CloudGoogleAssistantEntitiesUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "CloudGoogleAssistantEntitiesGetFields",
+      "SchemaName": "CloudGoogleAssistantEntitiesGetFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CloudGoogleAssistantEntitiesUpdateFields",
+      "SchemaName": "CloudGoogleAssistantEntitiesUpdateFields",
+      "Fields": [
+        {
+          "Name": "Disable2fa",
+          "JsonName": "disable_2fa",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

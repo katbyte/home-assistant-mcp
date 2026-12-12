@@ -1,0 +1,25 @@
+{
+  "Name": "ConditionPlatforms",
+  "Tag": "condition_platforms",
+  "Operations": [
+    {
+      "Name": "ConditionPlatformsSubscribe",
+      "OperationId": "condition_platforms/subscribe",
+      "Method": "CALL",
+      "Path": "condition_platforms/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "condition_platforms/subscribe",
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ]
+}

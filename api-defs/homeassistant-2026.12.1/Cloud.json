@@ -1,0 +1,274 @@
+{
+  "Name": "Cloud",
+  "Tag": "cloud",
+  "Operations": [
+    {
+      "Name": "CloudAttemptAutoLoginNow",
+      "OperationId": "cloud/attempt_auto_login_now",
+      "Method": "CALL",
+      "Path": "cloud/attempt_auto_login_now",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/attempt_auto_login_now",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "CloudCancelAutoLogin",
+      "OperationId": "cloud/cancel_auto_login",
+      "Method": "CALL",
+      "Path": "cloud/cancel_auto_login",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/cancel_auto_login",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "CloudRemoveData",
+      "OperationId": "cloud/remove_data",
+      "Method": "CALL",
+      "Path": "cloud/remove_data",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/remove_data",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "CloudResendAutoLoginConfirm",
+      "OperationId": "cloud/resend_auto_login_confirm",
+      "Method": "CALL",
+      "Path": "cloud/resend_auto_login_confirm",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/resend_auto_login_confirm",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "CloudStatus",
+      "OperationId": "cloud/status",
+      "Method": "CALL",
+      "Path": "cloud/status",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CloudStatusResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/status",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "CloudSubscribeEvents",
+      "OperationId": "cloud/subscribe_events",
+      "Method": "CALL",
+      "Path": "cloud/subscribe_events",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/subscribe_events",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "CloudSubscription",
+      "OperationId": "cloud/subscription",
+      "Method": "CALL",
+      "Path": "cloud/subscription",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/subscription",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "CloudUpdatePrefs",
+      "OperationId": "cloud/update_prefs",
+      "Method": "CALL",
+      "Path": "cloud/update_prefs",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/update_prefs",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CloudUpdatePrefsFields"
+          }
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "CloudStatusResult",
+      "SchemaName": "CloudStatusResult",
+      "Fields": [
+        {
+          "Name": "AutoLogin",
+          "JsonName": "auto_login",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Cloud",
+          "JsonName": "cloud",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "HttpUseSsl",
+          "JsonName": "http_use_ssl",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LoggedIn",
+          "JsonName": "logged_in",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CloudUpdatePrefsFields",
+      "SchemaName": "CloudUpdatePrefsFields",
+      "Fields": [
+        {
+          "Name": "AlexaEnabled",
+          "JsonName": "alexa_enabled",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "AlexaReportState",
+          "JsonName": "alexa_report_state",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "CloudIceServersEnabled",
+          "JsonName": "cloud_ice_servers_enabled",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "GoogleEnabled",
+          "JsonName": "google_enabled",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "GoogleReportState",
+          "JsonName": "google_report_state",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "GoogleSecureDevicesPin",
+          "JsonName": "google_secure_devices_pin",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "RemoteAllowRemoteEnable",
+          "JsonName": "remote_allow_remote_enable",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "TtsDefaultVoice",
+          "JsonName": "tts_default_voice",
+          "Type": {
+            "Type": "Any"
+          }
+        }
+      ]
+    }
+  ]
+}

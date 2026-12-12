@@ -1,0 +1,26 @@
+{
+  "Name": "ModbusConnections",
+  "Tag": "modbus/connections",
+  "Operations": [
+    {
+      "Name": "ModbusConnectionsList",
+      "OperationId": "modbus/connections/list",
+      "Method": "CALL",
+      "Path": "modbus/connections/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "modbus/connections/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ]
+}

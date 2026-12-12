@@ -1,0 +1,253 @@
+{
+  "Name": "InsteonProperties",
+  "Tag": "insteon/properties",
+  "Operations": [
+    {
+      "Name": "InsteonPropertiesChange",
+      "OperationId": "insteon/properties/change",
+      "Method": "CALL",
+      "Path": "insteon/properties/change",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/properties/change",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonPropertiesChangeFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonPropertiesGet",
+      "OperationId": "insteon/properties/get",
+      "Method": "CALL",
+      "Path": "insteon/properties/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/properties/get",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonPropertiesGetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonPropertiesLoad",
+      "OperationId": "insteon/properties/load",
+      "Method": "CALL",
+      "Path": "insteon/properties/load",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/properties/load",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonPropertiesLoadFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonPropertiesReset",
+      "OperationId": "insteon/properties/reset",
+      "Method": "CALL",
+      "Path": "insteon/properties/reset",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/properties/reset",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonPropertiesResetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonPropertiesWrite",
+      "OperationId": "insteon/properties/write",
+      "Method": "CALL",
+      "Path": "insteon/properties/write",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/properties/write",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonPropertiesWriteFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "InsteonPropertiesChangeFields",
+      "SchemaName": "InsteonPropertiesChangeFields",
+      "Fields": [
+        {
+          "Name": "DeviceAddress",
+          "JsonName": "device_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Value",
+          "JsonName": "value",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonPropertiesGetFields",
+      "SchemaName": "InsteonPropertiesGetFields",
+      "Fields": [
+        {
+          "Name": "DeviceAddress",
+          "JsonName": "device_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ShowAdvanced",
+          "JsonName": "show_advanced",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonPropertiesLoadFields",
+      "SchemaName": "InsteonPropertiesLoadFields",
+      "Fields": [
+        {
+          "Name": "DeviceAddress",
+          "JsonName": "device_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonPropertiesResetFields",
+      "SchemaName": "InsteonPropertiesResetFields",
+      "Fields": [
+        {
+          "Name": "DeviceAddress",
+          "JsonName": "device_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonPropertiesWriteFields",
+      "SchemaName": "InsteonPropertiesWriteFields",
+      "Fields": [
+        {
+          "Name": "DeviceAddress",
+          "JsonName": "device_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "Name": "ConversationAgentHomeassistant",
+  "Tag": "conversation/agent/homeassistant",
+  "Operations": [
+    {
+      "Name": "ConversationAgentHomeassistantDebug",
+      "OperationId": "conversation/agent/homeassistant/debug",
+      "Method": "CALL",
+      "Path": "conversation/agent/homeassistant/debug",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "conversation/agent/homeassistant/debug",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConversationAgentHomeassistantDebugFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConversationAgentHomeassistantLanguageScores",
+      "OperationId": "conversation/agent/homeassistant/language_scores",
+      "Method": "CALL",
+      "Path": "conversation/agent/homeassistant/language_scores",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ConversationAgentHomeassistantLanguageScoresResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "conversation/agent/homeassistant/language_scores",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConversationAgentHomeassistantLanguageScoresFields"
+          }
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ConversationAgentHomeassistantDebugFields",
+      "SchemaName": "ConversationAgentHomeassistantDebugFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Sentences",
+          "JsonName": "sentences",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConversationAgentHomeassistantLanguageScoresFields",
+      "SchemaName": "ConversationAgentHomeassistantLanguageScoresFields",
+      "Fields": [
+        {
+          "Name": "Country",
+          "JsonName": "country",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ConversationAgentHomeassistantLanguageScoresResult",
+      "SchemaName": "ConversationAgentHomeassistantLanguageScoresResult",
+      "Fields": [
+        {
+          "Name": "Languages",
+          "JsonName": "languages",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ConversationAgentHomeassistantLanguageScoresResultLanguagesValue"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "PreferredLanguage",
+          "JsonName": "preferred_language",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConversationAgentHomeassistantLanguageScoresResultLanguagesValue",
+      "SchemaName": "ConversationAgentHomeassistantLanguageScoresResultLanguagesValue",
+      "Fields": [
+        {
+          "Name": "Cloud",
+          "JsonName": "cloud",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FocusedLocal",
+          "JsonName": "focused_local",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FullLocal",
+          "JsonName": "full_local",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

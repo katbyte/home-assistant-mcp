@@ -1,0 +1,233 @@
+{
+  "Name": "LovelaceResources",
+  "Tag": "lovelace/resources",
+  "Operations": [
+    {
+      "Name": "LovelaceResourcesCreate",
+      "OperationId": "lovelace/resources/create",
+      "Method": "CALL",
+      "Path": "lovelace/resources/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "LovelaceResource"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lovelace/resources/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LovelaceResourcesCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LovelaceResourcesDelete",
+      "OperationId": "lovelace/resources/delete",
+      "Method": "CALL",
+      "Path": "lovelace/resources/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lovelace/resources/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LovelaceResourcesDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LovelaceResourcesList",
+      "OperationId": "lovelace/resources/list",
+      "Method": "CALL",
+      "Path": "lovelace/resources/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "LovelaceResource"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lovelace/resources/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "LovelaceResourcesSubscribe",
+      "OperationId": "lovelace/resources/subscribe",
+      "Method": "CALL",
+      "Path": "lovelace/resources/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lovelace/resources/subscribe",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "LovelaceResourcesUpdate",
+      "OperationId": "lovelace/resources/update",
+      "Method": "CALL",
+      "Path": "lovelace/resources/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "LovelaceResource"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lovelace/resources/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LovelaceResourcesUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "LovelaceResourcesCreateFields",
+      "SchemaName": "LovelaceResourcesCreateFields",
+      "Fields": [
+        {
+          "Name": "ResType",
+          "JsonName": "res_type",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LovelaceResourcesFieldsResType"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LovelaceResourcesDeleteFields",
+      "SchemaName": "LovelaceResourcesDeleteFields",
+      "Fields": [
+        {
+          "Name": "ResourceId",
+          "JsonName": "resource_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LovelaceResourcesUpdateFields",
+      "SchemaName": "LovelaceResourcesUpdateFields",
+      "Fields": [
+        {
+          "Name": "ResType",
+          "JsonName": "res_type",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LovelaceResourcesFieldsResType"
+          }
+        },
+        {
+          "Name": "ResourceId",
+          "JsonName": "resource_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "LovelaceResourcesFieldsResType",
+      "SchemaName": "LovelaceResourcesFieldsResType",
+      "Values": [
+        {
+          "Name": "LovelaceResourcesFieldsResTypeJs",
+          "Value": "js"
+        },
+        {
+          "Name": "LovelaceResourcesFieldsResTypeCss",
+          "Value": "css"
+        },
+        {
+          "Name": "LovelaceResourcesFieldsResTypeModule",
+          "Value": "module"
+        },
+        {
+          "Name": "LovelaceResourcesFieldsResTypeHtml",
+          "Value": "html"
+        }
+      ]
+    }
+  ]
+}

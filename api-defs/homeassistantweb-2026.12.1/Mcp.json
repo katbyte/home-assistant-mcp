@@ -1,0 +1,61 @@
+{
+  "Name": "Mcp",
+  "Tag": "mcp",
+  "Operations": [
+    {
+      "Name": "PostMcp",
+      "OperationId": "post__api_mcp",
+      "Method": "POST",
+      "Path": "/api/mcp",
+      "Description": "Declared by ModelContextProtocolStreamableView at homeassistant/components/mcp_server/http.py:373.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200,
+        202
+      ]
+    },
+    {
+      "Name": "PostMcpByApiId",
+      "OperationId": "post__api_mcp_api_id",
+      "Method": "POST",
+      "Path": "/api/mcp/{api_id}",
+      "Description": "Declared by ModelContextProtocolStreamableApiView at homeassistant/components/mcp_server/http.py:396.",
+      "PathParameters": [
+        {
+          "Name": "api_id",
+          "Argument": "apiId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200,
+        202
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "Name": "Alexa",
+  "Tag": "alexa",
+  "Operations": [
+    {
+      "Name": "GetAlexaFlashBriefingsByBriefingId",
+      "OperationId": "get__api_alexa_flash_briefings_briefing_id",
+      "Method": "GET",
+      "Path": "/api/alexa/flash_briefings/{briefing_id}",
+      "Description": "Declared by AlexaFlashBriefingView at homeassistant/components/alexa/flash_briefings.py:44.",
+      "PathParameters": [
+        {
+          "Name": "briefing_id",
+          "Argument": "briefingId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAlexa",
+      "OperationId": "post__api_alexa",
+      "Method": "POST",
+      "Path": "/api/alexa",
+      "Description": "Declared by AlexaIntentsView at homeassistant/components/alexa/intent.py:62.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostAlexaSmartHome",
+      "OperationId": "post__api_alexa_smart_home",
+      "Method": "POST",
+      "Path": "/api/alexa/smart_home",
+      "Description": "Declared by SmartHomeView at homeassistant/components/alexa/smart_home.py:168.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

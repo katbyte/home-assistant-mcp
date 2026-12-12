@@ -1,0 +1,123 @@
+{
+  "Name": "Diagnostics",
+  "Tag": "diagnostics",
+  "Operations": [
+    {
+      "Name": "DiagnosticsGet",
+      "OperationId": "diagnostics/get",
+      "Method": "CALL",
+      "Path": "diagnostics/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DiagnosticsGetResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "diagnostics/get",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DiagnosticsGetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DiagnosticsList",
+      "OperationId": "diagnostics/list",
+      "Method": "CALL",
+      "Path": "diagnostics/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "DiagnosticsGetResult"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "diagnostics/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "DiagnosticsGetFields",
+      "SchemaName": "DiagnosticsGetFields",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DiagnosticsGetResult",
+      "SchemaName": "DiagnosticsGetResult",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Handlers",
+          "JsonName": "handlers",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DiagnosticsGetResultHandlers"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DiagnosticsGetResultHandlers",
+      "SchemaName": "DiagnosticsGetResultHandlers",
+      "Fields": [
+        {
+          "Name": "ConfigEntry",
+          "JsonName": "config_entry",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Device",
+          "JsonName": "device",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

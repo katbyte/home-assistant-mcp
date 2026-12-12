@@ -1,0 +1,336 @@
+{
+  "Name": "ZhaDevices",
+  "Tag": "zha/devices",
+  "Operations": [
+    {
+      "Name": "ZhaDevicesBind",
+      "OperationId": "zha/devices/bind",
+      "Method": "CALL",
+      "Path": "zha/devices/bind",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/devices/bind",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDevicesBindFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDevicesBindable",
+      "OperationId": "zha/devices/bindable",
+      "Method": "CALL",
+      "Path": "zha/devices/bindable",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/devices/bindable",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDevicesBindableFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDevicesClusters",
+      "OperationId": "zha/devices/clusters",
+      "Method": "CALL",
+      "Path": "zha/devices/clusters",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/devices/clusters",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDevicesClustersFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDevicesGroupable",
+      "OperationId": "zha/devices/groupable",
+      "Method": "CALL",
+      "Path": "zha/devices/groupable",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/devices/groupable",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "ZhaDevicesPermit",
+      "OperationId": "zha/devices/permit",
+      "Method": "CALL",
+      "Path": "zha/devices/permit",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/devices/permit",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDevicesPermitFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDevicesReconfigure",
+      "OperationId": "zha/devices/reconfigure",
+      "Method": "CALL",
+      "Path": "zha/devices/reconfigure",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/devices/reconfigure",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDevicesReconfigureFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDevicesUnbind",
+      "OperationId": "zha/devices/unbind",
+      "Method": "CALL",
+      "Path": "zha/devices/unbind",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/devices/unbind",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDevicesUnbindFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ZhaDevicesBindFields",
+      "SchemaName": "ZhaDevicesBindFields",
+      "Fields": [
+        {
+          "Name": "SourceIeee",
+          "JsonName": "source_ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TargetIeee",
+          "JsonName": "target_ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDevicesBindableFields",
+      "SchemaName": "ZhaDevicesBindableFields",
+      "Fields": [
+        {
+          "Name": "Ieee",
+          "JsonName": "ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDevicesClustersFields",
+      "SchemaName": "ZhaDevicesClustersFields",
+      "Fields": [
+        {
+          "Name": "Ieee",
+          "JsonName": "ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDevicesPermitFields",
+      "SchemaName": "ZhaDevicesPermitFields",
+      "Fields": [
+        {
+          "Name": "Duration",
+          "JsonName": "duration",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Ieee",
+          "JsonName": "ieee",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "InstallCode",
+          "JsonName": "install_code",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "QrCode",
+          "JsonName": "qr_code",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "SourceIeee",
+          "JsonName": "source_ieee",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDevicesReconfigureFields",
+      "SchemaName": "ZhaDevicesReconfigureFields",
+      "Fields": [
+        {
+          "Name": "Ieee",
+          "JsonName": "ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDevicesUnbindFields",
+      "SchemaName": "ZhaDevicesUnbindFields",
+      "Fields": [
+        {
+          "Name": "SourceIeee",
+          "JsonName": "source_ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TargetIeee",
+          "JsonName": "target_ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

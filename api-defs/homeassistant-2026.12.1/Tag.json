@@ -1,0 +1,270 @@
+{
+  "Name": "Tag",
+  "Tag": "tag",
+  "Operations": [
+    {
+      "Name": "TagCreate",
+      "OperationId": "tag/create",
+      "Method": "CALL",
+      "Path": "tag/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Tag"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "tag/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TagCreateFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "TagDelete",
+      "OperationId": "tag/delete",
+      "Method": "CALL",
+      "Path": "tag/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "tag/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TagDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TagList",
+      "OperationId": "tag/list",
+      "Method": "CALL",
+      "Path": "tag/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Tag"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "tag/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "TagSubscribe",
+      "OperationId": "tag/subscribe",
+      "Method": "CALL",
+      "Path": "tag/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "tag/subscribe",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "TagUpdate",
+      "OperationId": "tag/update",
+      "Method": "CALL",
+      "Path": "tag/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Tag"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "tag/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TagUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "Tag",
+      "SchemaName": "Tag",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TagCreateFields",
+      "SchemaName": "TagCreateFields",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          }
+        },
+        {
+          "Name": "LastScanned",
+          "JsonName": "last_scanned",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "TagId",
+          "JsonName": "tag_id",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "TagDeleteFields",
+      "SchemaName": "TagDeleteFields",
+      "Fields": [
+        {
+          "Name": "TagId",
+          "JsonName": "tag_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TagUpdateFields",
+      "SchemaName": "TagUpdateFields",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          }
+        },
+        {
+          "Name": "LastScanned",
+          "JsonName": "last_scanned",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "TagId",
+          "JsonName": "tag_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

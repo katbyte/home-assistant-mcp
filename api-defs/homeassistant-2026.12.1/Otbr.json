@@ -1,0 +1,176 @@
+{
+  "Name": "Otbr",
+  "Tag": "otbr",
+  "Operations": [
+    {
+      "Name": "OtbrCreateNetwork",
+      "OperationId": "otbr/create_network",
+      "Method": "CALL",
+      "Path": "otbr/create_network",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "otbr/create_network",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "OtbrCreateNetworkFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "OtbrInfo",
+      "OperationId": "otbr/info",
+      "Method": "CALL",
+      "Path": "otbr/info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "otbr/info",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "OtbrSetChannel",
+      "OperationId": "otbr/set_channel",
+      "Method": "CALL",
+      "Path": "otbr/set_channel",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "otbr/set_channel",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "OtbrSetChannelFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "OtbrSetNetwork",
+      "OperationId": "otbr/set_network",
+      "Method": "CALL",
+      "Path": "otbr/set_network",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "otbr/set_network",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "OtbrSetNetworkFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "OtbrCreateNetworkFields",
+      "SchemaName": "OtbrCreateNetworkFields",
+      "Fields": [
+        {
+          "Name": "ExtendedAddress",
+          "JsonName": "extended_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "OtbrSetChannelFields",
+      "SchemaName": "OtbrSetChannelFields",
+      "Fields": [
+        {
+          "Name": "Channel",
+          "JsonName": "channel",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ExtendedAddress",
+          "JsonName": "extended_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "OtbrSetNetworkFields",
+      "SchemaName": "OtbrSetNetworkFields",
+      "Fields": [
+        {
+          "Name": "DatasetId",
+          "JsonName": "dataset_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ExtendedAddress",
+          "JsonName": "extended_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "Name": "Zha",
+  "Tag": "zha",
+  "Operations": [
+    {
+      "Name": "ZhaConfiguration",
+      "OperationId": "zha/configuration",
+      "Method": "CALL",
+      "Path": "zha/configuration",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/configuration",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "ZhaDevice",
+      "OperationId": "zha/device",
+      "Method": "CALL",
+      "Path": "zha/device",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/device",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDeviceFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDevices",
+      "OperationId": "zha/devices",
+      "Method": "CALL",
+      "Path": "zha/devices",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/devices",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "ZhaGroup",
+      "OperationId": "zha/group",
+      "Method": "CALL",
+      "Path": "zha/group",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/group",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaGroupFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroups",
+      "OperationId": "zha/groups",
+      "Method": "CALL",
+      "Path": "zha/groups",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/groups",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ZhaDeviceFields",
+      "SchemaName": "ZhaDeviceFields",
+      "Fields": [
+        {
+          "Name": "Ieee",
+          "JsonName": "ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupFields",
+      "SchemaName": "ZhaGroupFields",
+      "Fields": [
+        {
+          "Name": "GroupId",
+          "JsonName": "group_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,538 @@
+{
+  "Name": "MarketplaceRepositories",
+  "Tag": "marketplace/repositories",
+  "Operations": [
+    {
+      "Name": "MarketplaceRepositoriesAdd",
+      "OperationId": "marketplace/repositories/add",
+      "Method": "CALL",
+      "Path": "marketplace/repositories/add",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/repositories/add",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MarketplaceRepositoriesAddFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoriesClearNew",
+      "OperationId": "marketplace/repositories/clear_new",
+      "Method": "CALL",
+      "Path": "marketplace/repositories/clear_new",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/repositories/clear_new",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MarketplaceRepositoriesClearNewFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoriesDetect",
+      "OperationId": "marketplace/repositories/detect",
+      "Method": "CALL",
+      "Path": "marketplace/repositories/detect",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/repositories/detect",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MarketplaceRepositoriesDetectFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoriesList",
+      "OperationId": "marketplace/repositories/list",
+      "Method": "CALL",
+      "Path": "marketplace/repositories/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "MarketplaceRepositoriesListResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/repositories/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MarketplaceRepositoriesListFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoriesRemove",
+      "OperationId": "marketplace/repositories/remove",
+      "Method": "CALL",
+      "Path": "marketplace/repositories/remove",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/repositories/remove",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MarketplaceRepositoriesRemoveFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoriesRemoved",
+      "OperationId": "marketplace/repositories/removed",
+      "Method": "CALL",
+      "Path": "marketplace/repositories/removed",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "MarketplaceRepositoriesRemovedResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/repositories/removed",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "MarketplaceRepositoriesAddFields",
+      "SchemaName": "MarketplaceRepositoriesAddFields",
+      "Fields": [
+        {
+          "Name": "Category",
+          "JsonName": "category",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Repository",
+          "JsonName": "repository",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoriesClearNewFields",
+      "SchemaName": "MarketplaceRepositoriesClearNewFields",
+      "Fields": [
+        {
+          "Name": "Categories",
+          "JsonName": "categories",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "Repository",
+          "JsonName": "repository",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoriesDetectFields",
+      "SchemaName": "MarketplaceRepositoriesDetectFields",
+      "Fields": [
+        {
+          "Name": "Repository",
+          "JsonName": "repository",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoriesListFields",
+      "SchemaName": "MarketplaceRepositoriesListFields",
+      "Fields": [
+        {
+          "Name": "Categories",
+          "JsonName": "categories",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoriesListResultItem",
+      "SchemaName": "MarketplaceRepositoriesListResultItem",
+      "Fields": [
+        {
+          "Name": "Authors",
+          "JsonName": "authors",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "AvailableVersion",
+          "JsonName": "available_version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "CanInstall",
+          "JsonName": "can_install",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Category",
+          "JsonName": "category",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConfigFlow",
+          "JsonName": "config_flow",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Custom",
+          "JsonName": "custom",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Downloads",
+          "JsonName": "downloads",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FileName",
+          "JsonName": "file_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FullName",
+          "JsonName": "full_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Hide",
+          "JsonName": "hide",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Homeassistant",
+          "JsonName": "homeassistant",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Installed",
+          "JsonName": "installed",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "InstalledVersion",
+          "JsonName": "installed_version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IntegrationCategories",
+          "JsonName": "integration_categories",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastUpdated",
+          "JsonName": "last_updated",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LocalPath",
+          "JsonName": "local_path",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "New",
+          "JsonName": "new",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PendingUpgrade",
+          "JsonName": "pending_upgrade",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Stars",
+          "JsonName": "stars",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Status",
+          "JsonName": "status",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Topics",
+          "JsonName": "topics",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoriesRemoveFields",
+      "SchemaName": "MarketplaceRepositoriesRemoveFields",
+      "Fields": [
+        {
+          "Name": "Repository",
+          "JsonName": "repository",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoriesRemovedResultItem",
+      "SchemaName": "MarketplaceRepositoriesRemovedResultItem",
+      "Fields": [
+        {
+          "Name": "Acknowledged",
+          "JsonName": "acknowledged",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Link",
+          "JsonName": "link",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Reason",
+          "JsonName": "reason",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "RemovalType",
+          "JsonName": "removal_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Repository",
+          "JsonName": "repository",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

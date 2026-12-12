@@ -1,0 +1,32 @@
+{
+  "Name": "Hacs",
+  "Tag": "hacs",
+  "Operations": [
+    {
+      "Name": "GetHacsByTail",
+      "OperationId": "get__hacs_tail",
+      "Method": "GET",
+      "Path": "/hacs/{tail}",
+      "Description": "Declared by LegacyPanelRedirectView at homeassistant/components/marketplace/__init__.py:71.",
+      "PathParameters": [
+        {
+          "Name": "tail",
+          "Argument": "tail",
+          "Type": {
+            "Type": "String"
+          },
+          "RestOfPath": true
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

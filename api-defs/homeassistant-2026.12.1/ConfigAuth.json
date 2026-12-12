@@ -1,0 +1,315 @@
+{
+  "Name": "ConfigAuth",
+  "Tag": "config/auth",
+  "Operations": [
+    {
+      "Name": "ConfigAuthCreate",
+      "OperationId": "config/auth/create",
+      "Method": "CALL",
+      "Path": "config/auth/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/auth/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigAuthCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAuthDelete",
+      "OperationId": "config/auth/delete",
+      "Method": "CALL",
+      "Path": "config/auth/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/auth/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigAuthDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAuthList",
+      "OperationId": "config/auth/list",
+      "Method": "CALL",
+      "Path": "config/auth/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigAuthListResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/auth/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "ConfigAuthUpdate",
+      "OperationId": "config/auth/update",
+      "Method": "CALL",
+      "Path": "config/auth/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/auth/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigAuthUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ConfigAuthCreateFields",
+      "SchemaName": "ConfigAuthCreateFields",
+      "Fields": [
+        {
+          "Name": "GroupIds",
+          "JsonName": "group_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "LocalOnly",
+          "JsonName": "local_only",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAuthDeleteFields",
+      "SchemaName": "ConfigAuthDeleteFields",
+      "Fields": [
+        {
+          "Name": "UserId",
+          "JsonName": "user_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "UserID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAuthListResultItem",
+      "SchemaName": "ConfigAuthListResultItem",
+      "Fields": [
+        {
+          "Name": "Credentials",
+          "JsonName": "credentials",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ConfigAuthListResultItemCredentialsItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "GroupIds",
+          "JsonName": "group_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "UserID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IsActive",
+          "JsonName": "is_active",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IsOwner",
+          "JsonName": "is_owner",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LocalOnly",
+          "JsonName": "local_only",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SystemGenerated",
+          "JsonName": "system_generated",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Username",
+          "JsonName": "username",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAuthListResultItemCredentialsItem",
+      "SchemaName": "ConfigAuthListResultItemCredentialsItem",
+      "Fields": [
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAuthUpdateFields",
+      "SchemaName": "ConfigAuthUpdateFields",
+      "Fields": [
+        {
+          "Name": "GroupIds",
+          "JsonName": "group_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "IsActive",
+          "JsonName": "is_active",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "LocalOnly",
+          "JsonName": "local_only",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "UserId",
+          "JsonName": "user_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "UserID"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

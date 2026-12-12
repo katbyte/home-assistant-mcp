@@ -1,0 +1,54 @@
+{
+  "Name": "WakeWord",
+  "Tag": "wake_word",
+  "Operations": [
+    {
+      "Name": "WakeWordInfo",
+      "OperationId": "wake_word/info",
+      "Method": "CALL",
+      "Path": "wake_word/info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "wake_word/info",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "WakeWordInfoFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "WakeWordInfoFields",
+      "SchemaName": "WakeWordInfoFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

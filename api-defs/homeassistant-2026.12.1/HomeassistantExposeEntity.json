@@ -1,0 +1,61 @@
+{
+  "Name": "HomeassistantExposeEntity",
+  "Tag": "homeassistant/expose_entity",
+  "Operations": [
+    {
+      "Name": "HomeassistantExposeEntityList",
+      "OperationId": "homeassistant/expose_entity/list",
+      "Method": "CALL",
+      "Path": "homeassistant/expose_entity/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "HomeassistantExposeEntityListResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "homeassistant/expose_entity/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "HomeassistantExposeEntityListResult",
+      "SchemaName": "HomeassistantExposeEntityListResult",
+      "Fields": [
+        {
+          "Name": "ExposedEntities",
+          "JsonName": "exposed_entities",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "HomeassistantExposeEntityListResultExposedEntitiesValue"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "HomeassistantExposeEntityListResultExposedEntitiesValue",
+      "SchemaName": "HomeassistantExposeEntityListResultExposedEntitiesValue",
+      "Fields": [
+        {
+          "Name": "Conversation",
+          "JsonName": "conversation",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,551 @@
+{
+  "Name": "Manifest",
+  "Tag": "manifest",
+  "Operations": [
+    {
+      "Name": "ManifestGet",
+      "OperationId": "manifest/get",
+      "Method": "CALL",
+      "Path": "manifest/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Manifest"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "manifest/get",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ManifestGetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ManifestList",
+      "OperationId": "manifest/list",
+      "Method": "CALL",
+      "Path": "manifest/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Manifest"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "manifest/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ManifestListFields"
+          }
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "Manifest",
+      "SchemaName": "Manifest",
+      "Fields": [
+        {
+          "Name": "AfterDependencies",
+          "JsonName": "after_dependencies",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Bluetooth",
+          "JsonName": "bluetooth",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ManifestBluetoothItem"
+            }
+          }
+        },
+        {
+          "Name": "Categories",
+          "JsonName": "categories",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Codeowners",
+          "JsonName": "codeowners",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConfigFlow",
+          "JsonName": "config_flow",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Connectivity",
+          "JsonName": "connectivity",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Dependencies",
+          "JsonName": "dependencies",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Dhcp",
+          "JsonName": "dhcp",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ManifestDhcpItem"
+            }
+          }
+        },
+        {
+          "Name": "Disabled",
+          "JsonName": "disabled",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Documentation",
+          "JsonName": "documentation",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Homekit",
+          "JsonName": "homekit",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ManifestHomekit"
+          }
+        },
+        {
+          "Name": "ImportExecutor",
+          "JsonName": "import_executor",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "IntegrationType",
+          "JsonName": "integration_type",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "IotClass",
+          "JsonName": "iot_class",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "IsBuiltIn",
+          "JsonName": "is_built_in",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IssueTracker",
+          "JsonName": "issue_tracker",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Loggers",
+          "JsonName": "loggers",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Lorawan",
+          "JsonName": "lorawan",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "List",
+              "NestedItem": {
+                "Type": "Any"
+              }
+            }
+          }
+        },
+        {
+          "Name": "Mqtt",
+          "JsonName": "mqtt",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "OverwritesBuiltIn",
+          "JsonName": "overwrites_built_in",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PreviewFeatures",
+          "JsonName": "preview_features",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ManifestPreviewFeaturesValue"
+            }
+          }
+        },
+        {
+          "Name": "QualityScale",
+          "JsonName": "quality_scale",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Requirements",
+          "JsonName": "requirements",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "SingleConfigEntry",
+          "JsonName": "single_config_entry",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Ssdp",
+          "JsonName": "ssdp",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Dictionary",
+              "NestedItem": {
+                "Type": "String"
+              }
+            }
+          }
+        },
+        {
+          "Name": "Usb",
+          "JsonName": "usb",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ManifestUsbItem"
+            }
+          }
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Zeroconf",
+          "JsonName": "zeroconf",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ManifestBluetoothItem",
+      "SchemaName": "ManifestBluetoothItem",
+      "Fields": [
+        {
+          "Name": "Connectable",
+          "JsonName": "connectable",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "LocalName",
+          "JsonName": "local_name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ManufacturerDataStart",
+          "JsonName": "manufacturer_data_start",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Integer"
+            }
+          }
+        },
+        {
+          "Name": "ManufacturerId",
+          "JsonName": "manufacturer_id",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "ServiceDataUuid",
+          "JsonName": "service_data_uuid",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ServiceUuid",
+          "JsonName": "service_uuid",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ManifestDhcpItem",
+      "SchemaName": "ManifestDhcpItem",
+      "Fields": [
+        {
+          "Name": "Hostname",
+          "JsonName": "hostname",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Macaddress",
+          "JsonName": "macaddress",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "RegisteredDevices",
+          "JsonName": "registered_devices",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ManifestGetFields",
+      "SchemaName": "ManifestGetFields",
+      "Fields": [
+        {
+          "Name": "Integration",
+          "JsonName": "integration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ManifestHomekit",
+      "SchemaName": "ManifestHomekit",
+      "Fields": [
+        {
+          "Name": "Models",
+          "JsonName": "models",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ManifestListFields",
+      "SchemaName": "ManifestListFields",
+      "Fields": [
+        {
+          "Name": "Integrations",
+          "JsonName": "integrations",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ManifestPreviewFeaturesValue",
+      "SchemaName": "ManifestPreviewFeaturesValue",
+      "Fields": [
+        {
+          "Name": "FeedbackUrl",
+          "JsonName": "feedback_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "LearnMoreUrl",
+          "JsonName": "learn_more_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ReportIssueUrl",
+          "JsonName": "report_issue_url",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ManifestUsbItem",
+      "SchemaName": "ManifestUsbItem",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "KnownDevices",
+          "JsonName": "known_devices",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Manufacturer",
+          "JsonName": "manufacturer",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Pid",
+          "JsonName": "pid",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Vid",
+          "JsonName": "vid",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

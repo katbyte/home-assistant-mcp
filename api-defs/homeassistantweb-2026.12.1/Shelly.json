@@ -1,0 +1,55 @@
+{
+  "Name": "Shelly",
+  "Tag": "shelly",
+  "Operations": [
+    {
+      "Name": "GetShellyStorageByConfigEntryIdByPath",
+      "OperationId": "get__api_shelly_storage_config_entry_id_path",
+      "Method": "GET",
+      "Path": "/api/shelly/storage/{config_entry_id}/{path}",
+      "Description": "Declared by StorageProxyView at homeassistant/components/shelly/views.py:60.",
+      "PathParameters": [
+        {
+          "Name": "config_entry_id",
+          "Argument": "configEntryId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "path",
+          "Argument": "path",
+          "Type": {
+            "Type": "String"
+          },
+          "RestOfPath": true
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetShellyWs",
+      "OperationId": "get__api_shelly_ws",
+      "Method": "GET",
+      "Path": "/api/shelly/ws",
+      "Description": "Declared by ShellyReceiver at homeassistant/components/shelly/utils.py:278.",
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

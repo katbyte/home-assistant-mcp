@@ -1,0 +1,71 @@
+{
+  "Name": "Number",
+  "Tag": "number",
+  "Operations": [
+    {
+      "Name": "NumberDeviceClassConvertibleUnits",
+      "OperationId": "number/device_class_convertible_units",
+      "Method": "CALL",
+      "Path": "number/device_class_convertible_units",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "NumberDeviceClassConvertibleUnitsResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "number/device_class_convertible_units",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "NumberDeviceClassConvertibleUnitsFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "NumberDeviceClassConvertibleUnitsFields",
+      "SchemaName": "NumberDeviceClassConvertibleUnitsFields",
+      "Fields": [
+        {
+          "Name": "DeviceClass",
+          "JsonName": "device_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "NumberDeviceClassConvertibleUnitsResult",
+      "SchemaName": "NumberDeviceClassConvertibleUnitsResult",
+      "Fields": [
+        {
+          "Name": "Units",
+          "JsonName": "units",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

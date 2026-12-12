@@ -1,0 +1,88 @@
+{
+  "Name": "Template",
+  "Tag": "template",
+  "Operations": [
+    {
+      "Name": "TemplateStartPreview",
+      "OperationId": "template/start_preview",
+      "Method": "CALL",
+      "Path": "template/start_preview",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "template/start_preview",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TemplateStartPreviewFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "TemplateStartPreviewFields",
+      "SchemaName": "TemplateStartPreviewFields",
+      "Fields": [
+        {
+          "Name": "FlowId",
+          "JsonName": "flow_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FlowType",
+          "JsonName": "flow_type",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TemplateStartPreviewFieldsFlowType"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UserInput",
+          "JsonName": "user_input",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "TemplateStartPreviewFieldsFlowType",
+      "SchemaName": "TemplateStartPreviewFieldsFlowType",
+      "Values": [
+        {
+          "Name": "TemplateStartPreviewFieldsFlowTypeConfigFlow",
+          "Value": "config_flow"
+        },
+        {
+          "Name": "TemplateStartPreviewFieldsFlowTypeOptionsFlow",
+          "Value": "options_flow"
+        }
+      ]
+    }
+  ]
+}

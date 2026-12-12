@@ -1,0 +1,295 @@
+{
+  "Name": "ConfigLabelRegistry",
+  "Tag": "config/label_registry",
+  "Operations": [
+    {
+      "Name": "ConfigLabelRegistryCreate",
+      "OperationId": "config/label_registry/create",
+      "Method": "CALL",
+      "Path": "config/label_registry/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Label"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/label_registry/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigLabelRegistryCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigLabelRegistryDelete",
+      "OperationId": "config/label_registry/delete",
+      "Method": "CALL",
+      "Path": "config/label_registry/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/label_registry/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigLabelRegistryDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigLabelRegistryList",
+      "OperationId": "config/label_registry/list",
+      "Method": "CALL",
+      "Path": "config/label_registry/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Label"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/label_registry/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "ConfigLabelRegistryUpdate",
+      "OperationId": "config/label_registry/update",
+      "Method": "CALL",
+      "Path": "config/label_registry/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Label"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/label_registry/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigLabelRegistryUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ConfigLabelRegistryCreateFields",
+      "SchemaName": "ConfigLabelRegistryCreateFields",
+      "Fields": [
+        {
+          "Name": "Color",
+          "JsonName": "color",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigLabelRegistryDeleteFields",
+      "SchemaName": "ConfigLabelRegistryDeleteFields",
+      "Fields": [
+        {
+          "Name": "LabelId",
+          "JsonName": "label_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "LabelID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigLabelRegistryUpdateFields",
+      "SchemaName": "ConfigLabelRegistryUpdateFields",
+      "Fields": [
+        {
+          "Name": "Color",
+          "JsonName": "color",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "LabelId",
+          "JsonName": "label_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "LabelID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Label",
+      "SchemaName": "Label",
+      "Fields": [
+        {
+          "Name": "Color",
+          "JsonName": "color",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "LabelId",
+          "JsonName": "label_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "LabelID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ModifiedAt",
+          "JsonName": "modified_at",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "Name": "ConversationSentences",
+  "Tag": "conversation/sentences",
+  "Operations": [
+    {
+      "Name": "ConversationSentencesList",
+      "OperationId": "conversation/sentences/list",
+      "Method": "CALL",
+      "Path": "conversation/sentences/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ConversationSentencesListResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "conversation/sentences/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ConversationSentencesListResult",
+      "SchemaName": "ConversationSentencesListResult",
+      "Fields": [
+        {
+          "Name": "TriggerSentences",
+          "JsonName": "trigger_sentences",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

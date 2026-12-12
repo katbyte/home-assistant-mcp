@@ -1,0 +1,107 @@
+{
+  "Name": "MediaPlayerProxy",
+  "Tag": "media_player_proxy",
+  "Operations": [
+    {
+      "Name": "GetMediaPlayerProxyByEntityId",
+      "OperationId": "get__api_media_player_proxy_entity_id",
+      "Method": "GET",
+      "Path": "/api/media_player_proxy/{entity_id}",
+      "Description": "Declared by MediaPlayerImageView at homeassistant/components/media_player/__init__.py:277.",
+      "PathParameters": [
+        {
+          "Name": "entity_id",
+          "Argument": "entityId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "media_image_id",
+          "Field": "MediaImageId",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "token",
+          "Field": "Token",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetMediaPlayerProxyByEntityIdBrowseMediaByMediaContentTypeByMediaContentId",
+      "OperationId": "get__api_media_player_proxy_entity_id_browse_media_media_content_type_media_content_id",
+      "Method": "GET",
+      "Path": "/api/media_player_proxy/{entity_id}/browse_media/{media_content_type}/{media_content_id}",
+      "Description": "Declared by MediaPlayerImageView at homeassistant/components/media_player/__init__.py:277.",
+      "PathParameters": [
+        {
+          "Name": "entity_id",
+          "Argument": "entityId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "media_content_type",
+          "Argument": "mediaContentType",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "media_content_id",
+          "Argument": "mediaContentId",
+          "Type": {
+            "Type": "String"
+          },
+          "RestOfPath": true
+        }
+      ],
+      "Options": [
+        {
+          "Name": "media_image_id",
+          "Field": "MediaImageId",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "token",
+          "Field": "Token",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

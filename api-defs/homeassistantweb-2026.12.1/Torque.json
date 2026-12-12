@@ -1,0 +1,22 @@
+{
+  "Name": "Torque",
+  "Tag": "torque",
+  "Operations": [
+    {
+      "Name": "GetTorque",
+      "OperationId": "get__api_torque",
+      "Method": "GET",
+      "Path": "/api/torque",
+      "Description": "Declared by TorqueReceiveDataView at homeassistant/components/torque/sensor.py:64.",
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

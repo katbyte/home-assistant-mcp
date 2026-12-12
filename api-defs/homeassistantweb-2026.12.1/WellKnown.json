@@ -1,0 +1,241 @@
+{
+  "Name": "WellKnown",
+  "Tag": "well_known",
+  "Operations": [
+    {
+      "Name": "GetWellKnownOauthAuthorizationServer",
+      "OperationId": "get__well_known_oauth_authorization_server",
+      "Method": "GET",
+      "Path": "/.well-known/oauth-authorization-server",
+      "Description": "Declared by WellKnownOAuthInfoView at homeassistant/components/auth/login_flow.py:118.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetWellKnownOauthAuthorizationServerAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetWellKnownOauthProtectedResource",
+      "OperationId": "get__well_known_oauth_protected_resource",
+      "Method": "GET",
+      "Path": "/.well-known/oauth-protected-resource",
+      "Description": "Declared by WellKnownProtectedResourceView at homeassistant/components/auth/login_flow.py:163.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetWellKnownOauthProtectedResourceAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetWellKnownOauthProtectedResourceByResourcePath",
+      "OperationId": "get__well_known_oauth_protected_resource_resource_path",
+      "Method": "GET",
+      "Path": "/.well-known/oauth-protected-resource/{resource_path}",
+      "Description": "Declared by WellKnownProtectedResourceView at homeassistant/components/auth/login_flow.py:163.",
+      "PathParameters": [
+        {
+          "Name": "resource_path",
+          "Argument": "resourcePath",
+          "Type": {
+            "Type": "String"
+          },
+          "RestOfPath": true
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetWellKnownOauthProtectedResourceByResourcePathAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GetWellKnownOauthAuthorizationServerAnswer",
+      "Fields": [
+        {
+          "Name": "AuthorizationEndpoint",
+          "JsonName": "authorization_endpoint",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ClientIdMetadataDocumentSupported",
+          "JsonName": "client_id_metadata_document_supported",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "CodeChallengeMethodsSupported",
+          "JsonName": "code_challenge_methods_supported",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "GrantTypesSupported",
+          "JsonName": "grant_types_supported",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Issuer",
+          "JsonName": "issuer",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ResponseTypesSupported",
+          "JsonName": "response_types_supported",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "RevocationEndpoint",
+          "JsonName": "revocation_endpoint",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RevocationEndpointAuthMethodsSupported",
+          "JsonName": "revocation_endpoint_auth_methods_supported",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ServiceDocumentation",
+          "JsonName": "service_documentation",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TokenEndpoint",
+          "JsonName": "token_endpoint",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TokenEndpointAuthMethodsSupported",
+          "JsonName": "token_endpoint_auth_methods_supported",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetWellKnownOauthProtectedResourceAnswer",
+      "Fields": [
+        {
+          "Name": "AuthorizationServers",
+          "JsonName": "authorization_servers",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Resource",
+          "JsonName": "resource",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ResourceDocumentation",
+          "JsonName": "resource_documentation",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetWellKnownOauthProtectedResourceByResourcePathAnswer",
+      "Fields": [
+        {
+          "Name": "AuthorizationServers",
+          "JsonName": "authorization_servers",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Resource",
+          "JsonName": "resource",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ResourceDocumentation",
+          "JsonName": "resource_documentation",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "Name": "Mqtt",
+  "Tag": "mqtt",
+  "Operations": [
+    {
+      "Name": "MqttSubscribe",
+      "OperationId": "mqtt/subscribe",
+      "Method": "CALL",
+      "Path": "mqtt/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "mqtt/subscribe",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MqttSubscribeFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "MqttSubscribeFields",
+      "SchemaName": "MqttSubscribeFields",
+      "Fields": [
+        {
+          "Name": "Qos",
+          "JsonName": "qos",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Topic",
+          "JsonName": "topic",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

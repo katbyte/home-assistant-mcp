@@ -1,0 +1,157 @@
+{
+  "Name": "InsteonScene",
+  "Tag": "insteon/scene",
+  "Operations": [
+    {
+      "Name": "InsteonSceneDelete",
+      "OperationId": "insteon/scene/delete",
+      "Method": "CALL",
+      "Path": "insteon/scene/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/scene/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonSceneDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonSceneGet",
+      "OperationId": "insteon/scene/get",
+      "Method": "CALL",
+      "Path": "insteon/scene/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/scene/get",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonSceneGetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonSceneSave",
+      "OperationId": "insteon/scene/save",
+      "Method": "CALL",
+      "Path": "insteon/scene/save",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/scene/save",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonSceneSaveFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "InsteonSceneDeleteFields",
+      "SchemaName": "InsteonSceneDeleteFields",
+      "Fields": [
+        {
+          "Name": "SceneId",
+          "JsonName": "scene_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonSceneGetFields",
+      "SchemaName": "InsteonSceneGetFields",
+      "Fields": [
+        {
+          "Name": "SceneId",
+          "JsonName": "scene_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonSceneSaveFields",
+      "SchemaName": "InsteonSceneSaveFields",
+      "Fields": [
+        {
+          "Name": "Links",
+          "JsonName": "links",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SceneId",
+          "JsonName": "scene_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

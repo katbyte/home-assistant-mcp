@@ -1,0 +1,305 @@
+{
+  "Name": "Repairs",
+  "Tag": "repairs",
+  "Operations": [
+    {
+      "Name": "RepairsGetIssueData",
+      "OperationId": "repairs/get_issue_data",
+      "Method": "CALL",
+      "Path": "repairs/get_issue_data",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RepairsGetIssueDataResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "repairs/get_issue_data",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RepairsGetIssueDataFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RepairsIgnoreIssue",
+      "OperationId": "repairs/ignore_issue",
+      "Method": "CALL",
+      "Path": "repairs/ignore_issue",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "repairs/ignore_issue",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RepairsIgnoreIssueFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RepairsListIssues",
+      "OperationId": "repairs/list_issues",
+      "Method": "CALL",
+      "Path": "repairs/list_issues",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RepairsListIssuesResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "repairs/list_issues",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "Issue",
+      "SchemaName": "Issue",
+      "Fields": [
+        {
+          "Name": "BreaksInHaVersion",
+          "JsonName": "breaks_in_ha_version",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Created",
+          "JsonName": "created",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DismissedVersion",
+          "JsonName": "dismissed_version",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ignored",
+          "JsonName": "ignored",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IsFixable",
+          "JsonName": "is_fixable",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IssueDomain",
+          "JsonName": "issue_domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "IssueId",
+          "JsonName": "issue_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LearnMoreUrl",
+          "JsonName": "learn_more_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Severity",
+          "JsonName": "severity",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "IssueSeverity"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TranslationKey",
+          "JsonName": "translation_key",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TranslationPlaceholders",
+          "JsonName": "translation_placeholders",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RepairsGetIssueDataFields",
+      "SchemaName": "RepairsGetIssueDataFields",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IssueId",
+          "JsonName": "issue_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RepairsGetIssueDataResult",
+      "SchemaName": "RepairsGetIssueDataResult",
+      "Fields": [
+        {
+          "Name": "IssueData",
+          "JsonName": "issue_data",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RepairsIgnoreIssueFields",
+      "SchemaName": "RepairsIgnoreIssueFields",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ignore",
+          "JsonName": "ignore",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IssueId",
+          "JsonName": "issue_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RepairsListIssuesResult",
+      "SchemaName": "RepairsListIssuesResult",
+      "Fields": [
+        {
+          "Name": "Issues",
+          "JsonName": "issues",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "Issue"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "IssueSeverity",
+      "SchemaName": "IssueSeverity",
+      "Values": [
+        {
+          "Name": "IssueSeverityCritical",
+          "Value": "critical"
+        },
+        {
+          "Name": "IssueSeverityError",
+          "Value": "error"
+        },
+        {
+          "Name": "IssueSeverityWarning",
+          "Value": "warning"
+        }
+      ]
+    }
+  ]
+}

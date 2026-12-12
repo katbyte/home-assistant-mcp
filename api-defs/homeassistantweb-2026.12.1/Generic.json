@@ -1,0 +1,31 @@
+{
+  "Name": "Generic",
+  "Tag": "generic",
+  "Operations": [
+    {
+      "Name": "GetGenericPreviewFlowImageByFlowId",
+      "OperationId": "get__api_generic_preview_flow_image_flow_id",
+      "Method": "GET",
+      "Path": "/api/generic/preview_flow_image/{flow_id}",
+      "Description": "Declared by CameraImagePreview at homeassistant/components/generic/config_flow.py:515.",
+      "PathParameters": [
+        {
+          "Name": "flow_id",
+          "Argument": "flowId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

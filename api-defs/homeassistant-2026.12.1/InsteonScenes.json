@@ -1,0 +1,26 @@
+{
+  "Name": "InsteonScenes",
+  "Tag": "insteon/scenes",
+  "Operations": [
+    {
+      "Name": "InsteonScenesGet",
+      "OperationId": "insteon/scenes/get",
+      "Method": "CALL",
+      "Path": "insteon/scenes/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/scenes/get",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ]
+}

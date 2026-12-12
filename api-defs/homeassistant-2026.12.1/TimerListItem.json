@@ -1,0 +1,99 @@
+{
+  "Name": "TimerListItem",
+  "Tag": "timer_list/item",
+  "Operations": [
+    {
+      "Name": "TimerListItemList",
+      "OperationId": "timer_list/item/list",
+      "Method": "CALL",
+      "Path": "timer_list/item/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "timer_list/item/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TimerListItemListFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TimerListItemSubscribe",
+      "OperationId": "timer_list/item/subscribe",
+      "Method": "CALL",
+      "Path": "timer_list/item/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "timer_list/item/subscribe",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TimerListItemSubscribeFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "TimerListItemListFields",
+      "SchemaName": "TimerListItemListFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TimerListItemSubscribeFields",
+      "SchemaName": "TimerListItemSubscribeFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

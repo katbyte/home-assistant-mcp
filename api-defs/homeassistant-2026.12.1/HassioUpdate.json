@@ -1,0 +1,104 @@
+{
+  "Name": "HassioUpdate",
+  "Tag": "hassio/update",
+  "Operations": [
+    {
+      "Name": "HassioUpdateAddon",
+      "OperationId": "hassio/update/addon",
+      "Method": "CALL",
+      "Path": "hassio/update/addon",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "hassio/update/addon",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "HassioUpdateAddonFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "HassioUpdateCore",
+      "OperationId": "hassio/update/core",
+      "Method": "CALL",
+      "Path": "hassio/update/core",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "hassio/update/core",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "HassioUpdateCoreFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "HassioUpdateAddonFields",
+      "SchemaName": "HassioUpdateAddonFields",
+      "Fields": [
+        {
+          "Name": "Addon",
+          "JsonName": "addon",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Backup",
+          "JsonName": "backup",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "HassioUpdateCoreFields",
+      "SchemaName": "HassioUpdateCoreFields",
+      "Fields": [
+        {
+          "Name": "Backup",
+          "JsonName": "backup",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

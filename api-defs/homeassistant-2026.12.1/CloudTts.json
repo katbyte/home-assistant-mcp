@@ -1,0 +1,49 @@
+{
+  "Name": "CloudTts",
+  "Tag": "cloud/tts",
+  "Operations": [
+    {
+      "Name": "CloudTtsInfo",
+      "OperationId": "cloud/tts/info",
+      "Method": "CALL",
+      "Path": "cloud/tts/info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CloudTtsInfoResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/tts/info",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "CloudTtsInfoResult",
+      "SchemaName": "CloudTtsInfoResult",
+      "Fields": [
+        {
+          "Name": "Languages",
+          "JsonName": "languages",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "List",
+              "NestedItem": {
+                "Type": "String"
+              }
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "Name": "Image",
+  "Tag": "image",
+  "Operations": [
+    {
+      "Name": "GetImageServeByImageIdByFilename",
+      "OperationId": "get__api_image_serve_image_id_filename",
+      "Method": "GET",
+      "Path": "/api/image/serve/{image_id}/{filename}",
+      "Description": "Declared by ImageServeView at homeassistant/components/image_upload/__init__.py:191.",
+      "PathParameters": [
+        {
+          "Name": "image_id",
+          "Argument": "imageId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "filename",
+          "Argument": "filename",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostImageUpload",
+      "OperationId": "post__api_image_upload",
+      "Method": "POST",
+      "Path": "/api/image/upload",
+      "Description": "Declared by ImageUploadView at homeassistant/components/image_upload/__init__.py:175.",
+      "Request": {
+        "ContentType": "application/x-www-form-urlencoded",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostImageUploadAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "PostImageUploadAnswer",
+      "Fields": [
+        {
+          "Name": "ContentType",
+          "JsonName": "content_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Filesize",
+          "JsonName": "filesize",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UploadedAt",
+          "JsonName": "uploaded_at",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "Name": "LorawanDevices",
+  "Tag": "lorawan/devices",
+  "Operations": [
+    {
+      "Name": "LorawanDevicesList",
+      "OperationId": "lorawan/devices/list",
+      "Method": "CALL",
+      "Path": "lorawan/devices/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lorawan/devices/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "LorawanDevicesSubscribe",
+      "OperationId": "lorawan/devices/subscribe",
+      "Method": "CALL",
+      "Path": "lorawan/devices/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lorawan/devices/subscribe",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,479 @@
+{
+  "Name": "Webhook",
+  "Tag": "webhook",
+  "Operations": [
+    {
+      "Name": "GetWebhookByWebhookId",
+      "OperationId": "get__api_webhook_webhook_id",
+      "Method": "GET",
+      "Path": "/api/webhook/{webhook_id}",
+      "Description": "Declared by WebhookView at homeassistant/components/webhook/__init__.py:242.",
+      "PathParameters": [
+        {
+          "Name": "webhook_id",
+          "Argument": "webhookId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostWebhookByWebhookId",
+      "OperationId": "post__api_webhook_webhook_id",
+      "Method": "POST",
+      "Path": "/api/webhook/{webhook_id}",
+      "Description": "Declared by WebhookView at homeassistant/components/webhook/__init__.py:242.",
+      "PathParameters": [
+        {
+          "Name": "webhook_id",
+          "Argument": "webhookId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostWebhookByWebhookIdAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutWebhookByWebhookId",
+      "OperationId": "put__api_webhook_webhook_id",
+      "Method": "PUT",
+      "Path": "/api/webhook/{webhook_id}",
+      "Description": "Declared by WebhookView at homeassistant/components/webhook/__init__.py:242.",
+      "PathParameters": [
+        {
+          "Name": "webhook_id",
+          "Argument": "webhookId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PutWebhookByWebhookIdAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "PostWebhookByWebhookIdAnswer",
+      "Fields": [
+        {
+          "Name": "Components",
+          "JsonName": "components",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Elevation",
+          "JsonName": "elevation",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Entities",
+          "JsonName": "entities",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "PostWebhookByWebhookIdAnswerEntities"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "HassDeviceId",
+          "JsonName": "hass_device_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "InstanceId",
+          "JsonName": "instance_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Latitude",
+          "JsonName": "latitude",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LocationName",
+          "JsonName": "location_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Longitude",
+          "JsonName": "longitude",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ThemeColor",
+          "JsonName": "theme_color",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TimeZone",
+          "JsonName": "time_zone",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UnitSystem",
+          "JsonName": "unit_system",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "PostWebhookByWebhookIdAnswerUnitSystem"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostWebhookByWebhookIdAnswerEntities",
+      "Fields": [
+        {
+          "Name": "Disabled",
+          "JsonName": "disabled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostWebhookByWebhookIdAnswerUnitSystem",
+      "Fields": [
+        {
+          "Name": "AccumulatedPrecipitation",
+          "JsonName": "accumulated_precipitation",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Area",
+          "JsonName": "area",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Length",
+          "JsonName": "length",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Mass",
+          "JsonName": "mass",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Pressure",
+          "JsonName": "pressure",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Temperature",
+          "JsonName": "temperature",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Volume",
+          "JsonName": "volume",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "WindSpeed",
+          "JsonName": "wind_speed",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PutWebhookByWebhookIdAnswer",
+      "Fields": [
+        {
+          "Name": "Components",
+          "JsonName": "components",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Elevation",
+          "JsonName": "elevation",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Entities",
+          "JsonName": "entities",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "PutWebhookByWebhookIdAnswerEntities"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "HassDeviceId",
+          "JsonName": "hass_device_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "InstanceId",
+          "JsonName": "instance_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Latitude",
+          "JsonName": "latitude",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LocationName",
+          "JsonName": "location_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Longitude",
+          "JsonName": "longitude",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ThemeColor",
+          "JsonName": "theme_color",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TimeZone",
+          "JsonName": "time_zone",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UnitSystem",
+          "JsonName": "unit_system",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "PutWebhookByWebhookIdAnswerUnitSystem"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PutWebhookByWebhookIdAnswerEntities",
+      "Fields": [
+        {
+          "Name": "Disabled",
+          "JsonName": "disabled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PutWebhookByWebhookIdAnswerUnitSystem",
+      "Fields": [
+        {
+          "Name": "AccumulatedPrecipitation",
+          "JsonName": "accumulated_precipitation",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Area",
+          "JsonName": "area",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Length",
+          "JsonName": "length",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Mass",
+          "JsonName": "mass",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Pressure",
+          "JsonName": "pressure",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Temperature",
+          "JsonName": "temperature",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Volume",
+          "JsonName": "volume",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "WindSpeed",
+          "JsonName": "wind_speed",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "Name": "MarketplaceCritical",
+  "Tag": "marketplace/critical",
+  "Operations": [
+    {
+      "Name": "MarketplaceCriticalAcknowledge",
+      "OperationId": "marketplace/critical/acknowledge",
+      "Method": "CALL",
+      "Path": "marketplace/critical/acknowledge",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/critical/acknowledge",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MarketplaceCriticalAcknowledgeFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceCriticalList",
+      "OperationId": "marketplace/critical/list",
+      "Method": "CALL",
+      "Path": "marketplace/critical/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "MarketplaceCriticalListResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/critical/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "MarketplaceCriticalAcknowledgeFields",
+      "SchemaName": "MarketplaceCriticalAcknowledgeFields",
+      "Fields": [
+        {
+          "Name": "Repository",
+          "JsonName": "repository",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceCriticalListResultItem",
+      "SchemaName": "MarketplaceCriticalListResultItem",
+      "Fields": [
+        {
+          "Name": "Acknowledged",
+          "JsonName": "acknowledged",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Link",
+          "JsonName": "link",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Reason",
+          "JsonName": "reason",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Repository",
+          "JsonName": "repository",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

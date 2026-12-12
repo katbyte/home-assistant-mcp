@@ -1,0 +1,31 @@
+{
+  "Name": "AssistSatellite",
+  "Tag": "assist_satellite",
+  "Operations": [
+    {
+      "Name": "GetAssistSatelliteConnectionTestByConnectionId",
+      "OperationId": "get__api_assist_satellite_connection_test_connection_id",
+      "Method": "GET",
+      "Path": "/api/assist_satellite/connection_test/{connection_id}",
+      "Description": "Declared by ConnectionTestView at homeassistant/components/assist_satellite/connection_test.py:19.",
+      "PathParameters": [
+        {
+          "Name": "connection_id",
+          "Argument": "connectionId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

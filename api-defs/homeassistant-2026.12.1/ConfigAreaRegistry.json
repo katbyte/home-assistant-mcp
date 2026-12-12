@@ -1,0 +1,459 @@
+{
+  "Name": "ConfigAreaRegistry",
+  "Tag": "config/area_registry",
+  "Operations": [
+    {
+      "Name": "ConfigAreaRegistryCreate",
+      "OperationId": "config/area_registry/create",
+      "Method": "CALL",
+      "Path": "config/area_registry/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Area"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/area_registry/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigAreaRegistryCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAreaRegistryDelete",
+      "OperationId": "config/area_registry/delete",
+      "Method": "CALL",
+      "Path": "config/area_registry/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "String"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/area_registry/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigAreaRegistryDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAreaRegistryList",
+      "OperationId": "config/area_registry/list",
+      "Method": "CALL",
+      "Path": "config/area_registry/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Area"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/area_registry/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "ConfigAreaRegistryReorder",
+      "OperationId": "config/area_registry/reorder",
+      "Method": "CALL",
+      "Path": "config/area_registry/reorder",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/area_registry/reorder",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigAreaRegistryReorderFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAreaRegistryUpdate",
+      "OperationId": "config/area_registry/update",
+      "Method": "CALL",
+      "Path": "config/area_registry/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Area"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/area_registry/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigAreaRegistryUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "Area",
+      "SchemaName": "Area",
+      "Fields": [
+        {
+          "Name": "Aliases",
+          "JsonName": "aliases",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "AreaId",
+          "JsonName": "area_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "AreaID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FloorId",
+          "JsonName": "floor_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "FloorID"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "HumidityEntityId",
+          "JsonName": "humidity_entity_id",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Labels",
+          "JsonName": "labels",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "LabelID"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ModifiedAt",
+          "JsonName": "modified_at",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Picture",
+          "JsonName": "picture",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "TemperatureEntityId",
+          "JsonName": "temperature_entity_id",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAreaRegistryCreateFields",
+      "SchemaName": "ConfigAreaRegistryCreateFields",
+      "Fields": [
+        {
+          "Name": "Aliases",
+          "JsonName": "aliases",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "FloorId",
+          "JsonName": "floor_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "FloorID"
+          }
+        },
+        {
+          "Name": "HumidityEntityId",
+          "JsonName": "humidity_entity_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Labels",
+          "JsonName": "labels",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "LabelID"
+            }
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Picture",
+          "JsonName": "picture",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "TemperatureEntityId",
+          "JsonName": "temperature_entity_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAreaRegistryDeleteFields",
+      "SchemaName": "ConfigAreaRegistryDeleteFields",
+      "Fields": [
+        {
+          "Name": "AreaId",
+          "JsonName": "area_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "AreaID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAreaRegistryReorderFields",
+      "SchemaName": "ConfigAreaRegistryReorderFields",
+      "Fields": [
+        {
+          "Name": "AreaIds",
+          "JsonName": "area_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "AreaID"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAreaRegistryUpdateFields",
+      "SchemaName": "ConfigAreaRegistryUpdateFields",
+      "Fields": [
+        {
+          "Name": "Aliases",
+          "JsonName": "aliases",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "AreaId",
+          "JsonName": "area_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "AreaID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FloorId",
+          "JsonName": "floor_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "FloorID"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "HumidityEntityId",
+          "JsonName": "humidity_entity_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Labels",
+          "JsonName": "labels",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "LabelID"
+            }
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Picture",
+          "JsonName": "picture",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "TemperatureEntityId",
+          "JsonName": "temperature_entity_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        }
+      ]
+    }
+  ]
+}

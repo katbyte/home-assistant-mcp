@@ -1,0 +1,53 @@
+{
+  "Name": "McpServer",
+  "Tag": "mcp_server",
+  "Operations": [
+    {
+      "Name": "GetMcpServerSse",
+      "OperationId": "get__mcp_server_sse",
+      "Method": "GET",
+      "Path": "/mcp_server/sse",
+      "Description": "Declared by ModelContextProtocolSSEView at homeassistant/components/mcp_server/http.py:196.",
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostMcpServerMessagesBySessionId",
+      "OperationId": "post__mcp_server_messages_session_id",
+      "Method": "POST",
+      "Path": "/mcp_server/messages/{session_id}",
+      "Description": "Declared by ModelContextProtocolMessagesView at homeassistant/components/mcp_server/http.py:251.",
+      "PathParameters": [
+        {
+          "Name": "session_id",
+          "Argument": "sessionId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

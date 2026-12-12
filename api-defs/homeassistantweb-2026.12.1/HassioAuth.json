@@ -1,0 +1,50 @@
+{
+  "Name": "HassioAuth",
+  "Tag": "hassio_auth",
+  "Operations": [
+    {
+      "Name": "PostHassioAuth",
+      "OperationId": "post__api_hassio_auth",
+      "Method": "POST",
+      "Path": "/api/hassio_auth",
+      "Description": "Declared by HassIOAuth at homeassistant/components/hassio/auth.py:73. The body takes any fields, and has to hold username, password, addon.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostHassioAuthPasswordReset",
+      "OperationId": "post__api_hassio_auth_password_reset",
+      "Method": "POST",
+      "Path": "/api/hassio_auth/password_reset",
+      "Description": "Declared by HassIOPasswordReset at homeassistant/components/hassio/auth.py:118. The body takes any fields, and has to hold username, password.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

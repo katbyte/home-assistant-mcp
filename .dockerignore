@@ -1,0 +1,12 @@
+.git
+.github
+.idea
+.tools/bin
+.tools/venv
+.tools/npm
+dist
+docs
+home-assistant-mcp
+*.md
+docker-compose.yml
+.env*

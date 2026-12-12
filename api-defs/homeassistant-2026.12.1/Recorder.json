@@ -1,0 +1,1820 @@
+{
+  "Name": "Recorder",
+  "Tag": "recorder",
+  "Operations": [
+    {
+      "Name": "RecorderAdjustSumStatistics",
+      "OperationId": "recorder/adjust_sum_statistics",
+      "Method": "CALL",
+      "Path": "recorder/adjust_sum_statistics",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "recorder/adjust_sum_statistics",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderAdjustSumStatisticsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderChangeStatisticsUnit",
+      "OperationId": "recorder/change_statistics_unit",
+      "Method": "CALL",
+      "Path": "recorder/change_statistics_unit",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "recorder/change_statistics_unit",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderChangeStatisticsUnitFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderClearStatistics",
+      "OperationId": "recorder/clear_statistics",
+      "Method": "CALL",
+      "Path": "recorder/clear_statistics",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "recorder/clear_statistics",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderClearStatisticsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderDatabaseUsage",
+      "OperationId": "recorder/database_usage",
+      "Method": "CALL",
+      "Path": "recorder/database_usage",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RecorderDatabaseUsageResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "recorder/database_usage",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderDatabaseUsageFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RecorderGetStatisticsMetadata",
+      "OperationId": "recorder/get_statistics_metadata",
+      "Method": "CALL",
+      "Path": "recorder/get_statistics_metadata",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "StatisticMetadata"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "recorder/get_statistics_metadata",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderGetStatisticsMetadataFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RecorderImportStatistics",
+      "OperationId": "recorder/import_statistics",
+      "Method": "CALL",
+      "Path": "recorder/import_statistics",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "recorder/import_statistics",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderImportStatisticsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderInfo",
+      "OperationId": "recorder/info",
+      "Method": "CALL",
+      "Path": "recorder/info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RecorderInfoResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "recorder/info",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "RecorderListStatisticIds",
+      "OperationId": "recorder/list_statistic_ids",
+      "Method": "CALL",
+      "Path": "recorder/list_statistic_ids",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "StatisticMetadata"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "recorder/list_statistic_ids",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderListStatisticIdsFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RecorderStatisticDuringPeriod",
+      "OperationId": "recorder/statistic_during_period",
+      "Method": "CALL",
+      "Path": "recorder/statistic_during_period",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RecorderStatisticDuringPeriodResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "recorder/statistic_during_period",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderStatisticDuringPeriodFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderStatisticsDuringPeriod",
+      "OperationId": "recorder/statistics_during_period",
+      "Method": "CALL",
+      "Path": "recorder/statistics_during_period",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "RecorderStatisticsDuringPeriodResultValueItem"
+            }
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "recorder/statistics_during_period",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderStatisticsDuringPeriodFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderUpdateStatisticsIssues",
+      "OperationId": "recorder/update_statistics_issues",
+      "Method": "CALL",
+      "Path": "recorder/update_statistics_issues",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "recorder/update_statistics_issues",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "RecorderUpdateStatisticsMetadata",
+      "OperationId": "recorder/update_statistics_metadata",
+      "Method": "CALL",
+      "Path": "recorder/update_statistics_metadata",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "recorder/update_statistics_metadata",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderUpdateStatisticsMetadataFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderValidateStatistics",
+      "OperationId": "recorder/validate_statistics",
+      "Method": "CALL",
+      "Path": "recorder/validate_statistics",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "RecorderValidateStatisticsResultValueItem"
+            }
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "recorder/validate_statistics",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "DuringPeriodFieldsUnits",
+      "SchemaName": "DuringPeriodFieldsUnits",
+      "Fields": [
+        {
+          "Name": "ApparentPower",
+          "JsonName": "apparent_power",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Area",
+          "JsonName": "area",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "BloodGlucoseConcentration",
+          "JsonName": "blood_glucose_concentration",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "CarbonMonoxide",
+          "JsonName": "carbon_monoxide",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Concentration",
+          "JsonName": "concentration",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Conductivity",
+          "JsonName": "conductivity",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "DataRate",
+          "JsonName": "data_rate",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Distance",
+          "JsonName": "distance",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Duration",
+          "JsonName": "duration",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "ElectricCurrent",
+          "JsonName": "electric_current",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Energy",
+          "JsonName": "energy",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "EnergyDistance",
+          "JsonName": "energy_distance",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Frequency",
+          "JsonName": "frequency",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Information",
+          "JsonName": "information",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Mass",
+          "JsonName": "mass",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "NitrogenDioxide",
+          "JsonName": "nitrogen_dioxide",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "NitrogenMonoxide",
+          "JsonName": "nitrogen_monoxide",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Ozone",
+          "JsonName": "ozone",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Power",
+          "JsonName": "power",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Pressure",
+          "JsonName": "pressure",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "RadiationConcentration",
+          "JsonName": "radiation_concentration",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "ReactiveEnergy",
+          "JsonName": "reactive_energy",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "ReactivePower",
+          "JsonName": "reactive_power",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Speed",
+          "JsonName": "speed",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "SulphurDioxide",
+          "JsonName": "sulphur_dioxide",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Temperature",
+          "JsonName": "temperature",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "TemperatureDelta",
+          "JsonName": "temperature_delta",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Unitless",
+          "JsonName": "unitless",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Voltage",
+          "JsonName": "voltage",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Volume",
+          "JsonName": "volume",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "VolumeFlowRate",
+          "JsonName": "volume_flow_rate",
+          "Type": {
+            "Type": "Any"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RecorderAdjustSumStatisticsFields",
+      "SchemaName": "RecorderAdjustSumStatisticsFields",
+      "Fields": [
+        {
+          "Name": "Adjustment",
+          "JsonName": "adjustment",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "AdjustmentUnitOfMeasurement",
+          "JsonName": "adjustment_unit_of_measurement",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "StartTime",
+          "JsonName": "start_time",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StatisticId",
+          "JsonName": "statistic_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderChangeStatisticsUnitFields",
+      "SchemaName": "RecorderChangeStatisticsUnitFields",
+      "Fields": [
+        {
+          "Name": "NewUnitOfMeasurement",
+          "JsonName": "new_unit_of_measurement",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "OldUnitOfMeasurement",
+          "JsonName": "old_unit_of_measurement",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "StatisticId",
+          "JsonName": "statistic_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderClearStatisticsFields",
+      "SchemaName": "RecorderClearStatisticsFields",
+      "Fields": [
+        {
+          "Name": "EndTime",
+          "JsonName": "end_time",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "StartTime",
+          "JsonName": "start_time",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "StatisticIds",
+          "JsonName": "statistic_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderDatabaseUsageFields",
+      "SchemaName": "RecorderDatabaseUsageFields",
+      "Fields": [
+        {
+          "Name": "Refresh",
+          "JsonName": "refresh",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RecorderDatabaseUsageResult",
+      "SchemaName": "RecorderDatabaseUsageResult",
+      "Fields": [
+        {
+          "Name": "Duration",
+          "JsonName": "duration",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Entities",
+          "JsonName": "entities",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "RecorderDatabaseUsageResultEntitiesItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "FreeBytes",
+          "JsonName": "free_bytes",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "GeneratedAt",
+          "JsonName": "generated_at",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Statistics",
+          "JsonName": "statistics",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "RecorderDatabaseUsageResultStatisticsItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Tables",
+          "JsonName": "tables",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "RecorderDatabaseUsageResultTablesItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "TotalBytes",
+          "JsonName": "total_bytes",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "WalBytes",
+          "JsonName": "wal_bytes",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderDatabaseUsageResultEntitiesItem",
+      "SchemaName": "RecorderDatabaseUsageResultEntitiesItem",
+      "Fields": [
+        {
+          "Name": "AttributesBytes",
+          "JsonName": "attributes_bytes",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "States",
+          "JsonName": "states",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StatesBytes",
+          "JsonName": "states_bytes",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderDatabaseUsageResultStatisticsItem",
+      "SchemaName": "RecorderDatabaseUsageResultStatisticsItem",
+      "Fields": [
+        {
+          "Name": "Source",
+          "JsonName": "source",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StatisticId",
+          "JsonName": "statistic_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Statistics",
+          "JsonName": "statistics",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StatisticsBytes",
+          "JsonName": "statistics_bytes",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StatisticsShortTerm",
+          "JsonName": "statistics_short_term",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StatisticsShortTermBytes",
+          "JsonName": "statistics_short_term_bytes",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderDatabaseUsageResultTablesItem",
+      "SchemaName": "RecorderDatabaseUsageResultTablesItem",
+      "Fields": [
+        {
+          "Name": "Bytes",
+          "JsonName": "bytes",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Table",
+          "JsonName": "table",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderGetStatisticsMetadataFields",
+      "SchemaName": "RecorderGetStatisticsMetadataFields",
+      "Fields": [
+        {
+          "Name": "StatisticIds",
+          "JsonName": "statistic_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RecorderImportStatisticsFields",
+      "SchemaName": "RecorderImportStatisticsFields",
+      "Fields": [
+        {
+          "Name": "Metadata",
+          "JsonName": "metadata",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderImportStatisticsFieldsMetadata"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Stats",
+          "JsonName": "stats",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "RecorderImportStatisticsFieldsStats"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderImportStatisticsFieldsMetadata",
+      "SchemaName": "RecorderImportStatisticsFieldsMetadata",
+      "Fields": [
+        {
+          "Name": "HasMean",
+          "JsonName": "has_mean",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "HasSum",
+          "JsonName": "has_sum",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MeanType",
+          "JsonName": "mean_type",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Source",
+          "JsonName": "source",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StatisticId",
+          "JsonName": "statistic_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UnitClass",
+          "JsonName": "unit_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "UnitOfMeasurement",
+          "JsonName": "unit_of_measurement",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderImportStatisticsFieldsStats",
+      "Fields": [
+        {
+          "Name": "LastReset",
+          "JsonName": "last_reset",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Max",
+          "JsonName": "max",
+          "Type": {
+            "Type": "Double"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Mean",
+          "JsonName": "mean",
+          "Type": {
+            "Type": "Double"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Min",
+          "JsonName": "min",
+          "Type": {
+            "Type": "Double"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Start",
+          "JsonName": "start",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "Double"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Sum",
+          "JsonName": "sum",
+          "Type": {
+            "Type": "Double"
+          },
+          "KeepsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderInfoResult",
+      "SchemaName": "RecorderInfoResult",
+      "Fields": [
+        {
+          "Name": "Backlog",
+          "JsonName": "backlog",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DbInDefaultLocation",
+          "JsonName": "db_in_default_location",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MaxBacklog",
+          "JsonName": "max_backlog",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MigrationInProgress",
+          "JsonName": "migration_in_progress",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MigrationIsLive",
+          "JsonName": "migration_is_live",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Recording",
+          "JsonName": "recording",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ThreadRunning",
+          "JsonName": "thread_running",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderListStatisticIdsFields",
+      "SchemaName": "RecorderListStatisticIdsFields",
+      "Fields": [
+        {
+          "Name": "StatisticType",
+          "JsonName": "statistic_type",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderListStatisticIdsFieldsStatisticType"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RecorderStatisticDuringPeriodFields",
+      "SchemaName": "RecorderStatisticDuringPeriodFields",
+      "Fields": [
+        {
+          "Name": "Calendar",
+          "JsonName": "calendar",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderStatisticDuringPeriodFieldsCalendar"
+          }
+        },
+        {
+          "Name": "FixedPeriod",
+          "JsonName": "fixed_period",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderStatisticDuringPeriodFieldsFixedPeriod"
+          }
+        },
+        {
+          "Name": "RollingWindow",
+          "JsonName": "rolling_window",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderStatisticDuringPeriodFieldsRollingWindow"
+          }
+        },
+        {
+          "Name": "StatisticId",
+          "JsonName": "statistic_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Types",
+          "JsonName": "types",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Units",
+          "JsonName": "units",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DuringPeriodFieldsUnits"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RecorderStatisticDuringPeriodFieldsCalendar",
+      "SchemaName": "RecorderStatisticDuringPeriodFieldsCalendar",
+      "Fields": [
+        {
+          "Name": "FirstWeekday",
+          "JsonName": "first_weekday",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Offset",
+          "JsonName": "offset",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Period",
+          "JsonName": "period",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderStatisticDuringPeriodFieldsCalendarPeriod"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderStatisticDuringPeriodFieldsFixedPeriod",
+      "SchemaName": "RecorderStatisticDuringPeriodFieldsFixedPeriod",
+      "Fields": [
+        {
+          "Name": "EndTime",
+          "JsonName": "end_time",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "StartTime",
+          "JsonName": "start_time",
+          "Type": {
+            "Type": "DateTime"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RecorderStatisticDuringPeriodFieldsRollingWindow",
+      "SchemaName": "RecorderStatisticDuringPeriodFieldsRollingWindow",
+      "Fields": [
+        {
+          "Name": "Duration",
+          "JsonName": "duration",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderStatisticDuringPeriodFieldsRollingWindowDuration"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Offset",
+          "JsonName": "offset",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderStatisticDuringPeriodFieldsRollingWindowOffset"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RecorderStatisticDuringPeriodFieldsRollingWindowDuration",
+      "SchemaName": "RecorderStatisticDuringPeriodFieldsRollingWindowDuration",
+      "Fields": [
+        {
+          "Name": "Days",
+          "JsonName": "days",
+          "Type": {
+            "Type": "Double"
+          }
+        },
+        {
+          "Name": "Hours",
+          "JsonName": "hours",
+          "Type": {
+            "Type": "Double"
+          }
+        },
+        {
+          "Name": "Milliseconds",
+          "JsonName": "milliseconds",
+          "Type": {
+            "Type": "Double"
+          }
+        },
+        {
+          "Name": "Minutes",
+          "JsonName": "minutes",
+          "Type": {
+            "Type": "Double"
+          }
+        },
+        {
+          "Name": "Seconds",
+          "JsonName": "seconds",
+          "Type": {
+            "Type": "Double"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RecorderStatisticDuringPeriodFieldsRollingWindowOffset",
+      "SchemaName": "RecorderStatisticDuringPeriodFieldsRollingWindowOffset",
+      "Fields": [
+        {
+          "Name": "Days",
+          "JsonName": "days",
+          "Type": {
+            "Type": "Double"
+          }
+        },
+        {
+          "Name": "Hours",
+          "JsonName": "hours",
+          "Type": {
+            "Type": "Double"
+          }
+        },
+        {
+          "Name": "Milliseconds",
+          "JsonName": "milliseconds",
+          "Type": {
+            "Type": "Double"
+          }
+        },
+        {
+          "Name": "Minutes",
+          "JsonName": "minutes",
+          "Type": {
+            "Type": "Double"
+          }
+        },
+        {
+          "Name": "Seconds",
+          "JsonName": "seconds",
+          "Type": {
+            "Type": "Double"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RecorderStatisticDuringPeriodResult",
+      "SchemaName": "RecorderStatisticDuringPeriodResult",
+      "Fields": [
+        {
+          "Name": "Change",
+          "JsonName": "change",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Max",
+          "JsonName": "max",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Mean",
+          "JsonName": "mean",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Min",
+          "JsonName": "min",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderStatisticsDuringPeriodFields",
+      "SchemaName": "RecorderStatisticsDuringPeriodFields",
+      "Fields": [
+        {
+          "Name": "EndTime",
+          "JsonName": "end_time",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Period",
+          "JsonName": "period",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderStatisticsDuringPeriodFieldsPeriod"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StartTime",
+          "JsonName": "start_time",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StatisticIds",
+          "JsonName": "statistic_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Types",
+          "JsonName": "types",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Units",
+          "JsonName": "units",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DuringPeriodFieldsUnits"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RecorderStatisticsDuringPeriodResultValueItem",
+      "SchemaName": "RecorderStatisticsDuringPeriodResultValueItem",
+      "Fields": [
+        {
+          "Name": "End",
+          "JsonName": "end",
+          "Type": {
+            "Type": "UnixMillis"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastReset",
+          "JsonName": "last_reset",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Max",
+          "JsonName": "max",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Mean",
+          "JsonName": "mean",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Min",
+          "JsonName": "min",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Start",
+          "JsonName": "start",
+          "Type": {
+            "Type": "UnixMillis"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderUpdateStatisticsMetadataFields",
+      "SchemaName": "RecorderUpdateStatisticsMetadataFields",
+      "Fields": [
+        {
+          "Name": "StatisticId",
+          "JsonName": "statistic_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UnitClass",
+          "JsonName": "unit_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "UnitOfMeasurement",
+          "JsonName": "unit_of_measurement",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderValidateStatisticsResultValueItem",
+      "SchemaName": "RecorderValidateStatisticsResultValueItem",
+      "Fields": [
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderValidateStatisticsResultValueItemData"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderValidateStatisticsResultValueItemData",
+      "SchemaName": "RecorderValidateStatisticsResultValueItemData",
+      "Fields": [
+        {
+          "Name": "MetadataMeanType",
+          "JsonName": "metadata_mean_type",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "MetadataUnit",
+          "JsonName": "metadata_unit",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "MetadataUnitClass",
+          "JsonName": "metadata_unit_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "StateMeanType",
+          "JsonName": "state_mean_type",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "StateUnit",
+          "JsonName": "state_unit",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "StateUnitClass",
+          "JsonName": "state_unit_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "StatisticId",
+          "JsonName": "statistic_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportedUnit",
+          "JsonName": "supported_unit",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "StatisticMetadata",
+      "SchemaName": "StatisticMetadata",
+      "Fields": [
+        {
+          "Name": "DisplayUnitOfMeasurement",
+          "JsonName": "display_unit_of_measurement",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "HasMean",
+          "JsonName": "has_mean",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "HasSum",
+          "JsonName": "has_sum",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MeanType",
+          "JsonName": "mean_type",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Source",
+          "JsonName": "source",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StatisticId",
+          "JsonName": "statistic_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StatisticsUnitOfMeasurement",
+          "JsonName": "statistics_unit_of_measurement",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UnitClass",
+          "JsonName": "unit_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "RecorderListStatisticIdsFieldsStatisticType",
+      "SchemaName": "RecorderListStatisticIdsFieldsStatisticType",
+      "Values": [
+        {
+          "Name": "RecorderListStatisticIdsFieldsStatisticTypeSum",
+          "Value": "sum"
+        },
+        {
+          "Name": "RecorderListStatisticIdsFieldsStatisticTypeMean",
+          "Value": "mean"
+        }
+      ]
+    },
+    {
+      "Name": "RecorderStatisticDuringPeriodFieldsCalendarPeriod",
+      "SchemaName": "RecorderStatisticDuringPeriodFieldsCalendarPeriod",
+      "Values": [
+        {
+          "Name": "RecorderStatisticDuringPeriodFieldsCalendarPeriodHour",
+          "Value": "hour"
+        },
+        {
+          "Name": "RecorderStatisticDuringPeriodFieldsCalendarPeriodDay",
+          "Value": "day"
+        },
+        {
+          "Name": "RecorderStatisticDuringPeriodFieldsCalendarPeriodWeek",
+          "Value": "week"
+        },
+        {
+          "Name": "RecorderStatisticDuringPeriodFieldsCalendarPeriodMonth",
+          "Value": "month"
+        },
+        {
+          "Name": "RecorderStatisticDuringPeriodFieldsCalendarPeriodYear",
+          "Value": "year"
+        }
+      ]
+    },
+    {
+      "Name": "RecorderStatisticsDuringPeriodFieldsPeriod",
+      "SchemaName": "RecorderStatisticsDuringPeriodFieldsPeriod",
+      "Values": [
+        {
+          "Name": "RecorderStatisticsDuringPeriodFieldsPeriodN5minute",
+          "Value": "5minute"
+        },
+        {
+          "Name": "RecorderStatisticsDuringPeriodFieldsPeriodHour",
+          "Value": "hour"
+        },
+        {
+          "Name": "RecorderStatisticsDuringPeriodFieldsPeriodDay",
+          "Value": "day"
+        },
+        {
+          "Name": "RecorderStatisticsDuringPeriodFieldsPeriodWeek",
+          "Value": "week"
+        },
+        {
+          "Name": "RecorderStatisticsDuringPeriodFieldsPeriodMonth",
+          "Value": "month"
+        },
+        {
+          "Name": "RecorderStatisticsDuringPeriodFieldsPeriodYear",
+          "Value": "year"
+        }
+      ]
+    }
+  ]
+}

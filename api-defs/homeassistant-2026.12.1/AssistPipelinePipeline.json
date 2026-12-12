@@ -1,0 +1,630 @@
+{
+  "Name": "AssistPipelinePipeline",
+  "Tag": "assist_pipeline/pipeline",
+  "Operations": [
+    {
+      "Name": "AssistPipelinePipelineCreate",
+      "OperationId": "assist_pipeline/pipeline/create",
+      "Method": "CALL",
+      "Path": "assist_pipeline/pipeline/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "assist_pipeline/pipeline/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AssistPipelinePipelineCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AssistPipelinePipelineDelete",
+      "OperationId": "assist_pipeline/pipeline/delete",
+      "Method": "CALL",
+      "Path": "assist_pipeline/pipeline/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "assist_pipeline/pipeline/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AssistPipelinePipelineDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AssistPipelinePipelineGet",
+      "OperationId": "assist_pipeline/pipeline/get",
+      "Method": "CALL",
+      "Path": "assist_pipeline/pipeline/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "AssistPipelinePipelineGetResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "assist_pipeline/pipeline/get",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AssistPipelinePipelineGetFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "AssistPipelinePipelineList",
+      "OperationId": "assist_pipeline/pipeline/list",
+      "Method": "CALL",
+      "Path": "assist_pipeline/pipeline/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "AssistPipelinePipelineListResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "assist_pipeline/pipeline/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "AssistPipelinePipelineSetPreferred",
+      "OperationId": "assist_pipeline/pipeline/set_preferred",
+      "Method": "CALL",
+      "Path": "assist_pipeline/pipeline/set_preferred",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "assist_pipeline/pipeline/set_preferred",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AssistPipelinePipelineSetPreferredFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AssistPipelinePipelineSubscribe",
+      "OperationId": "assist_pipeline/pipeline/subscribe",
+      "Method": "CALL",
+      "Path": "assist_pipeline/pipeline/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "assist_pipeline/pipeline/subscribe",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "AssistPipelinePipelineUpdate",
+      "OperationId": "assist_pipeline/pipeline/update",
+      "Method": "CALL",
+      "Path": "assist_pipeline/pipeline/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "assist_pipeline/pipeline/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AssistPipelinePipelineUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "AssistPipelinePipelineCreateFields",
+      "SchemaName": "AssistPipelinePipelineCreateFields",
+      "Fields": [
+        {
+          "Name": "AcknowledgeMediaId",
+          "JsonName": "acknowledge_media_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ConversationEngine",
+          "JsonName": "conversation_engine",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConversationLanguage",
+          "JsonName": "conversation_language",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PreferLocalIntents",
+          "JsonName": "prefer_local_intents",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "SttEngine",
+          "JsonName": "stt_engine",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "SttLanguage",
+          "JsonName": "stt_language",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "TtsEngine",
+          "JsonName": "tts_engine",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "TtsLanguage",
+          "JsonName": "tts_language",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "TtsVoice",
+          "JsonName": "tts_voice",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "WakeWordEntity",
+          "JsonName": "wake_word_entity",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "WakeWordId",
+          "JsonName": "wake_word_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "AssistPipelinePipelineDeleteFields",
+      "SchemaName": "AssistPipelinePipelineDeleteFields",
+      "Fields": [
+        {
+          "Name": "PipelineId",
+          "JsonName": "pipeline_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AssistPipelinePipelineGetFields",
+      "SchemaName": "AssistPipelinePipelineGetFields",
+      "Fields": [
+        {
+          "Name": "PipelineId",
+          "JsonName": "pipeline_id",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "AssistPipelinePipelineGetResult",
+      "SchemaName": "AssistPipelinePipelineGetResult",
+      "Fields": [
+        {
+          "Name": "ConversationEngine",
+          "JsonName": "conversation_engine",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConversationLanguage",
+          "JsonName": "conversation_language",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PreferLocalIntents",
+          "JsonName": "prefer_local_intents",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SttEngine",
+          "JsonName": "stt_engine",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SttLanguage",
+          "JsonName": "stt_language",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TtsEngine",
+          "JsonName": "tts_engine",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "TtsLanguage",
+          "JsonName": "tts_language",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "TtsVoice",
+          "JsonName": "tts_voice",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "WakeWordEntity",
+          "JsonName": "wake_word_entity",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "WakeWordId",
+          "JsonName": "wake_word_id",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AssistPipelinePipelineListResult",
+      "SchemaName": "AssistPipelinePipelineListResult",
+      "Fields": [
+        {
+          "Name": "Pipelines",
+          "JsonName": "pipelines",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "AssistPipelinePipelineGetResult"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "PreferredPipeline",
+          "JsonName": "preferred_pipeline",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AssistPipelinePipelineSetPreferredFields",
+      "SchemaName": "AssistPipelinePipelineSetPreferredFields",
+      "Fields": [
+        {
+          "Name": "PipelineId",
+          "JsonName": "pipeline_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AssistPipelinePipelineUpdateFields",
+      "SchemaName": "AssistPipelinePipelineUpdateFields",
+      "Fields": [
+        {
+          "Name": "AcknowledgeMediaId",
+          "JsonName": "acknowledge_media_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ConversationEngine",
+          "JsonName": "conversation_engine",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConversationLanguage",
+          "JsonName": "conversation_language",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PipelineId",
+          "JsonName": "pipeline_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PreferLocalIntents",
+          "JsonName": "prefer_local_intents",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "SttEngine",
+          "JsonName": "stt_engine",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "SttLanguage",
+          "JsonName": "stt_language",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "TtsEngine",
+          "JsonName": "tts_engine",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "TtsLanguage",
+          "JsonName": "tts_language",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "TtsVoice",
+          "JsonName": "tts_voice",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "WakeWordEntity",
+          "JsonName": "wake_word_entity",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "WakeWordId",
+          "JsonName": "wake_word_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        }
+      ]
+    }
+  ]
+}

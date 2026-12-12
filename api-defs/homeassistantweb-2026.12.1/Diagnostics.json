@@ -1,0 +1,474 @@
+{
+  "Name": "Diagnostics",
+  "Tag": "diagnostics",
+  "Operations": [
+    {
+      "Name": "GetDiagnosticsByDTypeByDId",
+      "OperationId": "get__api_diagnostics_d_type_d_id",
+      "Method": "GET",
+      "Path": "/api/diagnostics/{d_type}/{d_id}",
+      "Description": "Declared by DownloadDiagnosticsView at homeassistant/components/diagnostics/__init__.py:247. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "d_type",
+          "Argument": "dType",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "d_id",
+          "Argument": "dId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Diagnostics"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetDiagnosticsByDTypeByDIdBySubTypeBySubId",
+      "OperationId": "get__api_diagnostics_d_type_d_id_sub_type_sub_id",
+      "Method": "GET",
+      "Path": "/api/diagnostics/{d_type}/{d_id}/{sub_type}/{sub_id}",
+      "Description": "Declared by DownloadDiagnosticsView at homeassistant/components/diagnostics/__init__.py:247. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "d_type",
+          "Argument": "dType",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "d_id",
+          "Argument": "dId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "sub_type",
+          "Argument": "subType",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "sub_id",
+          "Argument": "subId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Diagnostics"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "Diagnostics",
+      "SchemaName": "Diagnostics",
+      "Fields": [
+        {
+          "Name": "CustomComponents",
+          "JsonName": "custom_components",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "DiagnosticsCustomComponents"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "HomeAssistant",
+          "JsonName": "home_assistant",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DiagnosticsHomeAssistant"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IntegrationManifest",
+          "JsonName": "integration_manifest",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DiagnosticsIntegrationManifest"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Issues",
+          "JsonName": "issues",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "SetupTimes",
+          "JsonName": "setup_times",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DiagnosticsCustomComponents",
+      "Fields": [
+        {
+          "Name": "Documentation",
+          "JsonName": "documentation",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Requirements",
+          "JsonName": "requirements",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DiagnosticsHomeAssistant",
+      "Fields": [
+        {
+          "Name": "Arch",
+          "JsonName": "arch",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Chassis",
+          "JsonName": "chassis",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ContainerArch",
+          "JsonName": "container_arch",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Dev",
+          "JsonName": "dev",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Docker",
+          "JsonName": "docker",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DockerVersion",
+          "JsonName": "docker_version",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Hassio",
+          "JsonName": "hassio",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "HostOs",
+          "JsonName": "host_os",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "InstallationType",
+          "JsonName": "installation_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "OsName",
+          "JsonName": "os_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "OsVersion",
+          "JsonName": "os_version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PythonVersion",
+          "JsonName": "python_version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RunAsRoot",
+          "JsonName": "run_as_root",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Supervisor",
+          "JsonName": "supervisor",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Timezone",
+          "JsonName": "timezone",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Virtualenv",
+          "JsonName": "virtualenv",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DiagnosticsIntegrationManifest",
+      "Fields": [
+        {
+          "Name": "AfterDependencies",
+          "JsonName": "after_dependencies",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Categories",
+          "JsonName": "categories",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Codeowners",
+          "JsonName": "codeowners",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConfigFlow",
+          "JsonName": "config_flow",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Connectivity",
+          "JsonName": "connectivity",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Dependencies",
+          "JsonName": "dependencies",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Documentation",
+          "JsonName": "documentation",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IntegrationType",
+          "JsonName": "integration_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IotClass",
+          "JsonName": "iot_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IsBuiltIn",
+          "JsonName": "is_built_in",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "OverwritesBuiltIn",
+          "JsonName": "overwrites_built_in",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "QualityScale",
+          "JsonName": "quality_scale",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Requirements",
+          "JsonName": "requirements",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "SingleConfigEntry",
+          "JsonName": "single_config_entry",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

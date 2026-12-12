@@ -1,0 +1,96 @@
+{
+  "Name": "CloudCloudhook",
+  "Tag": "cloud/cloudhook",
+  "Operations": [
+    {
+      "Name": "CloudCloudhookCreate",
+      "OperationId": "cloud/cloudhook/create",
+      "Method": "CALL",
+      "Path": "cloud/cloudhook/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/cloudhook/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CloudCloudhookCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CloudCloudhookDelete",
+      "OperationId": "cloud/cloudhook/delete",
+      "Method": "CALL",
+      "Path": "cloud/cloudhook/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/cloudhook/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CloudCloudhookDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "CloudCloudhookCreateFields",
+      "SchemaName": "CloudCloudhookCreateFields",
+      "Fields": [
+        {
+          "Name": "WebhookId",
+          "JsonName": "webhook_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CloudCloudhookDeleteFields",
+      "SchemaName": "CloudCloudhookDeleteFields",
+      "Fields": [
+        {
+          "Name": "WebhookId",
+          "JsonName": "webhook_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

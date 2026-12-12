@@ -1,0 +1,280 @@
+{
+  "Name": "Timer",
+  "Tag": "timer",
+  "Operations": [
+    {
+      "Name": "TimerCreate",
+      "OperationId": "timer/create",
+      "Method": "CALL",
+      "Path": "timer/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Timer"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "timer/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TimerCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TimerDelete",
+      "OperationId": "timer/delete",
+      "Method": "CALL",
+      "Path": "timer/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "timer/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TimerDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TimerList",
+      "OperationId": "timer/list",
+      "Method": "CALL",
+      "Path": "timer/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Timer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "timer/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "TimerSubscribe",
+      "OperationId": "timer/subscribe",
+      "Method": "CALL",
+      "Path": "timer/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "timer/subscribe",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "TimerUpdate",
+      "OperationId": "timer/update",
+      "Method": "CALL",
+      "Path": "timer/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Timer"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "timer/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TimerUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "Timer",
+      "SchemaName": "Timer",
+      "Fields": [
+        {
+          "Name": "Duration",
+          "JsonName": "duration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Restore",
+          "JsonName": "restore",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TimerCreateFields",
+      "SchemaName": "TimerCreateFields",
+      "Fields": [
+        {
+          "Name": "Duration",
+          "JsonName": "duration",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Restore",
+          "JsonName": "restore",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "TimerDeleteFields",
+      "SchemaName": "TimerDeleteFields",
+      "Fields": [
+        {
+          "Name": "TimerId",
+          "JsonName": "timer_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TimerUpdateFields",
+      "SchemaName": "TimerUpdateFields",
+      "Fields": [
+        {
+          "Name": "Duration",
+          "JsonName": "duration",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Restore",
+          "JsonName": "restore",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "TimerId",
+          "JsonName": "timer_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "Name": "Nest",
+  "Tag": "nest",
+  "Operations": [
+    {
+      "Name": "GetNestEventMediaByDeviceIdByEventToken",
+      "OperationId": "get__api_nest_event_media_device_id_event_token",
+      "Method": "GET",
+      "Path": "/api/nest/event_media/{device_id}/{event_token}",
+      "Description": "Declared by NestEventMediaView at homeassistant/components/nest/__init__.py:448.",
+      "PathParameters": [
+        {
+          "Name": "device_id",
+          "Argument": "deviceId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "event_token",
+          "Argument": "eventToken",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetNestEventMediaByDeviceIdByEventTokenThumbnail",
+      "OperationId": "get__api_nest_event_media_device_id_event_token_thumbnail",
+      "Method": "GET",
+      "Path": "/api/nest/event_media/{device_id}/{event_token}/thumbnail",
+      "Description": "Declared by NestEventMediaThumbnailView at homeassistant/components/nest/__init__.py:469.",
+      "PathParameters": [
+        {
+          "Name": "device_id",
+          "Argument": "deviceId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "event_token",
+          "Argument": "eventToken",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

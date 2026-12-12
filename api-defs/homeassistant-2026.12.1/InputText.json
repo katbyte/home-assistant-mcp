@@ -1,0 +1,362 @@
+{
+  "Name": "InputText",
+  "Tag": "input_text",
+  "Operations": [
+    {
+      "Name": "InputTextCreate",
+      "OperationId": "input_text/create",
+      "Method": "CALL",
+      "Path": "input_text/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "InputText"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_text/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputTextCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputTextDelete",
+      "OperationId": "input_text/delete",
+      "Method": "CALL",
+      "Path": "input_text/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_text/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputTextDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputTextList",
+      "OperationId": "input_text/list",
+      "Method": "CALL",
+      "Path": "input_text/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "InputText"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_text/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "InputTextSubscribe",
+      "OperationId": "input_text/subscribe",
+      "Method": "CALL",
+      "Path": "input_text/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_text/subscribe",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "InputTextUpdate",
+      "OperationId": "input_text/update",
+      "Method": "CALL",
+      "Path": "input_text/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "InputText"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_text/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputTextUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "InputText",
+      "SchemaName": "InputText",
+      "Fields": [
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Max",
+          "JsonName": "max",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Min",
+          "JsonName": "min",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Mode",
+          "JsonName": "mode",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputTextCreateFields",
+      "SchemaName": "InputTextCreateFields",
+      "Fields": [
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Initial",
+          "JsonName": "initial",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Max",
+          "JsonName": "max",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Min",
+          "JsonName": "min",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Mode",
+          "JsonName": "mode",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputTextFieldsMode"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Pattern",
+          "JsonName": "pattern",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "UnitOfMeasurement",
+          "JsonName": "unit_of_measurement",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "InputTextDeleteFields",
+      "SchemaName": "InputTextDeleteFields",
+      "Fields": [
+        {
+          "Name": "InputTextId",
+          "JsonName": "input_text_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputTextUpdateFields",
+      "SchemaName": "InputTextUpdateFields",
+      "Fields": [
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Initial",
+          "JsonName": "initial",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "InputTextId",
+          "JsonName": "input_text_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Max",
+          "JsonName": "max",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Min",
+          "JsonName": "min",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Mode",
+          "JsonName": "mode",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputTextFieldsMode"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Pattern",
+          "JsonName": "pattern",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "UnitOfMeasurement",
+          "JsonName": "unit_of_measurement",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "InputTextFieldsMode",
+      "SchemaName": "InputTextFieldsMode",
+      "Values": [
+        {
+          "Name": "InputTextFieldsModeText",
+          "Value": "text"
+        },
+        {
+          "Name": "InputTextFieldsModePassword",
+          "Value": "password"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "Name": "Lcn",
+  "Tag": "lcn",
+  "Operations": [
+    {
+      "Name": "LcnDevices",
+      "OperationId": "lcn/devices",
+      "Method": "CALL",
+      "Path": "lcn/devices",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lcn/devices",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LcnDevicesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LcnEntities",
+      "OperationId": "lcn/entities",
+      "Method": "CALL",
+      "Path": "lcn/entities",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lcn/entities",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LcnEntitiesFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "LcnDevicesFields",
+      "SchemaName": "LcnDevicesFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LcnEntitiesFields",
+      "SchemaName": "LcnEntitiesFields",
+      "Fields": [
+        {
+          "Name": "Address",
+          "JsonName": "address",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

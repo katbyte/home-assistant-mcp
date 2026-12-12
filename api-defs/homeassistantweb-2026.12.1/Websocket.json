@@ -1,0 +1,22 @@
+{
+  "Name": "Websocket",
+  "Tag": "websocket",
+  "Operations": [
+    {
+      "Name": "GetWebsocket",
+      "OperationId": "get__api_websocket",
+      "Method": "GET",
+      "Path": "/api/websocket",
+      "Description": "Declared by WebsocketAPIView at homeassistant/components/websocket_api/http.py:55.",
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

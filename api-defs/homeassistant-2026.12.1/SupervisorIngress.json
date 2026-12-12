@@ -1,0 +1,140 @@
+{
+  "Name": "SupervisorIngress",
+  "Tag": "supervisor/ingress",
+  "Operations": [
+    {
+      "Name": "SupervisorIngressInfo",
+      "OperationId": "supervisor/ingress/info",
+      "Method": "CALL",
+      "Path": "supervisor/ingress/info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "supervisor/ingress/info",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SupervisorIngressInfoFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SupervisorIngressSession",
+      "OperationId": "supervisor/ingress/session",
+      "Method": "CALL",
+      "Path": "supervisor/ingress/session",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "supervisor/ingress/session",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SupervisorIngressSessionFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SupervisorIngressValidateSession",
+      "OperationId": "supervisor/ingress/validate_session",
+      "Method": "CALL",
+      "Path": "supervisor/ingress/validate_session",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "supervisor/ingress/validate_session",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SupervisorIngressValidateSessionFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "SupervisorIngressInfoFields",
+      "SchemaName": "SupervisorIngressInfoFields",
+      "Fields": [
+        {
+          "Name": "Slug",
+          "JsonName": "slug",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SupervisorIngressSessionFields",
+      "SchemaName": "SupervisorIngressSessionFields",
+      "Fields": [
+        {
+          "Name": "Slug",
+          "JsonName": "slug",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SupervisorIngressValidateSessionFields",
+      "SchemaName": "SupervisorIngressValidateSessionFields",
+      "Fields": [
+        {
+          "Name": "Session",
+          "JsonName": "session",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

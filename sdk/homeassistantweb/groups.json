@@ -1,0 +1,515 @@
+{
+  "Package": "homeassistantweb",
+  "ImportPath": "github.com/katbyte/home-assistant-mcp/sdk/homeassistantweb",
+  "Client": "github.com/katbyte/home-assistant-mcp/sdk/homeassistantweb/homeassistantwebclient",
+  "Groups": {
+    "Alexa": {
+      "Package": "alexa",
+      "Field": "Alexa"
+    },
+    "Analytics": {
+      "Package": "analytics",
+      "Field": "Analytics"
+    },
+    "Api": {
+      "Package": "api",
+      "Field": "Api"
+    },
+    "AssistSatellite": {
+      "Package": "assistsatellite",
+      "Field": "AssistSatellite"
+    },
+    "Auth": {
+      "Package": "auth",
+      "Field": "Auth"
+    },
+    "Backup": {
+      "Package": "backup",
+      "Field": "Backup"
+    },
+    "Brands": {
+      "Package": "brands",
+      "Field": "Brands"
+    },
+    "Calendars": {
+      "Package": "calendars",
+      "Field": "Calendars"
+    },
+    "CameraProxy": {
+      "Package": "cameraproxy",
+      "Field": "CameraProxy"
+    },
+    "CameraProxyStream": {
+      "Package": "cameraproxystream",
+      "Field": "CameraProxyStream"
+    },
+    "Cloud": {
+      "Package": "cloud",
+      "Field": "Cloud"
+    },
+    "Components": {
+      "Package": "components",
+      "Field": "Components"
+    },
+    "Config": {
+      "Package": "config",
+      "Field": "Config"
+    },
+    "Conversation": {
+      "Package": "conversation",
+      "Field": "Conversation"
+    },
+    "Core": {
+      "Package": "core",
+      "Field": "Core"
+    },
+    "Diagnostics": {
+      "Package": "diagnostics",
+      "Field": "Diagnostics"
+    },
+    "Doorbird": {
+      "Package": "doorbird",
+      "Field": "Doorbird"
+    },
+    "ErrorLog": {
+      "Package": "errorlog",
+      "Field": "ErrorLog"
+    },
+    "Esphome": {
+      "Package": "esphome",
+      "Field": "Esphome"
+    },
+    "Events": {
+      "Package": "events",
+      "Field": "Events"
+    },
+    "FileUpload": {
+      "Package": "fileupload",
+      "Field": "FileUpload"
+    },
+    "Foursquare": {
+      "Package": "foursquare",
+      "Field": "Foursquare"
+    },
+    "Generic": {
+      "Package": "generic",
+      "Field": "Generic"
+    },
+    "GoogleAssistant": {
+      "Package": "googleassistant",
+      "Field": "GoogleAssistant"
+    },
+    "GoogleAssistantSdk": {
+      "Package": "googleassistantsdk",
+      "Field": "GoogleAssistantSdk"
+    },
+    "Hacs": {
+      "Package": "hacs",
+      "Field": "Hacs"
+    },
+    "Hassio": {
+      "Package": "hassio",
+      "Field": "Hassio"
+    },
+    "HassioAuth": {
+      "Package": "hassioauth",
+      "Field": "HassioAuth"
+    },
+    "HassioIngress": {
+      "Package": "hassioingress",
+      "Field": "HassioIngress"
+    },
+    "HassioPush": {
+      "Package": "hassiopush",
+      "Field": "HassioPush"
+    },
+    "History": {
+      "Package": "history",
+      "Field": "History"
+    },
+    "Hls": {
+      "Package": "hls",
+      "Field": "Hls"
+    },
+    "Homekit": {
+      "Package": "homekit",
+      "Field": "Homekit"
+    },
+    "Icloud": {
+      "Package": "icloud",
+      "Field": "Icloud"
+    },
+    "Image": {
+      "Package": "imageupload",
+      "Field": "Image"
+    },
+    "ImageProxy": {
+      "Package": "imageproxy",
+      "Field": "ImageProxy"
+    },
+    "ImageProxyStream": {
+      "Package": "imageproxystream",
+      "Field": "ImageProxyStream"
+    },
+    "Immich": {
+      "Package": "immich",
+      "Field": "Immich"
+    },
+    "IndiAllsky": {
+      "Package": "indiallsky",
+      "Field": "IndiAllsky"
+    },
+    "Intent": {
+      "Package": "intent",
+      "Field": "Intent"
+    },
+    "Ios": {
+      "Package": "ios",
+      "Field": "Ios"
+    },
+    "Logbook": {
+      "Package": "logbook",
+      "Field": "Logbook"
+    },
+    "ManifestJson": {
+      "Package": "manifestjson",
+      "Field": "ManifestJson"
+    },
+    "MapTiles": {
+      "Package": "maptiles",
+      "Field": "MapTiles"
+    },
+    "Mcp": {
+      "Package": "mcp",
+      "Field": "Mcp"
+    },
+    "McpServer": {
+      "Package": "mcpserver",
+      "Field": "McpServer"
+    },
+    "MediaPlayerProxy": {
+      "Package": "mediaplayerproxy",
+      "Field": "MediaPlayerProxy"
+    },
+    "MediaSource": {
+      "Package": "mediasource",
+      "Field": "MediaSource"
+    },
+    "Meraki": {
+      "Package": "meraki",
+      "Field": "Meraki"
+    },
+    "MobileApp": {
+      "Package": "mobileapp",
+      "Field": "MobileApp"
+    },
+    "Motioneye": {
+      "Package": "motioneye",
+      "Field": "Motioneye"
+    },
+    "Mystrom": {
+      "Package": "mystrom",
+      "Field": "Mystrom"
+    },
+    "Nest": {
+      "Package": "nest",
+      "Field": "Nest"
+    },
+    "Netio": {
+      "Package": "netio",
+      "Field": "Netio"
+    },
+    "NibeHeatpump": {
+      "Package": "nibeheatpump",
+      "Field": "NibeHeatpump"
+    },
+    "NotifyHtml5": {
+      "Package": "notifyhtml5",
+      "Field": "NotifyHtml5"
+    },
+    "Onboarding": {
+      "Package": "onboarding",
+      "Field": "Onboarding"
+    },
+    "PlexImageProxy": {
+      "Package": "pleximageproxy",
+      "Field": "PlexImageProxy"
+    },
+    "Prometheus": {
+      "Package": "prometheus",
+      "Field": "Prometheus"
+    },
+    "Reolink": {
+      "Package": "reolink",
+      "Field": "Reolink"
+    },
+    "Repairs": {
+      "Package": "repairs",
+      "Field": "Repairs"
+    },
+    "Services": {
+      "Package": "services",
+      "Field": "Services"
+    },
+    "Shelly": {
+      "Package": "shelly",
+      "Field": "Shelly"
+    },
+    "ShoppingList": {
+      "Package": "shoppinglist",
+      "Field": "ShoppingList"
+    },
+    "Spaceapi": {
+      "Package": "spaceapi",
+      "Field": "Spaceapi"
+    },
+    "States": {
+      "Package": "states",
+      "Field": "States"
+    },
+    "Stream": {
+      "Package": "stream",
+      "Field": "Stream"
+    },
+    "Stt": {
+      "Package": "stt",
+      "Field": "Stt"
+    },
+    "SynologyDsm": {
+      "Package": "synologydsm",
+      "Field": "SynologyDsm"
+    },
+    "Template": {
+      "Package": "template",
+      "Field": "Template"
+    },
+    "Torque": {
+      "Package": "torque",
+      "Field": "Torque"
+    },
+    "TtsGetUrl": {
+      "Package": "ttsgeturl",
+      "Field": "TtsGetUrl"
+    },
+    "TtsProxy": {
+      "Package": "ttsproxy",
+      "Field": "TtsProxy"
+    },
+    "Unifiprotect": {
+      "Package": "unifiprotect",
+      "Field": "Unifiprotect"
+    },
+    "Webhook": {
+      "Package": "webhook",
+      "Field": "Webhook"
+    },
+    "Websocket": {
+      "Package": "websocket",
+      "Field": "Websocket"
+    },
+    "WellKnown": {
+      "Package": "wellknown",
+      "Field": "WellKnown"
+    },
+    "ZwaveJs": {
+      "Package": "zwavejs",
+      "Field": "ZwaveJs"
+    }
+  },
+  "Methods": {
+    "DeleteAuthLoginFlowByFlowId": "Auth",
+    "DeleteConfigAutomationConfigByConfigKey": "Config",
+    "DeleteConfigConfigEntriesEntryByEntryId": "Config",
+    "DeleteConfigConfigEntriesFlowByFlowId": "Config",
+    "DeleteConfigConfigEntriesOptionsFlowByFlowId": "Config",
+    "DeleteConfigConfigEntriesSubentriesFlowByFlowId": "Config",
+    "DeleteConfigSceneConfigByConfigKey": "Config",
+    "DeleteConfigScriptConfigByConfigKey": "Config",
+    "DeleteFileUpload": "FileUpload",
+    "DeleteHassioIngressByTokenByPath": "HassioIngress",
+    "DeleteHassioPushDiscoveryByUuid": "HassioPush",
+    "DeleteHassioPushPanelByAddon": "HassioPush",
+    "DeleteNotifyHtml5": "NotifyHtml5",
+    "DeleteRepairsIssuesFixByFlowId": "Repairs",
+    "DeleteStatesByEntityId": "States",
+    "Get": "Api",
+    "GetAlexaFlashBriefingsByBriefingId": "Alexa",
+    "GetAnalyticsDevices": "Analytics",
+    "GetAssistSatelliteConnectionTestByConnectionId": "AssistSatellite",
+    "GetAuthExternalCallback": "Auth",
+    "GetAuthLoginFlowByFlowId": "Auth",
+    "GetAuthPlexCallback": "Auth",
+    "GetAuthProviders": "Auth",
+    "GetBackupDownloadByBackupId": "Backup",
+    "GetBrandsHardwareByCategoryByImage": "Brands",
+    "GetBrandsIntegrationByDomainByImage": "Brands",
+    "GetBrandsMarketplaceByDomainByImage": "Brands",
+    "GetCalendars": "Calendars",
+    "GetCalendarsByEntityId": "Calendars",
+    "GetCameraProxyByEntityId": "CameraProxy",
+    "GetCameraProxyStreamByEntityId": "CameraProxyStream",
+    "GetCloudSupportPackage": "Cloud",
+    "GetComponents": "Components",
+    "GetConfig": "Config",
+    "GetConfigAutomationConfigByConfigKey": "Config",
+    "GetConfigConfigEntriesEntry": "Config",
+    "GetConfigConfigEntriesFlowByFlowId": "Config",
+    "GetConfigConfigEntriesFlowHandlers": "Config",
+    "GetConfigConfigEntriesOptionsFlowByFlowId": "Config",
+    "GetConfigConfigEntriesSubentriesFlowByFlowId": "Config",
+    "GetConfigSceneConfigByConfigKey": "Config",
+    "GetConfigScriptConfigByConfigKey": "Config",
+    "GetCoreHttpConfig": "Core",
+    "GetCoreState": "Core",
+    "GetDiagnosticsByDTypeByDId": "Diagnostics",
+    "GetDiagnosticsByDTypeByDIdBySubTypeBySubId": "Diagnostics",
+    "GetDoorbird": "Doorbird",
+    "GetDoorbirdByEvent": "Doorbird",
+    "GetErrorLog": "ErrorLog",
+    "GetEsphomeFfmpegProxyByDeviceIdByFilename": "Esphome",
+    "GetEvents": "Events",
+    "GetGenericPreviewFlowImageByFlowId": "Generic",
+    "GetGoogleAssistantSdkAudioByFilename": "GoogleAssistantSdk",
+    "GetHacsByTail": "Hacs",
+    "GetHassioByPath": "Hassio",
+    "GetHassioIngressByTokenByPath": "HassioIngress",
+    "GetHistoryPeriod": "History",
+    "GetHistoryPeriodByDatetime": "History",
+    "GetHlsByTokenInitMp4": "Hls",
+    "GetHlsByTokenMasterPlaylistM3u8": "Hls",
+    "GetHlsByTokenPlaylistM3u8": "Hls",
+    "GetHlsByTokenSegmentBySequenceByPartNumM4s": "Hls",
+    "GetHlsByTokenSegmentBySequenceM4s": "Hls",
+    "GetHomekitPairingqr": "Homekit",
+    "GetIcloudMediaSourceServeByVersionByImageId": "Icloud",
+    "GetImageProxyByEntityId": "ImageProxy",
+    "GetImageProxyStreamByEntityId": "ImageProxyStream",
+    "GetImageServeByImageIdByFilename": "Image",
+    "GetImmichBySourceDirIdByLocation": "Immich",
+    "GetIndiAllskyMediaByEntryIdByPath": "IndiAllsky",
+    "GetIosConfig": "Ios",
+    "GetIosPush": "Ios",
+    "GetLogbook": "Logbook",
+    "GetLogbookByDatetime": "Logbook",
+    "GetManifestJson": "ManifestJson",
+    "GetMapTilesFontsByFontstackByGlyphRange": "MapTiles",
+    "GetMapTilesRasterByZByXByYPng": "MapTiles",
+    "GetMapTilesSpritesBySpriteSetByNameJson": "MapTiles",
+    "GetMapTilesSpritesBySpriteSetByNamePng": "MapTiles",
+    "GetMapTilesTilejsonJson": "MapTiles",
+    "GetMapTilesVectorByZByXByYMvt": "MapTiles",
+    "GetMcpServerSse": "McpServer",
+    "GetMediaPlayerProxyByEntityId": "MediaPlayerProxy",
+    "GetMediaPlayerProxyByEntityIdBrowseMediaByMediaContentTypeByMediaContentId": "MediaPlayerProxy",
+    "GetMeraki": "Meraki",
+    "GetMotioneyeMediaByConfigIdByCameraIdByKindByPreviewByPath": "Motioneye",
+    "GetMystrom": "Mystrom",
+    "GetNestEventMediaByDeviceIdByEventToken": "Nest",
+    "GetNestEventMediaByDeviceIdByEventTokenThumbnail": "Nest",
+    "GetNetioByHost": "Netio",
+    "GetNibeHeatpumpByEntryIdLogSet": "NibeHeatpump",
+    "GetOnboarding": "Onboarding",
+    "GetOnboardingBackupInfo": "Onboarding",
+    "GetOnboardingCloudStatus": "Onboarding",
+    "GetOnboardingInstallationType": "Onboarding",
+    "GetPlexImageProxyByServerIdByMediaContentId": "PlexImageProxy",
+    "GetPrometheus": "Prometheus",
+    "GetReolinkHlsByConfigEntryIdByTokenByFilename": "Reolink",
+    "GetReolinkThumbnailByConfigEntryIdByChannelByStreamByTimeId": "Reolink",
+    "GetRepairsIssuesFixByFlowId": "Repairs",
+    "GetServices": "Services",
+    "GetShellyStorageByConfigEntryIdByPath": "Shelly",
+    "GetShellyWs": "Shelly",
+    "GetShoppingList": "ShoppingList",
+    "GetSpaceapi": "Spaceapi",
+    "GetStates": "States",
+    "GetStatesByEntityId": "States",
+    "GetStream": "Stream",
+    "GetSttByProvider": "Stt",
+    "GetSynologyDsmBySourceDirIdByLocation": "SynologyDsm",
+    "GetTorque": "Torque",
+    "GetTtsProxyByToken": "TtsProxy",
+    "GetUnifiprotectSnapshotByNvrIdByCameraIdByTimestamp": "Unifiprotect",
+    "GetUnifiprotectThumbnailByNvrIdByEventId": "Unifiprotect",
+    "GetUnifiprotectVideoByNvrIdByCameraIdByStartByEnd": "Unifiprotect",
+    "GetUnifiprotectVideoByNvrIdByEventId": "Unifiprotect",
+    "GetWebhookByWebhookId": "Webhook",
+    "GetWebsocket": "Websocket",
+    "GetWellKnownOauthAuthorizationServer": "WellKnown",
+    "GetWellKnownOauthProtectedResource": "WellKnown",
+    "GetWellKnownOauthProtectedResourceByResourcePath": "WellKnown",
+    "PatchHassioIngressByTokenByPath": "HassioIngress",
+    "PostAlexa": "Alexa",
+    "PostAlexaSmartHome": "Alexa",
+    "PostAuthLinkUser": "Auth",
+    "PostAuthLoginFlow": "Auth",
+    "PostAuthLoginFlowByFlowId": "Auth",
+    "PostAuthRevoke": "Auth",
+    "PostAuthToken": "Auth",
+    "PostBackupUpload": "Backup",
+    "PostCloudForgotPassword": "Cloud",
+    "PostCloudGoogleActionsSync": "Cloud",
+    "PostCloudLogin": "Cloud",
+    "PostCloudLogout": "Cloud",
+    "PostCloudRegister": "Cloud",
+    "PostCloudRegisterAutoLogin": "Cloud",
+    "PostCloudResendConfirm": "Cloud",
+    "PostConfigAutomationConfigByConfigKey": "Config",
+    "PostConfigConfigEntriesEntryByEntryIdReload": "Config",
+    "PostConfigConfigEntriesFlow": "Config",
+    "PostConfigConfigEntriesFlowByFlowId": "Config",
+    "PostConfigConfigEntriesOptionsFlow": "Config",
+    "PostConfigConfigEntriesOptionsFlowByFlowId": "Config",
+    "PostConfigConfigEntriesSubentriesFlow": "Config",
+    "PostConfigConfigEntriesSubentriesFlowByFlowId": "Config",
+    "PostConfigCoreCheckConfig": "Config",
+    "PostConfigSceneConfigByConfigKey": "Config",
+    "PostConfigScriptConfigByConfigKey": "Config",
+    "PostConversationProcess": "Conversation",
+    "PostEventsByEventType": "Events",
+    "PostFileUpload": "FileUpload",
+    "PostFoursquare": "Foursquare",
+    "PostGoogleAssistant": "GoogleAssistant",
+    "PostHassioAuth": "HassioAuth",
+    "PostHassioAuthPasswordReset": "HassioAuth",
+    "PostHassioByPath": "Hassio",
+    "PostHassioIngressByTokenByPath": "HassioIngress",
+    "PostHassioPushDiscoveryByUuid": "HassioPush",
+    "PostHassioPushPanelByAddon": "HassioPush",
+    "PostImageUpload": "Image",
+    "PostIntentHandle": "Intent",
+    "PostIosIdentify": "Ios",
+    "PostMcp": "Mcp",
+    "PostMcpByApiId": "Mcp",
+    "PostMcpServerMessagesBySessionId": "McpServer",
+    "PostMediaSourceLocalSourceUpload": "MediaSource",
+    "PostMeraki": "Meraki",
+    "PostMobileAppRegistrations": "MobileApp",
+    "PostNotifyHtml5": "NotifyHtml5",
+    "PostNotifyHtml5Callback": "NotifyHtml5",
+    "PostOnboardingAnalytics": "Onboarding",
+    "PostOnboardingBackupRestore": "Onboarding",
+    "PostOnboardingBackupUpload": "Onboarding",
+    "PostOnboardingCloudForgotPassword": "Onboarding",
+    "PostOnboardingCloudLogin": "Onboarding",
+    "PostOnboardingCloudLogout": "Onboarding",
+    "PostOnboardingCoreConfig": "Onboarding",
+    "PostOnboardingIntegration": "Onboarding",
+    "PostOnboardingIntegrationWait": "Onboarding",
+    "PostOnboardingUsers": "Onboarding",
+    "PostRepairsIssuesFix": "Repairs",
+    "PostRepairsIssuesFixByFlowId": "Repairs",
+    "PostServicesByDomainByService": "Services",
+    "PostShoppingListClearCompleted": "ShoppingList",
+    "PostShoppingListItem": "ShoppingList",
+    "PostShoppingListItemByItemId": "ShoppingList",
+    "PostStatesByEntityId": "States",
+    "PostSttByProvider": "Stt",
+    "PostTemplate": "Template",
+    "PostTtsGetUrl": "TtsGetUrl",
+    "PostWebhookByWebhookId": "Webhook",
+    "PostZwaveJsFirmwareUploadByDeviceId": "ZwaveJs",
+    "PutHassioIngressByTokenByPath": "HassioIngress",
+    "PutWebhookByWebhookId": "Webhook"
+  }
+}

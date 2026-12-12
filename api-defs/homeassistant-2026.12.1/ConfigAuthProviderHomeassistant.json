@@ -1,0 +1,271 @@
+{
+  "Name": "ConfigAuthProviderHomeassistant",
+  "Tag": "config/auth_provider/homeassistant",
+  "Operations": [
+    {
+      "Name": "ConfigAuthProviderHomeassistantAdminChangePassword",
+      "OperationId": "config/auth_provider/homeassistant/admin_change_password",
+      "Method": "CALL",
+      "Path": "config/auth_provider/homeassistant/admin_change_password",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/auth_provider/homeassistant/admin_change_password",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigAuthProviderHomeassistantAdminChangePasswordFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAuthProviderHomeassistantAdminChangeUsername",
+      "OperationId": "config/auth_provider/homeassistant/admin_change_username",
+      "Method": "CALL",
+      "Path": "config/auth_provider/homeassistant/admin_change_username",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/auth_provider/homeassistant/admin_change_username",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigAuthProviderHomeassistantAdminChangeUsernameFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAuthProviderHomeassistantChangePassword",
+      "OperationId": "config/auth_provider/homeassistant/change_password",
+      "Method": "CALL",
+      "Path": "config/auth_provider/homeassistant/change_password",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/auth_provider/homeassistant/change_password",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigAuthProviderHomeassistantChangePasswordFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAuthProviderHomeassistantCreate",
+      "OperationId": "config/auth_provider/homeassistant/create",
+      "Method": "CALL",
+      "Path": "config/auth_provider/homeassistant/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/auth_provider/homeassistant/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigAuthProviderHomeassistantCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAuthProviderHomeassistantDelete",
+      "OperationId": "config/auth_provider/homeassistant/delete",
+      "Method": "CALL",
+      "Path": "config/auth_provider/homeassistant/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/auth_provider/homeassistant/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigAuthProviderHomeassistantDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ConfigAuthProviderHomeassistantAdminChangePasswordFields",
+      "SchemaName": "ConfigAuthProviderHomeassistantAdminChangePasswordFields",
+      "Fields": [
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UserId",
+          "JsonName": "user_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "UserID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAuthProviderHomeassistantAdminChangeUsernameFields",
+      "SchemaName": "ConfigAuthProviderHomeassistantAdminChangeUsernameFields",
+      "Fields": [
+        {
+          "Name": "UserId",
+          "JsonName": "user_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "UserID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Username",
+          "JsonName": "username",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAuthProviderHomeassistantChangePasswordFields",
+      "SchemaName": "ConfigAuthProviderHomeassistantChangePasswordFields",
+      "Fields": [
+        {
+          "Name": "CurrentPassword",
+          "JsonName": "current_password",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NewPassword",
+          "JsonName": "new_password",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAuthProviderHomeassistantCreateFields",
+      "SchemaName": "ConfigAuthProviderHomeassistantCreateFields",
+      "Fields": [
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UserId",
+          "JsonName": "user_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "UserID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Username",
+          "JsonName": "username",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigAuthProviderHomeassistantDeleteFields",
+      "SchemaName": "ConfigAuthProviderHomeassistantDeleteFields",
+      "Fields": [
+        {
+          "Name": "Username",
+          "JsonName": "username",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

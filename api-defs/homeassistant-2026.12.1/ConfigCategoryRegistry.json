@@ -1,0 +1,287 @@
+{
+  "Name": "ConfigCategoryRegistry",
+  "Tag": "config/category_registry",
+  "Operations": [
+    {
+      "Name": "ConfigCategoryRegistryCreate",
+      "OperationId": "config/category_registry/create",
+      "Method": "CALL",
+      "Path": "config/category_registry/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Category"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/category_registry/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigCategoryRegistryCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigCategoryRegistryDelete",
+      "OperationId": "config/category_registry/delete",
+      "Method": "CALL",
+      "Path": "config/category_registry/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/category_registry/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigCategoryRegistryDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigCategoryRegistryList",
+      "OperationId": "config/category_registry/list",
+      "Method": "CALL",
+      "Path": "config/category_registry/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Category"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/category_registry/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigCategoryRegistryListFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigCategoryRegistryUpdate",
+      "OperationId": "config/category_registry/update",
+      "Method": "CALL",
+      "Path": "config/category_registry/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Category"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/category_registry/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigCategoryRegistryUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "Category",
+      "SchemaName": "Category",
+      "Fields": [
+        {
+          "Name": "CategoryId",
+          "JsonName": "category_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ModifiedAt",
+          "JsonName": "modified_at",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigCategoryRegistryCreateFields",
+      "SchemaName": "ConfigCategoryRegistryCreateFields",
+      "Fields": [
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Scope",
+          "JsonName": "scope",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigCategoryRegistryDeleteFields",
+      "SchemaName": "ConfigCategoryRegistryDeleteFields",
+      "Fields": [
+        {
+          "Name": "CategoryId",
+          "JsonName": "category_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Scope",
+          "JsonName": "scope",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigCategoryRegistryListFields",
+      "SchemaName": "ConfigCategoryRegistryListFields",
+      "Fields": [
+        {
+          "Name": "Scope",
+          "JsonName": "scope",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigCategoryRegistryUpdateFields",
+      "SchemaName": "ConfigCategoryRegistryUpdateFields",
+      "Fields": [
+        {
+          "Name": "CategoryId",
+          "JsonName": "category_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Scope",
+          "JsonName": "scope",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "Name": "CloudOnboarding",
+  "Tag": "cloud/onboarding",
+  "Operations": [
+    {
+      "Name": "CloudOnboardingComplete",
+      "OperationId": "cloud/onboarding/complete",
+      "Method": "CALL",
+      "Path": "cloud/onboarding/complete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/onboarding/complete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CloudOnboardingCompleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CloudOnboardingPostpone",
+      "OperationId": "cloud/onboarding/postpone",
+      "Method": "CALL",
+      "Path": "cloud/onboarding/postpone",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/onboarding/postpone",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "CloudOnboardingCompleteFields",
+      "SchemaName": "CloudOnboardingCompleteFields",
+      "Fields": [
+        {
+          "Name": "Items",
+          "JsonName": "items",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,453 @@
+{
+  "Name": "Energy",
+  "Tag": "energy",
+  "Operations": [
+    {
+      "Name": "EnergyFossilEnergyConsumption",
+      "OperationId": "energy/fossil_energy_consumption",
+      "Method": "CALL",
+      "Path": "energy/fossil_energy_consumption",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "energy/fossil_energy_consumption",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "EnergyFossilEnergyConsumptionFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "EnergyGetPrefs",
+      "OperationId": "energy/get_prefs",
+      "Method": "CALL",
+      "Path": "energy/get_prefs",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "energy/get_prefs",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "EnergyInfo",
+      "OperationId": "energy/info",
+      "Method": "CALL",
+      "Path": "energy/info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EnergyInfoResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "energy/info",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "EnergySavePrefs",
+      "OperationId": "energy/save_prefs",
+      "Method": "CALL",
+      "Path": "energy/save_prefs",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "energy/save_prefs",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "EnergySavePrefsFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "EnergySolarForecast",
+      "OperationId": "energy/solar_forecast",
+      "Method": "CALL",
+      "Path": "energy/solar_forecast",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "energy/solar_forecast",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "EnergyValidate",
+      "OperationId": "energy/validate",
+      "Method": "CALL",
+      "Path": "energy/validate",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EnergyValidateResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "energy/validate",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "EnergyFossilEnergyConsumptionFields",
+      "SchemaName": "EnergyFossilEnergyConsumptionFields",
+      "Fields": [
+        {
+          "Name": "Co2StatisticId",
+          "JsonName": "co2_statistic_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EndTime",
+          "JsonName": "end_time",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EnergyStatisticIds",
+          "JsonName": "energy_statistic_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Period",
+          "JsonName": "period",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "EnergyFossilEnergyConsumptionFieldsPeriod"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StartTime",
+          "JsonName": "start_time",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "EnergyInfoResult",
+      "SchemaName": "EnergyInfoResult",
+      "Fields": [
+        {
+          "Name": "CostSensors",
+          "JsonName": "cost_sensors",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "SolarForecastDomains",
+          "JsonName": "solar_forecast_domains",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "EnergySavePrefsFields",
+      "SchemaName": "EnergySavePrefsFields",
+      "Fields": [
+        {
+          "Name": "DeviceConsumption",
+          "JsonName": "device_consumption",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "EnergySavePrefsFieldsDeviceConsumption"
+            }
+          }
+        },
+        {
+          "Name": "DeviceConsumptionGas",
+          "JsonName": "device_consumption_gas",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "EnergySavePrefsFieldsDeviceConsumptionGas"
+            }
+          }
+        },
+        {
+          "Name": "DeviceConsumptionWater",
+          "JsonName": "device_consumption_water",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "EnergySavePrefsFieldsDeviceConsumptionWater"
+            }
+          }
+        },
+        {
+          "Name": "EnergySources",
+          "JsonName": "energy_sources",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "EnergySavePrefsFieldsDeviceConsumption",
+      "Fields": [
+        {
+          "Name": "IncludedInStat",
+          "JsonName": "included_in_stat",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "StatConsumption",
+          "JsonName": "stat_consumption",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StatRate",
+          "JsonName": "stat_rate",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "EnergySavePrefsFieldsDeviceConsumptionGas",
+      "Fields": [
+        {
+          "Name": "IncludedInStat",
+          "JsonName": "included_in_stat",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "StatConsumption",
+          "JsonName": "stat_consumption",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StatRate",
+          "JsonName": "stat_rate",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "EnergySavePrefsFieldsDeviceConsumptionWater",
+      "Fields": [
+        {
+          "Name": "IncludedInStat",
+          "JsonName": "included_in_stat",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "StatConsumption",
+          "JsonName": "stat_consumption",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StatRate",
+          "JsonName": "stat_rate",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "EnergyValidateResult",
+      "SchemaName": "EnergyValidateResult",
+      "Fields": [
+        {
+          "Name": "DeviceConsumption",
+          "JsonName": "device_consumption",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceConsumptionGas",
+          "JsonName": "device_consumption_gas",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceConsumptionWater",
+          "JsonName": "device_consumption_water",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "EnergySources",
+          "JsonName": "energy_sources",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "EnergyFossilEnergyConsumptionFieldsPeriod",
+      "SchemaName": "EnergyFossilEnergyConsumptionFieldsPeriod",
+      "Values": [
+        {
+          "Name": "EnergyFossilEnergyConsumptionFieldsPeriodN5minute",
+          "Value": "5minute"
+        },
+        {
+          "Name": "EnergyFossilEnergyConsumptionFieldsPeriodHour",
+          "Value": "hour"
+        },
+        {
+          "Name": "EnergyFossilEnergyConsumptionFieldsPeriodDay",
+          "Value": "day"
+        },
+        {
+          "Name": "EnergyFossilEnergyConsumptionFieldsPeriodMonth",
+          "Value": "month"
+        }
+      ]
+    }
+  ]
+}

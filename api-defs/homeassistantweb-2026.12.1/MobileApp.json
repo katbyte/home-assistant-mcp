@@ -1,0 +1,195 @@
+{
+  "Name": "MobileApp",
+  "Tag": "mobile_app",
+  "Operations": [
+    {
+      "Name": "PostMobileAppRegistrations",
+      "OperationId": "post__api_mobile_app_registrations",
+      "Method": "POST",
+      "Path": "/api/mobile_app/registrations",
+      "Description": "Declared by RegistrationsView at homeassistant/components/mobile_app/http_api.py:49.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostMobileAppRegistrationsRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostMobileAppRegistrationsAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200,
+        201
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "PostMobileAppRegistrationsAnswer",
+      "Fields": [
+        {
+          "Name": "CloudhookUrl",
+          "JsonName": "cloudhook_url",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemoteUiUrl",
+          "JsonName": "remote_ui_url",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Secret",
+          "JsonName": "secret",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "WebhookId",
+          "JsonName": "webhook_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostMobileAppRegistrationsRequest",
+      "Fields": [
+        {
+          "Name": "AppData",
+          "JsonName": "app_data",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "PostMobileAppRegistrationsRequestAppData"
+          }
+        },
+        {
+          "Name": "AppId",
+          "JsonName": "app_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "AppName",
+          "JsonName": "app_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "AppVersion",
+          "JsonName": "app_version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "DeviceName",
+          "JsonName": "device_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Manufacturer",
+          "JsonName": "manufacturer",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Model",
+          "JsonName": "model",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "OsName",
+          "JsonName": "os_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "OsVersion",
+          "JsonName": "os_version",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "SupportsEncryption",
+          "JsonName": "supports_encryption",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostMobileAppRegistrationsRequestAppData",
+      "Fields": [
+        {
+          "Name": "PushToken",
+          "JsonName": "push_token",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "PushUrl",
+          "JsonName": "push_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "PushWebsocketChannel",
+          "JsonName": "push_websocket_channel",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "StartLiveActivityToken",
+          "JsonName": "start_live_activity_token",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ]
+}

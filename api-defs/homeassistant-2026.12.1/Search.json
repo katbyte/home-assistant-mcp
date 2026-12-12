@@ -1,0 +1,251 @@
+{
+  "Name": "Search",
+  "Tag": "search",
+  "Operations": [
+    {
+      "Name": "SearchRelated",
+      "OperationId": "search/related",
+      "Method": "CALL",
+      "Path": "search/related",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "SearchRelatedResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "search/related",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SearchRelatedFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "SearchRelatedFields",
+      "SchemaName": "SearchRelatedFields",
+      "Fields": [
+        {
+          "Name": "IncludeDisabledEntities",
+          "JsonName": "include_disabled_entities",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ItemId",
+          "JsonName": "item_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ItemType",
+          "JsonName": "item_type",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SearchRelatedFieldsItemType"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SearchRelatedResult",
+      "SchemaName": "SearchRelatedResult",
+      "Fields": [
+        {
+          "Name": "Area",
+          "JsonName": "area",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "AreaID"
+            }
+          }
+        },
+        {
+          "Name": "Automation",
+          "JsonName": "automation",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "EntityID"
+            }
+          }
+        },
+        {
+          "Name": "ConfigEntry",
+          "JsonName": "config_entry",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "ConfigEntryID"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Device",
+          "JsonName": "device",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "DeviceID"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Entity",
+          "JsonName": "entity",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "EntityID"
+            }
+          }
+        },
+        {
+          "Name": "Floor",
+          "JsonName": "floor",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "FloorID"
+            }
+          }
+        },
+        {
+          "Name": "Integration",
+          "JsonName": "integration",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Label",
+          "JsonName": "label",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "LabelID"
+            }
+          }
+        },
+        {
+          "Name": "Scene",
+          "JsonName": "scene",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "EntityID"
+            }
+          }
+        },
+        {
+          "Name": "Script",
+          "JsonName": "script",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "EntityID"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "SearchRelatedFieldsItemType",
+      "SchemaName": "SearchRelatedFieldsItemType",
+      "Values": [
+        {
+          "Name": "SearchRelatedFieldsItemTypeArea",
+          "Value": "area"
+        },
+        {
+          "Name": "SearchRelatedFieldsItemTypeAutomation",
+          "Value": "automation"
+        },
+        {
+          "Name": "SearchRelatedFieldsItemTypeAutomationBlueprint",
+          "Value": "automation_blueprint"
+        },
+        {
+          "Name": "SearchRelatedFieldsItemTypeConfigEntry",
+          "Value": "config_entry"
+        },
+        {
+          "Name": "SearchRelatedFieldsItemTypeDevice",
+          "Value": "device"
+        },
+        {
+          "Name": "SearchRelatedFieldsItemTypeEntity",
+          "Value": "entity"
+        },
+        {
+          "Name": "SearchRelatedFieldsItemTypeFloor",
+          "Value": "floor"
+        },
+        {
+          "Name": "SearchRelatedFieldsItemTypeGroup",
+          "Value": "group"
+        },
+        {
+          "Name": "SearchRelatedFieldsItemTypeIntegration",
+          "Value": "integration"
+        },
+        {
+          "Name": "SearchRelatedFieldsItemTypeLabel",
+          "Value": "label"
+        },
+        {
+          "Name": "SearchRelatedFieldsItemTypePerson",
+          "Value": "person"
+        },
+        {
+          "Name": "SearchRelatedFieldsItemTypeScene",
+          "Value": "scene"
+        },
+        {
+          "Name": "SearchRelatedFieldsItemTypeScript",
+          "Value": "script"
+        },
+        {
+          "Name": "SearchRelatedFieldsItemTypeScriptBlueprint",
+          "Value": "script_blueprint"
+        }
+      ]
+    }
+  ]
+}

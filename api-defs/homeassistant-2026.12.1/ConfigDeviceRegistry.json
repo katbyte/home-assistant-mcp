@@ -1,0 +1,555 @@
+{
+  "Name": "ConfigDeviceRegistry",
+  "Tag": "config/device_registry",
+  "Operations": [
+    {
+      "Name": "ConfigDeviceRegistryList",
+      "OperationId": "config/device_registry/list",
+      "Method": "CALL",
+      "Path": "config/device_registry/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Device"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/device_registry/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "ConfigDeviceRegistryListCompositeSplits",
+      "OperationId": "config/device_registry/list_composite_splits",
+      "Method": "CALL",
+      "Path": "config/device_registry/list_composite_splits",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/device_registry/list_composite_splits",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "ConfigDeviceRegistryListLinkedDevices",
+      "OperationId": "config/device_registry/list_linked_devices",
+      "Method": "CALL",
+      "Path": "config/device_registry/list_linked_devices",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ConfigDeviceRegistryListLinkedDevicesResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/device_registry/list_linked_devices",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigDeviceRegistryListLinkedDevicesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigDeviceRegistryRemove",
+      "OperationId": "config/device_registry/remove",
+      "Method": "CALL",
+      "Path": "config/device_registry/remove",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/device_registry/remove",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigDeviceRegistryRemoveFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigDeviceRegistryRemoveConfigEntry",
+      "OperationId": "config/device_registry/remove_config_entry",
+      "Method": "CALL",
+      "Path": "config/device_registry/remove_config_entry",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/device_registry/remove_config_entry",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigDeviceRegistryRemoveConfigEntryFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigDeviceRegistryUpdate",
+      "OperationId": "config/device_registry/update",
+      "Method": "CALL",
+      "Path": "config/device_registry/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Device"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/device_registry/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigDeviceRegistryUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ConfigDeviceRegistryListLinkedDevicesFields",
+      "SchemaName": "ConfigDeviceRegistryListLinkedDevicesFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigDeviceRegistryListLinkedDevicesResult",
+      "SchemaName": "ConfigDeviceRegistryListLinkedDevicesResult",
+      "Fields": [
+        {
+          "Name": "LinkedDevices",
+          "JsonName": "linked_devices",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigDeviceRegistryRemoveConfigEntryFields",
+      "SchemaName": "ConfigDeviceRegistryRemoveConfigEntryFields",
+      "Fields": [
+        {
+          "Name": "ConfigEntryId",
+          "JsonName": "config_entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigDeviceRegistryRemoveFields",
+      "SchemaName": "ConfigDeviceRegistryRemoveFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigDeviceRegistryUpdateFields",
+      "SchemaName": "ConfigDeviceRegistryUpdateFields",
+      "Fields": [
+        {
+          "Name": "AreaId",
+          "JsonName": "area_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "AreaID"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DisabledBy",
+          "JsonName": "disabled_by",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigBy"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Labels",
+          "JsonName": "labels",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "LabelID"
+            }
+          }
+        },
+        {
+          "Name": "NameByUser",
+          "JsonName": "name_by_user",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "Device",
+      "SchemaName": "Device",
+      "Fields": [
+        {
+          "Name": "AreaId",
+          "JsonName": "area_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "AreaID"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ConfigEntries",
+          "JsonName": "config_entries",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "ConfigEntryID"
+            }
+          }
+        },
+        {
+          "Name": "ConfigEntriesSubentries",
+          "JsonName": "config_entries_subentries",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "List",
+              "NestedItem": {
+                "Type": "Any"
+              }
+            }
+          }
+        },
+        {
+          "Name": "ConfigEntryId",
+          "JsonName": "config_entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConfigSubentryId",
+          "JsonName": "config_subentry_id",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConfigurationUrl",
+          "JsonName": "configuration_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Connections",
+          "JsonName": "connections",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DisabledBy",
+          "JsonName": "disabled_by",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "EntryType",
+          "JsonName": "entry_type",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceEntryType"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "HwVersion",
+          "JsonName": "hw_version",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Identifiers",
+          "JsonName": "identifiers",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "List",
+              "NestedItem": {
+                "Type": "String"
+              }
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Labels",
+          "JsonName": "labels",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "LabelID"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Manufacturer",
+          "JsonName": "manufacturer",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Model",
+          "JsonName": "model",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "ModelId",
+          "JsonName": "model_id",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "ModifiedAt",
+          "JsonName": "modified_at",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NameByUser",
+          "JsonName": "name_by_user",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "NextNamePart",
+          "JsonName": "next_name_part",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ParentDeviceId",
+          "JsonName": "parent_device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "PrimaryConfigEntry",
+          "JsonName": "primary_config_entry",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          }
+        },
+        {
+          "Name": "SerialNumber",
+          "JsonName": "serial_number",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "SwVersion",
+          "JsonName": "sw_version",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "ViaDeviceId",
+          "JsonName": "via_device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Nullable": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "DeviceEntryType",
+      "SchemaName": "DeviceEntryType",
+      "Values": [
+        {
+          "Name": "DeviceEntryTypeService",
+          "Value": "service"
+        }
+      ]
+    }
+  ]
+}

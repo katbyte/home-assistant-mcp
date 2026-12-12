@@ -1,0 +1,84 @@
+{
+  "Name": "AssistPipelineDevice",
+  "Tag": "assist_pipeline/device",
+  "Operations": [
+    {
+      "Name": "AssistPipelineDeviceCapture",
+      "OperationId": "assist_pipeline/device/capture",
+      "Method": "CALL",
+      "Path": "assist_pipeline/device/capture",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "assist_pipeline/device/capture",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AssistPipelineDeviceCaptureFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AssistPipelineDeviceList",
+      "OperationId": "assist_pipeline/device/list",
+      "Method": "CALL",
+      "Path": "assist_pipeline/device/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Any"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "assist_pipeline/device/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "AssistPipelineDeviceCaptureFields",
+      "SchemaName": "AssistPipelineDeviceCaptureFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Timeout",
+          "JsonName": "timeout",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

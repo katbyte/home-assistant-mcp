@@ -1,0 +1,133 @@
+{
+  "Name": "ConfigEntriesFlow",
+  "Tag": "config_entries/flow",
+  "Operations": [
+    {
+      "Name": "ConfigEntriesFlowProgress",
+      "OperationId": "config_entries/flow/progress",
+      "Method": "CALL",
+      "Path": "config_entries/flow/progress",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntriesFlowProgressResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config_entries/flow/progress",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "ConfigEntriesFlowSubscribe",
+      "OperationId": "config_entries/flow/subscribe",
+      "Method": "CALL",
+      "Path": "config_entries/flow/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config_entries/flow/subscribe",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ConfigEntriesFlowProgressResultItem",
+      "SchemaName": "ConfigEntriesFlowProgressResultItem",
+      "Fields": [
+        {
+          "Name": "Context",
+          "JsonName": "context",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntriesFlowProgressResultItemContext"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FlowId",
+          "JsonName": "flow_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Handler",
+          "JsonName": "handler",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StepId",
+          "JsonName": "step_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesFlowProgressResultItemContext",
+      "SchemaName": "ConfigEntriesFlowProgressResultItemContext",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Source",
+          "JsonName": "source",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TitlePlaceholders",
+          "JsonName": "title_placeholders",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "UniqueId",
+          "JsonName": "unique_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

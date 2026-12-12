@@ -1,0 +1,25 @@
+{
+  "Name": "Ssdp",
+  "Tag": "ssdp",
+  "Operations": [
+    {
+      "Name": "SsdpSubscribeDiscovery",
+      "OperationId": "ssdp/subscribe_discovery",
+      "Method": "CALL",
+      "Path": "ssdp/subscribe_discovery",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "ssdp/subscribe_discovery",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ]
+}

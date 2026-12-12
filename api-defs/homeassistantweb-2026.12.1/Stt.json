@@ -1,0 +1,169 @@
+{
+  "Name": "Stt",
+  "Tag": "stt",
+  "Operations": [
+    {
+      "Name": "GetSttByProvider",
+      "OperationId": "get__api_stt_provider",
+      "Method": "GET",
+      "Path": "/api/stt/{provider}",
+      "Description": "Declared by SpeechToTextView at homeassistant/components/stt/__init__.py:171.",
+      "PathParameters": [
+        {
+          "Name": "provider",
+          "Argument": "provider",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetSttByProviderAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostSttByProvider",
+      "OperationId": "post__api_stt_provider",
+      "Method": "POST",
+      "Path": "/api/stt/{provider}",
+      "Description": "Declared by SpeechToTextView at homeassistant/components/stt/__init__.py:171.",
+      "PathParameters": [
+        {
+          "Name": "provider",
+          "Argument": "provider",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "X-Speech-Content",
+          "Field": "XSpeechContent",
+          "In": "Header",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostSttByProviderAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GetSttByProviderAnswer",
+      "Fields": [
+        {
+          "Name": "BitRates",
+          "JsonName": "bit_rates",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Integer"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Channels",
+          "JsonName": "channels",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Integer"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Codecs",
+          "JsonName": "codecs",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Formats",
+          "JsonName": "formats",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Languages",
+          "JsonName": "languages",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "SampleRates",
+          "JsonName": "sample_rates",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Integer"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostSttByProviderAnswer",
+      "Fields": [
+        {
+          "Name": "Result",
+          "JsonName": "result",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Text",
+          "JsonName": "text",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

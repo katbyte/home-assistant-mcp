@@ -1,0 +1,59 @@
+{
+  "Name": "Motioneye",
+  "Tag": "motioneye",
+  "Operations": [
+    {
+      "Name": "GetMotioneyeMediaByConfigIdByCameraIdByKindByPreviewByPath",
+      "OperationId": "get__api_motioneye_media_config_id_camera_id_kind_preview_path",
+      "Method": "GET",
+      "Path": "/api/motioneye/media/{config_id}/{camera_id}/{kind}/{preview}/{path}",
+      "Description": "Declared by MotionEyeMediaProxyView at homeassistant/components/motioneye/media_source.py:84.",
+      "PathParameters": [
+        {
+          "Name": "config_id",
+          "Argument": "configId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "camera_id",
+          "Argument": "cameraId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "kind",
+          "Argument": "kind",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "preview",
+          "Argument": "preview",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "path",
+          "Argument": "path",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

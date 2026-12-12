@@ -1,0 +1,71 @@
+{
+  "Name": "ConversationChatLog",
+  "Tag": "conversation/chat_log",
+  "Operations": [
+    {
+      "Name": "ConversationChatLogSubscribe",
+      "OperationId": "conversation/chat_log/subscribe",
+      "Method": "CALL",
+      "Path": "conversation/chat_log/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "conversation/chat_log/subscribe",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConversationChatLogSubscribeFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConversationChatLogSubscribeIndex",
+      "OperationId": "conversation/chat_log/subscribe_index",
+      "Method": "CALL",
+      "Path": "conversation/chat_log/subscribe_index",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "conversation/chat_log/subscribe_index",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ConversationChatLogSubscribeFields",
+      "SchemaName": "ConversationChatLogSubscribeFields",
+      "Fields": [
+        {
+          "Name": "ConversationId",
+          "JsonName": "conversation_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

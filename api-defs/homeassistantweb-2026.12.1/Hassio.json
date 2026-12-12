@@ -1,0 +1,64 @@
+{
+  "Name": "Hassio",
+  "Tag": "hassio",
+  "Operations": [
+    {
+      "Name": "GetHassioByPath",
+      "OperationId": "get__api_hassio_path",
+      "Method": "GET",
+      "Path": "/api/hassio/{path}",
+      "Description": "Declared by HassIOView at homeassistant/components/hassio/http.py:115.",
+      "PathParameters": [
+        {
+          "Name": "path",
+          "Argument": "path",
+          "Type": {
+            "Type": "String"
+          },
+          "RestOfPath": true
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostHassioByPath",
+      "OperationId": "post__api_hassio_path",
+      "Method": "POST",
+      "Path": "/api/hassio/{path}",
+      "Description": "Declared by HassIOView at homeassistant/components/hassio/http.py:115.",
+      "PathParameters": [
+        {
+          "Name": "path",
+          "Argument": "path",
+          "Type": {
+            "Type": "String"
+          },
+          "RestOfPath": true
+        }
+      ],
+      "Request": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

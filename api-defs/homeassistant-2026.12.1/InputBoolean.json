@@ -1,0 +1,251 @@
+{
+  "Name": "InputBoolean",
+  "Tag": "input_boolean",
+  "Operations": [
+    {
+      "Name": "InputBooleanCreate",
+      "OperationId": "input_boolean/create",
+      "Method": "CALL",
+      "Path": "input_boolean/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "InputBoolean"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_boolean/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputBooleanCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputBooleanDelete",
+      "OperationId": "input_boolean/delete",
+      "Method": "CALL",
+      "Path": "input_boolean/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_boolean/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputBooleanDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputBooleanList",
+      "OperationId": "input_boolean/list",
+      "Method": "CALL",
+      "Path": "input_boolean/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "InputBoolean"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_boolean/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "InputBooleanSubscribe",
+      "OperationId": "input_boolean/subscribe",
+      "Method": "CALL",
+      "Path": "input_boolean/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_boolean/subscribe",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "InputBooleanUpdate",
+      "OperationId": "input_boolean/update",
+      "Method": "CALL",
+      "Path": "input_boolean/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "InputBoolean"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_boolean/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputBooleanUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "InputBoolean",
+      "SchemaName": "InputBoolean",
+      "Fields": [
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputBooleanCreateFields",
+      "SchemaName": "InputBooleanCreateFields",
+      "Fields": [
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Initial",
+          "JsonName": "initial",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputBooleanDeleteFields",
+      "SchemaName": "InputBooleanDeleteFields",
+      "Fields": [
+        {
+          "Name": "InputBooleanId",
+          "JsonName": "input_boolean_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputBooleanUpdateFields",
+      "SchemaName": "InputBooleanUpdateFields",
+      "Fields": [
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Initial",
+          "JsonName": "initial",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "InputBooleanId",
+          "JsonName": "input_boolean_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

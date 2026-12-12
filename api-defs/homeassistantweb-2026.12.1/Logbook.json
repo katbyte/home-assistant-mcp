@@ -1,0 +1,269 @@
+{
+  "Name": "Logbook",
+  "Tag": "logbook",
+  "Operations": [
+    {
+      "Name": "GetLogbook",
+      "OperationId": "get__api_logbook",
+      "Method": "GET",
+      "Path": "/api/logbook",
+      "Description": "Declared by LogbookView at homeassistant/components/logbook/rest_api.py:35.",
+      "Options": [
+        {
+          "Name": "context_id",
+          "Field": "ContextId",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "end_time",
+          "Field": "EndTime",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "entity",
+          "Field": "Entity",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "period",
+          "Field": "Period",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "LogbookEntry"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetLogbookByDatetime",
+      "OperationId": "get__api_logbook_datetime",
+      "Method": "GET",
+      "Path": "/api/logbook/{datetime}",
+      "Description": "Declared by LogbookView at homeassistant/components/logbook/rest_api.py:35.",
+      "PathParameters": [
+        {
+          "Name": "datetime",
+          "Argument": "datetime",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "context_id",
+          "Field": "ContextId",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "end_time",
+          "Field": "EndTime",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "entity",
+          "Field": "Entity",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "period",
+          "Field": "Period",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "LogbookEntry"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "LogbookEntry",
+      "SchemaName": "LogbookEntry",
+      "Fields": [
+        {
+          "Name": "Attributes",
+          "JsonName": "attributes",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "ContextDomain",
+          "JsonName": "context_domain",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ContextEntityId",
+          "JsonName": "context_entity_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ContextEntityIdName",
+          "JsonName": "context_entity_id_name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ContextEventType",
+          "JsonName": "context_event_type",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ContextId",
+          "JsonName": "context_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ContextService",
+          "JsonName": "context_service",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ContextState",
+          "JsonName": "context_state",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "ContextUserId",
+          "JsonName": "context_user_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ItemId",
+          "JsonName": "item_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RunId",
+          "JsonName": "run_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Source",
+          "JsonName": "source",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "When",
+          "JsonName": "when",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

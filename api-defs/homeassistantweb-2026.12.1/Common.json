@@ -1,0 +1,515 @@
+{
+  "Name": "Common",
+  "Models": [
+    {
+      "Name": "FlowResult",
+      "SchemaName": "FlowResult",
+      "Fields": [
+        {
+          "Name": "DataSchema",
+          "JsonName": "data_schema",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "FlowResultDataSchema"
+            }
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "DescriptionPlaceholders",
+          "JsonName": "description_placeholders",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Errors",
+          "JsonName": "errors",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "FlowId",
+          "JsonName": "flow_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Handler",
+          "JsonName": "handler",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastStep",
+          "JsonName": "last_step",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "MenuOptions",
+          "JsonName": "menu_options",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "MinorVersion",
+          "JsonName": "minor_version",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Options",
+          "JsonName": "options",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FlowResultOptions"
+          }
+        },
+        {
+          "Name": "Preview",
+          "JsonName": "preview",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Result",
+          "JsonName": "result",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FlowResultResult"
+          }
+        },
+        {
+          "Name": "StepId",
+          "JsonName": "step_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Subentries",
+          "JsonName": "subentries",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UniqueId",
+          "JsonName": "unique_id",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FlowResultDataSchema",
+      "Fields": [
+        {
+          "Name": "Default",
+          "JsonName": "default",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FlowResultDataSchemaDescription"
+          }
+        },
+        {
+          "Name": "Expanded",
+          "JsonName": "expanded",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Optional",
+          "JsonName": "optional",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Options",
+          "JsonName": "options",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "List",
+              "NestedItem": {
+                "Type": "String"
+              }
+            }
+          }
+        },
+        {
+          "Name": "Required",
+          "JsonName": "required",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Schema",
+          "JsonName": "schema",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Dictionary",
+              "NestedItem": {
+                "Type": "Any"
+              }
+            }
+          }
+        },
+        {
+          "Name": "Secret",
+          "JsonName": "secret",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Selector",
+          "JsonName": "selector",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FlowResultDataSchemaDescription",
+      "Fields": [
+        {
+          "Name": "SuggestedValue",
+          "JsonName": "suggested_value",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FlowResultOptions",
+      "Fields": [
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Round",
+          "JsonName": "round",
+          "Type": {
+            "Type": "Double"
+          }
+        },
+        {
+          "Name": "Source",
+          "JsonName": "source",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "TimeWindow",
+          "JsonName": "time_window",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FlowResultOptionsTimeWindow"
+          }
+        },
+        {
+          "Name": "UnitTime",
+          "JsonName": "unit_time",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FlowResultOptionsTimeWindow",
+      "Fields": [
+        {
+          "Name": "Seconds",
+          "JsonName": "seconds",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FlowResultResult",
+      "Fields": [
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DisabledBy",
+          "JsonName": "disabled_by",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ErrorReasonTranslationDomain",
+          "JsonName": "error_reason_translation_domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ErrorReasonTranslationKey",
+          "JsonName": "error_reason_translation_key",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ErrorReasonTranslationPlaceholders",
+          "JsonName": "error_reason_translation_placeholders",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ModifiedAt",
+          "JsonName": "modified_at",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NumSubentries",
+          "JsonName": "num_subentries",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PrefDisableNewEntities",
+          "JsonName": "pref_disable_new_entities",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PrefDisablePolling",
+          "JsonName": "pref_disable_polling",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Reason",
+          "JsonName": "reason",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Source",
+          "JsonName": "source",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportedSubentryTypes",
+          "JsonName": "supported_subentry_types",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "FlowResultResultSupportedSubentryTypes"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportsOptions",
+          "JsonName": "supports_options",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportsReconfigure",
+          "JsonName": "supports_reconfigure",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportsRemoveDevice",
+          "JsonName": "supports_remove_device",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportsUnload",
+          "JsonName": "supports_unload",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FlowResultResultSupportedSubentryTypes",
+      "Fields": [
+        {
+          "Name": "SupportsReconfigure",
+          "JsonName": "supports_reconfigure",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

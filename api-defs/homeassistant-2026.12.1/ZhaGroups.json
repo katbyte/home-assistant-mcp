@@ -1,0 +1,210 @@
+{
+  "Name": "ZhaGroups",
+  "Tag": "zha/groups",
+  "Operations": [
+    {
+      "Name": "ZhaGroupsBind",
+      "OperationId": "zha/groups/bind",
+      "Method": "CALL",
+      "Path": "zha/groups/bind",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/groups/bind",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaGroupsBindFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupsUnbind",
+      "OperationId": "zha/groups/unbind",
+      "Method": "CALL",
+      "Path": "zha/groups/unbind",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/groups/unbind",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaGroupsUnbindFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ZhaGroupsBindFields",
+      "SchemaName": "ZhaGroupsBindFields",
+      "Fields": [
+        {
+          "Name": "Bindings",
+          "JsonName": "bindings",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ZhaGroupsBindFieldsBindings"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "GroupId",
+          "JsonName": "group_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SourceIeee",
+          "JsonName": "source_ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupsBindFieldsBindings",
+      "Fields": [
+        {
+          "Name": "EndpointId",
+          "JsonName": "endpoint_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupsUnbindFields",
+      "SchemaName": "ZhaGroupsUnbindFields",
+      "Fields": [
+        {
+          "Name": "Bindings",
+          "JsonName": "bindings",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ZhaGroupsUnbindFieldsBindings"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "GroupId",
+          "JsonName": "group_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SourceIeee",
+          "JsonName": "source_ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupsUnbindFieldsBindings",
+      "Fields": [
+        {
+          "Name": "EndpointId",
+          "JsonName": "endpoint_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "Name": "Stream",
+  "Tag": "stream",
+  "Operations": [
+    {
+      "Name": "GetStream",
+      "OperationId": "get__api_stream",
+      "Method": "GET",
+      "Path": "/api/stream",
+      "Description": "Declared by APIEventStream at homeassistant/components/api/__init__.py:130. For administrators only.",
+      "Options": [
+        {
+          "Name": "restrict",
+          "Field": "Restrict",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

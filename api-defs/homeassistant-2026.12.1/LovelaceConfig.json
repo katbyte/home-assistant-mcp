@@ -1,0 +1,105 @@
+{
+  "Name": "LovelaceConfig",
+  "Tag": "lovelace/config",
+  "Operations": [
+    {
+      "Name": "LovelaceConfigDelete",
+      "OperationId": "lovelace/config/delete",
+      "Method": "CALL",
+      "Path": "lovelace/config/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lovelace/config/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LovelaceConfigDeleteFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "LovelaceConfigSave",
+      "OperationId": "lovelace/config/save",
+      "Method": "CALL",
+      "Path": "lovelace/config/save",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lovelace/config/save",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LovelaceConfigSaveFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "LovelaceConfigDeleteFields",
+      "SchemaName": "LovelaceConfigDeleteFields",
+      "Fields": [
+        {
+          "Name": "UrlPath",
+          "JsonName": "url_path",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "LovelaceConfigSaveFields",
+      "SchemaName": "LovelaceConfigSaveFields",
+      "Fields": [
+        {
+          "Name": "Config",
+          "JsonName": "config",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UrlPath",
+          "JsonName": "url_path",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        }
+      ]
+    }
+  ]
+}

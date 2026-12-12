@@ -1,0 +1,22 @@
+{
+  "Name": "Homekit",
+  "Tag": "homekit",
+  "Operations": [
+    {
+      "Name": "GetHomekitPairingqr",
+      "OperationId": "get__api_homekit_pairingqr",
+      "Method": "GET",
+      "Path": "/api/homekit/pairingqr",
+      "Description": "Declared by HomeKitPairingQRView at homeassistant/components/homekit/__init__.py:1061.",
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

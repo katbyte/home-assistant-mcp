@@ -1,0 +1,489 @@
+{
+  "Name": "InsteonAldb",
+  "Tag": "insteon/aldb",
+  "Operations": [
+    {
+      "Name": "InsteonAldbAddDefaultLinks",
+      "OperationId": "insteon/aldb/add_default_links",
+      "Method": "CALL",
+      "Path": "insteon/aldb/add_default_links",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/aldb/add_default_links",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonAldbAddDefaultLinksFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonAldbChange",
+      "OperationId": "insteon/aldb/change",
+      "Method": "CALL",
+      "Path": "insteon/aldb/change",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/aldb/change",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonAldbChangeFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonAldbCreate",
+      "OperationId": "insteon/aldb/create",
+      "Method": "CALL",
+      "Path": "insteon/aldb/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/aldb/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonAldbCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonAldbGet",
+      "OperationId": "insteon/aldb/get",
+      "Method": "CALL",
+      "Path": "insteon/aldb/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/aldb/get",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonAldbGetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonAldbLoad",
+      "OperationId": "insteon/aldb/load",
+      "Method": "CALL",
+      "Path": "insteon/aldb/load",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/aldb/load",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonAldbLoadFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonAldbNotify",
+      "OperationId": "insteon/aldb/notify",
+      "Method": "CALL",
+      "Path": "insteon/aldb/notify",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/aldb/notify",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonAldbNotifyFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonAldbNotifyAll",
+      "OperationId": "insteon/aldb/notify_all",
+      "Method": "CALL",
+      "Path": "insteon/aldb/notify_all",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/aldb/notify_all",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "InsteonAldbReset",
+      "OperationId": "insteon/aldb/reset",
+      "Method": "CALL",
+      "Path": "insteon/aldb/reset",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/aldb/reset",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonAldbResetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonAldbWrite",
+      "OperationId": "insteon/aldb/write",
+      "Method": "CALL",
+      "Path": "insteon/aldb/write",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/aldb/write",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonAldbWriteFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "FieldsRecord",
+      "SchemaName": "FieldsRecord",
+      "Fields": [
+        {
+          "Name": "Data1",
+          "JsonName": "data1",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Data2",
+          "JsonName": "data2",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Data3",
+          "JsonName": "data3",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Dirty",
+          "JsonName": "dirty",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Group",
+          "JsonName": "group",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Highwater",
+          "JsonName": "highwater",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "InUse",
+          "JsonName": "in_use",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IsController",
+          "JsonName": "is_controller",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MemAddr",
+          "JsonName": "mem_addr",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Target",
+          "JsonName": "target",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TargetName",
+          "JsonName": "target_name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "InsteonAldbAddDefaultLinksFields",
+      "SchemaName": "InsteonAldbAddDefaultLinksFields",
+      "Fields": [
+        {
+          "Name": "DeviceAddress",
+          "JsonName": "device_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonAldbChangeFields",
+      "SchemaName": "InsteonAldbChangeFields",
+      "Fields": [
+        {
+          "Name": "DeviceAddress",
+          "JsonName": "device_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Record",
+          "JsonName": "record",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FieldsRecord"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonAldbCreateFields",
+      "SchemaName": "InsteonAldbCreateFields",
+      "Fields": [
+        {
+          "Name": "DeviceAddress",
+          "JsonName": "device_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Record",
+          "JsonName": "record",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FieldsRecord"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonAldbGetFields",
+      "SchemaName": "InsteonAldbGetFields",
+      "Fields": [
+        {
+          "Name": "DeviceAddress",
+          "JsonName": "device_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonAldbLoadFields",
+      "SchemaName": "InsteonAldbLoadFields",
+      "Fields": [
+        {
+          "Name": "DeviceAddress",
+          "JsonName": "device_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonAldbNotifyFields",
+      "SchemaName": "InsteonAldbNotifyFields",
+      "Fields": [
+        {
+          "Name": "DeviceAddress",
+          "JsonName": "device_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonAldbResetFields",
+      "SchemaName": "InsteonAldbResetFields",
+      "Fields": [
+        {
+          "Name": "DeviceAddress",
+          "JsonName": "device_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonAldbWriteFields",
+      "SchemaName": "InsteonAldbWriteFields",
+      "Fields": [
+        {
+          "Name": "DeviceAddress",
+          "JsonName": "device_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "Name": "Analytics",
+  "Tag": "analytics",
+  "Operations": [
+    {
+      "Name": "GetAnalyticsDevices",
+      "OperationId": "get__api_analytics_devices",
+      "Method": "GET",
+      "Path": "/api/analytics/devices",
+      "Description": "Declared by AnalyticsDevicesView at homeassistant/components/analytics/http.py:11. For administrators only.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetAnalyticsDevicesAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GetAnalyticsDevicesAnswer",
+      "Fields": [
+        {
+          "Name": "HomeAssistant",
+          "JsonName": "home_assistant",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Integrations",
+          "JsonName": "integrations",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

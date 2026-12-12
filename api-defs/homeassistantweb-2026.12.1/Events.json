@@ -1,0 +1,94 @@
+{
+  "Name": "Events",
+  "Tag": "events",
+  "Operations": [
+    {
+      "Name": "GetEvents",
+      "OperationId": "get__api_events",
+      "Method": "GET",
+      "Path": "/api/events",
+      "Description": "Declared by APIEventListenersView at homeassistant/components/api/__init__.py:322.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetEventsAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostEventsByEventType",
+      "OperationId": "post__api_events_event_type",
+      "Method": "POST",
+      "Path": "/api/events/{event_type}",
+      "Description": "Declared by APIEventView at homeassistant/components/api/__init__.py:334. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "event_type",
+          "Argument": "eventType",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostEventsByEventTypeAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GetEventsAnswer",
+      "Fields": [
+        {
+          "Name": "Event",
+          "JsonName": "event",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ListenerCount",
+          "JsonName": "listener_count",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostEventsByEventTypeAnswer",
+      "Fields": [
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

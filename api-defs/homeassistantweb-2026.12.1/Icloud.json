@@ -1,0 +1,38 @@
+{
+  "Name": "Icloud",
+  "Tag": "icloud",
+  "Operations": [
+    {
+      "Name": "GetIcloudMediaSourceServeByVersionByImageId",
+      "OperationId": "get__api_icloud_media_source_serve_version_image_id",
+      "Method": "GET",
+      "Path": "/api/icloud/media_source/serve/{version}/{image_id}",
+      "Description": "Declared by IcloudMediaSourceView at homeassistant/components/icloud/media_source.py:580.",
+      "PathParameters": [
+        {
+          "Name": "version",
+          "Argument": "version",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "image_id",
+          "Argument": "imageId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

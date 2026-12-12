@@ -1,0 +1,358 @@
+{
+  "Name": "Counter",
+  "Tag": "counter",
+  "Operations": [
+    {
+      "Name": "CounterCreate",
+      "OperationId": "counter/create",
+      "Method": "CALL",
+      "Path": "counter/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Counter"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "counter/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CounterCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CounterDelete",
+      "OperationId": "counter/delete",
+      "Method": "CALL",
+      "Path": "counter/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "counter/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CounterDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CounterList",
+      "OperationId": "counter/list",
+      "Method": "CALL",
+      "Path": "counter/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Counter"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "counter/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "CounterSubscribe",
+      "OperationId": "counter/subscribe",
+      "Method": "CALL",
+      "Path": "counter/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "counter/subscribe",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "CounterUpdate",
+      "OperationId": "counter/update",
+      "Method": "CALL",
+      "Path": "counter/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Counter"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "counter/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CounterUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "Counter",
+      "SchemaName": "Counter",
+      "Fields": [
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Initial",
+          "JsonName": "initial",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Maximum",
+          "JsonName": "maximum",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "Required": true,
+          "KeepsNull": true
+        },
+        {
+          "Name": "Minimum",
+          "JsonName": "minimum",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "Required": true,
+          "KeepsNull": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Restore",
+          "JsonName": "restore",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Step",
+          "JsonName": "step",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CounterCreateFields",
+      "SchemaName": "CounterCreateFields",
+      "Fields": [
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Initial",
+          "JsonName": "initial",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Maximum",
+          "JsonName": "maximum",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Minimum",
+          "JsonName": "minimum",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Restore",
+          "JsonName": "restore",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Step",
+          "JsonName": "step",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CounterDeleteFields",
+      "SchemaName": "CounterDeleteFields",
+      "Fields": [
+        {
+          "Name": "CounterId",
+          "JsonName": "counter_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CounterUpdateFields",
+      "SchemaName": "CounterUpdateFields",
+      "Fields": [
+        {
+          "Name": "CounterId",
+          "JsonName": "counter_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Initial",
+          "JsonName": "initial",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Maximum",
+          "JsonName": "maximum",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Minimum",
+          "JsonName": "minimum",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Restore",
+          "JsonName": "restore",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Step",
+          "JsonName": "step",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ]
+    }
+  ]
+}

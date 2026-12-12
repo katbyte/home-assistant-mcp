@@ -1,0 +1,264 @@
+{
+  "Name": "History",
+  "Tag": "history",
+  "Operations": [
+    {
+      "Name": "HistoryHistoryDuringPeriod",
+      "OperationId": "history/history_during_period",
+      "Method": "CALL",
+      "Path": "history/history_during_period",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "HistoryHistoryDuringPeriodResultValueItem"
+            }
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "history/history_during_period",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "HistoryHistoryDuringPeriodFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "HistoryStream",
+      "OperationId": "history/stream",
+      "Method": "CALL",
+      "Path": "history/stream",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "history/stream",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "HistoryStreamFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "HistoryHistoryDuringPeriodFields",
+      "SchemaName": "HistoryHistoryDuringPeriodFields",
+      "Fields": [
+        {
+          "Name": "EndTime",
+          "JsonName": "end_time",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "EntityIds",
+          "JsonName": "entity_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "EntityID"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "IncludeStartTimeState",
+          "JsonName": "include_start_time_state",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "MinimalResponse",
+          "JsonName": "minimal_response",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "NoAttributes",
+          "JsonName": "no_attributes",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "SignificantChangesOnly",
+          "JsonName": "significant_changes_only",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "StartTime",
+          "JsonName": "start_time",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "HistoryHistoryDuringPeriodResultValueItem",
+      "SchemaName": "HistoryHistoryDuringPeriodResultValueItem",
+      "Fields": [
+        {
+          "Name": "A",
+          "JsonName": "a",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "HistoryHistoryDuringPeriodResultValueItemA"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Lu",
+          "JsonName": "lu",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "S",
+          "JsonName": "s",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "HistoryHistoryDuringPeriodResultValueItemA",
+      "SchemaName": "HistoryHistoryDuringPeriodResultValueItemA",
+      "Fields": [
+        {
+          "Name": "DeviceClass",
+          "JsonName": "device_class",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "FriendlyName",
+          "JsonName": "friendly_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StateClass",
+          "JsonName": "state_class",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "UnitOfMeasurement",
+          "JsonName": "unit_of_measurement",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "HistoryStreamFields",
+      "SchemaName": "HistoryStreamFields",
+      "Fields": [
+        {
+          "Name": "EndTime",
+          "JsonName": "end_time",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "EntityIds",
+          "JsonName": "entity_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "EntityID"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "IncludeStartTimeState",
+          "JsonName": "include_start_time_state",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "MinimalResponse",
+          "JsonName": "minimal_response",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "NoAttributes",
+          "JsonName": "no_attributes",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "SignificantChangesOnly",
+          "JsonName": "significant_changes_only",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "StartTime",
+          "JsonName": "start_time",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "Name": "Repairs",
+  "Tag": "repairs",
+  "Operations": [
+    {
+      "Name": "DeleteRepairsIssuesFixByFlowId",
+      "OperationId": "delete__api_repairs_issues_fix_flow_id",
+      "Method": "DELETE",
+      "Path": "/api/repairs/issues/fix/{flow_id}",
+      "Description": "Declared by RepairsFlowResourceView at homeassistant/components/repairs/websocket_api.py:178.",
+      "PathParameters": [
+        {
+          "Name": "flow_id",
+          "Argument": "flowId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DeleteRepairsIssuesFixByFlowIdAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetRepairsIssuesFixByFlowId",
+      "OperationId": "get__api_repairs_issues_fix_flow_id",
+      "Method": "GET",
+      "Path": "/api/repairs/issues/fix/{flow_id}",
+      "Description": "Declared by RepairsFlowResourceView at homeassistant/components/repairs/websocket_api.py:178. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "flow_id",
+          "Argument": "flowId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FlowResult"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostRepairsIssuesFix",
+      "OperationId": "post__api_repairs_issues_fix",
+      "Method": "POST",
+      "Path": "/api/repairs/issues/fix",
+      "Description": "Declared by RepairsFlowIndexView at homeassistant/components/repairs/websocket_api.py:135. For administrators only. The body takes any fields, and has to hold handler, issue_id.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostRepairsIssuesFixAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostRepairsIssuesFixByFlowId",
+      "OperationId": "post__api_repairs_issues_fix_flow_id",
+      "Method": "POST",
+      "Path": "/api/repairs/issues/fix/{flow_id}",
+      "Description": "Declared by RepairsFlowResourceView at homeassistant/components/repairs/websocket_api.py:178. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "flow_id",
+          "Argument": "flowId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FlowResult"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "DeleteRepairsIssuesFixByFlowIdAnswer",
+      "Fields": [
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostRepairsIssuesFixAnswer",
+      "Fields": [
+        {
+          "Name": "DataSchema",
+          "JsonName": "data_schema",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "DescriptionPlaceholders",
+          "JsonName": "description_placeholders",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Errors",
+          "JsonName": "errors",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FlowId",
+          "JsonName": "flow_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Handler",
+          "JsonName": "handler",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastStep",
+          "JsonName": "last_step",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Preview",
+          "JsonName": "preview",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StepId",
+          "JsonName": "step_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "Name": "Calendars",
+  "Tag": "calendars",
+  "Operations": [
+    {
+      "Name": "GetCalendars",
+      "OperationId": "get__api_calendars",
+      "Method": "GET",
+      "Path": "/api/calendars",
+      "Description": "Declared by CalendarListView at homeassistant/components/calendar/__init__.py:279.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetCalendarsAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetCalendarsByEntityId",
+      "OperationId": "get__api_calendars_entity_id",
+      "Method": "GET",
+      "Path": "/api/calendars/{entity_id}",
+      "Description": "Declared by CalendarEventView at homeassistant/components/calendar/__init__.py:224.",
+      "PathParameters": [
+        {
+          "Name": "entity_id",
+          "Argument": "entityId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "end",
+          "Field": "End",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "start",
+          "Field": "Start",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetCalendarsByEntityIdAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GetCalendarsAnswer",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetCalendarsByEntityIdAnswer",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "End",
+          "JsonName": "end",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "DateTime"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Location",
+          "JsonName": "location",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RecurrenceId",
+          "JsonName": "recurrence_id",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Rrule",
+          "JsonName": "rrule",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Start",
+          "JsonName": "start",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "DateTime"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Status",
+          "JsonName": "status",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Summary",
+          "JsonName": "summary",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Uid",
+          "JsonName": "uid",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

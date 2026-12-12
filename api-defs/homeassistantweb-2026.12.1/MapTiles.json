@@ -1,0 +1,588 @@
+{
+  "Name": "MapTiles",
+  "Tag": "map_tiles",
+  "Operations": [
+    {
+      "Name": "GetMapTilesFontsByFontstackByGlyphRange",
+      "OperationId": "get__api_map_tiles_fonts_fontstack_glyph_range",
+      "Method": "GET",
+      "Path": "/api/map_tiles/fonts/{fontstack}/{glyph_range}",
+      "Description": "Declared by MapTilesGlyphsView at homeassistant/components/map_tiles/views.py:218.",
+      "PathParameters": [
+        {
+          "Name": "fontstack",
+          "Argument": "fontstack",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "glyph_range",
+          "Argument": "glyphRange",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "token",
+          "Field": "Token",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetMapTilesRasterByZByXByYPng",
+      "OperationId": "get__api_map_tiles_raster_z_x_y_png",
+      "Method": "GET",
+      "Path": "/api/map_tiles/raster/{z}/{x}/{y}.png",
+      "Description": "Declared by MapTilesRasterView at homeassistant/components/map_tiles/views.py:207.",
+      "PathParameters": [
+        {
+          "Name": "z",
+          "Argument": "z",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "x",
+          "Argument": "x",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "y",
+          "Argument": "y",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "token",
+          "Field": "Token",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetMapTilesSpritesBySpriteSetByNameJson",
+      "OperationId": "get__api_map_tiles_sprites_sprite_set_name_json",
+      "Method": "GET",
+      "Path": "/api/map_tiles/sprites/{sprite_set}/{name}.json",
+      "Description": "Declared by MapTilesSpriteIndexView at homeassistant/components/map_tiles/views.py:262.",
+      "PathParameters": [
+        {
+          "Name": "sprite_set",
+          "Argument": "spriteSet",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "name",
+          "Argument": "name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "token",
+          "Field": "Token",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetMapTilesSpritesBySpriteSetByNamePng",
+      "OperationId": "get__api_map_tiles_sprites_sprite_set_name_png",
+      "Method": "GET",
+      "Path": "/api/map_tiles/sprites/{sprite_set}/{name}.png",
+      "Description": "Declared by MapTilesSpriteSheetView at homeassistant/components/map_tiles/views.py:271.",
+      "PathParameters": [
+        {
+          "Name": "sprite_set",
+          "Argument": "spriteSet",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "name",
+          "Argument": "name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "token",
+          "Field": "Token",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetMapTilesTilejsonJson",
+      "OperationId": "get__api_map_tiles_tilejson_json",
+      "Method": "GET",
+      "Path": "/api/map_tiles/tilejson.json",
+      "Description": "Declared by MapTilesTileJsonView at homeassistant/components/map_tiles/views.py:280.",
+      "Options": [
+        {
+          "Name": "token",
+          "Field": "Token",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetMapTilesTilejsonJsonAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetMapTilesVectorByZByXByYMvt",
+      "OperationId": "get__api_map_tiles_vector_z_x_y_mvt",
+      "Method": "GET",
+      "Path": "/api/map_tiles/vector/{z}/{x}/{y}.mvt",
+      "Description": "Declared by MapTilesVectorView at homeassistant/components/map_tiles/views.py:196.",
+      "PathParameters": [
+        {
+          "Name": "z",
+          "Argument": "z",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "x",
+          "Argument": "x",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "y",
+          "Argument": "y",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "token",
+          "Field": "Token",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GetMapTilesTilejsonJsonAnswer",
+      "Fields": [
+        {
+          "Name": "Attribution",
+          "JsonName": "attribution",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Maxzoom",
+          "JsonName": "maxzoom",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Minzoom",
+          "JsonName": "minzoom",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Scheme",
+          "JsonName": "scheme",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Tilejson",
+          "JsonName": "tilejson",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Tiles",
+          "JsonName": "tiles",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "VectorLayers",
+          "JsonName": "vector_layers",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "GetMapTilesTilejsonJsonAnswerVectorLayers"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetMapTilesTilejsonJsonAnswerVectorLayers",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Fields",
+          "JsonName": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetMapTilesTilejsonJsonAnswerVectorLayersFields"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Maxzoom",
+          "JsonName": "maxzoom",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Minzoom",
+          "JsonName": "minzoom",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetMapTilesTilejsonJsonAnswerVectorLayersFields",
+      "Fields": [
+        {
+          "Name": "AdminLevel",
+          "JsonName": "admin_level",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Bicycle",
+          "JsonName": "bicycle",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Bridge",
+          "JsonName": "bridge",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Disputed",
+          "JsonName": "disputed",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Foot",
+          "JsonName": "foot",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Horse",
+          "JsonName": "horse",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Housename",
+          "JsonName": "housename",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Housenumber",
+          "JsonName": "housenumber",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Kind",
+          "JsonName": "kind",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Link",
+          "JsonName": "link",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Maritime",
+          "JsonName": "maritime",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Motorcar",
+          "JsonName": "motorcar",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "NameDe",
+          "JsonName": "name_de",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "NameEn",
+          "JsonName": "name_en",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Oneway",
+          "JsonName": "oneway",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "OnewayReverse",
+          "JsonName": "oneway_reverse",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Population",
+          "JsonName": "population",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Rail",
+          "JsonName": "rail",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Ref",
+          "JsonName": "ref",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "RefCols",
+          "JsonName": "ref_cols",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "RefRows",
+          "JsonName": "ref_rows",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Service",
+          "JsonName": "service",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Surface",
+          "JsonName": "surface",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Tracktype",
+          "JsonName": "tracktype",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Tunnel",
+          "JsonName": "tunnel",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "WayArea",
+          "JsonName": "way_area",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "Name": "GoogleAssistant",
+  "Tag": "google_assistant",
+  "Operations": [
+    {
+      "Name": "PostGoogleAssistant",
+      "OperationId": "post__api_google_assistant",
+      "Method": "POST",
+      "Path": "/api/google_assistant",
+      "Description": "Declared by GoogleAssistantView at homeassistant/components/google_assistant/http.py:436.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

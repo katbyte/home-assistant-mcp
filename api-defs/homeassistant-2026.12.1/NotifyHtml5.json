@@ -1,0 +1,26 @@
+{
+  "Name": "NotifyHtml5",
+  "Tag": "notify/html5",
+  "Operations": [
+    {
+      "Name": "NotifyHtml5Appkey",
+      "OperationId": "notify/html5/appkey",
+      "Method": "CALL",
+      "Path": "notify/html5/appkey",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "notify/html5/appkey",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ]
+}

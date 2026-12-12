@@ -1,0 +1,89 @@
+{
+  "Name": "PersistentNotification",
+  "Tag": "persistent_notification",
+  "Operations": [
+    {
+      "Name": "PersistentNotificationGet",
+      "OperationId": "persistent_notification/get",
+      "Method": "CALL",
+      "Path": "persistent_notification/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "PersistentNotificationGetResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "persistent_notification/get",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "PersistentNotificationSubscribe",
+      "OperationId": "persistent_notification/subscribe",
+      "Method": "CALL",
+      "Path": "persistent_notification/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "persistent_notification/subscribe",
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "PersistentNotificationGetResultItem",
+      "SchemaName": "PersistentNotificationGetResultItem",
+      "Fields": [
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NotificationId",
+          "JsonName": "notification_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

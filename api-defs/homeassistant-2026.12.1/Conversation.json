@@ -1,0 +1,143 @@
+{
+  "Name": "Conversation",
+  "Tag": "conversation",
+  "Operations": [
+    {
+      "Name": "ConversationPrepare",
+      "OperationId": "conversation/prepare",
+      "Method": "CALL",
+      "Path": "conversation/prepare",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "conversation/prepare",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConversationPrepareFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ConversationProcess",
+      "OperationId": "conversation/process",
+      "Method": "CALL",
+      "Path": "conversation/process",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "conversation/process",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConversationProcessFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ConversationPrepareFields",
+      "SchemaName": "ConversationPrepareFields",
+      "Fields": [
+        {
+          "Name": "AgentId",
+          "JsonName": "agent_id",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ConversationProcessFields",
+      "SchemaName": "ConversationProcessFields",
+      "Fields": [
+        {
+          "Name": "AgentId",
+          "JsonName": "agent_id",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "ConversationId",
+          "JsonName": "conversation_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "SatelliteId",
+          "JsonName": "satellite_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Text",
+          "JsonName": "text",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "Name": "InputSelect",
+  "Tag": "input_select",
+  "Operations": [
+    {
+      "Name": "InputSelectCreate",
+      "OperationId": "input_select/create",
+      "Method": "CALL",
+      "Path": "input_select/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "InputSelect"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_select/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputSelectCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputSelectDelete",
+      "OperationId": "input_select/delete",
+      "Method": "CALL",
+      "Path": "input_select/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_select/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputSelectDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputSelectList",
+      "OperationId": "input_select/list",
+      "Method": "CALL",
+      "Path": "input_select/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "InputSelect"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_select/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "InputSelectSubscribe",
+      "OperationId": "input_select/subscribe",
+      "Method": "CALL",
+      "Path": "input_select/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_select/subscribe",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "InputSelectUpdate",
+      "OperationId": "input_select/update",
+      "Method": "CALL",
+      "Path": "input_select/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "InputSelect"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_select/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputSelectUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "InputSelect",
+      "SchemaName": "InputSelect",
+      "Fields": [
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Options",
+          "JsonName": "options",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputSelectCreateFields",
+      "SchemaName": "InputSelectCreateFields",
+      "Fields": [
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Initial",
+          "JsonName": "initial",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Options",
+          "JsonName": "options",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputSelectDeleteFields",
+      "SchemaName": "InputSelectDeleteFields",
+      "Fields": [
+        {
+          "Name": "InputSelectId",
+          "JsonName": "input_select_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputSelectUpdateFields",
+      "SchemaName": "InputSelectUpdateFields",
+      "Fields": [
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Initial",
+          "JsonName": "initial",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "InputSelectId",
+          "JsonName": "input_select_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Options",
+          "JsonName": "options",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

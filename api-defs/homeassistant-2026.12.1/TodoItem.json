@@ -1,0 +1,208 @@
+{
+  "Name": "TodoItem",
+  "Tag": "todo/item",
+  "Operations": [
+    {
+      "Name": "TodoItemList",
+      "OperationId": "todo/item/list",
+      "Method": "CALL",
+      "Path": "todo/item/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "TodoItemListResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "todo/item/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TodoItemListFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TodoItemMove",
+      "OperationId": "todo/item/move",
+      "Method": "CALL",
+      "Path": "todo/item/move",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "todo/item/move",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TodoItemMoveFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TodoItemSubscribe",
+      "OperationId": "todo/item/subscribe",
+      "Method": "CALL",
+      "Path": "todo/item/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "todo/item/subscribe",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TodoItemSubscribeFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "TodoItemListFields",
+      "SchemaName": "TodoItemListFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TodoItemListResult",
+      "SchemaName": "TodoItemListResult",
+      "Fields": [
+        {
+          "Name": "Items",
+          "JsonName": "items",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "TodoItemListResultItemsItem"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TodoItemListResultItemsItem",
+      "SchemaName": "TodoItemListResultItemsItem",
+      "Fields": [
+        {
+          "Name": "Status",
+          "JsonName": "status",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Summary",
+          "JsonName": "summary",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Uid",
+          "JsonName": "uid",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TodoItemMoveFields",
+      "SchemaName": "TodoItemMoveFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PreviousUid",
+          "JsonName": "previous_uid",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Uid",
+          "JsonName": "uid",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TodoItemSubscribeFields",
+      "SchemaName": "TodoItemSubscribeFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

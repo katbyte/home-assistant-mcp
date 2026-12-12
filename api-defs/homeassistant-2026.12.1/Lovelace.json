@@ -1,0 +1,119 @@
+{
+  "Name": "Lovelace",
+  "Tag": "lovelace",
+  "Operations": [
+    {
+      "Name": "LovelaceConfig",
+      "OperationId": "lovelace/config",
+      "Method": "CALL",
+      "Path": "lovelace/config",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lovelace/config",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LovelaceConfigFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "LovelaceInfo",
+      "OperationId": "lovelace/info",
+      "Method": "CALL",
+      "Path": "lovelace/info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "LovelaceInfoResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lovelace/info",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "LovelaceResources",
+      "OperationId": "lovelace/resources",
+      "Method": "CALL",
+      "Path": "lovelace/resources",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "LovelaceResource"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lovelace/resources",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "LovelaceConfigFields",
+      "SchemaName": "LovelaceConfigFields",
+      "Fields": [
+        {
+          "Name": "Force",
+          "JsonName": "force",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "UrlPath",
+          "JsonName": "url_path",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "LovelaceInfoResult",
+      "SchemaName": "LovelaceInfoResult",
+      "Fields": [
+        {
+          "Name": "ResourceMode",
+          "JsonName": "resource_mode",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

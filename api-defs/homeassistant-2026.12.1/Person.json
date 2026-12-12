@@ -1,0 +1,375 @@
+{
+  "Name": "Person",
+  "Tag": "person",
+  "Operations": [
+    {
+      "Name": "PersonCreate",
+      "OperationId": "person/create",
+      "Method": "CALL",
+      "Path": "person/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Person"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "person/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "PersonCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PersonDelete",
+      "OperationId": "person/delete",
+      "Method": "CALL",
+      "Path": "person/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "person/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "PersonDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PersonList",
+      "OperationId": "person/list",
+      "Method": "CALL",
+      "Path": "person/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PersonListResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "person/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "PersonSubscribe",
+      "OperationId": "person/subscribe",
+      "Method": "CALL",
+      "Path": "person/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "person/subscribe",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "PersonUpdate",
+      "OperationId": "person/update",
+      "Method": "CALL",
+      "Path": "person/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Person"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "person/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "PersonUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PersonUpdateOwnProfile",
+      "OperationId": "person/update_own_profile",
+      "Method": "CALL",
+      "Path": "person/update_own_profile",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "person/update_own_profile",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "PersonUpdateOwnProfileFields"
+          }
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "Person",
+      "SchemaName": "Person",
+      "Fields": [
+        {
+          "Name": "DeviceTrackers",
+          "JsonName": "device_trackers",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Picture",
+          "JsonName": "picture",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "UserId",
+          "JsonName": "user_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "UserID"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PersonCreateFields",
+      "SchemaName": "PersonCreateFields",
+      "Fields": [
+        {
+          "Name": "DeviceTrackers",
+          "JsonName": "device_trackers",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Picture",
+          "JsonName": "picture",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "UserId",
+          "JsonName": "user_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "UserID"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "PersonDeleteFields",
+      "SchemaName": "PersonDeleteFields",
+      "Fields": [
+        {
+          "Name": "PersonId",
+          "JsonName": "person_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PersonListResult",
+      "SchemaName": "PersonListResult",
+      "Fields": [
+        {
+          "Name": "Config",
+          "JsonName": "config",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Storage",
+          "JsonName": "storage",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "Person"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PersonUpdateFields",
+      "SchemaName": "PersonUpdateFields",
+      "Fields": [
+        {
+          "Name": "DeviceTrackers",
+          "JsonName": "device_trackers",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "PersonId",
+          "JsonName": "person_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Picture",
+          "JsonName": "picture",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "UserId",
+          "JsonName": "user_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "UserID"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "PersonUpdateOwnProfileFields",
+      "SchemaName": "PersonUpdateOwnProfileFields",
+      "Fields": [
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Picture",
+          "JsonName": "picture",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        }
+      ]
+    }
+  ]
+}

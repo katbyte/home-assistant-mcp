@@ -1,0 +1,25 @@
+{
+  "Name": "MarketplaceWarning",
+  "Tag": "marketplace/warning",
+  "Operations": [
+    {
+      "Name": "MarketplaceWarningAccept",
+      "OperationId": "marketplace/warning/accept",
+      "Method": "CALL",
+      "Path": "marketplace/warning/accept",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/warning/accept",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ]
+}

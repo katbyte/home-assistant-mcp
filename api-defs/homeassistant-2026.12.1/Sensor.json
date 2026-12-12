@@ -1,0 +1,109 @@
+{
+  "Name": "Sensor",
+  "Tag": "sensor",
+  "Operations": [
+    {
+      "Name": "SensorDeviceClassConvertibleUnits",
+      "OperationId": "sensor/device_class_convertible_units",
+      "Method": "CALL",
+      "Path": "sensor/device_class_convertible_units",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "SensorDeviceClassConvertibleUnitsResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "sensor/device_class_convertible_units",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SensorDeviceClassConvertibleUnitsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SensorNumericDeviceClasses",
+      "OperationId": "sensor/numeric_device_classes",
+      "Method": "CALL",
+      "Path": "sensor/numeric_device_classes",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "SensorNumericDeviceClassesResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "sensor/numeric_device_classes",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "SensorDeviceClassConvertibleUnitsFields",
+      "SchemaName": "SensorDeviceClassConvertibleUnitsFields",
+      "Fields": [
+        {
+          "Name": "DeviceClass",
+          "JsonName": "device_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SensorDeviceClassConvertibleUnitsResult",
+      "SchemaName": "SensorDeviceClassConvertibleUnitsResult",
+      "Fields": [
+        {
+          "Name": "Units",
+          "JsonName": "units",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SensorNumericDeviceClassesResult",
+      "SchemaName": "SensorNumericDeviceClassesResult",
+      "Fields": [
+        {
+          "Name": "NumericDeviceClasses",
+          "JsonName": "numeric_device_classes",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

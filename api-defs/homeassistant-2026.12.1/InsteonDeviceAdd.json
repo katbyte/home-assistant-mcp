@@ -1,0 +1,25 @@
+{
+  "Name": "InsteonDeviceAdd",
+  "Tag": "insteon/device/add",
+  "Operations": [
+    {
+      "Name": "InsteonDeviceAddCancel",
+      "OperationId": "insteon/device/add/cancel",
+      "Method": "CALL",
+      "Path": "insteon/device/add/cancel",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/device/add/cancel",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ]
+}

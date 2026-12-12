@@ -1,0 +1,86 @@
+{
+  "Name": "GenericCamera",
+  "Tag": "generic_camera",
+  "Operations": [
+    {
+      "Name": "GenericCameraStartPreview",
+      "OperationId": "generic_camera/start_preview",
+      "Method": "CALL",
+      "Path": "generic_camera/start_preview",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "generic_camera/start_preview",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GenericCameraStartPreviewFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GenericCameraStartPreviewFields",
+      "SchemaName": "GenericCameraStartPreviewFields",
+      "Fields": [
+        {
+          "Name": "FlowId",
+          "JsonName": "flow_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FlowType",
+          "JsonName": "flow_type",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GenericCameraStartPreviewFieldsFlowType"
+          }
+        },
+        {
+          "Name": "UserInput",
+          "JsonName": "user_input",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "GenericCameraStartPreviewFieldsFlowType",
+      "SchemaName": "GenericCameraStartPreviewFieldsFlowType",
+      "Values": [
+        {
+          "Name": "GenericCameraStartPreviewFieldsFlowTypeConfigFlow",
+          "Value": "config_flow"
+        },
+        {
+          "Name": "GenericCameraStartPreviewFieldsFlowTypeOptionsFlow",
+          "Value": "options_flow"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "Name": "ZhaNetwork",
+  "Tag": "zha/network",
+  "Operations": [
+    {
+      "Name": "ZhaNetworkChangeChannel",
+      "OperationId": "zha/network/change_channel",
+      "Method": "CALL",
+      "Path": "zha/network/change_channel",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/network/change_channel",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaNetworkChangeChannelFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaNetworkSettings",
+      "OperationId": "zha/network/settings",
+      "Method": "CALL",
+      "Path": "zha/network/settings",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/network/settings",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ZhaNetworkChangeChannelFields",
+      "SchemaName": "ZhaNetworkChangeChannelFields",
+      "Fields": [
+        {
+          "Name": "NewChannel",
+          "JsonName": "new_channel",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

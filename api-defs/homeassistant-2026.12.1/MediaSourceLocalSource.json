@@ -1,0 +1,52 @@
+{
+  "Name": "MediaSourceLocalSource",
+  "Tag": "media_source/local_source",
+  "Operations": [
+    {
+      "Name": "MediaSourceLocalSourceRemove",
+      "OperationId": "media_source/local_source/remove",
+      "Method": "CALL",
+      "Path": "media_source/local_source/remove",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "media_source/local_source/remove",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MediaSourceLocalSourceRemoveFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "MediaSourceLocalSourceRemoveFields",
+      "SchemaName": "MediaSourceLocalSourceRemoveFields",
+      "Fields": [
+        {
+          "Name": "MediaContentId",
+          "JsonName": "media_content_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

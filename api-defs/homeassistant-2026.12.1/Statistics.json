@@ -1,0 +1,88 @@
+{
+  "Name": "Statistics",
+  "Tag": "statistics",
+  "Operations": [
+    {
+      "Name": "StatisticsStartPreview",
+      "OperationId": "statistics/start_preview",
+      "Method": "CALL",
+      "Path": "statistics/start_preview",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "statistics/start_preview",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "StatisticsStartPreviewFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "StatisticsStartPreviewFields",
+      "SchemaName": "StatisticsStartPreviewFields",
+      "Fields": [
+        {
+          "Name": "FlowId",
+          "JsonName": "flow_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FlowType",
+          "JsonName": "flow_type",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "StatisticsStartPreviewFieldsFlowType"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UserInput",
+          "JsonName": "user_input",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "StatisticsStartPreviewFieldsFlowType",
+      "SchemaName": "StatisticsStartPreviewFieldsFlowType",
+      "Values": [
+        {
+          "Name": "StatisticsStartPreviewFieldsFlowTypeConfigFlow",
+          "Value": "config_flow"
+        },
+        {
+          "Name": "StatisticsStartPreviewFieldsFlowTypeOptionsFlow",
+          "Value": "options_flow"
+        }
+      ]
+    }
+  ]
+}

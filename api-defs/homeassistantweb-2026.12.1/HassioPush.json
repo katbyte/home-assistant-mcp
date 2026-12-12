@@ -1,0 +1,112 @@
+{
+  "Name": "HassioPush",
+  "Tag": "hassio_push",
+  "Operations": [
+    {
+      "Name": "DeleteHassioPushDiscoveryByUuid",
+      "OperationId": "delete__api_hassio_push_discovery_uuid",
+      "Method": "DELETE",
+      "Path": "/api/hassio_push/discovery/{uuid}",
+      "Description": "Declared by HassIODiscovery at homeassistant/components/hassio/discovery.py:72. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "uuid",
+          "Argument": "uuid",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "DeleteHassioPushPanelByAddon",
+      "OperationId": "delete__api_hassio_push_panel_addon",
+      "Method": "DELETE",
+      "Path": "/api/hassio_push/panel/{addon}",
+      "Description": "Declared by HassIOAddonPanel at homeassistant/components/hassio/addon_panel.py:60. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "addon",
+          "Argument": "addon",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostHassioPushDiscoveryByUuid",
+      "OperationId": "post__api_hassio_push_discovery_uuid",
+      "Method": "POST",
+      "Path": "/api/hassio_push/discovery/{uuid}",
+      "Description": "Declared by HassIODiscovery at homeassistant/components/hassio/discovery.py:72. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "uuid",
+          "Argument": "uuid",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostHassioPushPanelByAddon",
+      "OperationId": "post__api_hassio_push_panel_addon",
+      "Method": "POST",
+      "Path": "/api/hassio_push/panel/{addon}",
+      "Description": "Declared by HassIOAddonPanel at homeassistant/components/hassio/addon_panel.py:60. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "addon",
+          "Argument": "addon",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

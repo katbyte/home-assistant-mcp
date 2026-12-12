@@ -1,0 +1,49 @@
+{
+  "Name": "WebRtc",
+  "Tag": "web_rtc",
+  "Operations": [
+    {
+      "Name": "WebRtcIceServers",
+      "OperationId": "web_rtc/ice_servers",
+      "Method": "CALL",
+      "Path": "web_rtc/ice_servers",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "WebRtcIceServersResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "web_rtc/ice_servers",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "WebRtcIceServersResultItem",
+      "SchemaName": "WebRtcIceServersResultItem",
+      "Fields": [
+        {
+          "Name": "Urls",
+          "JsonName": "urls",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

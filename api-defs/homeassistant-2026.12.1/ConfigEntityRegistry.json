@@ -1,0 +1,1168 @@
+{
+  "Name": "ConfigEntityRegistry",
+  "Tag": "config/entity_registry",
+  "Operations": [
+    {
+      "Name": "ConfigEntityRegistryGet",
+      "OperationId": "config/entity_registry/get",
+      "Method": "CALL",
+      "Path": "config/entity_registry/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EntityEntry"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/entity_registry/get",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntityRegistryGetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntityRegistryGetAutomaticEntityIds",
+      "OperationId": "config/entity_registry/get_automatic_entity_ids",
+      "Method": "CALL",
+      "Path": "config/entity_registry/get_automatic_entity_ids",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "String"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/entity_registry/get_automatic_entity_ids",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntityRegistryGetAutomaticEntityIdsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntityRegistryGetEntries",
+      "OperationId": "config/entity_registry/get_entries",
+      "Method": "CALL",
+      "Path": "config/entity_registry/get_entries",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "EntityEntry"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/entity_registry/get_entries",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntityRegistryGetEntriesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntityRegistryList",
+      "OperationId": "config/entity_registry/list",
+      "Method": "CALL",
+      "Path": "config/entity_registry/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntityRegistryListResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/entity_registry/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "ConfigEntityRegistryListForDisplay",
+      "OperationId": "config/entity_registry/list_for_display",
+      "Method": "CALL",
+      "Path": "config/entity_registry/list_for_display",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ConfigEntityRegistryListForDisplayResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/entity_registry/list_for_display",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntityRegistryListForDisplayFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntityRegistryRemove",
+      "OperationId": "config/entity_registry/remove",
+      "Method": "CALL",
+      "Path": "config/entity_registry/remove",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/entity_registry/remove",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntityRegistryRemoveFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntityRegistryUpdate",
+      "OperationId": "config/entity_registry/update",
+      "Method": "CALL",
+      "Path": "config/entity_registry/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ConfigEntityRegistryUpdateResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/entity_registry/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntityRegistryUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ConfigEntityRegistryGetAutomaticEntityIdsFields",
+      "SchemaName": "ConfigEntityRegistryGetAutomaticEntityIdsFields",
+      "Fields": [
+        {
+          "Name": "EntityIds",
+          "JsonName": "entity_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "EntityID"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Overrides",
+          "JsonName": "overrides",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ConfigEntityRegistryGetAutomaticEntityIdsFieldsOverrides"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntityRegistryGetAutomaticEntityIdsFieldsOverrides",
+      "Fields": [
+        {
+          "Name": "AreaId",
+          "JsonName": "area_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "AreaID"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntityRegistryGetEntriesFields",
+      "SchemaName": "ConfigEntityRegistryGetEntriesFields",
+      "Fields": [
+        {
+          "Name": "EntityIds",
+          "JsonName": "entity_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "EntityID"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntityRegistryGetFields",
+      "SchemaName": "ConfigEntityRegistryGetFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntityRegistryListForDisplayFields",
+      "SchemaName": "ConfigEntityRegistryListForDisplayFields",
+      "Fields": [
+        {
+          "Name": "EntityIds",
+          "JsonName": "entity_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "EntityID"
+            }
+          }
+        },
+        {
+          "Name": "Exclude",
+          "JsonName": "exclude",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntityRegistryListForDisplayFieldsExclude"
+          }
+        },
+        {
+          "Name": "Include",
+          "JsonName": "include",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntityRegistryListForDisplayFieldsInclude"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntityRegistryListForDisplayFieldsExclude",
+      "SchemaName": "ConfigEntityRegistryListForDisplayFieldsExclude",
+      "Fields": [
+        {
+          "Name": "Domains",
+          "JsonName": "domains",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Entities",
+          "JsonName": "entities",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "EntityGlobs",
+          "JsonName": "entity_globs",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntityRegistryListForDisplayFieldsInclude",
+      "SchemaName": "ConfigEntityRegistryListForDisplayFieldsInclude",
+      "Fields": [
+        {
+          "Name": "Domains",
+          "JsonName": "domains",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Entities",
+          "JsonName": "entities",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "EntityGlobs",
+          "JsonName": "entity_globs",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntityRegistryListForDisplayResult",
+      "SchemaName": "ConfigEntityRegistryListForDisplayResult",
+      "Fields": [
+        {
+          "Name": "Entities",
+          "JsonName": "entities",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ConfigEntityRegistryListForDisplayResultEntitiesItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntityCategories",
+          "JsonName": "entity_categories",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntityRegistryListForDisplayResultEntitiesItem",
+      "SchemaName": "ConfigEntityRegistryListForDisplayResultEntitiesItem",
+      "Fields": [
+        {
+          "Name": "Ai",
+          "JsonName": "ai",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "AreaID"
+          }
+        },
+        {
+          "Name": "Di",
+          "JsonName": "di",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          }
+        },
+        {
+          "Name": "Dp",
+          "JsonName": "dp",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Ec",
+          "JsonName": "ec",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Ei",
+          "JsonName": "ei",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "En",
+          "JsonName": "en",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Hb",
+          "JsonName": "hb",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Ic",
+          "JsonName": "ic",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Lb",
+          "JsonName": "lb",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "LabelID"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Np",
+          "JsonName": "np",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Pl",
+          "JsonName": "pl",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Tk",
+          "JsonName": "tk",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntityRegistryListResultItem",
+      "SchemaName": "ConfigEntityRegistryListResultItem",
+      "Fields": [
+        {
+          "Name": "AreaId",
+          "JsonName": "area_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "AreaID"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Categories",
+          "JsonName": "categories",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConfigEntryId",
+          "JsonName": "config_entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ConfigSubentryId",
+          "JsonName": "config_subentry_id",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "DisabledBy",
+          "JsonName": "disabled_by",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "EntityCategory",
+          "JsonName": "entity_category",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "EntityCategory"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "HiddenBy",
+          "JsonName": "hidden_by",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Labels",
+          "JsonName": "labels",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "LabelID"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ModifiedAt",
+          "JsonName": "modified_at",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "NextNamePart",
+          "JsonName": "next_name_part",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Options",
+          "JsonName": "options",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Dictionary",
+              "NestedItem": {
+                "Type": "Any"
+              }
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "OriginalName",
+          "JsonName": "original_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TranslationKey",
+          "JsonName": "translation_key",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "UniqueId",
+          "JsonName": "unique_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntityRegistryRemoveFields",
+      "SchemaName": "ConfigEntityRegistryRemoveFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntityRegistryUpdateFields",
+      "SchemaName": "ConfigEntityRegistryUpdateFields",
+      "Fields": [
+        {
+          "Name": "Aliases",
+          "JsonName": "aliases",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "AreaId",
+          "JsonName": "area_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "AreaID"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Categories",
+          "JsonName": "categories",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "DeviceClass",
+          "JsonName": "device_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "DisabledBy",
+          "JsonName": "disabled_by",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigBy"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "HiddenBy",
+          "JsonName": "hidden_by",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigBy"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Labels",
+          "JsonName": "labels",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "LabelID"
+            }
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "NewEntityId",
+          "JsonName": "new_entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          }
+        },
+        {
+          "Name": "Options",
+          "JsonName": "options",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "OptionsDomain",
+          "JsonName": "options_domain",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntityRegistryUpdateResult",
+      "SchemaName": "ConfigEntityRegistryUpdateResult",
+      "Fields": [
+        {
+          "Name": "EntityEntry",
+          "JsonName": "entity_entry",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "EntityEntry"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "EntityEntry",
+      "SchemaName": "EntityEntry",
+      "Fields": [
+        {
+          "Name": "Aliases",
+          "JsonName": "aliases",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "AreaId",
+          "JsonName": "area_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "AreaID"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Capabilities",
+          "JsonName": "capabilities",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Categories",
+          "JsonName": "categories",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConfigEntryId",
+          "JsonName": "config_entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConfigSubentryId",
+          "JsonName": "config_subentry_id",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceClass",
+          "JsonName": "device_class",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DisabledBy",
+          "JsonName": "disabled_by",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "EntityCategory",
+          "JsonName": "entity_category",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "EntityCategory"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "HiddenBy",
+          "JsonName": "hidden_by",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Labels",
+          "JsonName": "labels",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "LabelID"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ModifiedAt",
+          "JsonName": "modified_at",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "NextNamePart",
+          "JsonName": "next_name_part",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Options",
+          "JsonName": "options",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Dictionary",
+              "NestedItem": {
+                "Type": "Any"
+              }
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "OriginalDeviceClass",
+          "JsonName": "original_device_class",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "OriginalIcon",
+          "JsonName": "original_icon",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "OriginalName",
+          "JsonName": "original_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TranslationKey",
+          "JsonName": "translation_key",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "UniqueId",
+          "JsonName": "unique_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "EntityCategory",
+      "SchemaName": "EntityCategory",
+      "Values": [
+        {
+          "Name": "EntityCategoryConfig",
+          "Value": "config"
+        },
+        {
+          "Name": "EntityCategoryDiagnostic",
+          "Value": "diagnostic"
+        }
+      ]
+    }
+  ]
+}

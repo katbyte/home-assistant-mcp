@@ -1,0 +1,53 @@
+{
+  "Name": "Analytics",
+  "Tag": "analytics",
+  "Operations": [
+    {
+      "Name": "AnalyticsPreferences",
+      "OperationId": "analytics/preferences",
+      "Method": "CALL",
+      "Path": "analytics/preferences",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "analytics/preferences",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AnalyticsPreferencesFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "AnalyticsPreferencesFields",
+      "SchemaName": "AnalyticsPreferencesFields",
+      "Fields": [
+        {
+          "Name": "Preferences",
+          "JsonName": "preferences",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AnalyticsResultPreferences"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

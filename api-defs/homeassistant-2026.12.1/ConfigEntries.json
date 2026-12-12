@@ -1,0 +1,580 @@
+{
+  "Name": "ConfigEntries",
+  "Tag": "config_entries",
+  "Operations": [
+    {
+      "Name": "ConfigEntriesDisable",
+      "OperationId": "config_entries/disable",
+      "Method": "CALL",
+      "Path": "config_entries/disable",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config_entries/disable",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntriesDisableFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesGet",
+      "OperationId": "config_entries/get",
+      "Method": "CALL",
+      "Path": "config_entries/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntry"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config_entries/get",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntriesGetFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesGetSingle",
+      "OperationId": "config_entries/get_single",
+      "Method": "CALL",
+      "Path": "config_entries/get_single",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ConfigEntriesGetSingleResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config_entries/get_single",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntriesGetSingleFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesIgnoreFlow",
+      "OperationId": "config_entries/ignore_flow",
+      "Method": "CALL",
+      "Path": "config_entries/ignore_flow",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config_entries/ignore_flow",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntriesIgnoreFlowFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesSubscribe",
+      "OperationId": "config_entries/subscribe",
+      "Method": "CALL",
+      "Path": "config_entries/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config_entries/subscribe",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntriesSubscribeFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesUpdate",
+      "OperationId": "config_entries/update",
+      "Method": "CALL",
+      "Path": "config_entries/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config_entries/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntriesUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ConfigEntriesDisableFields",
+      "SchemaName": "ConfigEntriesDisableFields",
+      "Fields": [
+        {
+          "Name": "DisabledBy",
+          "JsonName": "disabled_by",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigBy"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesGetFields",
+      "SchemaName": "ConfigEntriesGetFields",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "TypeFilter",
+          "JsonName": "type_filter",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesGetSingleFields",
+      "SchemaName": "ConfigEntriesGetSingleFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesGetSingleResult",
+      "SchemaName": "ConfigEntriesGetSingleResult",
+      "Fields": [
+        {
+          "Name": "ConfigEntry",
+          "JsonName": "config_entry",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntry"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesIgnoreFlowFields",
+      "SchemaName": "ConfigEntriesIgnoreFlowFields",
+      "Fields": [
+        {
+          "Name": "FlowId",
+          "JsonName": "flow_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesSubscribeFields",
+      "SchemaName": "ConfigEntriesSubscribeFields",
+      "Fields": [
+        {
+          "Name": "TypeFilter",
+          "JsonName": "type_filter",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesUpdateFields",
+      "SchemaName": "ConfigEntriesUpdateFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PrefDisableNewEntities",
+          "JsonName": "pref_disable_new_entities",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "PrefDisablePolling",
+          "JsonName": "pref_disable_polling",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntry",
+      "SchemaName": "ConfigEntry",
+      "Fields": [
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DisabledBy",
+          "JsonName": "disabled_by",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ErrorReasonTranslationDomain",
+          "JsonName": "error_reason_translation_domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ErrorReasonTranslationKey",
+          "JsonName": "error_reason_translation_key",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ErrorReasonTranslationPlaceholders",
+          "JsonName": "error_reason_translation_placeholders",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ModifiedAt",
+          "JsonName": "modified_at",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NumSubentries",
+          "JsonName": "num_subentries",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PrefDisableNewEntities",
+          "JsonName": "pref_disable_new_entities",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PrefDisablePolling",
+          "JsonName": "pref_disable_polling",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Reason",
+          "JsonName": "reason",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Source",
+          "JsonName": "source",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntryState"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportedSubentryTypes",
+          "JsonName": "supported_subentry_types",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ConfigEntrySupportedSubentryTypesValue"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportsOptions",
+          "JsonName": "supports_options",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportsReconfigure",
+          "JsonName": "supports_reconfigure",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportsRemoveDevice",
+          "JsonName": "supports_remove_device",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportsUnload",
+          "JsonName": "supports_unload",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntrySupportedSubentryTypesValue",
+      "SchemaName": "ConfigEntrySupportedSubentryTypesValue",
+      "Fields": [
+        {
+          "Name": "SupportsReconfigure",
+          "JsonName": "supports_reconfigure",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "ConfigEntryState",
+      "SchemaName": "ConfigEntryState",
+      "Values": [
+        {
+          "Name": "ConfigEntryStateLoaded",
+          "Value": "loaded"
+        },
+        {
+          "Name": "ConfigEntryStateSetupError",
+          "Value": "setup_error"
+        },
+        {
+          "Name": "ConfigEntryStateMigrationError",
+          "Value": "migration_error"
+        },
+        {
+          "Name": "ConfigEntryStateSetupRetry",
+          "Value": "setup_retry"
+        },
+        {
+          "Name": "ConfigEntryStateNotLoaded",
+          "Value": "not_loaded"
+        },
+        {
+          "Name": "ConfigEntryStateFailedUnload",
+          "Value": "failed_unload"
+        },
+        {
+          "Name": "ConfigEntryStateSetupInProgress",
+          "Value": "setup_in_progress"
+        },
+        {
+          "Name": "ConfigEntryStateUnloadInProgress",
+          "Value": "unload_in_progress"
+        }
+      ]
+    }
+  ]
+}

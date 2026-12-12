@@ -1,0 +1,84 @@
+{
+  "Name": "TimeDate",
+  "Tag": "time_date",
+  "Operations": [
+    {
+      "Name": "TimeDateStartPreview",
+      "OperationId": "time_date/start_preview",
+      "Method": "CALL",
+      "Path": "time_date/start_preview",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "time_date/start_preview",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TimeDateStartPreviewFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "TimeDateStartPreviewFields",
+      "SchemaName": "TimeDateStartPreviewFields",
+      "Fields": [
+        {
+          "Name": "FlowId",
+          "JsonName": "flow_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FlowType",
+          "JsonName": "flow_type",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TimeDateStartPreviewFieldsFlowType"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UserInput",
+          "JsonName": "user_input",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "TimeDateStartPreviewFieldsFlowType",
+      "SchemaName": "TimeDateStartPreviewFieldsFlowType",
+      "Values": [
+        {
+          "Name": "TimeDateStartPreviewFieldsFlowTypeConfigFlow",
+          "Value": "config_flow"
+        }
+      ]
+    }
+  ]
+}

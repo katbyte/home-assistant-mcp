@@ -1,0 +1,228 @@
+{
+  "Name": "Labs",
+  "Tag": "labs",
+  "Operations": [
+    {
+      "Name": "LabsList",
+      "OperationId": "labs/list",
+      "Method": "CALL",
+      "Path": "labs/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "LabsListResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "labs/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "LabsSubscribe",
+      "OperationId": "labs/subscribe",
+      "Method": "CALL",
+      "Path": "labs/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "labs/subscribe",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LabsSubscribeFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LabsUpdate",
+      "OperationId": "labs/update",
+      "Method": "CALL",
+      "Path": "labs/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "labs/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LabsUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "LabsListResult",
+      "SchemaName": "LabsListResult",
+      "Fields": [
+        {
+          "Name": "Features",
+          "JsonName": "features",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "LabsListResultFeaturesItem"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LabsListResultFeaturesItem",
+      "SchemaName": "LabsListResultFeaturesItem",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Enabled",
+          "JsonName": "enabled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FeedbackUrl",
+          "JsonName": "feedback_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IsBuiltIn",
+          "JsonName": "is_built_in",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LearnMoreUrl",
+          "JsonName": "learn_more_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PreviewFeature",
+          "JsonName": "preview_feature",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ReportIssueUrl",
+          "JsonName": "report_issue_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LabsSubscribeFields",
+      "SchemaName": "LabsSubscribeFields",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PreviewFeature",
+          "JsonName": "preview_feature",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LabsUpdateFields",
+      "SchemaName": "LabsUpdateFields",
+      "Fields": [
+        {
+          "Name": "CreateBackup",
+          "JsonName": "create_backup",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Enabled",
+          "JsonName": "enabled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PreviewFeature",
+          "JsonName": "preview_feature",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

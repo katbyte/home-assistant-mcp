@@ -1,0 +1,390 @@
+{
+  "Name": "MarketplaceRepository",
+  "Tag": "marketplace/repository",
+  "Operations": [
+    {
+      "Name": "MarketplaceRepositoryBeta",
+      "OperationId": "marketplace/repository/beta",
+      "Method": "CALL",
+      "Path": "marketplace/repository/beta",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/repository/beta",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MarketplaceRepositoryBetaFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoryIgnore",
+      "OperationId": "marketplace/repository/ignore",
+      "Method": "CALL",
+      "Path": "marketplace/repository/ignore",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/repository/ignore",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MarketplaceRepositoryIgnoreFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoryInfo",
+      "OperationId": "marketplace/repository/info",
+      "Method": "CALL",
+      "Path": "marketplace/repository/info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/repository/info",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MarketplaceRepositoryInfoFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoryInstall",
+      "OperationId": "marketplace/repository/install",
+      "Method": "CALL",
+      "Path": "marketplace/repository/install",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/repository/install",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MarketplaceRepositoryInstallFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoryRefresh",
+      "OperationId": "marketplace/repository/refresh",
+      "Method": "CALL",
+      "Path": "marketplace/repository/refresh",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/repository/refresh",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MarketplaceRepositoryRefreshFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoryReleases",
+      "OperationId": "marketplace/repository/releases",
+      "Method": "CALL",
+      "Path": "marketplace/repository/releases",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/repository/releases",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MarketplaceRepositoryReleasesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoryUninstall",
+      "OperationId": "marketplace/repository/uninstall",
+      "Method": "CALL",
+      "Path": "marketplace/repository/uninstall",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/repository/uninstall",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MarketplaceRepositoryUninstallFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoryVersion",
+      "OperationId": "marketplace/repository/version",
+      "Method": "CALL",
+      "Path": "marketplace/repository/version",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/repository/version",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MarketplaceRepositoryVersionFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "MarketplaceRepositoryBetaFields",
+      "SchemaName": "MarketplaceRepositoryBetaFields",
+      "Fields": [
+        {
+          "Name": "Repository",
+          "JsonName": "repository",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ShowBeta",
+          "JsonName": "show_beta",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoryIgnoreFields",
+      "SchemaName": "MarketplaceRepositoryIgnoreFields",
+      "Fields": [
+        {
+          "Name": "Repository",
+          "JsonName": "repository",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoryInfoFields",
+      "SchemaName": "MarketplaceRepositoryInfoFields",
+      "Fields": [
+        {
+          "Name": "RepositoryId",
+          "JsonName": "repository_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoryInstallFields",
+      "SchemaName": "MarketplaceRepositoryInstallFields",
+      "Fields": [
+        {
+          "Name": "ConfirmReplaceBuiltIn",
+          "JsonName": "confirm_replace_built_in",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Repository",
+          "JsonName": "repository",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "Any"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoryRefreshFields",
+      "SchemaName": "MarketplaceRepositoryRefreshFields",
+      "Fields": [
+        {
+          "Name": "Repository",
+          "JsonName": "repository",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoryReleasesFields",
+      "SchemaName": "MarketplaceRepositoryReleasesFields",
+      "Fields": [
+        {
+          "Name": "RepositoryId",
+          "JsonName": "repository_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoryUninstallFields",
+      "SchemaName": "MarketplaceRepositoryUninstallFields",
+      "Fields": [
+        {
+          "Name": "Repository",
+          "JsonName": "repository",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceRepositoryVersionFields",
+      "SchemaName": "MarketplaceRepositoryVersionFields",
+      "Fields": [
+        {
+          "Name": "Repository",
+          "JsonName": "repository",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

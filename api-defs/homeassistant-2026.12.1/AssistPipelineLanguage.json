@@ -1,0 +1,46 @@
+{
+  "Name": "AssistPipelineLanguage",
+  "Tag": "assist_pipeline/language",
+  "Operations": [
+    {
+      "Name": "AssistPipelineLanguageList",
+      "OperationId": "assist_pipeline/language/list",
+      "Method": "CALL",
+      "Path": "assist_pipeline/language/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "AssistPipelineLanguageListResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "assist_pipeline/language/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "AssistPipelineLanguageListResult",
+      "SchemaName": "AssistPipelineLanguageListResult",
+      "Fields": [
+        {
+          "Name": "Languages",
+          "JsonName": "languages",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

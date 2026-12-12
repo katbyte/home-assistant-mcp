@@ -1,0 +1,179 @@
+{
+  "Name": "Usb",
+  "Tag": "usb",
+  "Operations": [
+    {
+      "Name": "UsbListSerialIntegrations",
+      "OperationId": "usb/list_serial_integrations",
+      "Method": "CALL",
+      "Path": "usb/list_serial_integrations",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "String"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "usb/list_serial_integrations",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "UsbListSerialPorts",
+      "OperationId": "usb/list_serial_ports",
+      "Method": "CALL",
+      "Path": "usb/list_serial_ports",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "UsbListSerialPortsResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "usb/list_serial_ports",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "UsbListSerialPortsFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "UsbScan",
+      "OperationId": "usb/scan",
+      "Method": "CALL",
+      "Path": "usb/scan",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "usb/scan",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "UsbListSerialPortsFields",
+      "SchemaName": "UsbListSerialPortsFields",
+      "Fields": [
+        {
+          "Name": "IncludeUsage",
+          "JsonName": "include_usage",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "UsbListSerialPortsResultItem",
+      "SchemaName": "UsbListSerialPortsResultItem",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Device",
+          "JsonName": "device",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "InterfaceDescription",
+          "JsonName": "interface_description",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "InterfaceNum",
+          "JsonName": "interface_num",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Manufacturer",
+          "JsonName": "manufacturer",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "MatchingIntegrations",
+          "JsonName": "matching_integrations",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Present",
+          "JsonName": "present",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ResolvedDevice",
+          "JsonName": "resolved_device",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SerialNumber",
+          "JsonName": "serial_number",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

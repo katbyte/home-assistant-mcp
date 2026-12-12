@@ -1,0 +1,344 @@
+{
+  "Name": "MqttDevice",
+  "Tag": "mqtt/device",
+  "Operations": [
+    {
+      "Name": "MqttDeviceDebugInfo",
+      "OperationId": "mqtt/device/debug_info",
+      "Method": "CALL",
+      "Path": "mqtt/device/debug_info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "MqttDeviceDebugInfoResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "mqtt/device/debug_info",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MqttDeviceDebugInfoFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "MqttDeviceDebugInfoFields",
+      "SchemaName": "MqttDeviceDebugInfoFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MqttDeviceDebugInfoResult",
+      "SchemaName": "MqttDeviceDebugInfoResult",
+      "Fields": [
+        {
+          "Name": "Entities",
+          "JsonName": "entities",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "MqttDeviceDebugInfoResultEntitiesItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Triggers",
+          "JsonName": "triggers",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MqttDeviceDebugInfoResultEntitiesItem",
+      "SchemaName": "MqttDeviceDebugInfoResultEntitiesItem",
+      "Fields": [
+        {
+          "Name": "DiscoveryData",
+          "JsonName": "discovery_data",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MqttDeviceDebugInfoResultEntitiesItemDiscoveryData"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Subscriptions",
+          "JsonName": "subscriptions",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "MqttDeviceDebugInfoResultEntitiesItemSubscriptionsItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Transmitted",
+          "JsonName": "transmitted",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MqttDeviceDebugInfoResultEntitiesItemDiscoveryData",
+      "SchemaName": "MqttDeviceDebugInfoResultEntitiesItemDiscoveryData",
+      "Fields": [
+        {
+          "Name": "Payload",
+          "JsonName": "payload",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MqttDeviceDebugInfoResultEntitiesItemDiscoveryDataPayload"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Topic",
+          "JsonName": "topic",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MqttDeviceDebugInfoResultEntitiesItemDiscoveryDataPayload",
+      "SchemaName": "MqttDeviceDebugInfoResultEntitiesItemDiscoveryDataPayload",
+      "Fields": [
+        {
+          "Name": "AvailabilityTopic",
+          "JsonName": "availability_topic",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DefaultEntityId",
+          "JsonName": "default_entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Device",
+          "JsonName": "device",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MqttDeviceDebugInfoResultEntitiesItemDiscoveryDataPayloadDevice"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceClass",
+          "JsonName": "device_class",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StateClass",
+          "JsonName": "state_class",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "StateTopic",
+          "JsonName": "state_topic",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UniqueId",
+          "JsonName": "unique_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UnitOfMeasurement",
+          "JsonName": "unit_of_measurement",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "MqttDeviceDebugInfoResultEntitiesItemDiscoveryDataPayloadDevice",
+      "SchemaName": "MqttDeviceDebugInfoResultEntitiesItemDiscoveryDataPayloadDevice",
+      "Fields": [
+        {
+          "Name": "Identifiers",
+          "JsonName": "identifiers",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Manufacturer",
+          "JsonName": "manufacturer",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Model",
+          "JsonName": "model",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MqttDeviceDebugInfoResultEntitiesItemSubscriptionsItem",
+      "SchemaName": "MqttDeviceDebugInfoResultEntitiesItemSubscriptionsItem",
+      "Fields": [
+        {
+          "Name": "Messages",
+          "JsonName": "messages",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "MqttDeviceDebugInfoResultEntitiesItemSubscriptionsItemMessagesItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Topic",
+          "JsonName": "topic",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MqttDeviceDebugInfoResultEntitiesItemSubscriptionsItemMessagesItem",
+      "SchemaName": "MqttDeviceDebugInfoResultEntitiesItemSubscriptionsItemMessagesItem",
+      "Fields": [
+        {
+          "Name": "Payload",
+          "JsonName": "payload",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Qos",
+          "JsonName": "qos",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Retain",
+          "JsonName": "retain",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Time",
+          "JsonName": "time",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Topic",
+          "JsonName": "topic",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

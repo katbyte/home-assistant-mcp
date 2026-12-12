@@ -1,0 +1,146 @@
+{
+  "Name": "ZhaDevicesClusters",
+  "Tag": "zha/devices/clusters",
+  "Operations": [
+    {
+      "Name": "ZhaDevicesClustersAttributes",
+      "OperationId": "zha/devices/clusters/attributes",
+      "Method": "CALL",
+      "Path": "zha/devices/clusters/attributes",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/devices/clusters/attributes",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDevicesClustersAttributesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDevicesClustersCommands",
+      "OperationId": "zha/devices/clusters/commands",
+      "Method": "CALL",
+      "Path": "zha/devices/clusters/commands",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/devices/clusters/commands",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDevicesClustersCommandsFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ZhaDevicesClustersAttributesFields",
+      "SchemaName": "ZhaDevicesClustersAttributesFields",
+      "Fields": [
+        {
+          "Name": "ClusterId",
+          "JsonName": "cluster_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ClusterType",
+          "JsonName": "cluster_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EndpointId",
+          "JsonName": "endpoint_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ieee",
+          "JsonName": "ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDevicesClustersCommandsFields",
+      "SchemaName": "ZhaDevicesClustersCommandsFields",
+      "Fields": [
+        {
+          "Name": "ClusterId",
+          "JsonName": "cluster_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ClusterType",
+          "JsonName": "cluster_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EndpointId",
+          "JsonName": "endpoint_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ieee",
+          "JsonName": "ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "Name": "AssistPipelinePipelineDebug",
+  "Tag": "assist_pipeline/pipeline_debug",
+  "Operations": [
+    {
+      "Name": "AssistPipelinePipelineDebugGet",
+      "OperationId": "assist_pipeline/pipeline_debug/get",
+      "Method": "CALL",
+      "Path": "assist_pipeline/pipeline_debug/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "assist_pipeline/pipeline_debug/get",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AssistPipelinePipelineDebugGetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AssistPipelinePipelineDebugList",
+      "OperationId": "assist_pipeline/pipeline_debug/list",
+      "Method": "CALL",
+      "Path": "assist_pipeline/pipeline_debug/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "AssistPipelinePipelineDebugListResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "assist_pipeline/pipeline_debug/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AssistPipelinePipelineDebugListFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "AssistPipelinePipelineDebugGetFields",
+      "SchemaName": "AssistPipelinePipelineDebugGetFields",
+      "Fields": [
+        {
+          "Name": "PipelineId",
+          "JsonName": "pipeline_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PipelineRunId",
+          "JsonName": "pipeline_run_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AssistPipelinePipelineDebugListFields",
+      "SchemaName": "AssistPipelinePipelineDebugListFields",
+      "Fields": [
+        {
+          "Name": "PipelineId",
+          "JsonName": "pipeline_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AssistPipelinePipelineDebugListResult",
+      "SchemaName": "AssistPipelinePipelineDebugListResult",
+      "Fields": [
+        {
+          "Name": "PipelineRuns",
+          "JsonName": "pipeline_runs",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

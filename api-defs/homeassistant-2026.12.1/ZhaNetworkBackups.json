@@ -1,0 +1,98 @@
+{
+  "Name": "ZhaNetworkBackups",
+  "Tag": "zha/network/backups",
+  "Operations": [
+    {
+      "Name": "ZhaNetworkBackupsCreate",
+      "OperationId": "zha/network/backups/create",
+      "Method": "CALL",
+      "Path": "zha/network/backups/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/network/backups/create",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "ZhaNetworkBackupsList",
+      "OperationId": "zha/network/backups/list",
+      "Method": "CALL",
+      "Path": "zha/network/backups/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/network/backups/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "ZhaNetworkBackupsRestore",
+      "OperationId": "zha/network/backups/restore",
+      "Method": "CALL",
+      "Path": "zha/network/backups/restore",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/network/backups/restore",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaNetworkBackupsRestoreFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ZhaNetworkBackupsRestoreFields",
+      "SchemaName": "ZhaNetworkBackupsRestoreFields",
+      "Fields": [
+        {
+          "Name": "Backup",
+          "JsonName": "backup",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EzspForceWriteEui64",
+          "JsonName": "ezsp_force_write_eui64",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "Name": "Spaceapi",
+  "Tag": "spaceapi",
+  "Operations": [
+    {
+      "Name": "GetSpaceapi",
+      "OperationId": "get__api_spaceapi",
+      "Method": "GET",
+      "Path": "/api/spaceapi",
+      "Description": "Declared by APISpaceApiView at homeassistant/components/spaceapi/__init__.py:254.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

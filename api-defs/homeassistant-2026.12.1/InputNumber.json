@@ -1,0 +1,637 @@
+{
+  "Name": "InputNumber",
+  "Tag": "input_number",
+  "Operations": [
+    {
+      "Name": "InputNumberCreate",
+      "OperationId": "input_number/create",
+      "Method": "CALL",
+      "Path": "input_number/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "InputNumber"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_number/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputNumberCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputNumberDelete",
+      "OperationId": "input_number/delete",
+      "Method": "CALL",
+      "Path": "input_number/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_number/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputNumberDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputNumberList",
+      "OperationId": "input_number/list",
+      "Method": "CALL",
+      "Path": "input_number/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "InputNumber"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_number/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "InputNumberSubscribe",
+      "OperationId": "input_number/subscribe",
+      "Method": "CALL",
+      "Path": "input_number/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_number/subscribe",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "InputNumberUpdate",
+      "OperationId": "input_number/update",
+      "Method": "CALL",
+      "Path": "input_number/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "InputNumber"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_number/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputNumberUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "InputNumber",
+      "SchemaName": "InputNumber",
+      "Fields": [
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Initial",
+          "JsonName": "initial",
+          "Type": {
+            "Type": "Double"
+          }
+        },
+        {
+          "Name": "Max",
+          "JsonName": "max",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Min",
+          "JsonName": "min",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Mode",
+          "JsonName": "mode",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Step",
+          "JsonName": "step",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputNumberCreateFields",
+      "SchemaName": "InputNumberCreateFields",
+      "Fields": [
+        {
+          "Name": "DeviceClass",
+          "JsonName": "device_class",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputNumberFieldsDeviceClass"
+          }
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Initial",
+          "JsonName": "initial",
+          "Type": {
+            "Type": "Double"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Max",
+          "JsonName": "max",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Min",
+          "JsonName": "min",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Mode",
+          "JsonName": "mode",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputNumberFieldsMode"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Step",
+          "JsonName": "step",
+          "Type": {
+            "Type": "Double"
+          }
+        },
+        {
+          "Name": "UnitOfMeasurement",
+          "JsonName": "unit_of_measurement",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "InputNumberDeleteFields",
+      "SchemaName": "InputNumberDeleteFields",
+      "Fields": [
+        {
+          "Name": "InputNumberId",
+          "JsonName": "input_number_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputNumberUpdateFields",
+      "SchemaName": "InputNumberUpdateFields",
+      "Fields": [
+        {
+          "Name": "DeviceClass",
+          "JsonName": "device_class",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputNumberFieldsDeviceClass"
+          }
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Initial",
+          "JsonName": "initial",
+          "Type": {
+            "Type": "Double"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "InputNumberId",
+          "JsonName": "input_number_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Max",
+          "JsonName": "max",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Min",
+          "JsonName": "min",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Mode",
+          "JsonName": "mode",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputNumberFieldsMode"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Step",
+          "JsonName": "step",
+          "Type": {
+            "Type": "Double"
+          }
+        },
+        {
+          "Name": "UnitOfMeasurement",
+          "JsonName": "unit_of_measurement",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "InputNumberFieldsDeviceClass",
+      "SchemaName": "InputNumberFieldsDeviceClass",
+      "Values": [
+        {
+          "Name": "InputNumberFieldsDeviceClassAbsoluteHumidity",
+          "Value": "absolute_humidity"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassApparentPower",
+          "Value": "apparent_power"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassAqi",
+          "Value": "aqi"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassArea",
+          "Value": "area"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassAtmosphericPressure",
+          "Value": "atmospheric_pressure"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassBattery",
+          "Value": "battery"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassBloodGlucoseConcentration",
+          "Value": "blood_glucose_concentration"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassCarbonMonoxide",
+          "Value": "carbon_monoxide"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassCarbonDioxide",
+          "Value": "carbon_dioxide"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassConductivity",
+          "Value": "conductivity"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassCurrent",
+          "Value": "current"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassDataRate",
+          "Value": "data_rate"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassDataSize",
+          "Value": "data_size"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassDistance",
+          "Value": "distance"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassDuration",
+          "Value": "duration"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassEnergy",
+          "Value": "energy"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassEnergyDistance",
+          "Value": "energy_distance"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassEnergyStorage",
+          "Value": "energy_storage"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassFrequency",
+          "Value": "frequency"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassGas",
+          "Value": "gas"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassHumidity",
+          "Value": "humidity"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassIlluminance",
+          "Value": "illuminance"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassIrradiance",
+          "Value": "irradiance"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassMoisture",
+          "Value": "moisture"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassMonetary",
+          "Value": "monetary"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassNitrogenDioxide",
+          "Value": "nitrogen_dioxide"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassNitrogenMonoxide",
+          "Value": "nitrogen_monoxide"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassNitrousOxide",
+          "Value": "nitrous_oxide"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassOzone",
+          "Value": "ozone"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassPh",
+          "Value": "ph"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassPm1",
+          "Value": "pm1"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassPm10",
+          "Value": "pm10"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassPm25",
+          "Value": "pm25"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassPm4",
+          "Value": "pm4"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassPowerFactor",
+          "Value": "power_factor"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassPower",
+          "Value": "power"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassPrecipitation",
+          "Value": "precipitation"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassPrecipitationIntensity",
+          "Value": "precipitation_intensity"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassPressure",
+          "Value": "pressure"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassRadon",
+          "Value": "radon"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassReactiveEnergy",
+          "Value": "reactive_energy"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassReactivePower",
+          "Value": "reactive_power"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassSignalStrength",
+          "Value": "signal_strength"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassSoundPressure",
+          "Value": "sound_pressure"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassSpeed",
+          "Value": "speed"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassSulphurDioxide",
+          "Value": "sulphur_dioxide"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassTemperature",
+          "Value": "temperature"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassTemperatureDelta",
+          "Value": "temperature_delta"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassVolatileOrganicCompounds",
+          "Value": "volatile_organic_compounds"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassVolatileOrganicCompoundsParts",
+          "Value": "volatile_organic_compounds_parts"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassVoltage",
+          "Value": "voltage"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassVolume",
+          "Value": "volume"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassVolumeStorage",
+          "Value": "volume_storage"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassVolumeFlowRate",
+          "Value": "volume_flow_rate"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassWater",
+          "Value": "water"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassWeight",
+          "Value": "weight"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassWindDirection",
+          "Value": "wind_direction"
+        },
+        {
+          "Name": "InputNumberFieldsDeviceClassWindSpeed",
+          "Value": "wind_speed"
+        }
+      ]
+    },
+    {
+      "Name": "InputNumberFieldsMode",
+      "SchemaName": "InputNumberFieldsMode",
+      "Values": [
+        {
+          "Name": "InputNumberFieldsModeBox",
+          "Value": "box"
+        },
+        {
+          "Name": "InputNumberFieldsModeSlider",
+          "Value": "slider"
+        }
+      ]
+    }
+  ]
+}

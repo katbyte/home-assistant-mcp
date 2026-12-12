@@ -1,0 +1,91 @@
+{
+  "Name": "ZhaDevicesClustersAttributes",
+  "Tag": "zha/devices/clusters/attributes",
+  "Operations": [
+    {
+      "Name": "ZhaDevicesClustersAttributesValue",
+      "OperationId": "zha/devices/clusters/attributes/value",
+      "Method": "CALL",
+      "Path": "zha/devices/clusters/attributes/value",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/devices/clusters/attributes/value",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDevicesClustersAttributesValueFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ZhaDevicesClustersAttributesValueFields",
+      "SchemaName": "ZhaDevicesClustersAttributesValueFields",
+      "Fields": [
+        {
+          "Name": "Attribute",
+          "JsonName": "attribute",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ClusterId",
+          "JsonName": "cluster_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ClusterType",
+          "JsonName": "cluster_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EndpointId",
+          "JsonName": "endpoint_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ieee",
+          "JsonName": "ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Manufacturer",
+          "JsonName": "manufacturer",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ]
+    }
+  ]
+}

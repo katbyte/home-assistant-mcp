@@ -1,0 +1,103 @@
+{
+  "Name": "AssistPipeline",
+  "Tag": "assist_pipeline",
+  "Operations": [
+    {
+      "Name": "AssistPipelineRun",
+      "OperationId": "assist_pipeline/run",
+      "Method": "CALL",
+      "Path": "assist_pipeline/run",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "assist_pipeline/run",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AssistPipelineRunFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "AssistPipelineRunFields",
+      "SchemaName": "AssistPipelineRunFields",
+      "Fields": [
+        {
+          "Name": "ConversationId",
+          "JsonName": "conversation_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "EndStage",
+          "JsonName": "end_stage",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Input",
+          "JsonName": "input",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "Pipeline",
+          "JsonName": "pipeline",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "StartStage",
+          "JsonName": "start_stage",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Timeout",
+          "JsonName": "timeout",
+          "Type": {
+            "Type": "Double"
+          }
+        }
+      ]
+    }
+  ]
+}

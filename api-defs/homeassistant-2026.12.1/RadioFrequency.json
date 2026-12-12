@@ -1,0 +1,116 @@
+{
+  "Name": "RadioFrequency",
+  "Tag": "radio_frequency",
+  "Operations": [
+    {
+      "Name": "RadioFrequencyList",
+      "OperationId": "radio_frequency/list",
+      "Method": "CALL",
+      "Path": "radio_frequency/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RadioFrequencyListResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "radio_frequency/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "RadioFrequencyListResult",
+      "SchemaName": "RadioFrequencyListResult",
+      "Fields": [
+        {
+          "Name": "Receivers",
+          "JsonName": "receivers",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Transmitters",
+          "JsonName": "transmitters",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "RadioFrequencyListResultTransmittersItem"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RadioFrequencyListResultTransmittersItem",
+      "SchemaName": "RadioFrequencyListResultTransmittersItem",
+      "Fields": [
+        {
+          "Name": "ConfigEntryId",
+          "JsonName": "config_entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportedFrequencyRanges",
+          "JsonName": "supported_frequency_ranges",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "List",
+              "NestedItem": {
+                "Type": "Integer"
+              }
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportedModulations",
+          "JsonName": "supported_modulations",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

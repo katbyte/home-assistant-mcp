@@ -1,0 +1,94 @@
+{
+  "Name": "FileUpload",
+  "Tag": "file_upload",
+  "Operations": [
+    {
+      "Name": "DeleteFileUpload",
+      "OperationId": "delete__api_file_upload",
+      "Method": "DELETE",
+      "Path": "/api/file_upload",
+      "Description": "Declared by FileUploadView at homeassistant/components/file_upload/__init__.py:177.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DeleteFileUploadRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DeleteFileUploadAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostFileUpload",
+      "OperationId": "post__api_file_upload",
+      "Method": "POST",
+      "Path": "/api/file_upload",
+      "Description": "Declared by FileUploadView at homeassistant/components/file_upload/__init__.py:177.",
+      "Request": {
+        "ContentType": "multipart/form-data",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostFileUploadAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "DeleteFileUploadAnswer",
+      "Fields": [
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeleteFileUploadRequest",
+      "Fields": [
+        {
+          "Name": "FileId",
+          "JsonName": "file_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostFileUploadAnswer",
+      "Fields": [
+        {
+          "Name": "FileId",
+          "JsonName": "file_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

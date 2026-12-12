@@ -1,0 +1,13 @@
+{
+  "Name": "homeassistantweb",
+  "Package": "homeassistantweb",
+  "Title": "Home Assistant web API",
+  "ApiVersion": "2026.12.1",
+  "Source": "api-defs/homeassistantweb-openapi-2026.12.1.json",
+  "Auth": "Bearer",
+  "Workarounds": [],
+  "Dates": [
+    "2006-01-02T15:04:05.999999999Z07:00"
+  ],
+  "DatesKeepUnread": true
+}

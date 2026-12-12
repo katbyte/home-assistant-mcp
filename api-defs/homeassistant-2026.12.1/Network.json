@@ -1,0 +1,120 @@
+{
+  "Name": "Network",
+  "Tag": "network",
+  "Operations": [
+    {
+      "Name": "NetworkConfigure",
+      "OperationId": "network/configure",
+      "Method": "CALL",
+      "Path": "network/configure",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "network/configure",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "NetworkConfigureFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "NetworkUrl",
+      "OperationId": "network/url",
+      "Method": "CALL",
+      "Path": "network/url",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "NetworkUrlResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "network/url",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "NetworkConfigureFields",
+      "SchemaName": "NetworkConfigureFields",
+      "Fields": [
+        {
+          "Name": "Config",
+          "JsonName": "config",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "NetworkConfigureFieldsConfig"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "NetworkConfigureFieldsConfig",
+      "SchemaName": "NetworkConfigureFieldsConfig",
+      "Fields": [
+        {
+          "Name": "ConfiguredAdapters",
+          "JsonName": "configured_adapters",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "NetworkUrlResult",
+      "SchemaName": "NetworkUrlResult",
+      "Fields": [
+        {
+          "Name": "Cloud",
+          "JsonName": "cloud",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "External",
+          "JsonName": "external",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Internal",
+          "JsonName": "internal",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "Name": "HomeassistantExposeNewEntities",
+  "Tag": "homeassistant/expose_new_entities",
+  "Operations": [
+    {
+      "Name": "HomeassistantExposeNewEntitiesGet",
+      "OperationId": "homeassistant/expose_new_entities/get",
+      "Method": "CALL",
+      "Path": "homeassistant/expose_new_entities/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "HomeassistantExposeNewEntitiesGetResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "homeassistant/expose_new_entities/get",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "HomeassistantExposeNewEntitiesGetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "HomeassistantExposeNewEntitiesSet",
+      "OperationId": "homeassistant/expose_new_entities/set",
+      "Method": "CALL",
+      "Path": "homeassistant/expose_new_entities/set",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "homeassistant/expose_new_entities/set",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "HomeassistantExposeNewEntitiesSetFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "HomeassistantExposeNewEntitiesGetFields",
+      "SchemaName": "HomeassistantExposeNewEntitiesGetFields",
+      "Fields": [
+        {
+          "Name": "Assistant",
+          "JsonName": "assistant",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "HomeassistantExposeNewEntitiesFieldsAssistant"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "HomeassistantExposeNewEntitiesGetResult",
+      "SchemaName": "HomeassistantExposeNewEntitiesGetResult",
+      "Fields": [
+        {
+          "Name": "ExposeNew",
+          "JsonName": "expose_new",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "HomeassistantExposeNewEntitiesSetFields",
+      "SchemaName": "HomeassistantExposeNewEntitiesSetFields",
+      "Fields": [
+        {
+          "Name": "Assistant",
+          "JsonName": "assistant",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "HomeassistantExposeNewEntitiesFieldsAssistant"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ExposeNew",
+          "JsonName": "expose_new",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "HomeassistantExposeNewEntitiesFieldsAssistant",
+      "SchemaName": "HomeassistantExposeNewEntitiesFieldsAssistant",
+      "Values": [
+        {
+          "Name": "HomeassistantExposeNewEntitiesFieldsAssistantCloudAlexa",
+          "Value": "cloud.alexa"
+        },
+        {
+          "Name": "HomeassistantExposeNewEntitiesFieldsAssistantCloudGoogleAssistant",
+          "Value": "cloud.google_assistant"
+        },
+        {
+          "Name": "HomeassistantExposeNewEntitiesFieldsAssistantConversation",
+          "Value": "conversation"
+        }
+      ]
+    }
+  ]
+}

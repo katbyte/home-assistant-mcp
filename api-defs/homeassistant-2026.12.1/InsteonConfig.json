@@ -1,0 +1,132 @@
+{
+  "Name": "InsteonConfig",
+  "Tag": "insteon/config",
+  "Operations": [
+    {
+      "Name": "InsteonConfigGet",
+      "OperationId": "insteon/config/get",
+      "Method": "CALL",
+      "Path": "insteon/config/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/config/get",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "InsteonConfigGetBrokenLinks",
+      "OperationId": "insteon/config/get_broken_links",
+      "Method": "CALL",
+      "Path": "insteon/config/get_broken_links",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/config/get_broken_links",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "InsteonConfigGetModemSchema",
+      "OperationId": "insteon/config/get_modem_schema",
+      "Method": "CALL",
+      "Path": "insteon/config/get_modem_schema",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/config/get_modem_schema",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "InsteonConfigGetUnknownDevices",
+      "OperationId": "insteon/config/get_unknown_devices",
+      "Method": "CALL",
+      "Path": "insteon/config/get_unknown_devices",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/config/get_unknown_devices",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "InsteonConfigUpdateModemConfig",
+      "OperationId": "insteon/config/update_modem_config",
+      "Method": "CALL",
+      "Path": "insteon/config/update_modem_config",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/config/update_modem_config",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonConfigUpdateModemConfigFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "InsteonConfigUpdateModemConfigFields",
+      "SchemaName": "InsteonConfigUpdateModemConfigFields",
+      "Fields": [
+        {
+          "Name": "Config",
+          "JsonName": "config",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

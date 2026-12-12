@@ -1,0 +1,65 @@
+{
+  "Name": "Hardware",
+  "Tag": "hardware",
+  "Operations": [
+    {
+      "Name": "HardwareInfo",
+      "OperationId": "hardware/info",
+      "Method": "CALL",
+      "Path": "hardware/info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "HardwareInfoResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "hardware/info",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "HardwareSubscribeSystemStatus",
+      "OperationId": "hardware/subscribe_system_status",
+      "Method": "CALL",
+      "Path": "hardware/subscribe_system_status",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "hardware/subscribe_system_status",
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "HardwareInfoResult",
+      "SchemaName": "HardwareInfoResult",
+      "Fields": [
+        {
+          "Name": "Hardware",
+          "JsonName": "hardware",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

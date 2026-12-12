@@ -1,0 +1,42 @@
+# Configuration for typos (https://github.com/crate-ci/typos), run by `make typos` and
+# .github/workflows/typos.yaml. It checks every file type and splits identifiers, so misspelled
+# function and variable names are caught as well as prose.
+#
+# locale is "en" (accept both UK and US spellings): our own text is Canadian English, which takes
+# -ize like the US but -our/-re like the UK, and names mirroring the Home Assistant API are American.
+
+[files]
+ignore-hidden = false # the default skips dotfiles, which would leave .github/ workflows unchecked
+extend-exclude = [
+  ".git/",
+  ".idea/",
+  ".tools/bin/", # gitignored tool installs (make tools)
+  ".tools/npm/",
+  ".tools/venv/",
+  "**/vendor/",
+  "**/go.mod", # commit hashes in pinned versions
+  "**/go.sum",
+  "**/testdata/", # answers saved from a real Home Assistant, other people's words
+]
+
+[default]
+locale = "en"
+extend-ignore-re = [
+  '"logLevle"', # tests that a misspelt setting is refused
+]
+
+[default.extend-words]
+# language codes
+fre = "fre"
+tha = "tha"
+# country codes Home Assistant takes: Bosnia, the Faroes, Pitcairn
+BA = "BA"
+FO = "FO"
+PN = "PN"
+# the MQTT broker the test server runs
+mosquitto = "mosquitto"
+# Home Assistant's short name for itself, in its class names and addresses
+hass = "hass"
+# linter names
+decorder = "decorder"
+importas = "importas"

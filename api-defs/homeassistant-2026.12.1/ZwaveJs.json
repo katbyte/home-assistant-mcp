@@ -1,0 +1,3080 @@
+{
+  "Name": "ZwaveJs",
+  "Tag": "zwave_js",
+  "Operations": [
+    {
+      "Name": "ZwaveJsAbortFirmwareUpdate",
+      "OperationId": "zwave_js/abort_firmware_update",
+      "Method": "CALL",
+      "Path": "zwave_js/abort_firmware_update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/abort_firmware_update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsAbortFirmwareUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsAddNode",
+      "OperationId": "zwave_js/add_node",
+      "Method": "CALL",
+      "Path": "zwave_js/add_node",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/add_node",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsAddNodeFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsBackupNvm",
+      "OperationId": "zwave_js/backup_nvm",
+      "Method": "CALL",
+      "Path": "zwave_js/backup_nvm",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/backup_nvm",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsBackupNvmFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsBeginRebuildingRoutes",
+      "OperationId": "zwave_js/begin_rebuilding_routes",
+      "Method": "CALL",
+      "Path": "zwave_js/begin_rebuilding_routes",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/begin_rebuilding_routes",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsBeginRebuildingRoutesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsCancelSecureBootstrapS2",
+      "OperationId": "zwave_js/cancel_secure_bootstrap_s2",
+      "Method": "CALL",
+      "Path": "zwave_js/cancel_secure_bootstrap_s2",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/cancel_secure_bootstrap_s2",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsCancelSecureBootstrapS2Fields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsCheckForConfigUpdates",
+      "OperationId": "zwave_js/check_for_config_updates",
+      "Method": "CALL",
+      "Path": "zwave_js/check_for_config_updates",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/check_for_config_updates",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsCheckForConfigUpdatesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsDataCollectionStatus",
+      "OperationId": "zwave_js/data_collection_status",
+      "Method": "CALL",
+      "Path": "zwave_js/data_collection_status",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/data_collection_status",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsDataCollectionStatusFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsGetConfigParameters",
+      "OperationId": "zwave_js/get_config_parameters",
+      "Method": "CALL",
+      "Path": "zwave_js/get_config_parameters",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/get_config_parameters",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsGetConfigParametersFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsGetLogConfig",
+      "OperationId": "zwave_js/get_log_config",
+      "Method": "CALL",
+      "Path": "zwave_js/get_log_config",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/get_log_config",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsGetLogConfigFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsGetNodeFirmwareUpdateCapabilities",
+      "OperationId": "zwave_js/get_node_firmware_update_capabilities",
+      "Method": "CALL",
+      "Path": "zwave_js/get_node_firmware_update_capabilities",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/get_node_firmware_update_capabilities",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsGetNodeFirmwareUpdateCapabilitiesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsGetProvisioningEntries",
+      "OperationId": "zwave_js/get_provisioning_entries",
+      "Method": "CALL",
+      "Path": "zwave_js/get_provisioning_entries",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/get_provisioning_entries",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsGetProvisioningEntriesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsGetRawConfigParameter",
+      "OperationId": "zwave_js/get_raw_config_parameter",
+      "Method": "CALL",
+      "Path": "zwave_js/get_raw_config_parameter",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/get_raw_config_parameter",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsGetRawConfigParameterFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsGrantSecurityClasses",
+      "OperationId": "zwave_js/grant_security_classes",
+      "Method": "CALL",
+      "Path": "zwave_js/grant_security_classes",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/grant_security_classes",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsGrantSecurityClassesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsHardResetController",
+      "OperationId": "zwave_js/hard_reset_controller",
+      "Method": "CALL",
+      "Path": "zwave_js/hard_reset_controller",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/hard_reset_controller",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsHardResetControllerFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsInstallConfigUpdate",
+      "OperationId": "zwave_js/install_config_update",
+      "Method": "CALL",
+      "Path": "zwave_js/install_config_update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/install_config_update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsInstallConfigUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsInvokeCcApi",
+      "OperationId": "zwave_js/invoke_cc_api",
+      "Method": "CALL",
+      "Path": "zwave_js/invoke_cc_api",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/invoke_cc_api",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsInvokeCcApiFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsIsAnyOtaFirmwareUpdateInProgress",
+      "OperationId": "zwave_js/is_any_ota_firmware_update_in_progress",
+      "Method": "CALL",
+      "Path": "zwave_js/is_any_ota_firmware_update_in_progress",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/is_any_ota_firmware_update_in_progress",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsIsAnyOtaFirmwareUpdateInProgressFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsIsNodeFirmwareUpdateInProgress",
+      "OperationId": "zwave_js/is_node_firmware_update_in_progress",
+      "Method": "CALL",
+      "Path": "zwave_js/is_node_firmware_update_in_progress",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/is_node_firmware_update_in_progress",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsIsNodeFirmwareUpdateInProgressFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsLookupDevice",
+      "OperationId": "zwave_js/lookup_device",
+      "Method": "CALL",
+      "Path": "zwave_js/lookup_device",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/lookup_device",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsLookupDeviceFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsNetworkNeighbors",
+      "OperationId": "zwave_js/network_neighbors",
+      "Method": "CALL",
+      "Path": "zwave_js/network_neighbors",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/network_neighbors",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsNetworkNeighborsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsNetworkStatus",
+      "OperationId": "zwave_js/network_status",
+      "Method": "CALL",
+      "Path": "zwave_js/network_status",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/network_status",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsNetworkStatusFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsNodeAlerts",
+      "OperationId": "zwave_js/node_alerts",
+      "Method": "CALL",
+      "Path": "zwave_js/node_alerts",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/node_alerts",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsNodeAlertsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsNodeCapabilities",
+      "OperationId": "zwave_js/node_capabilities",
+      "Method": "CALL",
+      "Path": "zwave_js/node_capabilities",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/node_capabilities",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsNodeCapabilitiesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsNodeMetadata",
+      "OperationId": "zwave_js/node_metadata",
+      "Method": "CALL",
+      "Path": "zwave_js/node_metadata",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/node_metadata",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsNodeMetadataFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsNodeStatus",
+      "OperationId": "zwave_js/node_status",
+      "Method": "CALL",
+      "Path": "zwave_js/node_status",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/node_status",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsNodeStatusFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsParseQrCodeString",
+      "OperationId": "zwave_js/parse_qr_code_string",
+      "Method": "CALL",
+      "Path": "zwave_js/parse_qr_code_string",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/parse_qr_code_string",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsParseQrCodeStringFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsProvisionSmartStartNode",
+      "OperationId": "zwave_js/provision_smart_start_node",
+      "Method": "CALL",
+      "Path": "zwave_js/provision_smart_start_node",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/provision_smart_start_node",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsProvisionSmartStartNodeFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsRebuildNodeRoutes",
+      "OperationId": "zwave_js/rebuild_node_routes",
+      "Method": "CALL",
+      "Path": "zwave_js/rebuild_node_routes",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/rebuild_node_routes",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsRebuildNodeRoutesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsRefreshNodeCcValues",
+      "OperationId": "zwave_js/refresh_node_cc_values",
+      "Method": "CALL",
+      "Path": "zwave_js/refresh_node_cc_values",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/refresh_node_cc_values",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsRefreshNodeCcValuesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsRefreshNodeInfo",
+      "OperationId": "zwave_js/refresh_node_info",
+      "Method": "CALL",
+      "Path": "zwave_js/refresh_node_info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/refresh_node_info",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsRefreshNodeInfoFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsRefreshNodeValues",
+      "OperationId": "zwave_js/refresh_node_values",
+      "Method": "CALL",
+      "Path": "zwave_js/refresh_node_values",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/refresh_node_values",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsRefreshNodeValuesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsRemoveFailedNode",
+      "OperationId": "zwave_js/remove_failed_node",
+      "Method": "CALL",
+      "Path": "zwave_js/remove_failed_node",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/remove_failed_node",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsRemoveFailedNodeFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsRemoveNode",
+      "OperationId": "zwave_js/remove_node",
+      "Method": "CALL",
+      "Path": "zwave_js/remove_node",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/remove_node",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsRemoveNodeFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsReplaceFailedNode",
+      "OperationId": "zwave_js/replace_failed_node",
+      "Method": "CALL",
+      "Path": "zwave_js/replace_failed_node",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/replace_failed_node",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsReplaceFailedNodeFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsRestoreNvm",
+      "OperationId": "zwave_js/restore_nvm",
+      "Method": "CALL",
+      "Path": "zwave_js/restore_nvm",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/restore_nvm",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsRestoreNvmFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSetConfigParameter",
+      "OperationId": "zwave_js/set_config_parameter",
+      "Method": "CALL",
+      "Path": "zwave_js/set_config_parameter",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/set_config_parameter",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsSetConfigParameterFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSetRawConfigParameter",
+      "OperationId": "zwave_js/set_raw_config_parameter",
+      "Method": "CALL",
+      "Path": "zwave_js/set_raw_config_parameter",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/set_raw_config_parameter",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsSetRawConfigParameterFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsStopExclusion",
+      "OperationId": "zwave_js/stop_exclusion",
+      "Method": "CALL",
+      "Path": "zwave_js/stop_exclusion",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/stop_exclusion",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsStopExclusionFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsStopInclusion",
+      "OperationId": "zwave_js/stop_inclusion",
+      "Method": "CALL",
+      "Path": "zwave_js/stop_inclusion",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/stop_inclusion",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsStopInclusionFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsStopRebuildingRoutes",
+      "OperationId": "zwave_js/stop_rebuilding_routes",
+      "Method": "CALL",
+      "Path": "zwave_js/stop_rebuilding_routes",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/stop_rebuilding_routes",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsStopRebuildingRoutesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSubscribeConfigParameterUpdates",
+      "OperationId": "zwave_js/subscribe_config_parameter_updates",
+      "Method": "CALL",
+      "Path": "zwave_js/subscribe_config_parameter_updates",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/subscribe_config_parameter_updates",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsSubscribeConfigParameterUpdatesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSubscribeControllerStatistics",
+      "OperationId": "zwave_js/subscribe_controller_statistics",
+      "Method": "CALL",
+      "Path": "zwave_js/subscribe_controller_statistics",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/subscribe_controller_statistics",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsSubscribeControllerStatisticsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSubscribeFirmwareUpdateStatus",
+      "OperationId": "zwave_js/subscribe_firmware_update_status",
+      "Method": "CALL",
+      "Path": "zwave_js/subscribe_firmware_update_status",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/subscribe_firmware_update_status",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsSubscribeFirmwareUpdateStatusFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSubscribeLogUpdates",
+      "OperationId": "zwave_js/subscribe_log_updates",
+      "Method": "CALL",
+      "Path": "zwave_js/subscribe_log_updates",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/subscribe_log_updates",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsSubscribeLogUpdatesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSubscribeNewDevices",
+      "OperationId": "zwave_js/subscribe_new_devices",
+      "Method": "CALL",
+      "Path": "zwave_js/subscribe_new_devices",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/subscribe_new_devices",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsSubscribeNewDevicesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSubscribeNodeStatistics",
+      "OperationId": "zwave_js/subscribe_node_statistics",
+      "Method": "CALL",
+      "Path": "zwave_js/subscribe_node_statistics",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/subscribe_node_statistics",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsSubscribeNodeStatisticsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSubscribeNodeStatus",
+      "OperationId": "zwave_js/subscribe_node_status",
+      "Method": "CALL",
+      "Path": "zwave_js/subscribe_node_status",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/subscribe_node_status",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsSubscribeNodeStatusFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSubscribeRebuildRoutesProgress",
+      "OperationId": "zwave_js/subscribe_rebuild_routes_progress",
+      "Method": "CALL",
+      "Path": "zwave_js/subscribe_rebuild_routes_progress",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/subscribe_rebuild_routes_progress",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsSubscribeRebuildRoutesProgressFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSubscribeS2Inclusion",
+      "OperationId": "zwave_js/subscribe_s2_inclusion",
+      "Method": "CALL",
+      "Path": "zwave_js/subscribe_s2_inclusion",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/subscribe_s2_inclusion",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsSubscribeS2InclusionFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSupportsFeature",
+      "OperationId": "zwave_js/supports_feature",
+      "Method": "CALL",
+      "Path": "zwave_js/supports_feature",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/supports_feature",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsSupportsFeatureFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsTryParseDskFromQrCodeString",
+      "OperationId": "zwave_js/try_parse_dsk_from_qr_code_string",
+      "Method": "CALL",
+      "Path": "zwave_js/try_parse_dsk_from_qr_code_string",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/try_parse_dsk_from_qr_code_string",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsTryParseDskFromQrCodeStringFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsUnprovisionSmartStartNode",
+      "OperationId": "zwave_js/unprovision_smart_start_node",
+      "Method": "CALL",
+      "Path": "zwave_js/unprovision_smart_start_node",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/unprovision_smart_start_node",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsUnprovisionSmartStartNodeFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsUpdateDataCollectionPreference",
+      "OperationId": "zwave_js/update_data_collection_preference",
+      "Method": "CALL",
+      "Path": "zwave_js/update_data_collection_preference",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/update_data_collection_preference",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsUpdateDataCollectionPreferenceFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsUpdateLogConfig",
+      "OperationId": "zwave_js/update_log_config",
+      "Method": "CALL",
+      "Path": "zwave_js/update_log_config",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/update_log_config",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsUpdateLogConfigFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsValidateDskAndEnterPin",
+      "OperationId": "zwave_js/validate_dsk_and_enter_pin",
+      "Method": "CALL",
+      "Path": "zwave_js/validate_dsk_and_enter_pin",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zwave_js/validate_dsk_and_enter_pin",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsValidateDskAndEnterPinFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "NodeFieldsPlannedProvisioningEntry",
+      "SchemaName": "NodeFieldsPlannedProvisioningEntry",
+      "Fields": [
+        {
+          "Name": "Dsk",
+          "JsonName": "dsk",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RequestedSecurityClasses",
+          "JsonName": "requestedSecurityClasses",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "SecurityClasses",
+          "JsonName": "securityClasses",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Status",
+          "JsonName": "status",
+          "Type": {
+            "Type": "Any"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "NodeFieldsQrProvisioningInformation",
+      "SchemaName": "NodeFieldsQrProvisioningInformation",
+      "Fields": [
+        {
+          "Name": "ApplicationVersion",
+          "JsonName": "applicationVersion",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Dsk",
+          "JsonName": "dsk",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "GenericDeviceClass",
+          "JsonName": "genericDeviceClass",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "InstallerIconType",
+          "JsonName": "installerIconType",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ManufacturerId",
+          "JsonName": "manufacturerId",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MaxInclusionRequestInterval",
+          "JsonName": "maxInclusionRequestInterval",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "ProductId",
+          "JsonName": "productId",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ProductType",
+          "JsonName": "productType",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RequestedSecurityClasses",
+          "JsonName": "requestedSecurityClasses",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "SecurityClasses",
+          "JsonName": "securityClasses",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "SpecificDeviceClass",
+          "JsonName": "specificDeviceClass",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Status",
+          "JsonName": "status",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "SupportedProtocols",
+          "JsonName": "supportedProtocols",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "Uuid",
+          "JsonName": "uuid",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsAbortFirmwareUpdateFields",
+      "SchemaName": "ZwaveJsAbortFirmwareUpdateFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsAddNodeFields",
+      "SchemaName": "ZwaveJsAddNodeFields",
+      "Fields": [
+        {
+          "Name": "Dsk",
+          "JsonName": "dsk",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ForceSecurity",
+          "JsonName": "force_security",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "InclusionStrategy",
+          "JsonName": "inclusion_strategy",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "PlannedProvisioningEntry",
+          "JsonName": "planned_provisioning_entry",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "NodeFieldsPlannedProvisioningEntry"
+          }
+        },
+        {
+          "Name": "QrCodeString",
+          "JsonName": "qr_code_string",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "QrProvisioningInformation",
+          "JsonName": "qr_provisioning_information",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "NodeFieldsQrProvisioningInformation"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsBackupNvmFields",
+      "SchemaName": "ZwaveJsBackupNvmFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsBeginRebuildingRoutesFields",
+      "SchemaName": "ZwaveJsBeginRebuildingRoutesFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsCancelSecureBootstrapS2Fields",
+      "SchemaName": "ZwaveJsCancelSecureBootstrapS2Fields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsCheckForConfigUpdatesFields",
+      "SchemaName": "ZwaveJsCheckForConfigUpdatesFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsDataCollectionStatusFields",
+      "SchemaName": "ZwaveJsDataCollectionStatusFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsGetConfigParametersFields",
+      "SchemaName": "ZwaveJsGetConfigParametersFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsGetLogConfigFields",
+      "SchemaName": "ZwaveJsGetLogConfigFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsGetNodeFirmwareUpdateCapabilitiesFields",
+      "SchemaName": "ZwaveJsGetNodeFirmwareUpdateCapabilitiesFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsGetProvisioningEntriesFields",
+      "SchemaName": "ZwaveJsGetProvisioningEntriesFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsGetRawConfigParameterFields",
+      "SchemaName": "ZwaveJsGetRawConfigParameterFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Property",
+          "JsonName": "property",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsGrantSecurityClassesFields",
+      "SchemaName": "ZwaveJsGrantSecurityClassesFields",
+      "Fields": [
+        {
+          "Name": "ClientSideAuth",
+          "JsonName": "clientSideAuth",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SecurityClasses",
+          "JsonName": "securityClasses",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsHardResetControllerFields",
+      "SchemaName": "ZwaveJsHardResetControllerFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsInstallConfigUpdateFields",
+      "SchemaName": "ZwaveJsInstallConfigUpdateFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsInvokeCcApiFields",
+      "SchemaName": "ZwaveJsInvokeCcApiFields",
+      "Fields": [
+        {
+          "Name": "CommandClass",
+          "JsonName": "command_class",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Endpoint",
+          "JsonName": "endpoint",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "MethodName",
+          "JsonName": "method_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Parameters",
+          "JsonName": "parameters",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "WaitForResult",
+          "JsonName": "wait_for_result",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsIsAnyOtaFirmwareUpdateInProgressFields",
+      "SchemaName": "ZwaveJsIsAnyOtaFirmwareUpdateInProgressFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsIsNodeFirmwareUpdateInProgressFields",
+      "SchemaName": "ZwaveJsIsNodeFirmwareUpdateInProgressFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsLookupDeviceFields",
+      "SchemaName": "ZwaveJsLookupDeviceFields",
+      "Fields": [
+        {
+          "Name": "ApplicationVersion",
+          "JsonName": "applicationVersion",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ManufacturerId",
+          "JsonName": "manufacturerId",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ProductId",
+          "JsonName": "productId",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ProductType",
+          "JsonName": "productType",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsNetworkNeighborsFields",
+      "SchemaName": "ZwaveJsNetworkNeighborsFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsNetworkStatusFields",
+      "SchemaName": "ZwaveJsNetworkStatusFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          }
+        },
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsNodeAlertsFields",
+      "SchemaName": "ZwaveJsNodeAlertsFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsNodeCapabilitiesFields",
+      "SchemaName": "ZwaveJsNodeCapabilitiesFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsNodeMetadataFields",
+      "SchemaName": "ZwaveJsNodeMetadataFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsNodeStatusFields",
+      "SchemaName": "ZwaveJsNodeStatusFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsParseQrCodeStringFields",
+      "SchemaName": "ZwaveJsParseQrCodeStringFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "QrCodeString",
+          "JsonName": "qr_code_string",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsProvisionSmartStartNodeFields",
+      "SchemaName": "ZwaveJsProvisionSmartStartNodeFields",
+      "Fields": [
+        {
+          "Name": "AreaId",
+          "JsonName": "area_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "AreaID"
+          }
+        },
+        {
+          "Name": "DeviceName",
+          "JsonName": "device_name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Protocol",
+          "JsonName": "protocol",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "QrProvisioningInformation",
+          "JsonName": "qr_provisioning_information",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "NodeFieldsQrProvisioningInformation"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsRebuildNodeRoutesFields",
+      "SchemaName": "ZwaveJsRebuildNodeRoutesFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsRefreshNodeCcValuesFields",
+      "SchemaName": "ZwaveJsRefreshNodeCcValuesFields",
+      "Fields": [
+        {
+          "Name": "CommandClassId",
+          "JsonName": "command_class_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsRefreshNodeInfoFields",
+      "SchemaName": "ZwaveJsRefreshNodeInfoFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsRefreshNodeValuesFields",
+      "SchemaName": "ZwaveJsRefreshNodeValuesFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsRemoveFailedNodeFields",
+      "SchemaName": "ZwaveJsRemoveFailedNodeFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsRemoveNodeFields",
+      "SchemaName": "ZwaveJsRemoveNodeFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Strategy",
+          "JsonName": "strategy",
+          "Type": {
+            "Type": "Any"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsReplaceFailedNodeFields",
+      "SchemaName": "ZwaveJsReplaceFailedNodeFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ForceSecurity",
+          "JsonName": "force_security",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "InclusionStrategy",
+          "JsonName": "inclusion_strategy",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "PlannedProvisioningEntry",
+          "JsonName": "planned_provisioning_entry",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "NodeFieldsPlannedProvisioningEntry"
+          }
+        },
+        {
+          "Name": "QrCodeString",
+          "JsonName": "qr_code_string",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "QrProvisioningInformation",
+          "JsonName": "qr_provisioning_information",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "NodeFieldsQrProvisioningInformation"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsRestoreNvmFields",
+      "SchemaName": "ZwaveJsRestoreNvmFields",
+      "Fields": [
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSetConfigParameterFields",
+      "SchemaName": "ZwaveJsSetConfigParameterFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Endpoint",
+          "JsonName": "endpoint",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Property",
+          "JsonName": "property",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PropertyKey",
+          "JsonName": "property_key",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Value",
+          "JsonName": "value",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSetRawConfigParameterFields",
+      "SchemaName": "ZwaveJsSetRawConfigParameterFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Property",
+          "JsonName": "property",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Value",
+          "JsonName": "value",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ValueFormat",
+          "JsonName": "value_format",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ValueSize",
+          "JsonName": "value_size",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsStopExclusionFields",
+      "SchemaName": "ZwaveJsStopExclusionFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsStopInclusionFields",
+      "SchemaName": "ZwaveJsStopInclusionFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsStopRebuildingRoutesFields",
+      "SchemaName": "ZwaveJsStopRebuildingRoutesFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSubscribeConfigParameterUpdatesFields",
+      "SchemaName": "ZwaveJsSubscribeConfigParameterUpdatesFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSubscribeControllerStatisticsFields",
+      "SchemaName": "ZwaveJsSubscribeControllerStatisticsFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSubscribeFirmwareUpdateStatusFields",
+      "SchemaName": "ZwaveJsSubscribeFirmwareUpdateStatusFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSubscribeLogUpdatesFields",
+      "SchemaName": "ZwaveJsSubscribeLogUpdatesFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSubscribeNewDevicesFields",
+      "SchemaName": "ZwaveJsSubscribeNewDevicesFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSubscribeNodeStatisticsFields",
+      "SchemaName": "ZwaveJsSubscribeNodeStatisticsFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSubscribeNodeStatusFields",
+      "SchemaName": "ZwaveJsSubscribeNodeStatusFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSubscribeRebuildRoutesProgressFields",
+      "SchemaName": "ZwaveJsSubscribeRebuildRoutesProgressFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSubscribeS2InclusionFields",
+      "SchemaName": "ZwaveJsSubscribeS2InclusionFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsSupportsFeatureFields",
+      "SchemaName": "ZwaveJsSupportsFeatureFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Feature",
+          "JsonName": "feature",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsTryParseDskFromQrCodeStringFields",
+      "SchemaName": "ZwaveJsTryParseDskFromQrCodeStringFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "QrCodeString",
+          "JsonName": "qr_code_string",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsUnprovisionSmartStartNodeFields",
+      "SchemaName": "ZwaveJsUnprovisionSmartStartNodeFields",
+      "Fields": [
+        {
+          "Name": "Dsk",
+          "JsonName": "dsk",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NodeId",
+          "JsonName": "node_id",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsUpdateDataCollectionPreferenceFields",
+      "SchemaName": "ZwaveJsUpdateDataCollectionPreferenceFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "OptedIn",
+          "JsonName": "opted_in",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsUpdateLogConfigFields",
+      "SchemaName": "ZwaveJsUpdateLogConfigFields",
+      "Fields": [
+        {
+          "Name": "Config",
+          "JsonName": "config",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZwaveJsUpdateLogConfigFieldsConfig"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsUpdateLogConfigFieldsConfig",
+      "SchemaName": "ZwaveJsUpdateLogConfigFieldsConfig",
+      "Fields": [
+        {
+          "Name": "Enabled",
+          "JsonName": "enabled",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Filename",
+          "JsonName": "filename",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ForceConsole",
+          "JsonName": "force_console",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Level",
+          "JsonName": "level",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "LogToFile",
+          "JsonName": "log_to_file",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ZwaveJsValidateDskAndEnterPinFields",
+      "SchemaName": "ZwaveJsValidateDskAndEnterPinFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Pin",
+          "JsonName": "pin",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

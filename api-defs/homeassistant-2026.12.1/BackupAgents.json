@@ -1,0 +1,69 @@
+{
+  "Name": "BackupAgents",
+  "Tag": "backup/agents",
+  "Operations": [
+    {
+      "Name": "BackupAgentsInfo",
+      "OperationId": "backup/agents/info",
+      "Method": "CALL",
+      "Path": "backup/agents/info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "BackupAgentsInfoResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "backup/agents/info",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "BackupAgentsInfoResult",
+      "SchemaName": "BackupAgentsInfoResult",
+      "Fields": [
+        {
+          "Name": "Agents",
+          "JsonName": "agents",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "BackupAgentsInfoResultAgentsItem"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupAgentsInfoResultAgentsItem",
+      "SchemaName": "BackupAgentsInfoResultAgentsItem",
+      "Fields": [
+        {
+          "Name": "AgentId",
+          "JsonName": "agent_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

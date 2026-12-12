@@ -1,0 +1,22 @@
+{
+  "Name": "Prometheus",
+  "Tag": "prometheus",
+  "Operations": [
+    {
+      "Name": "GetPrometheus",
+      "OperationId": "get__api_prometheus",
+      "Method": "GET",
+      "Path": "/api/prometheus",
+      "Description": "Declared by PrometheusView at homeassistant/components/prometheus/__init__.py:1175.",
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

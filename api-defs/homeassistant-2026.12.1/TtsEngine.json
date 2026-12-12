@@ -1,0 +1,238 @@
+{
+  "Name": "TtsEngine",
+  "Tag": "tts/engine",
+  "Operations": [
+    {
+      "Name": "TtsEngineGet",
+      "OperationId": "tts/engine/get",
+      "Method": "CALL",
+      "Path": "tts/engine/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "TtsEngineGetResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "tts/engine/get",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TtsEngineGetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TtsEngineList",
+      "OperationId": "tts/engine/list",
+      "Method": "CALL",
+      "Path": "tts/engine/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "TtsEngineListResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "tts/engine/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TtsEngineListFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "TtsEngineVoices",
+      "OperationId": "tts/engine/voices",
+      "Method": "CALL",
+      "Path": "tts/engine/voices",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "TtsEngineVoicesResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "tts/engine/voices",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TtsEngineVoicesFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "TtsEngineGetFields",
+      "SchemaName": "TtsEngineGetFields",
+      "Fields": [
+        {
+          "Name": "EngineId",
+          "JsonName": "engine_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TtsEngineGetResult",
+      "SchemaName": "TtsEngineGetResult",
+      "Fields": [
+        {
+          "Name": "Provider",
+          "JsonName": "provider",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TtsEngineGetResultProvider"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TtsEngineListFields",
+      "SchemaName": "TtsEngineListFields",
+      "Fields": [
+        {
+          "Name": "Country",
+          "JsonName": "country",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "TtsEngineListResult",
+      "SchemaName": "TtsEngineListResult",
+      "Fields": [
+        {
+          "Name": "Providers",
+          "JsonName": "providers",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "TtsEngineListResultProvidersItem"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TtsEngineListResultProvidersItem",
+      "SchemaName": "TtsEngineListResultProvidersItem",
+      "Fields": [
+        {
+          "Name": "EngineId",
+          "JsonName": "engine_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "SupportedLanguages",
+          "JsonName": "supported_languages",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TtsEngineVoicesFields",
+      "SchemaName": "TtsEngineVoicesFields",
+      "Fields": [
+        {
+          "Name": "EngineId",
+          "JsonName": "engine_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TtsEngineVoicesResult",
+      "SchemaName": "TtsEngineVoicesResult",
+      "Fields": [
+        {
+          "Name": "Voices",
+          "JsonName": "voices",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "Name": "Thread",
+  "Tag": "thread",
+  "Operations": [
+    {
+      "Name": "ThreadAddDatasetTlv",
+      "OperationId": "thread/add_dataset_tlv",
+      "Method": "CALL",
+      "Path": "thread/add_dataset_tlv",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "thread/add_dataset_tlv",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ThreadAddDatasetTlvFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ThreadDeleteDataset",
+      "OperationId": "thread/delete_dataset",
+      "Method": "CALL",
+      "Path": "thread/delete_dataset",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "thread/delete_dataset",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ThreadDeleteDatasetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ThreadDiscoverRouters",
+      "OperationId": "thread/discover_routers",
+      "Method": "CALL",
+      "Path": "thread/discover_routers",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "thread/discover_routers",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "ThreadGetDatasetTlv",
+      "OperationId": "thread/get_dataset_tlv",
+      "Method": "CALL",
+      "Path": "thread/get_dataset_tlv",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "thread/get_dataset_tlv",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ThreadGetDatasetTlvFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ThreadListDatasets",
+      "OperationId": "thread/list_datasets",
+      "Method": "CALL",
+      "Path": "thread/list_datasets",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "thread/list_datasets",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "ThreadSetPreferredBorderAgent",
+      "OperationId": "thread/set_preferred_border_agent",
+      "Method": "CALL",
+      "Path": "thread/set_preferred_border_agent",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "thread/set_preferred_border_agent",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ThreadSetPreferredBorderAgentFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ThreadSetPreferredDataset",
+      "OperationId": "thread/set_preferred_dataset",
+      "Method": "CALL",
+      "Path": "thread/set_preferred_dataset",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "thread/set_preferred_dataset",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ThreadSetPreferredDatasetFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ThreadAddDatasetTlvFields",
+      "SchemaName": "ThreadAddDatasetTlvFields",
+      "Fields": [
+        {
+          "Name": "Source",
+          "JsonName": "source",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Tlv",
+          "JsonName": "tlv",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ThreadDeleteDatasetFields",
+      "SchemaName": "ThreadDeleteDatasetFields",
+      "Fields": [
+        {
+          "Name": "DatasetId",
+          "JsonName": "dataset_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ThreadGetDatasetTlvFields",
+      "SchemaName": "ThreadGetDatasetTlvFields",
+      "Fields": [
+        {
+          "Name": "DatasetId",
+          "JsonName": "dataset_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ThreadSetPreferredBorderAgentFields",
+      "SchemaName": "ThreadSetPreferredBorderAgentFields",
+      "Fields": [
+        {
+          "Name": "BorderAgentId",
+          "JsonName": "border_agent_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "DatasetId",
+          "JsonName": "dataset_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ExtendedAddress",
+          "JsonName": "extended_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ThreadSetPreferredDatasetFields",
+      "SchemaName": "ThreadSetPreferredDatasetFields",
+      "Fields": [
+        {
+          "Name": "DatasetId",
+          "JsonName": "dataset_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

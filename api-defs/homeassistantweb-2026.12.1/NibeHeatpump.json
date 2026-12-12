@@ -1,0 +1,31 @@
+{
+  "Name": "NibeHeatpump",
+  "Tag": "nibe_heatpump",
+  "Operations": [
+    {
+      "Name": "GetNibeHeatpumpByEntryIdLogSet",
+      "OperationId": "get__api_nibe_heatpump_entry_id_log_set",
+      "Method": "GET",
+      "Path": "/api/nibe_heatpump/{entry_id}/log_set",
+      "Description": "Declared by LogSetView at homeassistant/components/nibe_heatpump/http.py:39.",
+      "PathParameters": [
+        {
+          "Name": "entry_id",
+          "Argument": "entryId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

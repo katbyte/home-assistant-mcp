@@ -1,0 +1,348 @@
+{
+  "Name": "ConfigFloorRegistry",
+  "Tag": "config/floor_registry",
+  "Operations": [
+    {
+      "Name": "ConfigFloorRegistryCreate",
+      "OperationId": "config/floor_registry/create",
+      "Method": "CALL",
+      "Path": "config/floor_registry/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Floor"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/floor_registry/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigFloorRegistryCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigFloorRegistryDelete",
+      "OperationId": "config/floor_registry/delete",
+      "Method": "CALL",
+      "Path": "config/floor_registry/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/floor_registry/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigFloorRegistryDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigFloorRegistryList",
+      "OperationId": "config/floor_registry/list",
+      "Method": "CALL",
+      "Path": "config/floor_registry/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Floor"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/floor_registry/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "ConfigFloorRegistryReorder",
+      "OperationId": "config/floor_registry/reorder",
+      "Method": "CALL",
+      "Path": "config/floor_registry/reorder",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/floor_registry/reorder",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigFloorRegistryReorderFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigFloorRegistryUpdate",
+      "OperationId": "config/floor_registry/update",
+      "Method": "CALL",
+      "Path": "config/floor_registry/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Floor"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/floor_registry/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigFloorRegistryUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ConfigFloorRegistryCreateFields",
+      "SchemaName": "ConfigFloorRegistryCreateFields",
+      "Fields": [
+        {
+          "Name": "Aliases",
+          "JsonName": "aliases",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Level",
+          "JsonName": "level",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigFloorRegistryDeleteFields",
+      "SchemaName": "ConfigFloorRegistryDeleteFields",
+      "Fields": [
+        {
+          "Name": "FloorId",
+          "JsonName": "floor_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "FloorID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigFloorRegistryReorderFields",
+      "SchemaName": "ConfigFloorRegistryReorderFields",
+      "Fields": [
+        {
+          "Name": "FloorIds",
+          "JsonName": "floor_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "FloorID"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigFloorRegistryUpdateFields",
+      "SchemaName": "ConfigFloorRegistryUpdateFields",
+      "Fields": [
+        {
+          "Name": "Aliases",
+          "JsonName": "aliases",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "FloorId",
+          "JsonName": "floor_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "FloorID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Level",
+          "JsonName": "level",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Floor",
+      "SchemaName": "Floor",
+      "Fields": [
+        {
+          "Name": "Aliases",
+          "JsonName": "aliases",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FloorId",
+          "JsonName": "floor_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "FloorID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Level",
+          "JsonName": "level",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "Required": true,
+          "KeepsNull": true
+        },
+        {
+          "Name": "ModifiedAt",
+          "JsonName": "modified_at",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

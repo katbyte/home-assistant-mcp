@@ -1,0 +1,46 @@
+{
+  "Name": "Entity",
+  "Tag": "entity",
+  "Operations": [
+    {
+      "Name": "EntitySource",
+      "OperationId": "entity/source",
+      "Method": "CALL",
+      "Path": "entity/source",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "EntitySourceResultValue"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "entity/source",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "EntitySourceResultValue",
+      "SchemaName": "EntitySourceResultValue",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "Name": "ConversationAgent",
+  "Tag": "conversation/agent",
+  "Operations": [
+    {
+      "Name": "ConversationAgentList",
+      "OperationId": "conversation/agent/list",
+      "Method": "CALL",
+      "Path": "conversation/agent/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ConversationAgentListResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "conversation/agent/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConversationAgentListFields"
+          }
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ConversationAgentListFields",
+      "SchemaName": "ConversationAgentListFields",
+      "Fields": [
+        {
+          "Name": "Country",
+          "JsonName": "country",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ConversationAgentListResult",
+      "SchemaName": "ConversationAgentListResult",
+      "Fields": [
+        {
+          "Name": "Agents",
+          "JsonName": "agents",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ConversationAgentListResultAgentsItem"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConversationAgentListResultAgentsItem",
+      "SchemaName": "ConversationAgentListResultAgentsItem",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportedLanguages",
+          "JsonName": "supported_languages",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

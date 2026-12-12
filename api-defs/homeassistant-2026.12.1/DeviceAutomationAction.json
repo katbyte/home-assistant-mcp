@@ -1,0 +1,169 @@
+{
+  "Name": "DeviceAutomationAction",
+  "Tag": "device_automation/action",
+  "Operations": [
+    {
+      "Name": "DeviceAutomationActionCapabilities",
+      "OperationId": "device_automation/action/capabilities",
+      "Method": "CALL",
+      "Path": "device_automation/action/capabilities",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "device_automation/action/capabilities",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceAutomationActionCapabilitiesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeviceAutomationActionList",
+      "OperationId": "device_automation/action/list",
+      "Method": "CALL",
+      "Path": "device_automation/action/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceAutomationActionListResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "device_automation/action/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceAutomationActionListFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "DeviceAutomationActionCapabilitiesFields",
+      "SchemaName": "DeviceAutomationActionCapabilitiesFields",
+      "Fields": [
+        {
+          "Name": "Action",
+          "JsonName": "action",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeviceAutomationActionListFields",
+      "SchemaName": "DeviceAutomationActionListFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeviceAutomationActionListResultItem",
+      "SchemaName": "DeviceAutomationActionListResultItem",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Metadata",
+          "JsonName": "metadata",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceAutomationActionListResultItemMetadata"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeviceAutomationActionListResultItemMetadata",
+      "SchemaName": "DeviceAutomationActionListResultItemMetadata",
+      "Fields": [
+        {
+          "Name": "Secondary",
+          "JsonName": "secondary",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

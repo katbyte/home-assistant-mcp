@@ -1,0 +1,797 @@
+{
+  "Name": "Trace",
+  "Tag": "trace",
+  "Operations": [
+    {
+      "Name": "TraceContexts",
+      "OperationId": "trace/contexts",
+      "Method": "CALL",
+      "Path": "trace/contexts",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "TraceContextsResultValue"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "trace/contexts",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceContextsFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "TraceGet",
+      "OperationId": "trace/get",
+      "Method": "CALL",
+      "Path": "trace/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "TraceGetResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "trace/get",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceGetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceList",
+      "OperationId": "trace/list",
+      "Method": "CALL",
+      "Path": "trace/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "TraceListResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "trace/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceListFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "TraceContextsFields",
+      "SchemaName": "TraceContextsFields",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceFieldsDomain"
+          }
+        },
+        {
+          "Name": "ItemId",
+          "JsonName": "item_id",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "TraceContextsResultValue",
+      "SchemaName": "TraceContextsResultValue",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ItemId",
+          "JsonName": "item_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RunId",
+          "JsonName": "run_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceGetFields",
+      "SchemaName": "TraceGetFields",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceFieldsDomain"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ItemId",
+          "JsonName": "item_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RunId",
+          "JsonName": "run_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceGetResult",
+      "SchemaName": "TraceGetResult",
+      "Fields": [
+        {
+          "Name": "BlueprintInputs",
+          "JsonName": "blueprint_inputs",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Config",
+          "JsonName": "config",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Context",
+          "JsonName": "context",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceGetResultContext"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ItemId",
+          "JsonName": "item_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastStep",
+          "JsonName": "last_step",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RunId",
+          "JsonName": "run_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ScriptExecution",
+          "JsonName": "script_execution",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Timestamp",
+          "JsonName": "timestamp",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceGetResultTimestamp"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Trace",
+          "JsonName": "trace",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "List",
+              "NestedItem": {
+                "Type": "Reference",
+                "ReferenceName": "TraceGetResultTraceValueItem"
+              }
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceGetResultContext",
+      "SchemaName": "TraceGetResultContext",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ParentId",
+          "JsonName": "parent_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "UserId",
+          "JsonName": "user_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "UserID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceGetResultTimestamp",
+      "SchemaName": "TraceGetResultTimestamp",
+      "Fields": [
+        {
+          "Name": "Finish",
+          "JsonName": "finish",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Start",
+          "JsonName": "start",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceGetResultTraceValueItem",
+      "SchemaName": "TraceGetResultTraceValueItem",
+      "Fields": [
+        {
+          "Name": "ChangedVariables",
+          "JsonName": "changed_variables",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceGetResultTraceValueItemChangedVariables"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ChildId",
+          "JsonName": "child_id",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceGetResultTraceValueItemChildId"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Path",
+          "JsonName": "path",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Result",
+          "JsonName": "result",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceGetResultTraceValueItemResult"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Timestamp",
+          "JsonName": "timestamp",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceGetResultTraceValueItemChangedVariables",
+      "SchemaName": "TraceGetResultTraceValueItemChangedVariables",
+      "Fields": [
+        {
+          "Name": "Context",
+          "JsonName": "context",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceGetResultTraceValueItemChangedVariablesContext"
+          },
+          "Required": true
+        },
+        {
+          "Name": "This",
+          "JsonName": "this",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceGetResultTraceValueItemChangedVariablesThis"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceGetResultTraceValueItemChangedVariablesContext",
+      "SchemaName": "TraceGetResultTraceValueItemChangedVariablesContext",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ParentId",
+          "JsonName": "parent_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "UserId",
+          "JsonName": "user_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "UserID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceGetResultTraceValueItemChangedVariablesThis",
+      "SchemaName": "TraceGetResultTraceValueItemChangedVariablesThis",
+      "Fields": [
+        {
+          "Name": "Attributes",
+          "JsonName": "attributes",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceGetResultTraceValueItemChangedVariablesThisAttributes"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Context",
+          "JsonName": "context",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceGetResultTraceValueItemChangedVariablesThisContext"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastChanged",
+          "JsonName": "last_changed",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastReported",
+          "JsonName": "last_reported",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastUpdated",
+          "JsonName": "last_updated",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceGetResultTraceValueItemChangedVariablesThisAttributes",
+      "SchemaName": "TraceGetResultTraceValueItemChangedVariablesThisAttributes",
+      "Fields": [
+        {
+          "Name": "Current",
+          "JsonName": "current",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FriendlyName",
+          "JsonName": "friendly_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastTriggered",
+          "JsonName": "last_triggered",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Mode",
+          "JsonName": "mode",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceGetResultTraceValueItemChangedVariablesThisContext",
+      "SchemaName": "TraceGetResultTraceValueItemChangedVariablesThisContext",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ParentId",
+          "JsonName": "parent_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "UserId",
+          "JsonName": "user_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "UserID"
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceGetResultTraceValueItemChildId",
+      "SchemaName": "TraceGetResultTraceValueItemChildId",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ItemId",
+          "JsonName": "item_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RunId",
+          "JsonName": "run_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceGetResultTraceValueItemResult",
+      "SchemaName": "TraceGetResultTraceValueItemResult",
+      "Fields": [
+        {
+          "Name": "Params",
+          "JsonName": "params",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceGetResultTraceValueItemResultParams"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RunningScript",
+          "JsonName": "running_script",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceGetResultTraceValueItemResultParams",
+      "SchemaName": "TraceGetResultTraceValueItemResultParams",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Service",
+          "JsonName": "service",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ServiceData",
+          "JsonName": "service_data",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Target",
+          "JsonName": "target",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceGetResultTraceValueItemResultParamsTarget"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceGetResultTraceValueItemResultParamsTarget",
+      "SchemaName": "TraceGetResultTraceValueItemResultParamsTarget",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "EntityID"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceListFields",
+      "SchemaName": "TraceListFields",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceFieldsDomain"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ItemId",
+          "JsonName": "item_id",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "TraceListResultItem",
+      "SchemaName": "TraceListResultItem",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ItemId",
+          "JsonName": "item_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastStep",
+          "JsonName": "last_step",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RunId",
+          "JsonName": "run_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ScriptExecution",
+          "JsonName": "script_execution",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Timestamp",
+          "JsonName": "timestamp",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceGetResultTimestamp"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Trigger",
+          "JsonName": "trigger",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ]
+}

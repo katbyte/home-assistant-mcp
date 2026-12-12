@@ -1,0 +1,31 @@
+{
+  "Name": "Netio",
+  "Tag": "netio",
+  "Operations": [
+    {
+      "Name": "GetNetioByHost",
+      "OperationId": "get__api_netio_host",
+      "Method": "GET",
+      "Path": "/api/netio/{host}",
+      "Description": "Declared by NetioApiView at homeassistant/components/netio/switch.py:132.",
+      "PathParameters": [
+        {
+          "Name": "host",
+          "Argument": "host",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

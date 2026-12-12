@@ -1,0 +1,165 @@
+{
+  "Name": "MediaSource",
+  "Tag": "media_source",
+  "Operations": [
+    {
+      "Name": "MediaSourceBrowseMedia",
+      "OperationId": "media_source/browse_media",
+      "Method": "CALL",
+      "Path": "media_source/browse_media",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "BrowseMedia"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "media_source/browse_media",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MediaSourceBrowseMediaFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "MediaSourceResolveMedia",
+      "OperationId": "media_source/resolve_media",
+      "Method": "CALL",
+      "Path": "media_source/resolve_media",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "media_source/resolve_media",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MediaSourceResolveMediaFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MediaSourceSearchMedia",
+      "OperationId": "media_source/search_media",
+      "Method": "CALL",
+      "Path": "media_source/search_media",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "media_source/search_media",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MediaSourceSearchMediaFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "MediaSourceBrowseMediaFields",
+      "SchemaName": "MediaSourceBrowseMediaFields",
+      "Fields": [
+        {
+          "Name": "MediaContentId",
+          "JsonName": "media_content_id",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "MediaSourceResolveMediaFields",
+      "SchemaName": "MediaSourceResolveMediaFields",
+      "Fields": [
+        {
+          "Name": "Expires",
+          "JsonName": "expires",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "MediaContentId",
+          "JsonName": "media_content_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MediaSourceSearchMediaFields",
+      "SchemaName": "MediaSourceSearchMediaFields",
+      "Fields": [
+        {
+          "Name": "MediaContentId",
+          "JsonName": "media_content_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "MediaFilterClasses",
+          "JsonName": "media_filter_classes",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "SearchQuery",
+          "JsonName": "search_query",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

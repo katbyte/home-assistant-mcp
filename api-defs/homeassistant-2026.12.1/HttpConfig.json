@@ -1,0 +1,212 @@
+{
+  "Name": "HttpConfig",
+  "Tag": "http/config",
+  "Operations": [
+    {
+      "Name": "HttpConfigConfigure",
+      "OperationId": "http/config/configure",
+      "Method": "CALL",
+      "Path": "http/config/configure",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "http/config/configure",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "HttpConfigConfigureFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "HttpConfigPromote",
+      "OperationId": "http/config/promote",
+      "Method": "CALL",
+      "Path": "http/config/promote",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "http/config/promote",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "HttpConfigConfigureFields",
+      "SchemaName": "HttpConfigConfigureFields",
+      "Fields": [
+        {
+          "Name": "Config",
+          "JsonName": "config",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "HttpConfigConfigureFieldsConfig"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "HttpConfigConfigureFieldsConfig",
+      "SchemaName": "HttpConfigConfigureFieldsConfig",
+      "Fields": [
+        {
+          "Name": "BaseUrl",
+          "JsonName": "base_url",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "CorsAllowedOrigins",
+          "JsonName": "cors_allowed_origins",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "IpBanEnabled",
+          "JsonName": "ip_ban_enabled",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "LoginAttemptsThreshold",
+          "JsonName": "login_attempts_threshold",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "ServerHost",
+          "JsonName": "server_host",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "ServerPort",
+          "JsonName": "server_port",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "SslCertificate",
+          "JsonName": "ssl_certificate",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "SslKey",
+          "JsonName": "ssl_key",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "SslPeerCertificate",
+          "JsonName": "ssl_peer_certificate",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "SslPeerCertificateRemote",
+          "JsonName": "ssl_peer_certificate_remote",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "SslProfile",
+          "JsonName": "ssl_profile",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "HttpConfigConfigureFieldsConfigSslProfile"
+          }
+        },
+        {
+          "Name": "TrustedProxies",
+          "JsonName": "trusted_proxies",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "UseXForwardedFor",
+          "JsonName": "use_x_forwarded_for",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "UseXFrameOptions",
+          "JsonName": "use_x_frame_options",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "HttpConfigConfigureFieldsConfigSslProfile",
+      "SchemaName": "HttpConfigConfigureFieldsConfigSslProfile",
+      "Values": [
+        {
+          "Name": "HttpConfigConfigureFieldsConfigSslProfileModernV4",
+          "Value": "modern_v4"
+        },
+        {
+          "Name": "HttpConfigConfigureFieldsConfigSslProfileIntermediateV4",
+          "Value": "intermediate_v4"
+        },
+        {
+          "Name": "HttpConfigConfigureFieldsConfigSslProfileModernV6",
+          "Value": "modern_v6"
+        },
+        {
+          "Name": "HttpConfigConfigureFieldsConfigSslProfileIntermediateV6",
+          "Value": "intermediate_v6"
+        }
+      ]
+    }
+  ]
+}

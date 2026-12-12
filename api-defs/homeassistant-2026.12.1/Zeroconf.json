@@ -1,0 +1,25 @@
+{
+  "Name": "Zeroconf",
+  "Tag": "zeroconf",
+  "Operations": [
+    {
+      "Name": "ZeroconfSubscribeDiscovery",
+      "OperationId": "zeroconf/subscribe_discovery",
+      "Method": "CALL",
+      "Path": "zeroconf/subscribe_discovery",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zeroconf/subscribe_discovery",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ]
+}

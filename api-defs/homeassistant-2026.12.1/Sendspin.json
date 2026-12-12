@@ -1,0 +1,71 @@
+{
+  "Name": "Sendspin",
+  "Tag": "sendspin",
+  "Operations": [
+    {
+      "Name": "SendspinGetPairingToken",
+      "OperationId": "sendspin/get_pairing_token",
+      "Method": "CALL",
+      "Path": "sendspin/get_pairing_token",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "sendspin/get_pairing_token",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SendspinGetPairingTokenFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SendspinSubscribeClients",
+      "OperationId": "sendspin/subscribe_clients",
+      "Method": "CALL",
+      "Path": "sendspin/subscribe_clients",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "sendspin/subscribe_clients",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "SendspinGetPairingTokenFields",
+      "SchemaName": "SendspinGetPairingTokenFields",
+      "Fields": [
+        {
+          "Name": "ClientId",
+          "JsonName": "client_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

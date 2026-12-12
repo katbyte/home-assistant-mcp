@@ -1,0 +1,25 @@
+{
+  "Name": "MarketplaceGithub",
+  "Tag": "marketplace/github",
+  "Operations": [
+    {
+      "Name": "MarketplaceGithubConnect",
+      "OperationId": "marketplace/github/connect",
+      "Method": "CALL",
+      "Path": "marketplace/github/connect",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/github/connect",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "Name": "Group",
+  "Tag": "group",
+  "Operations": [
+    {
+      "Name": "GroupStartPreview",
+      "OperationId": "group/start_preview",
+      "Method": "CALL",
+      "Path": "group/start_preview",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "group/start_preview",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GroupStartPreviewFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GroupStartPreviewFields",
+      "SchemaName": "GroupStartPreviewFields",
+      "Fields": [
+        {
+          "Name": "FlowId",
+          "JsonName": "flow_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FlowType",
+          "JsonName": "flow_type",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GroupStartPreviewFieldsFlowType"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UserInput",
+          "JsonName": "user_input",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "GroupStartPreviewFieldsFlowType",
+      "SchemaName": "GroupStartPreviewFieldsFlowType",
+      "Values": [
+        {
+          "Name": "GroupStartPreviewFieldsFlowTypeConfigFlow",
+          "Value": "config_flow"
+        },
+        {
+          "Name": "GroupStartPreviewFieldsFlowTypeOptionsFlow",
+          "Value": "options_flow"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "Name": "Supervisor",
+  "Tag": "supervisor",
+  "Operations": [
+    {
+      "Name": "SupervisorApi",
+      "OperationId": "supervisor/api",
+      "Method": "CALL",
+      "Path": "supervisor/api",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "supervisor/api",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SupervisorApiFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SupervisorEvent",
+      "OperationId": "supervisor/event",
+      "Method": "CALL",
+      "Path": "supervisor/event",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "supervisor/event",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SupervisorEventFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SupervisorSubscribe",
+      "OperationId": "supervisor/subscribe",
+      "Method": "CALL",
+      "Path": "supervisor/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "supervisor/subscribe",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "SupervisorApiFields",
+      "SchemaName": "SupervisorApiFields",
+      "Fields": [
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "Endpoint",
+          "JsonName": "endpoint",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Method",
+          "JsonName": "method",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Params",
+          "JsonName": "params",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "Timeout",
+          "JsonName": "timeout",
+          "Type": {
+            "Type": "Double"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "SupervisorEventFields",
+      "SchemaName": "SupervisorEventFields",
+      "Fields": [
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SupervisorEventFieldsData"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SupervisorEventFieldsData",
+      "SchemaName": "SupervisorEventFieldsData",
+      "Fields": [
+        {
+          "Name": "Event",
+          "JsonName": "event",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

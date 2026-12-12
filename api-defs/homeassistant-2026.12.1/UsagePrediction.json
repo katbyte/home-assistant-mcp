@@ -1,0 +1,69 @@
+{
+  "Name": "UsagePrediction",
+  "Tag": "usage_prediction",
+  "Operations": [
+    {
+      "Name": "UsagePredictionCommonControl",
+      "OperationId": "usage_prediction/common_control",
+      "Method": "CALL",
+      "Path": "usage_prediction/common_control",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "UsagePredictionCommonControlResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "usage_prediction/common_control",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "UsagePredictionCommonControlFields"
+          }
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "UsagePredictionCommonControlFields",
+      "SchemaName": "UsagePredictionCommonControlFields",
+      "Fields": [
+        {
+          "Name": "Limit",
+          "JsonName": "limit",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "UsagePredictionCommonControlResult",
+      "SchemaName": "UsagePredictionCommonControlResult",
+      "Fields": [
+        {
+          "Name": "Entities",
+          "JsonName": "entities",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

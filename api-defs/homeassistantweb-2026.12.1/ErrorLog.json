@@ -1,0 +1,22 @@
+{
+  "Name": "ErrorLog",
+  "Tag": "error_log",
+  "Operations": [
+    {
+      "Name": "GetErrorLog",
+      "OperationId": "get__api_error_log",
+      "Method": "GET",
+      "Path": "/api/error_log",
+      "Description": "Declared by APIErrorLog at homeassistant/components/api/__init__.py:541. For administrators only.",
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

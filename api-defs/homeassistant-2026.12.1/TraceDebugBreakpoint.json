@@ -1,0 +1,186 @@
+{
+  "Name": "TraceDebugBreakpoint",
+  "Tag": "trace/debug/breakpoint",
+  "Operations": [
+    {
+      "Name": "TraceDebugBreakpointClear",
+      "OperationId": "trace/debug/breakpoint/clear",
+      "Method": "CALL",
+      "Path": "trace/debug/breakpoint/clear",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "trace/debug/breakpoint/clear",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceDebugBreakpointClearFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceDebugBreakpointList",
+      "OperationId": "trace/debug/breakpoint/list",
+      "Method": "CALL",
+      "Path": "trace/debug/breakpoint/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Any"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "trace/debug/breakpoint/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "TraceDebugBreakpointSet",
+      "OperationId": "trace/debug/breakpoint/set",
+      "Method": "CALL",
+      "Path": "trace/debug/breakpoint/set",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "trace/debug/breakpoint/set",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceDebugBreakpointSetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceDebugBreakpointSubscribe",
+      "OperationId": "trace/debug/breakpoint/subscribe",
+      "Method": "CALL",
+      "Path": "trace/debug/breakpoint/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "trace/debug/breakpoint/subscribe",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "TraceDebugBreakpointClearFields",
+      "SchemaName": "TraceDebugBreakpointClearFields",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceFieldsDomain"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ItemId",
+          "JsonName": "item_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Node",
+          "JsonName": "node",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RunId",
+          "JsonName": "run_id",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "TraceDebugBreakpointSetFields",
+      "SchemaName": "TraceDebugBreakpointSetFields",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceFieldsDomain"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ItemId",
+          "JsonName": "item_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Node",
+          "JsonName": "node",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RunId",
+          "JsonName": "run_id",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ]
+}

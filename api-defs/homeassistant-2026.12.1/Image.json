@@ -1,0 +1,189 @@
+{
+  "Name": "Image",
+  "Tag": "image",
+  "Operations": [
+    {
+      "Name": "ImageCreate",
+      "OperationId": "image/create",
+      "Method": "CALL",
+      "Path": "image/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "image/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ImageCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ImageDelete",
+      "OperationId": "image/delete",
+      "Method": "CALL",
+      "Path": "image/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "image/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ImageDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ImageList",
+      "OperationId": "image/list",
+      "Method": "CALL",
+      "Path": "image/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Any"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "image/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "ImageSubscribe",
+      "OperationId": "image/subscribe",
+      "Method": "CALL",
+      "Path": "image/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "image/subscribe",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "ImageUpdate",
+      "OperationId": "image/update",
+      "Method": "CALL",
+      "Path": "image/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "image/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ImageUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ImageCreateFields",
+      "SchemaName": "ImageCreateFields",
+      "Fields": [
+        {
+          "Name": "File",
+          "JsonName": "file",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ImageDeleteFields",
+      "SchemaName": "ImageDeleteFields",
+      "Fields": [
+        {
+          "Name": "ImageId",
+          "JsonName": "image_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ImageUpdateFields",
+      "SchemaName": "ImageUpdateFields",
+      "Fields": [
+        {
+          "Name": "ImageId",
+          "JsonName": "image_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "Name": "ZwaveJs",
+  "Tag": "zwave_js",
+  "Operations": [
+    {
+      "Name": "PostZwaveJsFirmwareUploadByDeviceId",
+      "OperationId": "post__api_zwave_js_firmware_upload_device_id",
+      "Method": "POST",
+      "Path": "/api/zwave_js/firmware/upload/{device_id}",
+      "Description": "Declared by FirmwareUploadView at homeassistant/components/zwave_js/api.py:2723. For administrators only.",
+      "PathParameters": [
+        {
+          "Name": "device_id",
+          "Argument": "deviceId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/x-www-form-urlencoded",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "Name": "PlexImageProxy",
+  "Tag": "plex_image_proxy",
+  "Operations": [
+    {
+      "Name": "GetPlexImageProxyByServerIdByMediaContentId",
+      "OperationId": "get__api_plex_image_proxy_server_id_media_content_id",
+      "Method": "GET",
+      "Path": "/api/plex_image_proxy/{server_id}/{media_content_id}",
+      "Description": "Declared by PlexImageView at homeassistant/components/plex/view.py:18.",
+      "PathParameters": [
+        {
+          "Name": "server_id",
+          "Argument": "serverId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "media_content_id",
+          "Argument": "mediaContentId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "Name": "SttEngine",
+  "Tag": "stt/engine",
+  "Operations": [
+    {
+      "Name": "SttEngineList",
+      "OperationId": "stt/engine/list",
+      "Method": "CALL",
+      "Path": "stt/engine/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "SttEngineListResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "stt/engine/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SttEngineListFields"
+          }
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "SttEngineListFields",
+      "SchemaName": "SttEngineListFields",
+      "Fields": [
+        {
+          "Name": "Country",
+          "JsonName": "country",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "SttEngineListResult",
+      "SchemaName": "SttEngineListResult",
+      "Fields": [
+        {
+          "Name": "Providers",
+          "JsonName": "providers",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "TtsEngineGetResultProvider"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

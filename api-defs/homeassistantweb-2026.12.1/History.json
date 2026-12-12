@@ -1,0 +1,259 @@
+{
+  "Name": "History",
+  "Tag": "history",
+  "Operations": [
+    {
+      "Name": "GetHistoryPeriod",
+      "OperationId": "get__api_history_period",
+      "Method": "GET",
+      "Path": "/api/history/period",
+      "Description": "Declared by HistoryPeriodView at homeassistant/components/history/__init__.py:54.",
+      "Options": [
+        {
+          "Name": "end_time",
+          "Field": "EndTime",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "filter_entity_id",
+          "Field": "FilterEntityId",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "minimal_response",
+          "Field": "MinimalResponse",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "no_attributes",
+          "Field": "NoAttributes",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "significant_changes_only",
+          "Field": "SignificantChangesOnly",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "skip_initial_state",
+          "Field": "SkipInitialState",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "GetHistoryPeriodAnswer"
+            }
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetHistoryPeriodByDatetime",
+      "OperationId": "get__api_history_period_datetime",
+      "Method": "GET",
+      "Path": "/api/history/period/{datetime}",
+      "Description": "Declared by HistoryPeriodView at homeassistant/components/history/__init__.py:54.",
+      "PathParameters": [
+        {
+          "Name": "datetime",
+          "Argument": "datetime",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "end_time",
+          "Field": "EndTime",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "filter_entity_id",
+          "Field": "FilterEntityId",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "minimal_response",
+          "Field": "MinimalResponse",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "no_attributes",
+          "Field": "NoAttributes",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "significant_changes_only",
+          "Field": "SignificantChangesOnly",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "skip_initial_state",
+          "Field": "SkipInitialState",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "GetHistoryPeriodByDatetimeAnswer"
+            }
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GetHistoryPeriodAnswer",
+      "Fields": [
+        {
+          "Name": "Attributes",
+          "JsonName": "attributes",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastChanged",
+          "JsonName": "last_changed",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastUpdated",
+          "JsonName": "last_updated",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetHistoryPeriodByDatetimeAnswer",
+      "Fields": [
+        {
+          "Name": "Attributes",
+          "JsonName": "attributes",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastChanged",
+          "JsonName": "last_changed",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastUpdated",
+          "JsonName": "last_updated",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

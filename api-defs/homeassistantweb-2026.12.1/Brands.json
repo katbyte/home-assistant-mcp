@@ -1,0 +1,149 @@
+{
+  "Name": "Brands",
+  "Tag": "brands",
+  "Operations": [
+    {
+      "Name": "GetBrandsHardwareByCategoryByImage",
+      "OperationId": "get__api_brands_hardware_category_image",
+      "Method": "GET",
+      "Path": "/api/brands/hardware/{category}/{image}",
+      "Description": "Declared by BrandsHardwareView at homeassistant/components/brands/__init__.py:321.",
+      "PathParameters": [
+        {
+          "Name": "category",
+          "Argument": "category",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "image",
+          "Argument": "image",
+          "Type": {
+            "Type": "String"
+          },
+          "RestOfPath": true
+        }
+      ],
+      "Options": [
+        {
+          "Name": "token",
+          "Field": "Token",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetBrandsIntegrationByDomainByImage",
+      "OperationId": "get__api_brands_integration_domain_image",
+      "Method": "GET",
+      "Path": "/api/brands/integration/{domain}/{image}",
+      "Description": "Declared by BrandsIntegrationView at homeassistant/components/brands/__init__.py:244.",
+      "PathParameters": [
+        {
+          "Name": "domain",
+          "Argument": "domain",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "image",
+          "Argument": "image",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "placeholder",
+          "Field": "Placeholder",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "token",
+          "Field": "Token",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetBrandsMarketplaceByDomainByImage",
+      "OperationId": "get__api_brands_marketplace_domain_image",
+      "Method": "GET",
+      "Path": "/api/brands/marketplace/{domain}/{image}",
+      "Description": "Declared by BrandsMarketplaceView at homeassistant/components/brands/__init__.py:278.",
+      "PathParameters": [
+        {
+          "Name": "domain",
+          "Argument": "domain",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "image",
+          "Argument": "image",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "placeholder",
+          "Field": "Placeholder",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "token",
+          "Field": "Token",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

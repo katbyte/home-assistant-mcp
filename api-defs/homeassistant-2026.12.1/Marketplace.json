@@ -1,0 +1,154 @@
+{
+  "Name": "Marketplace",
+  "Tag": "marketplace",
+  "Operations": [
+    {
+      "Name": "MarketplaceInfo",
+      "OperationId": "marketplace/info",
+      "Method": "CALL",
+      "Path": "marketplace/info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "MarketplaceInfoResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/info",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "MarketplaceSubscribe",
+      "OperationId": "marketplace/subscribe",
+      "Method": "CALL",
+      "Path": "marketplace/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "marketplace/subscribe",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MarketplaceSubscribeFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "MarketplaceInfoResult",
+      "SchemaName": "MarketplaceInfoResult",
+      "Fields": [
+        {
+          "Name": "Categories",
+          "JsonName": "categories",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "DisabledReason",
+          "JsonName": "disabled_reason",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "GithubConnected",
+          "JsonName": "github_connected",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "HasPendingTasks",
+          "JsonName": "has_pending_tasks",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LovelaceMode",
+          "JsonName": "lovelace_mode",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Stage",
+          "JsonName": "stage",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Startup",
+          "JsonName": "startup",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "WarningAccepted",
+          "JsonName": "warning_accepted",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MarketplaceSubscribeFields",
+      "SchemaName": "MarketplaceSubscribeFields",
+      "Fields": [
+        {
+          "Name": "Signal",
+          "JsonName": "signal",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

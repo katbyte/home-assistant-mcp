@@ -1,0 +1,220 @@
+{
+  "Name": "ShoppingListItems",
+  "Tag": "shopping_list/items",
+  "Operations": [
+    {
+      "Name": "ShoppingListItemsAdd",
+      "OperationId": "shopping_list/items/add",
+      "Method": "CALL",
+      "Path": "shopping_list/items/add",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "shopping_list/items/add",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ShoppingListItemsAddFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ShoppingListItemsClear",
+      "OperationId": "shopping_list/items/clear",
+      "Method": "CALL",
+      "Path": "shopping_list/items/clear",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "shopping_list/items/clear",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "ShoppingListItemsRemove",
+      "OperationId": "shopping_list/items/remove",
+      "Method": "CALL",
+      "Path": "shopping_list/items/remove",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "shopping_list/items/remove",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ShoppingListItemsRemoveFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ShoppingListItemsReorder",
+      "OperationId": "shopping_list/items/reorder",
+      "Method": "CALL",
+      "Path": "shopping_list/items/reorder",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "shopping_list/items/reorder",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ShoppingListItemsReorderFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ShoppingListItemsUpdate",
+      "OperationId": "shopping_list/items/update",
+      "Method": "CALL",
+      "Path": "shopping_list/items/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "shopping_list/items/update",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ShoppingListItemsUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ShoppingListItemsAddFields",
+      "SchemaName": "ShoppingListItemsAddFields",
+      "Fields": [
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ShoppingListItemsRemoveFields",
+      "SchemaName": "ShoppingListItemsRemoveFields",
+      "Fields": [
+        {
+          "Name": "ItemId",
+          "JsonName": "item_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ShoppingListItemsReorderFields",
+      "SchemaName": "ShoppingListItemsReorderFields",
+      "Fields": [
+        {
+          "Name": "ItemIds",
+          "JsonName": "item_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ShoppingListItemsUpdateFields",
+      "SchemaName": "ShoppingListItemsUpdateFields",
+      "Fields": [
+        {
+          "Name": "Complete",
+          "JsonName": "complete",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ItemId",
+          "JsonName": "item_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ]
+}

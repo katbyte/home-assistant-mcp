@@ -1,0 +1,107 @@
+{
+  "Name": "Webhook",
+  "Tag": "webhook",
+  "Operations": [
+    {
+      "Name": "WebhookHandle",
+      "OperationId": "webhook/handle",
+      "Method": "CALL",
+      "Path": "webhook/handle",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "webhook/handle",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "WebhookHandleFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "WebhookList",
+      "OperationId": "webhook/list",
+      "Method": "CALL",
+      "Path": "webhook/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Any"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "webhook/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "WebhookHandleFields",
+      "SchemaName": "WebhookHandleFields",
+      "Fields": [
+        {
+          "Name": "Body",
+          "JsonName": "body",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Headers",
+          "JsonName": "headers",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Method",
+          "JsonName": "method",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Query",
+          "JsonName": "query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "WebhookId",
+          "JsonName": "webhook_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

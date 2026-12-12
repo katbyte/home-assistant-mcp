@@ -1,0 +1,321 @@
+{
+  "Name": "CalendarEvent",
+  "Tag": "calendar/event",
+  "Operations": [
+    {
+      "Name": "CalendarEventCreate",
+      "OperationId": "calendar/event/create",
+      "Method": "CALL",
+      "Path": "calendar/event/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "calendar/event/create",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CalendarEventCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CalendarEventDelete",
+      "OperationId": "calendar/event/delete",
+      "Method": "CALL",
+      "Path": "calendar/event/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "calendar/event/delete",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CalendarEventDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CalendarEventSubscribe",
+      "OperationId": "calendar/event/subscribe",
+      "Method": "CALL",
+      "Path": "calendar/event/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "calendar/event/subscribe",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CalendarEventSubscribeFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CalendarEventUpdate",
+      "OperationId": "calendar/event/update",
+      "Method": "CALL",
+      "Path": "calendar/event/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "calendar/event/update",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CalendarEventUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "CalendarEventCreateFields",
+      "SchemaName": "CalendarEventCreateFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Event",
+          "JsonName": "event",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FieldsEvent"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CalendarEventDeleteFields",
+      "SchemaName": "CalendarEventDeleteFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RecurrenceId",
+          "JsonName": "recurrence_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "RecurrenceRange",
+          "JsonName": "recurrence_range",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Uid",
+          "JsonName": "uid",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CalendarEventSubscribeFields",
+      "SchemaName": "CalendarEventSubscribeFields",
+      "Fields": [
+        {
+          "Name": "End",
+          "JsonName": "end",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Start",
+          "JsonName": "start",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CalendarEventUpdateFields",
+      "SchemaName": "CalendarEventUpdateFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Event",
+          "JsonName": "event",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FieldsEvent"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RecurrenceId",
+          "JsonName": "recurrence_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "RecurrenceRange",
+          "JsonName": "recurrence_range",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Uid",
+          "JsonName": "uid",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FieldsEvent",
+      "SchemaName": "FieldsEvent",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Dtend",
+          "JsonName": "dtend",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Dtstart",
+          "JsonName": "dtstart",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Location",
+          "JsonName": "location",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Rrule",
+          "JsonName": "rrule",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Summary",
+          "JsonName": "summary",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "Name": "Meraki",
+  "Tag": "meraki",
+  "Operations": [
+    {
+      "Name": "GetMeraki",
+      "OperationId": "get__api_meraki",
+      "Method": "GET",
+      "Path": "/api/meraki",
+      "Description": "Declared by MerakiView at homeassistant/components/meraki/device_tracker.py:72.",
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostMeraki",
+      "OperationId": "post__api_meraki",
+      "Method": "POST",
+      "Path": "/api/meraki",
+      "Description": "Declared by MerakiView at homeassistant/components/meraki/device_tracker.py:72.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

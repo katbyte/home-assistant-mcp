@@ -1,0 +1,69 @@
+{
+  "Name": "RecorderEntityOptions",
+  "Tag": "recorder/entity_options",
+  "Operations": [
+    {
+      "Name": "RecorderEntityOptionsGet",
+      "OperationId": "recorder/entity_options/get",
+      "Method": "CALL",
+      "Path": "recorder/entity_options/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RecorderEntityOptionsGetResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "recorder/entity_options/get",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RecorderEntityOptionsGetFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "RecorderEntityOptionsGetFields",
+      "SchemaName": "RecorderEntityOptionsGetFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RecorderEntityOptionsGetResult",
+      "SchemaName": "RecorderEntityOptionsGetResult",
+      "Fields": [
+        {
+          "Name": "RecordingDisabledBy",
+          "JsonName": "recording_disabled_by",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

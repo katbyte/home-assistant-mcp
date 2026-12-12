@@ -1,0 +1,191 @@
+{
+  "Name": "TraceDebug",
+  "Tag": "trace/debug",
+  "Operations": [
+    {
+      "Name": "TraceDebugContinue",
+      "OperationId": "trace/debug/continue",
+      "Method": "CALL",
+      "Path": "trace/debug/continue",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "trace/debug/continue",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceDebugContinueFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceDebugStep",
+      "OperationId": "trace/debug/step",
+      "Method": "CALL",
+      "Path": "trace/debug/step",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "trace/debug/step",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceDebugStepFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceDebugStop",
+      "OperationId": "trace/debug/stop",
+      "Method": "CALL",
+      "Path": "trace/debug/stop",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "trace/debug/stop",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceDebugStopFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "TraceDebugContinueFields",
+      "SchemaName": "TraceDebugContinueFields",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceFieldsDomain"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ItemId",
+          "JsonName": "item_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RunId",
+          "JsonName": "run_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceDebugStepFields",
+      "SchemaName": "TraceDebugStepFields",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceFieldsDomain"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ItemId",
+          "JsonName": "item_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RunId",
+          "JsonName": "run_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TraceDebugStopFields",
+      "SchemaName": "TraceDebugStopFields",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TraceFieldsDomain"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ItemId",
+          "JsonName": "item_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RunId",
+          "JsonName": "run_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

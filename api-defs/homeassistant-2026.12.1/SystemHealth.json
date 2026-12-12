@@ -1,0 +1,25 @@
+{
+  "Name": "SystemHealth",
+  "Tag": "system_health",
+  "Operations": [
+    {
+      "Name": "SystemHealthInfo",
+      "OperationId": "system_health/info",
+      "Method": "CALL",
+      "Path": "system_health/info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "system_health/info",
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ]
+}

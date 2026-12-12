@@ -1,0 +1,511 @@
+{
+  "Name": "Onboarding",
+  "Tag": "onboarding",
+  "Operations": [
+    {
+      "Name": "GetOnboarding",
+      "OperationId": "get__api_onboarding",
+      "Method": "GET",
+      "Path": "/api/onboarding",
+      "Description": "Declared by OnboardingStatusView at homeassistant/components/onboarding/views.py:102.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetOnboardingAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetOnboardingBackupInfo",
+      "OperationId": "get__api_onboarding_backup_info",
+      "Method": "GET",
+      "Path": "/api/onboarding/backup/info",
+      "Description": "Declared by BackupInfoView at homeassistant/components/backup/onboarding.py:63.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetOnboardingCloudStatus",
+      "OperationId": "get__api_onboarding_cloud_status",
+      "Method": "GET",
+      "Path": "/api/onboarding/cloud/status",
+      "Description": "Declared by CloudStatusView at homeassistant/components/cloud/onboarding.py:100.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetOnboardingInstallationType",
+      "OperationId": "get__api_onboarding_installation_type",
+      "Method": "GET",
+      "Path": "/api/onboarding/installation_type",
+      "Description": "Declared by InstallationTypeOnboardingView at homeassistant/components/onboarding/views.py:120.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostOnboardingAnalytics",
+      "OperationId": "post__api_onboarding_analytics",
+      "Method": "POST",
+      "Path": "/api/onboarding/analytics",
+      "Description": "Declared by AnalyticsOnboardingView at homeassistant/components/onboarding/views.py:379.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostOnboardingBackupRestore",
+      "OperationId": "post__api_onboarding_backup_restore",
+      "Method": "POST",
+      "Path": "/api/onboarding/backup/restore",
+      "Description": "Declared by RestoreBackupView at homeassistant/components/backup/onboarding.py:82.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostOnboardingBackupRestoreRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostOnboardingBackupUpload",
+      "OperationId": "post__api_onboarding_backup_upload",
+      "Method": "POST",
+      "Path": "/api/onboarding/backup/upload",
+      "Description": "Declared by UploadBackupView at homeassistant/components/backup/onboarding.py:128.",
+      "Options": [
+        {
+          "Name": "agent_id",
+          "Field": "AgentId",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "multipart/form-data",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200,
+        201
+      ]
+    },
+    {
+      "Name": "PostOnboardingCloudForgotPassword",
+      "OperationId": "post__api_onboarding_cloud_forgot_password",
+      "Method": "POST",
+      "Path": "/api/onboarding/cloud/forgot_password",
+      "Description": "Declared by CloudForgotPasswordView at homeassistant/components/cloud/onboarding.py:59.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostOnboardingCloudForgotPasswordRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostOnboardingCloudLogin",
+      "OperationId": "post__api_onboarding_cloud_login",
+      "Method": "POST",
+      "Path": "/api/onboarding/cloud/login",
+      "Description": "Declared by CloudLoginView at homeassistant/components/cloud/onboarding.py:74.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostOnboardingCloudLoginRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostOnboardingCloudLogout",
+      "OperationId": "post__api_onboarding_cloud_logout",
+      "Method": "POST",
+      "Path": "/api/onboarding/cloud/logout",
+      "Description": "Declared by CloudLogoutView at homeassistant/components/cloud/onboarding.py:87.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostOnboardingCoreConfig",
+      "OperationId": "post__api_onboarding_core_config",
+      "Method": "POST",
+      "Path": "/api/onboarding/core_config",
+      "Description": "Declared by CoreConfigOnboardingView at homeassistant/components/onboarding/views.py:250.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostOnboardingIntegration",
+      "OperationId": "post__api_onboarding_integration",
+      "Method": "POST",
+      "Path": "/api/onboarding/integration",
+      "Description": "Declared by IntegrationOnboardingView at homeassistant/components/onboarding/views.py:296.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostOnboardingIntegrationRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostOnboardingIntegrationWait",
+      "OperationId": "post__api_onboarding_integration_wait",
+      "Method": "POST",
+      "Path": "/api/onboarding/integration/wait",
+      "Description": "Declared by WaitIntegrationOnboardingView at homeassistant/components/onboarding/views.py:354.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostOnboardingIntegrationWaitRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostOnboardingIntegrationWaitAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostOnboardingUsers",
+      "OperationId": "post__api_onboarding_users",
+      "Method": "POST",
+      "Path": "/api/onboarding/users",
+      "Description": "Declared by UserOnboardingView at homeassistant/components/onboarding/views.py:176.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostOnboardingUsersRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GetOnboardingAnswer",
+      "Fields": [
+        {
+          "Name": "Done",
+          "JsonName": "done",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Step",
+          "JsonName": "step",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostOnboardingBackupRestoreRequest",
+      "Fields": [
+        {
+          "Name": "AgentId",
+          "JsonName": "agent_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "BackupId",
+          "JsonName": "backup_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "RestoreAddons",
+          "JsonName": "restore_addons",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "RestoreDatabase",
+          "JsonName": "restore_database",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "RestoreFolders",
+          "JsonName": "restore_folders",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostOnboardingCloudForgotPasswordRequest",
+      "Fields": [
+        {
+          "Name": "Email",
+          "JsonName": "email",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostOnboardingCloudLoginRequest",
+      "Fields": [
+        {
+          "Name": "CheckConnection",
+          "JsonName": "check_connection",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Code",
+          "JsonName": "code",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Email",
+          "JsonName": "email",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostOnboardingIntegrationRequest",
+      "Fields": [
+        {
+          "Name": "ClientId",
+          "JsonName": "client_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RedirectUri",
+          "JsonName": "redirect_uri",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostOnboardingIntegrationWaitAnswer",
+      "Fields": [
+        {
+          "Name": "IntegrationLoaded",
+          "JsonName": "integration_loaded",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostOnboardingIntegrationWaitRequest",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostOnboardingUsersRequest",
+      "Fields": [
+        {
+          "Name": "ClientId",
+          "JsonName": "client_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Username",
+          "JsonName": "username",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

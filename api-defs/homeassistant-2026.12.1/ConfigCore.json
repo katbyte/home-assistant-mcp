@@ -1,0 +1,1444 @@
+{
+  "Name": "ConfigCore",
+  "Tag": "config/core",
+  "Operations": [
+    {
+      "Name": "ConfigCoreDetect",
+      "OperationId": "config/core/detect",
+      "Method": "CALL",
+      "Path": "config/core/detect",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/core/detect",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "ConfigCoreUpdate",
+      "OperationId": "config/core/update",
+      "Method": "CALL",
+      "Path": "config/core/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/core/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigCoreUpdateFields"
+          }
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ConfigCoreUpdateFields",
+      "SchemaName": "ConfigCoreUpdateFields",
+      "Fields": [
+        {
+          "Name": "Country",
+          "JsonName": "country",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigCoreUpdateFieldsCountry"
+          }
+        },
+        {
+          "Name": "Currency",
+          "JsonName": "currency",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Elevation",
+          "JsonName": "elevation",
+          "Type": {
+            "Type": "Integer"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "ExternalUrl",
+          "JsonName": "external_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "InternalUrl",
+          "JsonName": "internal_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigCoreUpdateFieldsLanguage"
+          }
+        },
+        {
+          "Name": "Latitude",
+          "JsonName": "latitude",
+          "Type": {
+            "Type": "Double"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "LocationName",
+          "JsonName": "location_name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Longitude",
+          "JsonName": "longitude",
+          "Type": {
+            "Type": "Double"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Radius",
+          "JsonName": "radius",
+          "Type": {
+            "Type": "Integer"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "TimeZone",
+          "JsonName": "time_zone",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "UnitSystem",
+          "JsonName": "unit_system",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigCoreUpdateFieldsUnitSystem"
+          }
+        },
+        {
+          "Name": "UpdateUnits",
+          "JsonName": "update_units",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "ConfigCoreUpdateFieldsCountry",
+      "SchemaName": "ConfigCoreUpdateFieldsCountry",
+      "Values": [
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryAD",
+          "Value": "AD"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryAE",
+          "Value": "AE"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryAF",
+          "Value": "AF"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryAG",
+          "Value": "AG"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryAI",
+          "Value": "AI"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryAL",
+          "Value": "AL"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryAM",
+          "Value": "AM"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryAO",
+          "Value": "AO"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryAQ",
+          "Value": "AQ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryAR",
+          "Value": "AR"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryAS",
+          "Value": "AS"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryAT",
+          "Value": "AT"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryAU",
+          "Value": "AU"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryAW",
+          "Value": "AW"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryAX",
+          "Value": "AX"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryAZ",
+          "Value": "AZ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBA",
+          "Value": "BA"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBB",
+          "Value": "BB"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBD",
+          "Value": "BD"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBE",
+          "Value": "BE"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBF",
+          "Value": "BF"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBG",
+          "Value": "BG"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBH",
+          "Value": "BH"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBI",
+          "Value": "BI"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBJ",
+          "Value": "BJ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBL",
+          "Value": "BL"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBM",
+          "Value": "BM"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBN",
+          "Value": "BN"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBO",
+          "Value": "BO"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBQ",
+          "Value": "BQ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBR",
+          "Value": "BR"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBS",
+          "Value": "BS"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBT",
+          "Value": "BT"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBV",
+          "Value": "BV"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBW",
+          "Value": "BW"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBY",
+          "Value": "BY"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryBZ",
+          "Value": "BZ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCA",
+          "Value": "CA"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCC",
+          "Value": "CC"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCD",
+          "Value": "CD"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCF",
+          "Value": "CF"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCG",
+          "Value": "CG"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCH",
+          "Value": "CH"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCI",
+          "Value": "CI"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCK",
+          "Value": "CK"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCL",
+          "Value": "CL"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCM",
+          "Value": "CM"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCN",
+          "Value": "CN"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCO",
+          "Value": "CO"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCR",
+          "Value": "CR"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCU",
+          "Value": "CU"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCV",
+          "Value": "CV"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCW",
+          "Value": "CW"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCX",
+          "Value": "CX"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCY",
+          "Value": "CY"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryCZ",
+          "Value": "CZ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryDE",
+          "Value": "DE"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryDJ",
+          "Value": "DJ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryDK",
+          "Value": "DK"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryDM",
+          "Value": "DM"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryDO",
+          "Value": "DO"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryDZ",
+          "Value": "DZ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryEC",
+          "Value": "EC"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryEE",
+          "Value": "EE"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryEG",
+          "Value": "EG"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryEH",
+          "Value": "EH"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryER",
+          "Value": "ER"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryES",
+          "Value": "ES"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryET",
+          "Value": "ET"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryFI",
+          "Value": "FI"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryFJ",
+          "Value": "FJ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryFK",
+          "Value": "FK"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryFM",
+          "Value": "FM"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryFO",
+          "Value": "FO"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryFR",
+          "Value": "FR"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGA",
+          "Value": "GA"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGB",
+          "Value": "GB"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGD",
+          "Value": "GD"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGE",
+          "Value": "GE"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGF",
+          "Value": "GF"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGG",
+          "Value": "GG"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGH",
+          "Value": "GH"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGI",
+          "Value": "GI"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGL",
+          "Value": "GL"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGM",
+          "Value": "GM"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGN",
+          "Value": "GN"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGP",
+          "Value": "GP"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGQ",
+          "Value": "GQ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGR",
+          "Value": "GR"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGS",
+          "Value": "GS"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGT",
+          "Value": "GT"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGU",
+          "Value": "GU"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGW",
+          "Value": "GW"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryGY",
+          "Value": "GY"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryHK",
+          "Value": "HK"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryHM",
+          "Value": "HM"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryHN",
+          "Value": "HN"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryHR",
+          "Value": "HR"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryHT",
+          "Value": "HT"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryHU",
+          "Value": "HU"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryID",
+          "Value": "ID"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryIE",
+          "Value": "IE"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryIL",
+          "Value": "IL"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryIM",
+          "Value": "IM"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryIN",
+          "Value": "IN"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryIO",
+          "Value": "IO"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryIQ",
+          "Value": "IQ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryIR",
+          "Value": "IR"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryIS",
+          "Value": "IS"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryIT",
+          "Value": "IT"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryJE",
+          "Value": "JE"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryJM",
+          "Value": "JM"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryJO",
+          "Value": "JO"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryJP",
+          "Value": "JP"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryKE",
+          "Value": "KE"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryKG",
+          "Value": "KG"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryKH",
+          "Value": "KH"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryKI",
+          "Value": "KI"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryKM",
+          "Value": "KM"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryKN",
+          "Value": "KN"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryKP",
+          "Value": "KP"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryKR",
+          "Value": "KR"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryKW",
+          "Value": "KW"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryKY",
+          "Value": "KY"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryKZ",
+          "Value": "KZ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryLA",
+          "Value": "LA"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryLB",
+          "Value": "LB"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryLC",
+          "Value": "LC"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryLI",
+          "Value": "LI"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryLK",
+          "Value": "LK"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryLR",
+          "Value": "LR"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryLS",
+          "Value": "LS"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryLT",
+          "Value": "LT"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryLU",
+          "Value": "LU"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryLV",
+          "Value": "LV"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryLY",
+          "Value": "LY"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMA",
+          "Value": "MA"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMC",
+          "Value": "MC"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMD",
+          "Value": "MD"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryME",
+          "Value": "ME"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMF",
+          "Value": "MF"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMG",
+          "Value": "MG"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMH",
+          "Value": "MH"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMK",
+          "Value": "MK"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryML",
+          "Value": "ML"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMM",
+          "Value": "MM"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMN",
+          "Value": "MN"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMO",
+          "Value": "MO"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMP",
+          "Value": "MP"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMQ",
+          "Value": "MQ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMR",
+          "Value": "MR"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMS",
+          "Value": "MS"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMT",
+          "Value": "MT"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMU",
+          "Value": "MU"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMV",
+          "Value": "MV"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMW",
+          "Value": "MW"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMX",
+          "Value": "MX"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMY",
+          "Value": "MY"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryMZ",
+          "Value": "MZ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryNA",
+          "Value": "NA"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryNC",
+          "Value": "NC"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryNE",
+          "Value": "NE"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryNF",
+          "Value": "NF"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryNG",
+          "Value": "NG"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryNI",
+          "Value": "NI"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryNL",
+          "Value": "NL"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryNO",
+          "Value": "NO"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryNP",
+          "Value": "NP"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryNR",
+          "Value": "NR"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryNU",
+          "Value": "NU"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryNZ",
+          "Value": "NZ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryOM",
+          "Value": "OM"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryPA",
+          "Value": "PA"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryPE",
+          "Value": "PE"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryPF",
+          "Value": "PF"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryPG",
+          "Value": "PG"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryPH",
+          "Value": "PH"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryPK",
+          "Value": "PK"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryPL",
+          "Value": "PL"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryPM",
+          "Value": "PM"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryPN",
+          "Value": "PN"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryPR",
+          "Value": "PR"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryPS",
+          "Value": "PS"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryPT",
+          "Value": "PT"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryPW",
+          "Value": "PW"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryPY",
+          "Value": "PY"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryQA",
+          "Value": "QA"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryRE",
+          "Value": "RE"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryRO",
+          "Value": "RO"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryRS",
+          "Value": "RS"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryRU",
+          "Value": "RU"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryRW",
+          "Value": "RW"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySA",
+          "Value": "SA"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySB",
+          "Value": "SB"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySC",
+          "Value": "SC"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySD",
+          "Value": "SD"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySE",
+          "Value": "SE"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySG",
+          "Value": "SG"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySH",
+          "Value": "SH"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySI",
+          "Value": "SI"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySJ",
+          "Value": "SJ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySK",
+          "Value": "SK"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySL",
+          "Value": "SL"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySM",
+          "Value": "SM"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySN",
+          "Value": "SN"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySO",
+          "Value": "SO"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySR",
+          "Value": "SR"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySS",
+          "Value": "SS"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryST",
+          "Value": "ST"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySV",
+          "Value": "SV"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySX",
+          "Value": "SX"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySY",
+          "Value": "SY"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountrySZ",
+          "Value": "SZ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryTC",
+          "Value": "TC"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryTD",
+          "Value": "TD"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryTF",
+          "Value": "TF"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryTG",
+          "Value": "TG"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryTH",
+          "Value": "TH"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryTJ",
+          "Value": "TJ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryTK",
+          "Value": "TK"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryTL",
+          "Value": "TL"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryTM",
+          "Value": "TM"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryTN",
+          "Value": "TN"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryTO",
+          "Value": "TO"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryTR",
+          "Value": "TR"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryTT",
+          "Value": "TT"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryTV",
+          "Value": "TV"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryTW",
+          "Value": "TW"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryTZ",
+          "Value": "TZ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryUA",
+          "Value": "UA"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryUG",
+          "Value": "UG"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryUM",
+          "Value": "UM"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryUS",
+          "Value": "US"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryUY",
+          "Value": "UY"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryUZ",
+          "Value": "UZ"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryVA",
+          "Value": "VA"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryVC",
+          "Value": "VC"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryVE",
+          "Value": "VE"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryVG",
+          "Value": "VG"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryVI",
+          "Value": "VI"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryVN",
+          "Value": "VN"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryVU",
+          "Value": "VU"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryWF",
+          "Value": "WF"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryWS",
+          "Value": "WS"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryYE",
+          "Value": "YE"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryYT",
+          "Value": "YT"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryZA",
+          "Value": "ZA"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryZM",
+          "Value": "ZM"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsCountryZW",
+          "Value": "ZW"
+        }
+      ]
+    },
+    {
+      "Name": "ConfigCoreUpdateFieldsLanguage",
+      "SchemaName": "ConfigCoreUpdateFieldsLanguage",
+      "Values": [
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageAf",
+          "Value": "af"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageAr",
+          "Value": "ar"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageBg",
+          "Value": "bg"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageBn",
+          "Value": "bn"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageBs",
+          "Value": "bs"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageCa",
+          "Value": "ca"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageCs",
+          "Value": "cs"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageCy",
+          "Value": "cy"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageDa",
+          "Value": "da"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageDe",
+          "Value": "de"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageEl",
+          "Value": "el"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageEn",
+          "Value": "en"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageEnGB",
+          "Value": "en-GB"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageEo",
+          "Value": "eo"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageEs",
+          "Value": "es"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageEs419",
+          "Value": "es-419"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageEt",
+          "Value": "et"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageEu",
+          "Value": "eu"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageFa",
+          "Value": "fa"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageFi",
+          "Value": "fi"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageFr",
+          "Value": "fr"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageFy",
+          "Value": "fy"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageGa",
+          "Value": "ga"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageGl",
+          "Value": "gl"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageGsw",
+          "Value": "gsw"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageHe",
+          "Value": "he"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageHi",
+          "Value": "hi"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageHr",
+          "Value": "hr"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageHu",
+          "Value": "hu"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageHy",
+          "Value": "hy"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageId",
+          "Value": "id"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageIs",
+          "Value": "is"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageIt",
+          "Value": "it"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageJa",
+          "Value": "ja"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageKa",
+          "Value": "ka"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageKo",
+          "Value": "ko"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageLb",
+          "Value": "lb"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageLt",
+          "Value": "lt"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageLv",
+          "Value": "lv"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageMk",
+          "Value": "mk"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageMl",
+          "Value": "ml"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageNb",
+          "Value": "nb"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageNl",
+          "Value": "nl"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageNn",
+          "Value": "nn"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguagePl",
+          "Value": "pl"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguagePt",
+          "Value": "pt"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguagePtBR",
+          "Value": "pt-BR"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageRo",
+          "Value": "ro"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageRu",
+          "Value": "ru"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageSk",
+          "Value": "sk"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageSl",
+          "Value": "sl"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageSq",
+          "Value": "sq"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageSr",
+          "Value": "sr"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageSrLatn",
+          "Value": "sr-Latn"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageSv",
+          "Value": "sv"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageTa",
+          "Value": "ta"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageTe",
+          "Value": "te"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageTh",
+          "Value": "th"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageTr",
+          "Value": "tr"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageUk",
+          "Value": "uk"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageUr",
+          "Value": "ur"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageVi",
+          "Value": "vi"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageZhHans",
+          "Value": "zh-Hans"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsLanguageZhHant",
+          "Value": "zh-Hant"
+        }
+      ]
+    },
+    {
+      "Name": "ConfigCoreUpdateFieldsUnitSystem",
+      "SchemaName": "ConfigCoreUpdateFieldsUnitSystem",
+      "Values": [
+        {
+          "Name": "ConfigCoreUpdateFieldsUnitSystemMetric",
+          "Value": "metric"
+        },
+        {
+          "Name": "ConfigCoreUpdateFieldsUnitSystemUsCustomary",
+          "Value": "us_customary"
+        }
+      ]
+    }
+  ]
+}

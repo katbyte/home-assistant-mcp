@@ -1,0 +1,38 @@
+{
+  "Name": "IndiAllsky",
+  "Tag": "indi_allsky",
+  "Operations": [
+    {
+      "Name": "GetIndiAllskyMediaByEntryIdByPath",
+      "OperationId": "get__api_indi_allsky_media_entry_id_path",
+      "Method": "GET",
+      "Path": "/api/indi_allsky/media/{entry_id}/{path}",
+      "Description": "Declared by IndiAllSkyMediaProxyView at homeassistant/components/indi_allsky/media_source.py:100.",
+      "PathParameters": [
+        {
+          "Name": "entry_id",
+          "Argument": "entryId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "path",
+          "Argument": "path",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

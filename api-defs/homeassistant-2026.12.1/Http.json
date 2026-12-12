@@ -1,0 +1,367 @@
+{
+  "Name": "Http",
+  "Tag": "http",
+  "Operations": [
+    {
+      "Name": "HttpConfig",
+      "OperationId": "http/config",
+      "Method": "CALL",
+      "Path": "http/config",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "HttpConfigResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "http/config",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "HttpConfigResult",
+      "SchemaName": "HttpConfigResult",
+      "Fields": [
+        {
+          "Name": "ActiveConfigType",
+          "JsonName": "active_config_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Default",
+          "JsonName": "default",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "HttpConfigResultDefault"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Pending",
+          "JsonName": "pending",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "HttpConfigResultPending"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "RevertAt",
+          "JsonName": "revert_at",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Stable",
+          "JsonName": "stable",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "HttpConfigResultStable"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "HttpConfigResultDefault",
+      "SchemaName": "HttpConfigResultDefault",
+      "Fields": [
+        {
+          "Name": "CorsAllowedOrigins",
+          "JsonName": "cors_allowed_origins",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Error",
+          "JsonName": "error",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ErrorMessage",
+          "JsonName": "error_message",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "IpBanEnabled",
+          "JsonName": "ip_ban_enabled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LoginAttemptsThreshold",
+          "JsonName": "login_attempts_threshold",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ServerPort",
+          "JsonName": "server_port",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SslPeerCertificateRemote",
+          "JsonName": "ssl_peer_certificate_remote",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SslProfile",
+          "JsonName": "ssl_profile",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UseXFrameOptions",
+          "JsonName": "use_x_frame_options",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "HttpConfigResultPending",
+      "SchemaName": "HttpConfigResultPending",
+      "Fields": [
+        {
+          "Name": "CorsAllowedOrigins",
+          "JsonName": "cors_allowed_origins",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Error",
+          "JsonName": "error",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ErrorMessage",
+          "JsonName": "error_message",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IpBanEnabled",
+          "JsonName": "ip_ban_enabled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LoginAttemptsThreshold",
+          "JsonName": "login_attempts_threshold",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ServerPort",
+          "JsonName": "server_port",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SslPeerCertificateRemote",
+          "JsonName": "ssl_peer_certificate_remote",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SslProfile",
+          "JsonName": "ssl_profile",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UseXFrameOptions",
+          "JsonName": "use_x_frame_options",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "HttpConfigResultStable",
+      "SchemaName": "HttpConfigResultStable",
+      "Fields": [
+        {
+          "Name": "CorsAllowedOrigins",
+          "JsonName": "cors_allowed_origins",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Error",
+          "JsonName": "error",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ErrorMessage",
+          "JsonName": "error_message",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "IpBanEnabled",
+          "JsonName": "ip_ban_enabled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LoginAttemptsThreshold",
+          "JsonName": "login_attempts_threshold",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ServerPort",
+          "JsonName": "server_port",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SslPeerCertificateRemote",
+          "JsonName": "ssl_peer_certificate_remote",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SslProfile",
+          "JsonName": "ssl_profile",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TrustedProxies",
+          "JsonName": "trusted_proxies",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "UseXForwardedFor",
+          "JsonName": "use_x_forwarded_for",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "UseXFrameOptions",
+          "JsonName": "use_x_frame_options",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

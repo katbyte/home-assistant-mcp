@@ -1,0 +1,38 @@
+{
+  "Name": "Api",
+  "Tag": "api",
+  "Operations": [
+    {
+      "Name": "Get",
+      "OperationId": "get__api",
+      "Method": "GET",
+      "Path": "/api/",
+      "Description": "Declared by APIStatusView at homeassistant/components/api/__init__.py:97.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GetAnswer",
+      "Fields": [
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1029 @@
+{
+  "Name": "Frontend",
+  "Tag": "frontend",
+  "Operations": [
+    {
+      "Name": "FrontendGetIcons",
+      "OperationId": "frontend/get_icons",
+      "Method": "CALL",
+      "Path": "frontend/get_icons",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FrontendGetIconsResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "frontend/get_icons",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FrontendGetIconsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FrontendGetSystemData",
+      "OperationId": "frontend/get_system_data",
+      "Method": "CALL",
+      "Path": "frontend/get_system_data",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FrontendGetSystemDataResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "frontend/get_system_data",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FrontendGetSystemDataFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FrontendGetThemes",
+      "OperationId": "frontend/get_themes",
+      "Method": "CALL",
+      "Path": "frontend/get_themes",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FrontendGetThemesResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "frontend/get_themes",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "FrontendGetTranslations",
+      "OperationId": "frontend/get_translations",
+      "Method": "CALL",
+      "Path": "frontend/get_translations",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FrontendGetTranslationsResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "frontend/get_translations",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FrontendGetTranslationsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FrontendGetUserData",
+      "OperationId": "frontend/get_user_data",
+      "Method": "CALL",
+      "Path": "frontend/get_user_data",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FrontendGetUserDataResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "frontend/get_user_data",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FrontendGetUserDataFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FrontendGetVersion",
+      "OperationId": "frontend/get_version",
+      "Method": "CALL",
+      "Path": "frontend/get_version",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "FrontendGetVersionResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "frontend/get_version",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "FrontendSetSystemData",
+      "OperationId": "frontend/set_system_data",
+      "Method": "CALL",
+      "Path": "frontend/set_system_data",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "frontend/set_system_data",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FrontendSetSystemDataFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FrontendSetUserData",
+      "OperationId": "frontend/set_user_data",
+      "Method": "CALL",
+      "Path": "frontend/set_user_data",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "frontend/set_user_data",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FrontendSetUserDataFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FrontendSubscribeExtraJs",
+      "OperationId": "frontend/subscribe_extra_js",
+      "Method": "CALL",
+      "Path": "frontend/subscribe_extra_js",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "frontend/subscribe_extra_js",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "FrontendSubscribeSystemData",
+      "OperationId": "frontend/subscribe_system_data",
+      "Method": "CALL",
+      "Path": "frontend/subscribe_system_data",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "frontend/subscribe_system_data",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FrontendSubscribeSystemDataFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FrontendSubscribeUserData",
+      "OperationId": "frontend/subscribe_user_data",
+      "Method": "CALL",
+      "Path": "frontend/subscribe_user_data",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "frontend/subscribe_user_data",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FrontendSubscribeUserDataFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FrontendUpdatePanel",
+      "OperationId": "frontend/update_panel",
+      "Method": "CALL",
+      "Path": "frontend/update_panel",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "frontend/update_panel",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FrontendUpdatePanelFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "FrontendGetIconsFields",
+      "SchemaName": "FrontendGetIconsFields",
+      "Fields": [
+        {
+          "Name": "Category",
+          "JsonName": "category",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FrontendGetIconsFieldsCategory"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Integration",
+          "JsonName": "integration",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FrontendGetIconsResult",
+      "SchemaName": "FrontendGetIconsResult",
+      "Fields": [
+        {
+          "Name": "Resources",
+          "JsonName": "resources",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Dictionary",
+              "NestedItem": {
+                "Type": "Reference",
+                "ReferenceName": "FrontendGetIconsResultResourcesValueValue"
+              }
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FrontendGetIconsResultResourcesValueValue",
+      "SchemaName": "FrontendGetIconsResultResourcesValueValue",
+      "Fields": [
+        {
+          "Name": "Default",
+          "JsonName": "default",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Range",
+          "JsonName": "range",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "StateAttributes",
+          "JsonName": "state_attributes",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "FrontendGetIconsResultResourcesValueValueStateAttributesValue"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FrontendGetIconsResultResourcesValueValueStateAttributesValue",
+      "SchemaName": "FrontendGetIconsResultResourcesValueValueStateAttributesValue",
+      "Fields": [
+        {
+          "Name": "Default",
+          "JsonName": "default",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FrontendGetIconsResultResourcesValueValueStateAttributesValueState"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FrontendGetIconsResultResourcesValueValueStateAttributesValueState",
+      "SchemaName": "FrontendGetIconsResultResourcesValueValueStateAttributesValueState",
+      "Fields": [
+        {
+          "Name": "Activity",
+          "JsonName": "activity",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Auto",
+          "JsonName": "auto",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Away",
+          "JsonName": "away",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Baby",
+          "JsonName": "baby",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Boost",
+          "JsonName": "boost",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Both",
+          "JsonName": "both",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Comfort",
+          "JsonName": "comfort",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Cooling",
+          "JsonName": "cooling",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Defrosting",
+          "JsonName": "defrosting",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Diffuse",
+          "JsonName": "diffuse",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Drying",
+          "JsonName": "drying",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Eco",
+          "JsonName": "eco",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Electric",
+          "JsonName": "electric",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Fan",
+          "JsonName": "fan",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Focus",
+          "JsonName": "focus",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Gas",
+          "JsonName": "gas",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "HeatPump",
+          "JsonName": "heat_pump",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Heating",
+          "JsonName": "heating",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "High",
+          "JsonName": "high",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "HighDemand",
+          "JsonName": "high_demand",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Home",
+          "JsonName": "home",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Horizontal",
+          "JsonName": "horizontal",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Humidifying",
+          "JsonName": "humidifying",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Idle",
+          "JsonName": "idle",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Low",
+          "JsonName": "low",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Medium",
+          "JsonName": "medium",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Middle",
+          "JsonName": "middle",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Normal",
+          "JsonName": "normal",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Off",
+          "JsonName": "off",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "On",
+          "JsonName": "on",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Performance",
+          "JsonName": "performance",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Preheating",
+          "JsonName": "preheating",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Reverse",
+          "JsonName": "reverse",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Sleep",
+          "JsonName": "sleep",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Vertical",
+          "JsonName": "vertical",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FrontendGetSystemDataFields",
+      "SchemaName": "FrontendGetSystemDataFields",
+      "Fields": [
+        {
+          "Name": "Key",
+          "JsonName": "key",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FrontendGetSystemDataResult",
+      "SchemaName": "FrontendGetSystemDataResult",
+      "Fields": [
+        {
+          "Name": "Value",
+          "JsonName": "value",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FrontendGetThemesResult",
+      "SchemaName": "FrontendGetThemesResult",
+      "Fields": [
+        {
+          "Name": "DefaultDarkTheme",
+          "JsonName": "default_dark_theme",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DefaultTheme",
+          "JsonName": "default_theme",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Themes",
+          "JsonName": "themes",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FrontendGetTranslationsFields",
+      "SchemaName": "FrontendGetTranslationsFields",
+      "Fields": [
+        {
+          "Name": "Category",
+          "JsonName": "category",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConfigFlow",
+          "JsonName": "config_flow",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Integration",
+          "JsonName": "integration",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FrontendGetTranslationsResult",
+      "SchemaName": "FrontendGetTranslationsResult",
+      "Fields": [
+        {
+          "Name": "Resources",
+          "JsonName": "resources",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FrontendGetUserDataFields",
+      "SchemaName": "FrontendGetUserDataFields",
+      "Fields": [
+        {
+          "Name": "Key",
+          "JsonName": "key",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FrontendGetUserDataResult",
+      "SchemaName": "FrontendGetUserDataResult",
+      "Fields": [
+        {
+          "Name": "Value",
+          "JsonName": "value",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FrontendGetVersionResult",
+      "SchemaName": "FrontendGetVersionResult",
+      "Fields": [
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FrontendSetSystemDataFields",
+      "SchemaName": "FrontendSetSystemDataFields",
+      "Fields": [
+        {
+          "Name": "Key",
+          "JsonName": "key",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Value",
+          "JsonName": "value",
+          "Type": {
+            "Type": "Any"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "FrontendSetUserDataFields",
+      "SchemaName": "FrontendSetUserDataFields",
+      "Fields": [
+        {
+          "Name": "Key",
+          "JsonName": "key",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Value",
+          "JsonName": "value",
+          "Type": {
+            "Type": "Any"
+          },
+          "Nullable": true,
+          "Required": true,
+          "SendsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "FrontendSubscribeSystemDataFields",
+      "SchemaName": "FrontendSubscribeSystemDataFields",
+      "Fields": [
+        {
+          "Name": "Key",
+          "JsonName": "key",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FrontendSubscribeUserDataFields",
+      "SchemaName": "FrontendSubscribeUserDataFields",
+      "Fields": [
+        {
+          "Name": "Key",
+          "JsonName": "key",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FrontendUpdatePanelFields",
+      "SchemaName": "FrontendUpdatePanelFields",
+      "Fields": [
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "RequireAdmin",
+          "JsonName": "require_admin",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "ShowInSidebar",
+          "JsonName": "show_in_sidebar",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "UrlPath",
+          "JsonName": "url_path",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "FrontendGetIconsFieldsCategory",
+      "SchemaName": "FrontendGetIconsFieldsCategory",
+      "Values": [
+        {
+          "Name": "FrontendGetIconsFieldsCategoryConditions",
+          "Value": "conditions"
+        },
+        {
+          "Name": "FrontendGetIconsFieldsCategoryEntity",
+          "Value": "entity"
+        },
+        {
+          "Name": "FrontendGetIconsFieldsCategoryEntityComponent",
+          "Value": "entity_component"
+        },
+        {
+          "Name": "FrontendGetIconsFieldsCategoryIntegrationCategory",
+          "Value": "integration_category"
+        },
+        {
+          "Name": "FrontendGetIconsFieldsCategoryIntegrationConnectivity",
+          "Value": "integration_connectivity"
+        },
+        {
+          "Name": "FrontendGetIconsFieldsCategoryServices",
+          "Value": "services"
+        },
+        {
+          "Name": "FrontendGetIconsFieldsCategoryTriggers",
+          "Value": "triggers"
+        }
+      ]
+    }
+  ]
+}

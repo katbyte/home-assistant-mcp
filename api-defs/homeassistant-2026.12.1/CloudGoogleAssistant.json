@@ -1,0 +1,26 @@
+{
+  "Name": "CloudGoogleAssistant",
+  "Tag": "cloud/google_assistant",
+  "Operations": [
+    {
+      "Name": "CloudGoogleAssistantEntities",
+      "OperationId": "cloud/google_assistant/entities",
+      "Method": "CALL",
+      "Path": "cloud/google_assistant/entities",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/google_assistant/entities",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ]
+}

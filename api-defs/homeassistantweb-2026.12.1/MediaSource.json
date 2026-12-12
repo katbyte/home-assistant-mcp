@@ -1,0 +1,44 @@
+{
+  "Name": "MediaSource",
+  "Tag": "media_source",
+  "Operations": [
+    {
+      "Name": "PostMediaSourceLocalSourceUpload",
+      "OperationId": "post__api_media_source_local_source_upload",
+      "Method": "POST",
+      "Path": "/api/media_source/local_source/upload",
+      "Description": "Declared by UploadMediaView at homeassistant/components/media_source/local_source.py:448. For administrators only.",
+      "Request": {
+        "ContentType": "application/x-www-form-urlencoded",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostMediaSourceLocalSourceUploadAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "PostMediaSourceLocalSourceUploadAnswer",
+      "Fields": [
+        {
+          "Name": "MediaContentId",
+          "JsonName": "media_content_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

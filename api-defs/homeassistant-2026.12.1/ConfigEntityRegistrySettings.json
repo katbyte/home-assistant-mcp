@@ -1,0 +1,90 @@
+{
+  "Name": "ConfigEntityRegistrySettings",
+  "Tag": "config/entity_registry/settings",
+  "Operations": [
+    {
+      "Name": "ConfigEntityRegistrySettingsGet",
+      "OperationId": "config/entity_registry/settings/get",
+      "Method": "CALL",
+      "Path": "config/entity_registry/settings/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ConfigEntityRegistrySettingsGetResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/entity_registry/settings/get",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "ConfigEntityRegistrySettingsUpdate",
+      "OperationId": "config/entity_registry/settings/update",
+      "Method": "CALL",
+      "Path": "config/entity_registry/settings/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config/entity_registry/settings/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntityRegistrySettingsUpdateFields"
+          }
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ConfigEntityRegistrySettingsGetResult",
+      "SchemaName": "ConfigEntityRegistrySettingsGetResult",
+      "Fields": [
+        {
+          "Name": "EntityIdParts",
+          "JsonName": "entity_id_parts",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntityRegistrySettingsUpdateFields",
+      "SchemaName": "ConfigEntityRegistrySettingsUpdateFields",
+      "Fields": [
+        {
+          "Name": "EntityIdParts",
+          "JsonName": "entity_id_parts",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Nullable": true,
+          "SendsNull": true
+        }
+      ]
+    }
+  ]
+}

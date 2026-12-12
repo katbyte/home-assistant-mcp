@@ -1,0 +1,26 @@
+{
+  "Name": "CloudWebrtc",
+  "Tag": "cloud/webrtc",
+  "Operations": [
+    {
+      "Name": "CloudWebrtcIceServers",
+      "OperationId": "cloud/webrtc/ice_servers",
+      "Method": "CALL",
+      "Path": "cloud/webrtc/ice_servers",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/webrtc/ice_servers",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ]
+}

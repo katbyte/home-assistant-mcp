@@ -1,0 +1,273 @@
+{
+  "Name": "Camera",
+  "Tag": "camera",
+  "Operations": [
+    {
+      "Name": "CameraCapabilities",
+      "OperationId": "camera/capabilities",
+      "Method": "CALL",
+      "Path": "camera/capabilities",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CameraCapabilitiesResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "camera/capabilities",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CameraCapabilitiesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CameraGetPrefs",
+      "OperationId": "camera/get_prefs",
+      "Method": "CALL",
+      "Path": "camera/get_prefs",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CameraGetPrefsResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "camera/get_prefs",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CameraGetPrefsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CameraStream",
+      "OperationId": "camera/stream",
+      "Method": "CALL",
+      "Path": "camera/stream",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "camera/stream",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CameraStreamFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CameraUpdatePrefs",
+      "OperationId": "camera/update_prefs",
+      "Method": "CALL",
+      "Path": "camera/update_prefs",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "camera/update_prefs",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CameraUpdatePrefsFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "CameraCapabilitiesFields",
+      "SchemaName": "CameraCapabilitiesFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CameraCapabilitiesResult",
+      "SchemaName": "CameraCapabilitiesResult",
+      "Fields": [
+        {
+          "Name": "FrontendStreamTypes",
+          "JsonName": "frontend_stream_types",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "TwoWayAudio",
+          "JsonName": "two_way_audio",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CameraGetPrefsFields",
+      "SchemaName": "CameraGetPrefsFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CameraGetPrefsResult",
+      "SchemaName": "CameraGetPrefsResult",
+      "Fields": [
+        {
+          "Name": "Orientation",
+          "JsonName": "orientation",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PreloadStream",
+          "JsonName": "preload_stream",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CameraStreamFields",
+      "SchemaName": "CameraStreamFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Format",
+          "JsonName": "format",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CameraStreamFieldsFormat"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CameraUpdatePrefsFields",
+      "SchemaName": "CameraUpdatePrefsFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Orientation",
+          "JsonName": "orientation",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "PreloadStream",
+          "JsonName": "preload_stream",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "CameraStreamFieldsFormat",
+      "SchemaName": "CameraStreamFieldsFormat",
+      "Values": [
+        {
+          "Name": "CameraStreamFieldsFormatHls",
+          "Value": "hls"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "Name": "Foursquare",
+  "Tag": "foursquare",
+  "Operations": [
+    {
+      "Name": "PostFoursquare",
+      "OperationId": "post__api_foursquare",
+      "Method": "POST",
+      "Path": "/api/foursquare",
+      "Description": "Declared by FoursquarePushReceiver at homeassistant/components/foursquare/__init__.py:44.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

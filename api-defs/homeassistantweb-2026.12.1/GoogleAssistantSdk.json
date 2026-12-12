@@ -1,0 +1,31 @@
+{
+  "Name": "GoogleAssistantSdk",
+  "Tag": "google_assistant_sdk",
+  "Operations": [
+    {
+      "Name": "GetGoogleAssistantSdkAudioByFilename",
+      "OperationId": "get__api_google_assistant_sdk_audio_filename",
+      "Method": "GET",
+      "Path": "/api/google_assistant_sdk/audio/{filename}",
+      "Description": "Declared by GoogleAssistantSDKAudioView at homeassistant/components/google_assistant_sdk/helpers.py:193.",
+      "PathParameters": [
+        {
+          "Name": "filename",
+          "Argument": "filename",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

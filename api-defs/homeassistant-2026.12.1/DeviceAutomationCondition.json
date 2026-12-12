@@ -1,0 +1,250 @@
+{
+  "Name": "DeviceAutomationCondition",
+  "Tag": "device_automation/condition",
+  "Operations": [
+    {
+      "Name": "DeviceAutomationConditionCapabilities",
+      "OperationId": "device_automation/condition/capabilities",
+      "Method": "CALL",
+      "Path": "device_automation/condition/capabilities",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "device_automation/condition/capabilities",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceAutomationConditionCapabilitiesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeviceAutomationConditionList",
+      "OperationId": "device_automation/condition/list",
+      "Method": "CALL",
+      "Path": "device_automation/condition/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceAutomationConditionListResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "device_automation/condition/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceAutomationConditionListFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "DeviceAutomationConditionCapabilitiesFields",
+      "SchemaName": "DeviceAutomationConditionCapabilitiesFields",
+      "Fields": [
+        {
+          "Name": "Condition",
+          "JsonName": "condition",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceAutomationConditionCapabilitiesFieldsCondition"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeviceAutomationConditionCapabilitiesFieldsCondition",
+      "SchemaName": "DeviceAutomationConditionCapabilitiesFieldsCondition",
+      "Fields": [
+        {
+          "Name": "Alias",
+          "JsonName": "alias",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Condition",
+          "JsonName": "condition",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceAutomationConditionCapabilitiesFieldsConditionCondition"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Enabled",
+          "JsonName": "enabled",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Metadata",
+          "JsonName": "metadata",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "Note",
+          "JsonName": "note",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "DeviceAutomationConditionListFields",
+      "SchemaName": "DeviceAutomationConditionListFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeviceAutomationConditionListResultItem",
+      "SchemaName": "DeviceAutomationConditionListResultItem",
+      "Fields": [
+        {
+          "Name": "Condition",
+          "JsonName": "condition",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Metadata",
+          "JsonName": "metadata",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceAutomationConditionListResultItemMetadata"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeviceAutomationConditionListResultItemMetadata",
+      "SchemaName": "DeviceAutomationConditionListResultItemMetadata",
+      "Fields": [
+        {
+          "Name": "Secondary",
+          "JsonName": "secondary",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "DeviceAutomationConditionCapabilitiesFieldsConditionCondition",
+      "SchemaName": "DeviceAutomationConditionCapabilitiesFieldsConditionCondition",
+      "Values": [
+        {
+          "Name": "DeviceAutomationConditionCapabilitiesFieldsConditionConditionDevice",
+          "Value": "device"
+        }
+      ]
+    }
+  ]
+}

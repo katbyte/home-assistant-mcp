@@ -1,0 +1,179 @@
+{
+  "Name": "SystemLog",
+  "Tag": "system_log",
+  "Operations": [
+    {
+      "Name": "SystemLogList",
+      "OperationId": "system_log/list",
+      "Method": "CALL",
+      "Path": "system_log/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "SystemLogListResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "system_log/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "SystemLogSubscribeRaw",
+      "OperationId": "system_log/subscribe_raw",
+      "Method": "CALL",
+      "Path": "system_log/subscribe_raw",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "system_log/subscribe_raw",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SystemLogSubscribeRawFields"
+          }
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "SystemLogListResultItem",
+      "SchemaName": "SystemLogListResultItem",
+      "Fields": [
+        {
+          "Name": "Count",
+          "JsonName": "count",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Exception",
+          "JsonName": "exception",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FirstOccurred",
+          "JsonName": "first_occurred",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Level",
+          "JsonName": "level",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LogLevel"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Source",
+          "JsonName": "source",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Timestamp",
+          "JsonName": "timestamp",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SystemLogSubscribeRawFields",
+      "SchemaName": "SystemLogSubscribeRawFields",
+      "Fields": [
+        {
+          "Name": "Integration",
+          "JsonName": "integration",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "LogLevel",
+      "SchemaName": "LogLevel",
+      "Values": [
+        {
+          "Name": "LogLevelCRITICAL",
+          "Value": "CRITICAL"
+        },
+        {
+          "Name": "LogLevelERROR",
+          "Value": "ERROR"
+        },
+        {
+          "Name": "LogLevelWARNING",
+          "Value": "WARNING"
+        },
+        {
+          "Name": "LogLevelINFO",
+          "Value": "INFO"
+        },
+        {
+          "Name": "LogLevelDEBUG",
+          "Value": "DEBUG"
+        }
+      ]
+    }
+  ]
+}

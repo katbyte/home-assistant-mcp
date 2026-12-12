@@ -1,0 +1,115 @@
+{
+  "Name": "HassioUpdateConfig",
+  "Tag": "hassio/update/config",
+  "Operations": [
+    {
+      "Name": "HassioUpdateConfigInfo",
+      "OperationId": "hassio/update/config/info",
+      "Method": "CALL",
+      "Path": "hassio/update/config/info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "HassioUpdateConfigInfoResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "hassio/update/config/info",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "HassioUpdateConfigUpdate",
+      "OperationId": "hassio/update/config/update",
+      "Method": "CALL",
+      "Path": "hassio/update/config/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "hassio/update/config/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "HassioUpdateConfigUpdateFields"
+          }
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "HassioUpdateConfigInfoResult",
+      "SchemaName": "HassioUpdateConfigInfoResult",
+      "Fields": [
+        {
+          "Name": "AddOnBackupBeforeUpdate",
+          "JsonName": "add_on_backup_before_update",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "AddOnBackupRetainCopies",
+          "JsonName": "add_on_backup_retain_copies",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "CoreBackupBeforeUpdate",
+          "JsonName": "core_backup_before_update",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "HassioUpdateConfigUpdateFields",
+      "SchemaName": "HassioUpdateConfigUpdateFields",
+      "Fields": [
+        {
+          "Name": "AddOnBackupBeforeUpdate",
+          "JsonName": "add_on_backup_before_update",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "AddOnBackupRetainCopies",
+          "JsonName": "add_on_backup_retain_copies",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "CoreBackupBeforeUpdate",
+          "JsonName": "core_backup_before_update",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    }
+  ]
+}

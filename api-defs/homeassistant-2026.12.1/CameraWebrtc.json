@@ -1,0 +1,168 @@
+{
+  "Name": "CameraWebrtc",
+  "Tag": "camera/webrtc",
+  "Operations": [
+    {
+      "Name": "CameraWebrtcCandidate",
+      "OperationId": "camera/webrtc/candidate",
+      "Method": "CALL",
+      "Path": "camera/webrtc/candidate",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "camera/webrtc/candidate",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CameraWebrtcCandidateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CameraWebrtcGetClientConfig",
+      "OperationId": "camera/webrtc/get_client_config",
+      "Method": "CALL",
+      "Path": "camera/webrtc/get_client_config",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "camera/webrtc/get_client_config",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CameraWebrtcGetClientConfigFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CameraWebrtcOffer",
+      "OperationId": "camera/webrtc/offer",
+      "Method": "CALL",
+      "Path": "camera/webrtc/offer",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "camera/webrtc/offer",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CameraWebrtcOfferFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "CameraWebrtcCandidateFields",
+      "SchemaName": "CameraWebrtcCandidateFields",
+      "Fields": [
+        {
+          "Name": "Candidate",
+          "JsonName": "candidate",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SessionId",
+          "JsonName": "session_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CameraWebrtcGetClientConfigFields",
+      "SchemaName": "CameraWebrtcGetClientConfigFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CameraWebrtcOfferFields",
+      "SchemaName": "CameraWebrtcOfferFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Offer",
+          "JsonName": "offer",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

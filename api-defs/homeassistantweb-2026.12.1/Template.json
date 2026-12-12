@@ -1,0 +1,28 @@
+{
+  "Name": "Template",
+  "Tag": "template",
+  "Operations": [
+    {
+      "Name": "PostTemplate",
+      "OperationId": "post__api_template",
+      "Method": "POST",
+      "Path": "/api/template",
+      "Description": "Declared by APITemplateView at homeassistant/components/api/__init__.py:512. For administrators only.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

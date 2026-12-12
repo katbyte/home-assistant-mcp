@@ -1,0 +1,1086 @@
+{
+  "Name": "Knx",
+  "Tag": "knx",
+  "Operations": [
+    {
+      "Name": "KnxCreateDevice",
+      "OperationId": "knx/create_device",
+      "Method": "CALL",
+      "Path": "knx/create_device",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/create_device",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "KnxCreateDeviceFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxCreateEntity",
+      "OperationId": "knx/create_entity",
+      "Method": "CALL",
+      "Path": "knx/create_entity",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/create_entity",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "KnxCreateEntityFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxDeleteEntity",
+      "OperationId": "knx/delete_entity",
+      "Method": "CALL",
+      "Path": "knx/delete_entity",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/delete_entity",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "KnxDeleteEntityFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxDeleteExpose",
+      "OperationId": "knx/delete_expose",
+      "Method": "CALL",
+      "Path": "knx/delete_expose",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/delete_expose",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "KnxDeleteExposeFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxGetBaseData",
+      "OperationId": "knx/get_base_data",
+      "Method": "CALL",
+      "Path": "knx/get_base_data",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/get_base_data",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "KnxGetEntitiesByGroup",
+      "OperationId": "knx/get_entities_by_group",
+      "Method": "CALL",
+      "Path": "knx/get_entities_by_group",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/get_entities_by_group",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "KnxGetEntityConfig",
+      "OperationId": "knx/get_entity_config",
+      "Method": "CALL",
+      "Path": "knx/get_entity_config",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/get_entity_config",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "KnxGetEntityConfigFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxGetEntitySuggestions",
+      "OperationId": "knx/get_entity_suggestions",
+      "Method": "CALL",
+      "Path": "knx/get_entity_suggestions",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/get_entity_suggestions",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "KnxGetEntitySuggestionsFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "KnxGetExposeConfig",
+      "OperationId": "knx/get_expose_config",
+      "Method": "CALL",
+      "Path": "knx/get_expose_config",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/get_expose_config",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "KnxGetExposeConfigFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxGetExposeGroups",
+      "OperationId": "knx/get_expose_groups",
+      "Method": "CALL",
+      "Path": "knx/get_expose_groups",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/get_expose_groups",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "KnxGetKnxProject",
+      "OperationId": "knx/get_knx_project",
+      "Method": "CALL",
+      "Path": "knx/get_knx_project",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/get_knx_project",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "KnxGetSchema",
+      "OperationId": "knx/get_schema",
+      "Method": "CALL",
+      "Path": "knx/get_schema",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/get_schema",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "KnxGetSchemaFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxGetTimeServerConfig",
+      "OperationId": "knx/get_time_server_config",
+      "Method": "CALL",
+      "Path": "knx/get_time_server_config",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/get_time_server_config",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "KnxGroupMonitorInfo",
+      "OperationId": "knx/group_monitor_info",
+      "Method": "CALL",
+      "Path": "knx/group_monitor_info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/group_monitor_info",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "KnxGroupTelegrams",
+      "OperationId": "knx/group_telegrams",
+      "Method": "CALL",
+      "Path": "knx/group_telegrams",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/group_telegrams",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "KnxProjectFileProcess",
+      "OperationId": "knx/project_file_process",
+      "Method": "CALL",
+      "Path": "knx/project_file_process",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/project_file_process",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "KnxProjectFileProcessFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxProjectFileRemove",
+      "OperationId": "knx/project_file_remove",
+      "Method": "CALL",
+      "Path": "knx/project_file_remove",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/project_file_remove",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "KnxQueryTelegrams",
+      "OperationId": "knx/query_telegrams",
+      "Method": "CALL",
+      "Path": "knx/query_telegrams",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/query_telegrams",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "KnxQueryTelegramsFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "KnxSetKnxProject",
+      "OperationId": "knx/set_knx_project",
+      "Method": "CALL",
+      "Path": "knx/set_knx_project",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/set_knx_project",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "KnxSetKnxProjectFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxSubscribeTelegrams",
+      "OperationId": "knx/subscribe_telegrams",
+      "Method": "CALL",
+      "Path": "knx/subscribe_telegrams",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/subscribe_telegrams",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "KnxUpdateEntity",
+      "OperationId": "knx/update_entity",
+      "Method": "CALL",
+      "Path": "knx/update_entity",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/update_entity",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "KnxUpdateEntityFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxUpdateExpose",
+      "OperationId": "knx/update_expose",
+      "Method": "CALL",
+      "Path": "knx/update_expose",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/update_expose",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "KnxUpdateExposeFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxUpdateTimeServerConfig",
+      "OperationId": "knx/update_time_server_config",
+      "Method": "CALL",
+      "Path": "knx/update_time_server_config",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/update_time_server_config",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "KnxUpdateTimeServerConfigFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxValidateEntity",
+      "OperationId": "knx/validate_entity",
+      "Method": "CALL",
+      "Path": "knx/validate_entity",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/validate_entity",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "KnxValidateEntityFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxValidateExpose",
+      "OperationId": "knx/validate_expose",
+      "Method": "CALL",
+      "Path": "knx/validate_expose",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "knx/validate_expose",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "KnxValidateExposeFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "KnxCreateDeviceFields",
+      "SchemaName": "KnxCreateDeviceFields",
+      "Fields": [
+        {
+          "Name": "AreaId",
+          "JsonName": "area_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "AreaID"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxCreateEntityFields",
+      "SchemaName": "KnxCreateEntityFields",
+      "Fields": [
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxDeleteEntityFields",
+      "SchemaName": "KnxDeleteEntityFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxDeleteExposeFields",
+      "SchemaName": "KnxDeleteExposeFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxGetEntityConfigFields",
+      "SchemaName": "KnxGetEntityConfigFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxGetEntitySuggestionsFields",
+      "SchemaName": "KnxGetEntitySuggestionsFields",
+      "Fields": [
+        {
+          "Name": "GroupId",
+          "JsonName": "group_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "IncludeConfigured",
+          "JsonName": "include_configured",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "Any"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "KnxGetExposeConfigFields",
+      "SchemaName": "KnxGetExposeConfigFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxGetSchemaFields",
+      "SchemaName": "KnxGetSchemaFields",
+      "Fields": [
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxProjectFileProcessFields",
+      "SchemaName": "KnxProjectFileProcessFields",
+      "Fields": [
+        {
+          "Name": "FileId",
+          "JsonName": "file_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxQueryTelegramsFields",
+      "SchemaName": "KnxQueryTelegramsFields",
+      "Fields": [
+        {
+          "Name": "DeltaAfterMs",
+          "JsonName": "delta_after_ms",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "DeltaBeforeMs",
+          "JsonName": "delta_before_ms",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Destinations",
+          "JsonName": "destinations",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Directions",
+          "JsonName": "directions",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "DptMains",
+          "JsonName": "dpt_mains",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Integer"
+            }
+          }
+        },
+        {
+          "Name": "EndTime",
+          "JsonName": "end_time",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Limit",
+          "JsonName": "limit",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Offset",
+          "JsonName": "offset",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "OrderDescending",
+          "JsonName": "order_descending",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Sources",
+          "JsonName": "sources",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "StartTime",
+          "JsonName": "start_time",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "TelegramTypes",
+          "JsonName": "telegram_types",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "KnxSetKnxProjectFields",
+      "SchemaName": "KnxSetKnxProjectFields",
+      "Fields": [
+        {
+          "Name": "Project",
+          "JsonName": "project",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxUpdateEntityFields",
+      "SchemaName": "KnxUpdateEntityFields",
+      "Fields": [
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxUpdateExposeFields",
+      "SchemaName": "KnxUpdateExposeFields",
+      "Fields": [
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxUpdateTimeServerConfigFields",
+      "SchemaName": "KnxUpdateTimeServerConfigFields",
+      "Fields": [
+        {
+          "Name": "Config",
+          "JsonName": "config",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxValidateEntityFields",
+      "SchemaName": "KnxValidateEntityFields",
+      "Fields": [
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "KnxValidateExposeFields",
+      "SchemaName": "KnxValidateExposeFields",
+      "Fields": [
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

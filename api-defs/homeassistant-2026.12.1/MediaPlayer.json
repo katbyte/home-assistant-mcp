@@ -1,0 +1,273 @@
+{
+  "Name": "MediaPlayer",
+  "Tag": "media_player",
+  "Operations": [
+    {
+      "Name": "MediaPlayerBrowseMedia",
+      "OperationId": "media_player/browse_media",
+      "Method": "CALL",
+      "Path": "media_player/browse_media",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "BrowseMedia"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "media_player/browse_media",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MediaPlayerBrowseMediaFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MediaPlayerSearchMedia",
+      "OperationId": "media_player/search_media",
+      "Method": "CALL",
+      "Path": "media_player/search_media",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "MediaPlayerSearchMediaResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "media_player/search_media",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MediaPlayerSearchMediaFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "MediaPlayerBrowseMediaFields",
+      "SchemaName": "MediaPlayerBrowseMediaFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediaContentId",
+          "JsonName": "media_content_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "MediaContentType",
+          "JsonName": "media_content_type",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "MediaPlayerSearchMediaFields",
+      "SchemaName": "MediaPlayerSearchMediaFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediaContentId",
+          "JsonName": "media_content_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "MediaContentType",
+          "JsonName": "media_content_type",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "MediaFilterClasses",
+          "JsonName": "media_filter_classes",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "SearchQuery",
+          "JsonName": "search_query",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MediaPlayerSearchMediaResult",
+      "SchemaName": "MediaPlayerSearchMediaResult",
+      "Fields": [
+        {
+          "Name": "Result",
+          "JsonName": "result",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "MediaPlayerSearchMediaResultResultItem"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MediaPlayerSearchMediaResultResultItem",
+      "SchemaName": "MediaPlayerSearchMediaResultResultItem",
+      "Fields": [
+        {
+          "Name": "CanExpand",
+          "JsonName": "can_expand",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "CanPlay",
+          "JsonName": "can_play",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "CanSearch",
+          "JsonName": "can_search",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Children",
+          "JsonName": "children",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ChildrenMediaClass",
+          "JsonName": "children_media_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "MediaClass",
+          "JsonName": "media_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediaContentId",
+          "JsonName": "media_content_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediaContentType",
+          "JsonName": "media_content_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NotShown",
+          "JsonName": "not_shown",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SearchMediaClasses",
+          "JsonName": "search_media_classes",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Thumbnail",
+          "JsonName": "thumbnail",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

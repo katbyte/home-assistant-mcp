@@ -1,0 +1,136 @@
+{
+  "Name": "AiTaskPreferences",
+  "Tag": "ai_task/preferences",
+  "Operations": [
+    {
+      "Name": "AiTaskPreferencesGet",
+      "OperationId": "ai_task/preferences/get",
+      "Method": "CALL",
+      "Path": "ai_task/preferences/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "AiTaskPreferencesGetResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "ai_task/preferences/get",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "AiTaskPreferencesSet",
+      "OperationId": "ai_task/preferences/set",
+      "Method": "CALL",
+      "Path": "ai_task/preferences/set",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "ai_task/preferences/set",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AiTaskPreferencesSetFields"
+          }
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "AiTaskPreferencesGetResult",
+      "SchemaName": "AiTaskPreferencesGetResult",
+      "Fields": [
+        {
+          "Name": "AllowAutomaticEvaluation",
+          "JsonName": "allow_automatic_evaluation",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EvaluateEntityId",
+          "JsonName": "evaluate_entity_id",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "GenDataEntityId",
+          "JsonName": "gen_data_entity_id",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "GenImageEntityId",
+          "JsonName": "gen_image_entity_id",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "AiTaskPreferencesSetFields",
+      "SchemaName": "AiTaskPreferencesSetFields",
+      "Fields": [
+        {
+          "Name": "AllowAutomaticEvaluation",
+          "JsonName": "allow_automatic_evaluation",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "EvaluateEntityId",
+          "JsonName": "evaluate_entity_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "GenDataEntityId",
+          "JsonName": "gen_data_entity_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "GenImageEntityId",
+          "JsonName": "gen_image_entity_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        }
+      ]
+    }
+  ]
+}

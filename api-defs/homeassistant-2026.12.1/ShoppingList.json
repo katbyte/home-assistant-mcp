@@ -1,0 +1,62 @@
+{
+  "Name": "ShoppingList",
+  "Tag": "shopping_list",
+  "Operations": [
+    {
+      "Name": "ShoppingListItems",
+      "OperationId": "shopping_list/items",
+      "Method": "CALL",
+      "Path": "shopping_list/items",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ShoppingListItemsResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "shopping_list/items",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ShoppingListItemsResultItem",
+      "SchemaName": "ShoppingListItemsResultItem",
+      "Fields": [
+        {
+          "Name": "Complete",
+          "JsonName": "complete",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

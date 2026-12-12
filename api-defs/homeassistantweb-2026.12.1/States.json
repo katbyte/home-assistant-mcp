@@ -1,0 +1,223 @@
+{
+  "Name": "States",
+  "Tag": "states",
+  "Operations": [
+    {
+      "Name": "DeleteStatesByEntityId",
+      "OperationId": "delete__api_states_entity_id",
+      "Method": "DELETE",
+      "Path": "/api/states/{entity_id}",
+      "Description": "Declared by APIEntityStateView at homeassistant/components/api/__init__.py:240.",
+      "PathParameters": [
+        {
+          "Name": "entity_id",
+          "Argument": "entityId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DeleteStatesByEntityIdAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetStates",
+      "OperationId": "get__api_states",
+      "Method": "GET",
+      "Path": "/api/states",
+      "Description": "Declared by APIStatesView at homeassistant/components/api/__init__.py:209.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "State"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetStatesByEntityId",
+      "OperationId": "get__api_states_entity_id",
+      "Method": "GET",
+      "Path": "/api/states/{entity_id}",
+      "Description": "Declared by APIEntityStateView at homeassistant/components/api/__init__.py:240.",
+      "PathParameters": [
+        {
+          "Name": "entity_id",
+          "Argument": "entityId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "State"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostStatesByEntityId",
+      "OperationId": "post__api_states_entity_id",
+      "Method": "POST",
+      "Path": "/api/states/{entity_id}",
+      "Description": "Declared by APIEntityStateView at homeassistant/components/api/__init__.py:240.",
+      "PathParameters": [
+        {
+          "Name": "entity_id",
+          "Argument": "entityId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "State"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200,
+        201
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "DeleteStatesByEntityIdAnswer",
+      "Fields": [
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "State",
+      "SchemaName": "State",
+      "Fields": [
+        {
+          "Name": "Attributes",
+          "JsonName": "attributes",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Context",
+          "JsonName": "context",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "StateContext"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastChanged",
+          "JsonName": "last_changed",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastReported",
+          "JsonName": "last_reported",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastUpdated",
+          "JsonName": "last_updated",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "StateContext",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ParentId",
+          "JsonName": "parent_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "UserId",
+          "JsonName": "user_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "Name": "CloudRemote",
+  "Tag": "cloud/remote",
+  "Operations": [
+    {
+      "Name": "CloudRemoteConnect",
+      "OperationId": "cloud/remote/connect",
+      "Method": "CALL",
+      "Path": "cloud/remote/connect",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/remote/connect",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "CloudRemoteDisconnect",
+      "OperationId": "cloud/remote/disconnect",
+      "Method": "CALL",
+      "Path": "cloud/remote/disconnect",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/remote/disconnect",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ]
+}

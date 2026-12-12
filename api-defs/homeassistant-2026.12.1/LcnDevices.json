@@ -1,0 +1,159 @@
+{
+  "Name": "LcnDevices",
+  "Tag": "lcn/devices",
+  "Operations": [
+    {
+      "Name": "LcnDevicesAdd",
+      "OperationId": "lcn/devices/add",
+      "Method": "CALL",
+      "Path": "lcn/devices/add",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lcn/devices/add",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LcnDevicesAddFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LcnDevicesDelete",
+      "OperationId": "lcn/devices/delete",
+      "Method": "CALL",
+      "Path": "lcn/devices/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lcn/devices/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LcnDevicesDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LcnDevicesScan",
+      "OperationId": "lcn/devices/scan",
+      "Method": "CALL",
+      "Path": "lcn/devices/scan",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "lcn/devices/scan",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LcnDevicesScanFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "LcnDevicesAddFields",
+      "SchemaName": "LcnDevicesAddFields",
+      "Fields": [
+        {
+          "Name": "Address",
+          "JsonName": "address",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LcnDevicesDeleteFields",
+      "SchemaName": "LcnDevicesDeleteFields",
+      "Fields": [
+        {
+          "Name": "Address",
+          "JsonName": "address",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LcnDevicesScanFields",
+      "SchemaName": "LcnDevicesScanFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

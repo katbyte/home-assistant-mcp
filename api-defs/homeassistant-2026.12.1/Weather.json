@@ -1,0 +1,179 @@
+{
+  "Name": "Weather",
+  "Tag": "weather",
+  "Operations": [
+    {
+      "Name": "WeatherConvertibleUnits",
+      "OperationId": "weather/convertible_units",
+      "Method": "CALL",
+      "Path": "weather/convertible_units",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "WeatherConvertibleUnitsResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "weather/convertible_units",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "WeatherSubscribeForecast",
+      "OperationId": "weather/subscribe_forecast",
+      "Method": "CALL",
+      "Path": "weather/subscribe_forecast",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "weather/subscribe_forecast",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "WeatherSubscribeForecastFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "WeatherConvertibleUnitsResult",
+      "SchemaName": "WeatherConvertibleUnitsResult",
+      "Fields": [
+        {
+          "Name": "Units",
+          "JsonName": "units",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "WeatherConvertibleUnitsResultUnits"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "WeatherConvertibleUnitsResultUnits",
+      "SchemaName": "WeatherConvertibleUnitsResultUnits",
+      "Fields": [
+        {
+          "Name": "PrecipitationUnit",
+          "JsonName": "precipitation_unit",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "PressureUnit",
+          "JsonName": "pressure_unit",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "TemperatureUnit",
+          "JsonName": "temperature_unit",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "VisibilityUnit",
+          "JsonName": "visibility_unit",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "WindSpeedUnit",
+          "JsonName": "wind_speed_unit",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "WeatherSubscribeForecastFields",
+      "SchemaName": "WeatherSubscribeForecastFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ForecastType",
+          "JsonName": "forecast_type",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "WeatherSubscribeForecastFieldsForecastType"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "WeatherSubscribeForecastFieldsForecastType",
+      "SchemaName": "WeatherSubscribeForecastFieldsForecastType",
+      "Values": [
+        {
+          "Name": "WeatherSubscribeForecastFieldsForecastTypeDaily",
+          "Value": "daily"
+        },
+        {
+          "Name": "WeatherSubscribeForecastFieldsForecastTypeHourly",
+          "Value": "hourly"
+        },
+        {
+          "Name": "WeatherSubscribeForecastFieldsForecastTypeTwiceDaily",
+          "Value": "twice_daily"
+        }
+      ]
+    }
+  ]
+}

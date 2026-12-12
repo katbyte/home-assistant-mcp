@@ -1,0 +1,104 @@
+{
+  "Name": "Vacuum",
+  "Tag": "vacuum",
+  "Operations": [
+    {
+      "Name": "VacuumGetSegments",
+      "OperationId": "vacuum/get_segments",
+      "Method": "CALL",
+      "Path": "vacuum/get_segments",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "VacuumGetSegmentsResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "vacuum/get_segments",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "VacuumGetSegmentsFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "VacuumGetSegmentsFields",
+      "SchemaName": "VacuumGetSegmentsFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "VacuumGetSegmentsResult",
+      "SchemaName": "VacuumGetSegmentsResult",
+      "Fields": [
+        {
+          "Name": "Segments",
+          "JsonName": "segments",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "VacuumGetSegmentsResultSegmentsItem"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "VacuumGetSegmentsResultSegmentsItem",
+      "SchemaName": "VacuumGetSegmentsResultSegmentsItem",
+      "Fields": [
+        {
+          "Name": "Group",
+          "JsonName": "group",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

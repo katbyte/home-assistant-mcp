@@ -1,0 +1,298 @@
+// Package homeassistanttest is a stand-in Home Assistant for unit tests: a socket that takes the login a real one takes, answers each
+// command with what a test told it to, and keeps what it was sent. It is for the tests that need no real Home Assistant, such as what a
+// connection does when it is dropped; what a real one answers is the live suites' to prove.
+package homeassistanttest
+
+import (
+	"context"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"slices"
+	"sync"
+	"testing"
+
+	"github.com/coder/websocket"
+)
+
+// Token is the long-lived access token the stand-in takes. No real Home Assistant made it.
+const Token = "stand-in-token-that-no-home-assistant-made"
+
+// Release is the release the stand-in says it runs unless told another.
+const Release = "2026.12.1"
+
+// codeField is the name Home Assistant gives a refusal's code under.
+const codeField = "code"
+
+// typeField is the name every message says what it is under.
+const typeField = "type"
+
+// resultType is what Home Assistant marks the answer to a command as.
+const resultType = "result"
+
+// messageField is the name it gives the words that go with one.
+const messageField = "message"
+
+// Refusal is a command refused, with the code and the message Home Assistant gives.
+type Refusal struct {
+	Code    string
+	Message string
+}
+
+// Handler answers one command from the fields it was sent with: a result, or a refusal.
+type Handler func(fields map[string]json.RawMessage) (result any, refused *Refusal)
+
+// Home is the stand-in.
+type Home struct {
+	// Release is the release it says it runs when logged into.
+	Release string
+
+	server *httptest.Server
+
+	mu       sync.Mutex
+	handlers map[string]Handler
+	sent     map[string][]map[string]json.RawMessage
+	sockets  []*websocket.Conn
+	logins   int
+	streams  map[string]bool
+	subs     []subscription
+	pings    int
+	deaf     bool
+}
+
+// subscription is one command that subscribed and has not been unsubscribed: the connection it came over and the number it was sent as.
+type subscription struct {
+	command string
+	socket  *websocket.Conn
+	id      int
+}
+
+// New starts a stand-in, stopped when the test ends.
+func New(tb testing.TB) *Home {
+	tb.Helper()
+
+	h := &Home{Release: Release, handlers: map[string]Handler{}, sent: map[string][]map[string]json.RawMessage{}, streams: map[string]bool{}}
+	h.server = httptest.NewServer(http.HandlerFunc(h.serve))
+	tb.Cleanup(h.server.Close)
+
+	return h
+}
+
+// Address is where the stand-in is, as a browser would take it.
+func (h *Home) Address() string { return h.server.URL }
+
+// Answer has a command answered with a result, whatever it is sent with.
+func (h *Home) Answer(command string, result any) {
+	h.Handle(command, func(map[string]json.RawMessage) (any, *Refusal) { return result, nil })
+}
+
+// Refuse has a command refused.
+func (h *Home) Refuse(command, code, message string) {
+	h.Handle(command, func(map[string]json.RawMessage) (any, *Refusal) { return nil, &Refusal{Code: code, Message: message} })
+}
+
+// Handle has a command answered by a function of what it was sent with.
+func (h *Home) Handle(command string, handler Handler) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+
+	h.handlers[command] = handler
+}
+
+// Stream has a command taken as one that subscribes: it is answered with nothing, and every Event of it after is sent to whoever sent it.
+func (h *Home) Stream(command string) {
+	h.Answer(command, nil)
+
+	h.mu.Lock()
+	defer h.mu.Unlock()
+
+	h.streams[command] = true
+}
+
+// Event sends an event to everyone subscribed by a command, and says how many that was.
+func (h *Home) Event(command string, event any) int {
+	h.mu.Lock()
+	var to []subscription
+	for _, sub := range h.subs {
+		if sub.command == command {
+			to = append(to, sub)
+		}
+	}
+	h.mu.Unlock()
+
+	for _, sub := range to {
+		write(context.Background(), sub.socket, map[string]any{"id": sub.id, typeField: "event", "event": event})
+	}
+
+	return len(to)
+}
+
+// IgnorePings has every ping from now on go unanswered, as a Home Assistant that has hung does.
+func (h *Home) IgnorePings() {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+
+	h.deaf = true
+}
+
+// Pings is how many pings the stand-in has been sent.
+func (h *Home) Pings() int {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+
+	return h.pings
+}
+
+// Sent is the fields of every call of a command so far, in order.
+func (h *Home) Sent(command string) []map[string]json.RawMessage {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+
+	return append([]map[string]json.RawMessage(nil), h.sent[command]...)
+}
+
+// Logins is how many times the stand-in has been logged into.
+func (h *Home) Logins() int {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+
+	return h.logins
+}
+
+// Drop cuts every connection off, as a Home Assistant that restarts does.
+func (h *Home) Drop() {
+	h.mu.Lock()
+	sockets := h.sockets
+	h.sockets = nil
+	h.mu.Unlock()
+
+	for _, socket := range sockets {
+		_ = socket.CloseNow()
+	}
+}
+
+// serve takes one connection: the login, then commands until it ends.
+func (h *Home) serve(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Path != "/api/websocket" {
+		http.NotFound(w, r)
+
+		return
+	}
+
+	socket, err := websocket.Accept(w, r, nil)
+	if err != nil {
+		return
+	}
+	defer func() { _ = socket.CloseNow() }()
+	socket.SetReadLimit(-1)
+
+	ctx := r.Context()
+	if !h.login(ctx, socket) {
+		return
+	}
+
+	last := 0
+	for {
+		var message map[string]json.RawMessage
+		if !read(ctx, socket, &message) {
+			return
+		}
+
+		var id int
+		var command string
+		_ = json.Unmarshal(message["id"], &id)
+		_ = json.Unmarshal(message[typeField], &command)
+		delete(message, "id")
+		delete(message, typeField)
+
+		// a real Home Assistant refuses a message whose number is not higher than the last
+		if id <= last {
+			write(ctx, socket, map[string]any{"id": id, typeField: resultType, "success": false, "error": map[string]string{codeField: "id_reuse", messageField: "Identifier values have to increase."}})
+
+			continue
+		}
+		last = id
+
+		if command == "ping" {
+			h.mu.Lock()
+			h.pings++
+			deaf := h.deaf
+			h.mu.Unlock()
+
+			if !deaf {
+				write(ctx, socket, map[string]any{"id": id, typeField: "pong"})
+			}
+
+			continue
+		}
+
+		h.mu.Lock()
+		handler := h.handlers[command]
+		h.sent[command] = append(h.sent[command], message)
+		if h.streams[command] {
+			h.subs = append(h.subs, subscription{command: command, socket: socket, id: id})
+		}
+		// what a real Home Assistant ends any subscription with, by the number it was sent as
+		if command == "unsubscribe_events" {
+			var ended int
+			_ = json.Unmarshal(message["subscription"], &ended)
+			h.subs = slices.DeleteFunc(h.subs, func(sub subscription) bool { return sub.socket == socket && sub.id == ended })
+			handler = func(map[string]json.RawMessage) (any, *Refusal) { return nil, nil }
+		}
+		h.mu.Unlock()
+
+		answer := map[string]any{"id": id, typeField: resultType, "success": true, "result": nil}
+		switch handler {
+		case nil:
+			answer["success"], answer["error"] = false, map[string]string{codeField: "unknown_command", messageField: "Unknown command."}
+		default:
+			result, refused := handler(message)
+			if refused != nil {
+				answer["success"], answer["error"] = false, map[string]string{codeField: refused.Code, messageField: refused.Message}
+			}
+			answer["result"] = result
+		}
+		write(ctx, socket, answer)
+	}
+}
+
+// login asks for the token as a real Home Assistant does, and reports whether the right one was given.
+func (h *Home) login(ctx context.Context, socket *websocket.Conn) bool {
+	write(ctx, socket, map[string]string{typeField: "auth_required", "ha_version": h.Release})
+
+	var auth struct {
+		Type  string `json:"type"`
+		Token string `json:"access_token"`
+	}
+	if !read(ctx, socket, &auth) {
+		return false
+	}
+	if auth.Type != "auth" || auth.Token != Token {
+		write(ctx, socket, map[string]string{typeField: "auth_invalid", messageField: "Invalid access token or password"})
+
+		return false
+	}
+	// counted before it is told, so that whoever was just logged in finds itself counted
+	h.mu.Lock()
+	h.sockets = append(h.sockets, socket)
+	h.logins++
+	h.mu.Unlock()
+
+	write(ctx, socket, map[string]string{typeField: "auth_ok", "ha_version": h.Release})
+
+	return true
+}
+
+func read(ctx context.Context, socket *websocket.Conn, into any) bool {
+	_, data, err := socket.Read(ctx)
+
+	return err == nil && json.Unmarshal(data, into) == nil
+}
+
+func write(ctx context.Context, socket *websocket.Conn, message any) {
+	data, err := json.Marshal(message)
+	if err != nil {
+		return
+	}
+	_ = socket.Write(ctx, websocket.MessageText, data)
+}

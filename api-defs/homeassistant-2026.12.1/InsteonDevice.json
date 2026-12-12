@@ -1,0 +1,201 @@
+{
+  "Name": "InsteonDevice",
+  "Tag": "insteon/device",
+  "Operations": [
+    {
+      "Name": "InsteonDeviceAdd",
+      "OperationId": "insteon/device/add",
+      "Method": "CALL",
+      "Path": "insteon/device/add",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/device/add",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonDeviceAddFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonDeviceAddX10",
+      "OperationId": "insteon/device/add_x10",
+      "Method": "CALL",
+      "Path": "insteon/device/add_x10",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/device/add_x10",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonDeviceAddX10Fields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonDeviceGet",
+      "OperationId": "insteon/device/get",
+      "Method": "CALL",
+      "Path": "insteon/device/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/device/get",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonDeviceGetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonDeviceRemove",
+      "OperationId": "insteon/device/remove",
+      "Method": "CALL",
+      "Path": "insteon/device/remove",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/device/remove",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonDeviceRemoveFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "InsteonDeviceAddFields",
+      "SchemaName": "InsteonDeviceAddFields",
+      "Fields": [
+        {
+          "Name": "DeviceAddress",
+          "JsonName": "device_address",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Multiple",
+          "JsonName": "multiple",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonDeviceAddX10Fields",
+      "SchemaName": "InsteonDeviceAddX10Fields",
+      "Fields": [
+        {
+          "Name": "X10Device",
+          "JsonName": "x10_device",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonDeviceGetFields",
+      "SchemaName": "InsteonDeviceGetFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonDeviceRemoveFields",
+      "SchemaName": "InsteonDeviceRemoveFields",
+      "Fields": [
+        {
+          "Name": "DeviceAddress",
+          "JsonName": "device_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RemoveAllRefs",
+          "JsonName": "remove_all_refs",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

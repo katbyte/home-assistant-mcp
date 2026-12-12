@@ -1,0 +1,41 @@
+{
+  "Name": "ImageProxy",
+  "Tag": "image_proxy",
+  "Operations": [
+    {
+      "Name": "GetImageProxyByEntityId",
+      "OperationId": "get__api_image_proxy_entity_id",
+      "Method": "GET",
+      "Path": "/api/image_proxy/{entity_id}",
+      "Description": "Declared by ImageView at homeassistant/components/image/__init__.py:173.",
+      "PathParameters": [
+        {
+          "Name": "entity_id",
+          "Argument": "entityId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "token",
+          "Field": "Token",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

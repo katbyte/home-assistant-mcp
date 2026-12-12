@@ -1,0 +1,75 @@
+{
+  "Name": "Homeassistant",
+  "Tag": "homeassistant",
+  "Operations": [
+    {
+      "Name": "HomeassistantExposeEntity",
+      "OperationId": "homeassistant/expose_entity",
+      "Method": "CALL",
+      "Path": "homeassistant/expose_entity",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "homeassistant/expose_entity",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "HomeassistantExposeEntityFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "HomeassistantExposeEntityFields",
+      "SchemaName": "HomeassistantExposeEntityFields",
+      "Fields": [
+        {
+          "Name": "Assistants",
+          "JsonName": "assistants",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntityIds",
+          "JsonName": "entity_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "EntityID"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ShouldExpose",
+          "JsonName": "should_expose",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

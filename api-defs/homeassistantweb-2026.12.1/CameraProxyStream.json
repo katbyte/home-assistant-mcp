@@ -1,0 +1,49 @@
+{
+  "Name": "CameraProxyStream",
+  "Tag": "camera_proxy_stream",
+  "Operations": [
+    {
+      "Name": "GetCameraProxyStreamByEntityId",
+      "OperationId": "get__api_camera_proxy_stream_entity_id",
+      "Method": "GET",
+      "Path": "/api/camera_proxy_stream/{entity_id}",
+      "Description": "Declared by CameraMjpegStream at homeassistant/components/camera/__init__.py:397.",
+      "PathParameters": [
+        {
+          "Name": "entity_id",
+          "Argument": "entityId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "interval",
+          "Field": "Interval",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "token",
+          "Field": "Token",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

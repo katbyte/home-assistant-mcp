@@ -1,0 +1,98 @@
+{
+  "Name": "Backup",
+  "Tag": "backup",
+  "Operations": [
+    {
+      "Name": "GetBackupDownloadByBackupId",
+      "OperationId": "get__api_backup_download_backup_id",
+      "Method": "GET",
+      "Path": "/api/backup/download/{backup_id}",
+      "Description": "Declared by DownloadBackupView at homeassistant/components/backup/http.py:37.",
+      "PathParameters": [
+        {
+          "Name": "backup_id",
+          "Argument": "backupId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "agent_id",
+          "Field": "AgentId",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "password",
+          "Field": "Password",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostBackupUpload",
+      "OperationId": "post__api_backup_upload",
+      "Method": "POST",
+      "Path": "/api/backup/upload",
+      "Description": "Declared by UploadBackupView at homeassistant/components/backup/http.py:177. For administrators only.",
+      "Options": [
+        {
+          "Name": "agent_id",
+          "Field": "AgentId",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "multipart/form-data",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostBackupUploadAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200,
+        201
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "PostBackupUploadAnswer",
+      "Fields": [
+        {
+          "Name": "BackupId",
+          "JsonName": "backup_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

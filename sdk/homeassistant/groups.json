@@ -1,0 +1,1362 @@
+{
+  "Package": "homeassistant",
+  "ImportPath": "github.com/katbyte/home-assistant-mcp/sdk/homeassistant",
+  "Client": "github.com/katbyte/home-assistant-mcp/sdk/homeassistant/homeassistantclient",
+  "Groups": {
+    "AiTaskPreferences": {
+      "Package": "aitaskpreferences",
+      "Field": "AiTaskPreferences"
+    },
+    "Analytics": {
+      "Package": "analytics",
+      "Field": "Analytics"
+    },
+    "ApplicationCredentials": {
+      "Package": "applicationcredentials",
+      "Field": "ApplicationCredentials"
+    },
+    "AssistPipeline": {
+      "Package": "assistpipeline",
+      "Field": "AssistPipeline"
+    },
+    "AssistPipelineDevice": {
+      "Package": "assistpipelinedevice",
+      "Field": "AssistPipelineDevice"
+    },
+    "AssistPipelineLanguage": {
+      "Package": "assistpipelinelanguage",
+      "Field": "AssistPipelineLanguage"
+    },
+    "AssistPipelinePipeline": {
+      "Package": "assistpipelinepipeline",
+      "Field": "AssistPipelinePipeline"
+    },
+    "AssistPipelinePipelineDebug": {
+      "Package": "assistpipelinepipelinedebug",
+      "Field": "AssistPipelinePipelineDebug"
+    },
+    "AssistSatellite": {
+      "Package": "assistsatellite",
+      "Field": "AssistSatellite"
+    },
+    "Auth": {
+      "Package": "auth",
+      "Field": "Auth"
+    },
+    "Automation": {
+      "Package": "automation",
+      "Field": "Automation"
+    },
+    "Backup": {
+      "Package": "backup",
+      "Field": "Backup"
+    },
+    "BackupAgents": {
+      "Package": "backupagents",
+      "Field": "BackupAgents"
+    },
+    "BackupConfig": {
+      "Package": "backupconfig",
+      "Field": "BackupConfig"
+    },
+    "Blueprint": {
+      "Package": "blueprint",
+      "Field": "Blueprint"
+    },
+    "Bluetooth": {
+      "Package": "bluetooth",
+      "Field": "Bluetooth"
+    },
+    "Brands": {
+      "Package": "brands",
+      "Field": "Brands"
+    },
+    "CalendarEvent": {
+      "Package": "calendarevent",
+      "Field": "CalendarEvent"
+    },
+    "Camera": {
+      "Package": "camera",
+      "Field": "Camera"
+    },
+    "CameraWebrtc": {
+      "Package": "camerawebrtc",
+      "Field": "CameraWebrtc"
+    },
+    "Cloud": {
+      "Package": "cloud",
+      "Field": "Cloud"
+    },
+    "CloudAlexa": {
+      "Package": "cloudalexa",
+      "Field": "CloudAlexa"
+    },
+    "CloudAlexaEntities": {
+      "Package": "cloudalexaentities",
+      "Field": "CloudAlexaEntities"
+    },
+    "CloudCloudhook": {
+      "Package": "cloudcloudhook",
+      "Field": "CloudCloudhook"
+    },
+    "CloudGoogleAssistant": {
+      "Package": "cloudgoogleassistant",
+      "Field": "CloudGoogleAssistant"
+    },
+    "CloudGoogleAssistantEntities": {
+      "Package": "cloudgoogleassistantentities",
+      "Field": "CloudGoogleAssistantEntities"
+    },
+    "CloudOnboarding": {
+      "Package": "cloudonboarding",
+      "Field": "CloudOnboarding"
+    },
+    "CloudRemote": {
+      "Package": "cloudremote",
+      "Field": "CloudRemote"
+    },
+    "CloudTts": {
+      "Package": "cloudtts",
+      "Field": "CloudTts"
+    },
+    "CloudWebrtc": {
+      "Package": "cloudwebrtc",
+      "Field": "CloudWebrtc"
+    },
+    "ConditionPlatforms": {
+      "Package": "conditionplatforms",
+      "Field": "ConditionPlatforms"
+    },
+    "ConfigAreaRegistry": {
+      "Package": "configarearegistry",
+      "Field": "ConfigAreaRegistry"
+    },
+    "ConfigAuth": {
+      "Package": "configauth",
+      "Field": "ConfigAuth"
+    },
+    "ConfigAuthProviderHomeassistant": {
+      "Package": "configauthproviderhomeassistant",
+      "Field": "ConfigAuthProviderHomeassistant"
+    },
+    "ConfigCategoryRegistry": {
+      "Package": "configcategoryregistry",
+      "Field": "ConfigCategoryRegistry"
+    },
+    "ConfigCore": {
+      "Package": "configcore",
+      "Field": "ConfigCore"
+    },
+    "ConfigDeviceRegistry": {
+      "Package": "configdeviceregistry",
+      "Field": "ConfigDeviceRegistry"
+    },
+    "ConfigEntityRegistry": {
+      "Package": "configentityregistry",
+      "Field": "ConfigEntityRegistry"
+    },
+    "ConfigEntityRegistrySettings": {
+      "Package": "configentityregistrysettings",
+      "Field": "ConfigEntityRegistrySettings"
+    },
+    "ConfigEntries": {
+      "Package": "configentries",
+      "Field": "ConfigEntries"
+    },
+    "ConfigEntriesFlow": {
+      "Package": "configentriesflow",
+      "Field": "ConfigEntriesFlow"
+    },
+    "ConfigEntriesSubentries": {
+      "Package": "configentriessubentries",
+      "Field": "ConfigEntriesSubentries"
+    },
+    "ConfigFloorRegistry": {
+      "Package": "configfloorregistry",
+      "Field": "ConfigFloorRegistry"
+    },
+    "ConfigLabelRegistry": {
+      "Package": "configlabelregistry",
+      "Field": "ConfigLabelRegistry"
+    },
+    "Conversation": {
+      "Package": "conversation",
+      "Field": "Conversation"
+    },
+    "ConversationAgent": {
+      "Package": "conversationagent",
+      "Field": "ConversationAgent"
+    },
+    "ConversationAgentHomeassistant": {
+      "Package": "conversationagenthomeassistant",
+      "Field": "ConversationAgentHomeassistant"
+    },
+    "ConversationChatLog": {
+      "Package": "conversationchatlog",
+      "Field": "ConversationChatLog"
+    },
+    "ConversationSentences": {
+      "Package": "conversationsentences",
+      "Field": "ConversationSentences"
+    },
+    "Core": {
+      "Package": "core",
+      "Field": "Core"
+    },
+    "Counter": {
+      "Package": "counter",
+      "Field": "Counter"
+    },
+    "DebugConsole": {
+      "Package": "debugconsole",
+      "Field": "DebugConsole"
+    },
+    "DebugConsoleWarning": {
+      "Package": "debugconsolewarning",
+      "Field": "DebugConsoleWarning"
+    },
+    "DeviceAutomationAction": {
+      "Package": "deviceautomationaction",
+      "Field": "DeviceAutomationAction"
+    },
+    "DeviceAutomationCondition": {
+      "Package": "deviceautomationcondition",
+      "Field": "DeviceAutomationCondition"
+    },
+    "DeviceAutomationTrigger": {
+      "Package": "deviceautomationtrigger",
+      "Field": "DeviceAutomationTrigger"
+    },
+    "Dhcp": {
+      "Package": "dhcp",
+      "Field": "Dhcp"
+    },
+    "Diagnostics": {
+      "Package": "diagnostics",
+      "Field": "Diagnostics"
+    },
+    "Dynalite": {
+      "Package": "dynalite",
+      "Field": "Dynalite"
+    },
+    "Energy": {
+      "Package": "energy",
+      "Field": "Energy"
+    },
+    "Entity": {
+      "Package": "entity",
+      "Field": "Entity"
+    },
+    "Esphome": {
+      "Package": "esphome",
+      "Field": "Esphome"
+    },
+    "Frontend": {
+      "Package": "frontend",
+      "Field": "Frontend"
+    },
+    "GenericCamera": {
+      "Package": "genericcamera",
+      "Field": "GenericCamera"
+    },
+    "Group": {
+      "Package": "group",
+      "Field": "Group"
+    },
+    "Hardware": {
+      "Package": "hardware",
+      "Field": "Hardware"
+    },
+    "HassioUpdate": {
+      "Package": "hassioupdate",
+      "Field": "HassioUpdate"
+    },
+    "HassioUpdateConfig": {
+      "Package": "hassioupdateconfig",
+      "Field": "HassioUpdateConfig"
+    },
+    "History": {
+      "Package": "history",
+      "Field": "History"
+    },
+    "HistoryStats": {
+      "Package": "historystats",
+      "Field": "HistoryStats"
+    },
+    "Homeassistant": {
+      "Package": "homeassistantcore",
+      "Field": "Homeassistant"
+    },
+    "HomeassistantExposeEntity": {
+      "Package": "homeassistantexposeentity",
+      "Field": "HomeassistantExposeEntity"
+    },
+    "HomeassistantExposeNewEntities": {
+      "Package": "homeassistantexposenewentities",
+      "Field": "HomeassistantExposeNewEntities"
+    },
+    "Http": {
+      "Package": "httpserver",
+      "Field": "Http"
+    },
+    "HttpConfig": {
+      "Package": "httpconfig",
+      "Field": "HttpConfig"
+    },
+    "Image": {
+      "Package": "imageupload",
+      "Field": "Image"
+    },
+    "InputBoolean": {
+      "Package": "inputboolean",
+      "Field": "InputBoolean"
+    },
+    "InputButton": {
+      "Package": "inputbutton",
+      "Field": "InputButton"
+    },
+    "InputDatetime": {
+      "Package": "inputdatetime",
+      "Field": "InputDatetime"
+    },
+    "InputNumber": {
+      "Package": "inputnumber",
+      "Field": "InputNumber"
+    },
+    "InputSelect": {
+      "Package": "inputselect",
+      "Field": "InputSelect"
+    },
+    "InputText": {
+      "Package": "inputtext",
+      "Field": "InputText"
+    },
+    "InsteonAldb": {
+      "Package": "insteonaldb",
+      "Field": "InsteonAldb"
+    },
+    "InsteonConfig": {
+      "Package": "insteonconfig",
+      "Field": "InsteonConfig"
+    },
+    "InsteonConfigDeviceOverride": {
+      "Package": "insteonconfigdeviceoverride",
+      "Field": "InsteonConfigDeviceOverride"
+    },
+    "InsteonDevice": {
+      "Package": "insteondevice",
+      "Field": "InsteonDevice"
+    },
+    "InsteonDeviceAdd": {
+      "Package": "insteondeviceadd",
+      "Field": "InsteonDeviceAdd"
+    },
+    "InsteonProperties": {
+      "Package": "insteonproperties",
+      "Field": "InsteonProperties"
+    },
+    "InsteonScene": {
+      "Package": "insteonscene",
+      "Field": "InsteonScene"
+    },
+    "InsteonScenes": {
+      "Package": "insteonscenes",
+      "Field": "InsteonScenes"
+    },
+    "Integration": {
+      "Package": "integration",
+      "Field": "Integration"
+    },
+    "Knx": {
+      "Package": "knx",
+      "Field": "Knx"
+    },
+    "Labs": {
+      "Package": "labs",
+      "Field": "Labs"
+    },
+    "Lcn": {
+      "Package": "lcn",
+      "Field": "Lcn"
+    },
+    "LcnDevices": {
+      "Package": "lcndevices",
+      "Field": "LcnDevices"
+    },
+    "LcnEntities": {
+      "Package": "lcnentities",
+      "Field": "LcnEntities"
+    },
+    "LlmApi": {
+      "Package": "llmapi",
+      "Field": "LlmApi"
+    },
+    "Logbook": {
+      "Package": "logbook",
+      "Field": "Logbook"
+    },
+    "Logger": {
+      "Package": "logger",
+      "Field": "Logger"
+    },
+    "LorawanDevices": {
+      "Package": "lorawandevices",
+      "Field": "LorawanDevices"
+    },
+    "Lovelace": {
+      "Package": "lovelace",
+      "Field": "Lovelace"
+    },
+    "LovelaceConfig": {
+      "Package": "lovelaceconfig",
+      "Field": "LovelaceConfig"
+    },
+    "LovelaceDashboards": {
+      "Package": "lovelacedashboards",
+      "Field": "LovelaceDashboards"
+    },
+    "LovelaceResources": {
+      "Package": "lovelaceresources",
+      "Field": "LovelaceResources"
+    },
+    "Manifest": {
+      "Package": "manifest",
+      "Field": "Manifest"
+    },
+    "MapTiles": {
+      "Package": "maptiles",
+      "Field": "MapTiles"
+    },
+    "Marketplace": {
+      "Package": "marketplace",
+      "Field": "Marketplace"
+    },
+    "MarketplaceCritical": {
+      "Package": "marketplacecritical",
+      "Field": "MarketplaceCritical"
+    },
+    "MarketplaceGithub": {
+      "Package": "marketplacegithub",
+      "Field": "MarketplaceGithub"
+    },
+    "MarketplaceRepositories": {
+      "Package": "marketplacerepositories",
+      "Field": "MarketplaceRepositories"
+    },
+    "MarketplaceRepository": {
+      "Package": "marketplacerepository",
+      "Field": "MarketplaceRepository"
+    },
+    "MarketplaceWarning": {
+      "Package": "marketplacewarning",
+      "Field": "MarketplaceWarning"
+    },
+    "Matter": {
+      "Package": "matter",
+      "Field": "Matter"
+    },
+    "MediaPlayer": {
+      "Package": "mediaplayer",
+      "Field": "MediaPlayer"
+    },
+    "MediaSource": {
+      "Package": "mediasource",
+      "Field": "MediaSource"
+    },
+    "MediaSourceLocalSource": {
+      "Package": "mediasourcelocalsource",
+      "Field": "MediaSourceLocalSource"
+    },
+    "MobileApp": {
+      "Package": "mobileapp",
+      "Field": "MobileApp"
+    },
+    "ModbusConnections": {
+      "Package": "modbusconnections",
+      "Field": "ModbusConnections"
+    },
+    "MoldIndicator": {
+      "Package": "moldindicator",
+      "Field": "MoldIndicator"
+    },
+    "Mqtt": {
+      "Package": "mqtt",
+      "Field": "Mqtt"
+    },
+    "MqttDevice": {
+      "Package": "mqttdevice",
+      "Field": "MqttDevice"
+    },
+    "Network": {
+      "Package": "network",
+      "Field": "Network"
+    },
+    "NotifyHtml5": {
+      "Package": "notifyhtml5",
+      "Field": "NotifyHtml5"
+    },
+    "Number": {
+      "Package": "number",
+      "Field": "Number"
+    },
+    "Otbr": {
+      "Package": "otbr",
+      "Field": "Otbr"
+    },
+    "PersistentNotification": {
+      "Package": "persistentnotification",
+      "Field": "PersistentNotification"
+    },
+    "Person": {
+      "Package": "person",
+      "Field": "Person"
+    },
+    "RadioFrequency": {
+      "Package": "radiofrequency",
+      "Field": "RadioFrequency"
+    },
+    "Recorder": {
+      "Package": "recorder",
+      "Field": "Recorder"
+    },
+    "RecorderEntityOptions": {
+      "Package": "recorderentityoptions",
+      "Field": "RecorderEntityOptions"
+    },
+    "Repairs": {
+      "Package": "repairs",
+      "Field": "Repairs"
+    },
+    "Schedule": {
+      "Package": "schedule",
+      "Field": "Schedule"
+    },
+    "Script": {
+      "Package": "script",
+      "Field": "Script"
+    },
+    "Search": {
+      "Package": "search",
+      "Field": "Search"
+    },
+    "Sendspin": {
+      "Package": "sendspin",
+      "Field": "Sendspin"
+    },
+    "Sensor": {
+      "Package": "sensor",
+      "Field": "Sensor"
+    },
+    "ShoppingList": {
+      "Package": "shoppinglist",
+      "Field": "ShoppingList"
+    },
+    "ShoppingListItems": {
+      "Package": "shoppinglistitems",
+      "Field": "ShoppingListItems"
+    },
+    "Ssdp": {
+      "Package": "ssdp",
+      "Field": "Ssdp"
+    },
+    "Statistics": {
+      "Package": "statistics",
+      "Field": "Statistics"
+    },
+    "SttEngine": {
+      "Package": "sttengine",
+      "Field": "SttEngine"
+    },
+    "Supervisor": {
+      "Package": "supervisor",
+      "Field": "Supervisor"
+    },
+    "SupervisorIngress": {
+      "Package": "supervisoringress",
+      "Field": "SupervisorIngress"
+    },
+    "SystemHealth": {
+      "Package": "systemhealth",
+      "Field": "SystemHealth"
+    },
+    "SystemLog": {
+      "Package": "systemlog",
+      "Field": "SystemLog"
+    },
+    "Tag": {
+      "Package": "tag",
+      "Field": "Tag"
+    },
+    "Template": {
+      "Package": "template",
+      "Field": "Template"
+    },
+    "Thread": {
+      "Package": "thread",
+      "Field": "Thread"
+    },
+    "Threshold": {
+      "Package": "threshold",
+      "Field": "Threshold"
+    },
+    "TimeDate": {
+      "Package": "timedate",
+      "Field": "TimeDate"
+    },
+    "Timer": {
+      "Package": "timer",
+      "Field": "Timer"
+    },
+    "TimerListItem": {
+      "Package": "timerlistitem",
+      "Field": "TimerListItem"
+    },
+    "TodoItem": {
+      "Package": "todoitem",
+      "Field": "TodoItem"
+    },
+    "Trace": {
+      "Package": "trace",
+      "Field": "Trace"
+    },
+    "TraceDebug": {
+      "Package": "tracedebug",
+      "Field": "TraceDebug"
+    },
+    "TraceDebugBreakpoint": {
+      "Package": "tracedebugbreakpoint",
+      "Field": "TraceDebugBreakpoint"
+    },
+    "TriggerPlatforms": {
+      "Package": "triggerplatforms",
+      "Field": "TriggerPlatforms"
+    },
+    "TtsEngine": {
+      "Package": "ttsengine",
+      "Field": "TtsEngine"
+    },
+    "Update": {
+      "Package": "update",
+      "Field": "Update"
+    },
+    "UsagePrediction": {
+      "Package": "usageprediction",
+      "Field": "UsagePrediction"
+    },
+    "Usb": {
+      "Package": "usb",
+      "Field": "Usb"
+    },
+    "Vacuum": {
+      "Package": "vacuum",
+      "Field": "Vacuum"
+    },
+    "WakeWord": {
+      "Package": "wakeword",
+      "Field": "WakeWord"
+    },
+    "Weather": {
+      "Package": "weather",
+      "Field": "Weather"
+    },
+    "WebRtc": {
+      "Package": "webrtc",
+      "Field": "WebRtc"
+    },
+    "Webhook": {
+      "Package": "webhook",
+      "Field": "Webhook"
+    },
+    "Wyoming": {
+      "Package": "wyoming",
+      "Field": "Wyoming"
+    },
+    "Zeroconf": {
+      "Package": "zeroconf",
+      "Field": "Zeroconf"
+    },
+    "Zha": {
+      "Package": "zha",
+      "Field": "Zha"
+    },
+    "ZhaConfiguration": {
+      "Package": "zhaconfiguration",
+      "Field": "ZhaConfiguration"
+    },
+    "ZhaDevices": {
+      "Package": "zhadevices",
+      "Field": "ZhaDevices"
+    },
+    "ZhaDevicesClusters": {
+      "Package": "zhadevicesclusters",
+      "Field": "ZhaDevicesClusters"
+    },
+    "ZhaDevicesClustersAttributes": {
+      "Package": "zhadevicesclustersattributes",
+      "Field": "ZhaDevicesClustersAttributes"
+    },
+    "ZhaGroup": {
+      "Package": "zhagroup",
+      "Field": "ZhaGroup"
+    },
+    "ZhaGroupMembers": {
+      "Package": "zhagroupmembers",
+      "Field": "ZhaGroupMembers"
+    },
+    "ZhaGroups": {
+      "Package": "zhagroups",
+      "Field": "ZhaGroups"
+    },
+    "ZhaNetwork": {
+      "Package": "zhanetwork",
+      "Field": "ZhaNetwork"
+    },
+    "ZhaNetworkBackups": {
+      "Package": "zhanetworkbackups",
+      "Field": "ZhaNetworkBackups"
+    },
+    "ZhaTopology": {
+      "Package": "zhatopology",
+      "Field": "ZhaTopology"
+    },
+    "Zone": {
+      "Package": "zone",
+      "Field": "Zone"
+    },
+    "ZwaveJs": {
+      "Package": "zwavejs",
+      "Field": "ZwaveJs"
+    }
+  },
+  "Methods": {
+    "AiTaskPreferencesGet": "AiTaskPreferences",
+    "AiTaskPreferencesSet": "AiTaskPreferences",
+    "Analytics": "Core",
+    "AnalyticsPreferences": "Analytics",
+    "ApplicationCredentialsConfig": "ApplicationCredentials",
+    "ApplicationCredentialsConfigEntry": "ApplicationCredentials",
+    "ApplicationCredentialsCreate": "ApplicationCredentials",
+    "ApplicationCredentialsDelete": "ApplicationCredentials",
+    "ApplicationCredentialsList": "ApplicationCredentials",
+    "ApplicationCredentialsSubscribe": "ApplicationCredentials",
+    "ApplicationCredentialsUpdate": "ApplicationCredentials",
+    "AssistPipelineDeviceCapture": "AssistPipelineDevice",
+    "AssistPipelineDeviceList": "AssistPipelineDevice",
+    "AssistPipelineLanguageList": "AssistPipelineLanguage",
+    "AssistPipelinePipelineCreate": "AssistPipelinePipeline",
+    "AssistPipelinePipelineDebugGet": "AssistPipelinePipelineDebug",
+    "AssistPipelinePipelineDebugList": "AssistPipelinePipelineDebug",
+    "AssistPipelinePipelineDelete": "AssistPipelinePipeline",
+    "AssistPipelinePipelineGet": "AssistPipelinePipeline",
+    "AssistPipelinePipelineList": "AssistPipelinePipeline",
+    "AssistPipelinePipelineSetPreferred": "AssistPipelinePipeline",
+    "AssistPipelinePipelineSubscribe": "AssistPipelinePipeline",
+    "AssistPipelinePipelineUpdate": "AssistPipelinePipeline",
+    "AssistPipelineRun": "AssistPipeline",
+    "AssistSatelliteGetConfiguration": "AssistSatellite",
+    "AssistSatelliteInterceptWakeWord": "AssistSatellite",
+    "AssistSatelliteSetWakeWords": "AssistSatellite",
+    "AssistSatelliteTestConnection": "AssistSatellite",
+    "AuthCurrentUser": "Auth",
+    "AuthDeleteAllRefreshTokens": "Auth",
+    "AuthDeleteRefreshToken": "Auth",
+    "AuthDeposeMfa": "Auth",
+    "AuthLongLivedAccessToken": "Auth",
+    "AuthRefreshTokenSetExpiry": "Auth",
+    "AuthRefreshTokens": "Auth",
+    "AuthSetupMfa": "Auth",
+    "AuthSignPath": "Auth",
+    "AutomationConfig": "Automation",
+    "BackupAgentsInfo": "BackupAgents",
+    "BackupCanDecryptOnDownload": "Backup",
+    "BackupConfigInfo": "BackupConfig",
+    "BackupConfigUpdate": "BackupConfig",
+    "BackupDelete": "Backup",
+    "BackupDetails": "Backup",
+    "BackupEnd": "Backup",
+    "BackupGenerate": "Backup",
+    "BackupGenerateWithAutomaticSettings": "Backup",
+    "BackupInfo": "Backup",
+    "BackupRestore": "Backup",
+    "BackupStart": "Backup",
+    "BackupSubscribeEvents": "Backup",
+    "BlueprintDelete": "Blueprint",
+    "BlueprintImport": "Blueprint",
+    "BlueprintList": "Blueprint",
+    "BlueprintSave": "Blueprint",
+    "BlueprintSubstitute": "Blueprint",
+    "BluetoothSubscribeAdvertisements": "Bluetooth",
+    "BluetoothSubscribeConnectionAllocations": "Bluetooth",
+    "BluetoothSubscribeScannerDetails": "Bluetooth",
+    "BluetoothSubscribeScannerState": "Bluetooth",
+    "BrandsAccessToken": "Brands",
+    "CalendarEventCreate": "CalendarEvent",
+    "CalendarEventDelete": "CalendarEvent",
+    "CalendarEventSubscribe": "CalendarEvent",
+    "CalendarEventUpdate": "CalendarEvent",
+    "CallService": "Core",
+    "CameraCapabilities": "Camera",
+    "CameraGetPrefs": "Camera",
+    "CameraStream": "Camera",
+    "CameraUpdatePrefs": "Camera",
+    "CameraWebrtcCandidate": "CameraWebrtc",
+    "CameraWebrtcGetClientConfig": "CameraWebrtc",
+    "CameraWebrtcOffer": "CameraWebrtc",
+    "CloudAlexaEntities": "CloudAlexa",
+    "CloudAlexaEntitiesGet": "CloudAlexaEntities",
+    "CloudAlexaSync": "CloudAlexa",
+    "CloudAttemptAutoLoginNow": "Cloud",
+    "CloudCancelAutoLogin": "Cloud",
+    "CloudCloudhookCreate": "CloudCloudhook",
+    "CloudCloudhookDelete": "CloudCloudhook",
+    "CloudGoogleAssistantEntities": "CloudGoogleAssistant",
+    "CloudGoogleAssistantEntitiesGet": "CloudGoogleAssistantEntities",
+    "CloudGoogleAssistantEntitiesUpdate": "CloudGoogleAssistantEntities",
+    "CloudOnboardingComplete": "CloudOnboarding",
+    "CloudOnboardingPostpone": "CloudOnboarding",
+    "CloudRemoteConnect": "CloudRemote",
+    "CloudRemoteDisconnect": "CloudRemote",
+    "CloudRemoveData": "Cloud",
+    "CloudResendAutoLoginConfirm": "Cloud",
+    "CloudStatus": "Cloud",
+    "CloudSubscribeEvents": "Cloud",
+    "CloudSubscription": "Cloud",
+    "CloudTtsInfo": "CloudTts",
+    "CloudUpdatePrefs": "Cloud",
+    "CloudWebrtcIceServers": "CloudWebrtc",
+    "ConditionPlatformsSubscribe": "ConditionPlatforms",
+    "ConfigAreaRegistryCreate": "ConfigAreaRegistry",
+    "ConfigAreaRegistryDelete": "ConfigAreaRegistry",
+    "ConfigAreaRegistryList": "ConfigAreaRegistry",
+    "ConfigAreaRegistryReorder": "ConfigAreaRegistry",
+    "ConfigAreaRegistryUpdate": "ConfigAreaRegistry",
+    "ConfigAuthCreate": "ConfigAuth",
+    "ConfigAuthDelete": "ConfigAuth",
+    "ConfigAuthList": "ConfigAuth",
+    "ConfigAuthProviderHomeassistantAdminChangePassword": "ConfigAuthProviderHomeassistant",
+    "ConfigAuthProviderHomeassistantAdminChangeUsername": "ConfigAuthProviderHomeassistant",
+    "ConfigAuthProviderHomeassistantChangePassword": "ConfigAuthProviderHomeassistant",
+    "ConfigAuthProviderHomeassistantCreate": "ConfigAuthProviderHomeassistant",
+    "ConfigAuthProviderHomeassistantDelete": "ConfigAuthProviderHomeassistant",
+    "ConfigAuthUpdate": "ConfigAuth",
+    "ConfigCategoryRegistryCreate": "ConfigCategoryRegistry",
+    "ConfigCategoryRegistryDelete": "ConfigCategoryRegistry",
+    "ConfigCategoryRegistryList": "ConfigCategoryRegistry",
+    "ConfigCategoryRegistryUpdate": "ConfigCategoryRegistry",
+    "ConfigCoreDetect": "ConfigCore",
+    "ConfigCoreUpdate": "ConfigCore",
+    "ConfigDeviceRegistryList": "ConfigDeviceRegistry",
+    "ConfigDeviceRegistryListCompositeSplits": "ConfigDeviceRegistry",
+    "ConfigDeviceRegistryListLinkedDevices": "ConfigDeviceRegistry",
+    "ConfigDeviceRegistryRemove": "ConfigDeviceRegistry",
+    "ConfigDeviceRegistryRemoveConfigEntry": "ConfigDeviceRegistry",
+    "ConfigDeviceRegistryUpdate": "ConfigDeviceRegistry",
+    "ConfigEntityRegistryGet": "ConfigEntityRegistry",
+    "ConfigEntityRegistryGetAutomaticEntityIds": "ConfigEntityRegistry",
+    "ConfigEntityRegistryGetEntries": "ConfigEntityRegistry",
+    "ConfigEntityRegistryList": "ConfigEntityRegistry",
+    "ConfigEntityRegistryListForDisplay": "ConfigEntityRegistry",
+    "ConfigEntityRegistryRemove": "ConfigEntityRegistry",
+    "ConfigEntityRegistrySettingsGet": "ConfigEntityRegistrySettings",
+    "ConfigEntityRegistrySettingsUpdate": "ConfigEntityRegistrySettings",
+    "ConfigEntityRegistryUpdate": "ConfigEntityRegistry",
+    "ConfigEntriesDisable": "ConfigEntries",
+    "ConfigEntriesFlowProgress": "ConfigEntriesFlow",
+    "ConfigEntriesFlowSubscribe": "ConfigEntriesFlow",
+    "ConfigEntriesGet": "ConfigEntries",
+    "ConfigEntriesGetSingle": "ConfigEntries",
+    "ConfigEntriesIgnoreFlow": "ConfigEntries",
+    "ConfigEntriesSubentriesDelete": "ConfigEntriesSubentries",
+    "ConfigEntriesSubentriesList": "ConfigEntriesSubentries",
+    "ConfigEntriesSubentriesUpdate": "ConfigEntriesSubentries",
+    "ConfigEntriesSubscribe": "ConfigEntries",
+    "ConfigEntriesUpdate": "ConfigEntries",
+    "ConfigFloorRegistryCreate": "ConfigFloorRegistry",
+    "ConfigFloorRegistryDelete": "ConfigFloorRegistry",
+    "ConfigFloorRegistryList": "ConfigFloorRegistry",
+    "ConfigFloorRegistryReorder": "ConfigFloorRegistry",
+    "ConfigFloorRegistryUpdate": "ConfigFloorRegistry",
+    "ConfigLabelRegistryCreate": "ConfigLabelRegistry",
+    "ConfigLabelRegistryDelete": "ConfigLabelRegistry",
+    "ConfigLabelRegistryList": "ConfigLabelRegistry",
+    "ConfigLabelRegistryUpdate": "ConfigLabelRegistry",
+    "ConversationAgentHomeassistantDebug": "ConversationAgentHomeassistant",
+    "ConversationAgentHomeassistantLanguageScores": "ConversationAgentHomeassistant",
+    "ConversationAgentList": "ConversationAgent",
+    "ConversationChatLogSubscribe": "ConversationChatLog",
+    "ConversationChatLogSubscribeIndex": "ConversationChatLog",
+    "ConversationPrepare": "Conversation",
+    "ConversationProcess": "Conversation",
+    "ConversationSentencesList": "ConversationSentences",
+    "CounterCreate": "Counter",
+    "CounterDelete": "Counter",
+    "CounterList": "Counter",
+    "CounterSubscribe": "Counter",
+    "CounterUpdate": "Counter",
+    "DebugConsoleCheckInput": "DebugConsole",
+    "DebugConsoleClear": "DebugConsole",
+    "DebugConsoleComplete": "DebugConsole",
+    "DebugConsoleExecute": "DebugConsole",
+    "DebugConsoleGetAttribute": "DebugConsole",
+    "DebugConsoleInfo": "DebugConsole",
+    "DebugConsoleInspect": "DebugConsole",
+    "DebugConsoleSignature": "DebugConsole",
+    "DebugConsoleStop": "DebugConsole",
+    "DebugConsoleWarningAccept": "DebugConsoleWarning",
+    "DeviceAutomationActionCapabilities": "DeviceAutomationAction",
+    "DeviceAutomationActionList": "DeviceAutomationAction",
+    "DeviceAutomationConditionCapabilities": "DeviceAutomationCondition",
+    "DeviceAutomationConditionList": "DeviceAutomationCondition",
+    "DeviceAutomationTriggerCapabilities": "DeviceAutomationTrigger",
+    "DeviceAutomationTriggerList": "DeviceAutomationTrigger",
+    "DhcpSubscribeDiscovery": "Dhcp",
+    "DiagnosticsGet": "Diagnostics",
+    "DiagnosticsList": "Diagnostics",
+    "DismissSystemState": "Core",
+    "DynaliteGetConfig": "Dynalite",
+    "DynaliteSaveConfig": "Dynalite",
+    "EnergyFossilEnergyConsumption": "Energy",
+    "EnergyGetPrefs": "Energy",
+    "EnergyInfo": "Energy",
+    "EnergySavePrefs": "Energy",
+    "EnergySolarForecast": "Energy",
+    "EnergyValidate": "Energy",
+    "EntitySource": "Entity",
+    "EsphomeGetDeviceCapabilities": "Esphome",
+    "EsphomeGetDeviceWizard": "Esphome",
+    "EsphomeGetEncryptionKey": "Esphome",
+    "ExecuteScript": "Core",
+    "ExplainTarget": "Core",
+    "ExtractFromTarget": "Core",
+    "FireEvent": "Core",
+    "FrontendGetIcons": "Frontend",
+    "FrontendGetSystemData": "Frontend",
+    "FrontendGetThemes": "Frontend",
+    "FrontendGetTranslations": "Frontend",
+    "FrontendGetUserData": "Frontend",
+    "FrontendGetVersion": "Frontend",
+    "FrontendSetSystemData": "Frontend",
+    "FrontendSetUserData": "Frontend",
+    "FrontendSubscribeExtraJs": "Frontend",
+    "FrontendSubscribeSystemData": "Frontend",
+    "FrontendSubscribeUserData": "Frontend",
+    "FrontendUpdatePanel": "Frontend",
+    "GenericCameraStartPreview": "GenericCamera",
+    "GetConditionsForTarget": "Core",
+    "GetConfig": "Core",
+    "GetPanels": "Core",
+    "GetServices": "Core",
+    "GetServicesForTarget": "Core",
+    "GetStates": "Core",
+    "GetTriggersForTarget": "Core",
+    "GroupStartPreview": "Group",
+    "HardwareInfo": "Hardware",
+    "HardwareSubscribeSystemStatus": "Hardware",
+    "HassioUpdateAddon": "HassioUpdate",
+    "HassioUpdateConfigInfo": "HassioUpdateConfig",
+    "HassioUpdateConfigUpdate": "HassioUpdateConfig",
+    "HassioUpdateCore": "HassioUpdate",
+    "HistoryHistoryDuringPeriod": "History",
+    "HistoryStatsStartPreview": "HistoryStats",
+    "HistoryStream": "History",
+    "HomeassistantExposeEntity": "Homeassistant",
+    "HomeassistantExposeEntityList": "HomeassistantExposeEntity",
+    "HomeassistantExposeNewEntitiesGet": "HomeassistantExposeNewEntities",
+    "HomeassistantExposeNewEntitiesSet": "HomeassistantExposeNewEntities",
+    "HttpConfig": "Http",
+    "HttpConfigConfigure": "HttpConfig",
+    "HttpConfigPromote": "HttpConfig",
+    "ImageCreate": "Image",
+    "ImageDelete": "Image",
+    "ImageList": "Image",
+    "ImageSubscribe": "Image",
+    "ImageUpdate": "Image",
+    "InputBooleanCreate": "InputBoolean",
+    "InputBooleanDelete": "InputBoolean",
+    "InputBooleanList": "InputBoolean",
+    "InputBooleanSubscribe": "InputBoolean",
+    "InputBooleanUpdate": "InputBoolean",
+    "InputButtonCreate": "InputButton",
+    "InputButtonDelete": "InputButton",
+    "InputButtonList": "InputButton",
+    "InputButtonSubscribe": "InputButton",
+    "InputButtonUpdate": "InputButton",
+    "InputDatetimeCreate": "InputDatetime",
+    "InputDatetimeDelete": "InputDatetime",
+    "InputDatetimeList": "InputDatetime",
+    "InputDatetimeSubscribe": "InputDatetime",
+    "InputDatetimeUpdate": "InputDatetime",
+    "InputNumberCreate": "InputNumber",
+    "InputNumberDelete": "InputNumber",
+    "InputNumberList": "InputNumber",
+    "InputNumberSubscribe": "InputNumber",
+    "InputNumberUpdate": "InputNumber",
+    "InputSelectCreate": "InputSelect",
+    "InputSelectDelete": "InputSelect",
+    "InputSelectList": "InputSelect",
+    "InputSelectSubscribe": "InputSelect",
+    "InputSelectUpdate": "InputSelect",
+    "InputTextCreate": "InputText",
+    "InputTextDelete": "InputText",
+    "InputTextList": "InputText",
+    "InputTextSubscribe": "InputText",
+    "InputTextUpdate": "InputText",
+    "InsteonAldbAddDefaultLinks": "InsteonAldb",
+    "InsteonAldbChange": "InsteonAldb",
+    "InsteonAldbCreate": "InsteonAldb",
+    "InsteonAldbGet": "InsteonAldb",
+    "InsteonAldbLoad": "InsteonAldb",
+    "InsteonAldbNotify": "InsteonAldb",
+    "InsteonAldbNotifyAll": "InsteonAldb",
+    "InsteonAldbReset": "InsteonAldb",
+    "InsteonAldbWrite": "InsteonAldb",
+    "InsteonConfigDeviceOverrideAdd": "InsteonConfigDeviceOverride",
+    "InsteonConfigDeviceOverrideRemove": "InsteonConfigDeviceOverride",
+    "InsteonConfigGet": "InsteonConfig",
+    "InsteonConfigGetBrokenLinks": "InsteonConfig",
+    "InsteonConfigGetModemSchema": "InsteonConfig",
+    "InsteonConfigGetUnknownDevices": "InsteonConfig",
+    "InsteonConfigUpdateModemConfig": "InsteonConfig",
+    "InsteonDeviceAdd": "InsteonDevice",
+    "InsteonDeviceAddCancel": "InsteonDeviceAdd",
+    "InsteonDeviceAddX10": "InsteonDevice",
+    "InsteonDeviceGet": "InsteonDevice",
+    "InsteonDeviceRemove": "InsteonDevice",
+    "InsteonPropertiesChange": "InsteonProperties",
+    "InsteonPropertiesGet": "InsteonProperties",
+    "InsteonPropertiesLoad": "InsteonProperties",
+    "InsteonPropertiesReset": "InsteonProperties",
+    "InsteonPropertiesWrite": "InsteonProperties",
+    "InsteonSceneDelete": "InsteonScene",
+    "InsteonSceneGet": "InsteonScene",
+    "InsteonSceneSave": "InsteonScene",
+    "InsteonScenesGet": "InsteonScenes",
+    "IntegrationDescriptions": "Integration",
+    "IntegrationSetupInfo": "Integration",
+    "IntegrationWait": "Integration",
+    "KnxCreateDevice": "Knx",
+    "KnxCreateEntity": "Knx",
+    "KnxDeleteEntity": "Knx",
+    "KnxDeleteExpose": "Knx",
+    "KnxGetBaseData": "Knx",
+    "KnxGetEntitiesByGroup": "Knx",
+    "KnxGetEntityConfig": "Knx",
+    "KnxGetEntitySuggestions": "Knx",
+    "KnxGetExposeConfig": "Knx",
+    "KnxGetExposeGroups": "Knx",
+    "KnxGetKnxProject": "Knx",
+    "KnxGetSchema": "Knx",
+    "KnxGetTimeServerConfig": "Knx",
+    "KnxGroupMonitorInfo": "Knx",
+    "KnxGroupTelegrams": "Knx",
+    "KnxProjectFileProcess": "Knx",
+    "KnxProjectFileRemove": "Knx",
+    "KnxQueryTelegrams": "Knx",
+    "KnxSetKnxProject": "Knx",
+    "KnxSubscribeTelegrams": "Knx",
+    "KnxUpdateEntity": "Knx",
+    "KnxUpdateExpose": "Knx",
+    "KnxUpdateTimeServerConfig": "Knx",
+    "KnxValidateEntity": "Knx",
+    "KnxValidateExpose": "Knx",
+    "LabsList": "Labs",
+    "LabsSubscribe": "Labs",
+    "LabsUpdate": "Labs",
+    "LcnDevices": "Lcn",
+    "LcnDevicesAdd": "LcnDevices",
+    "LcnDevicesDelete": "LcnDevices",
+    "LcnDevicesScan": "LcnDevices",
+    "LcnEntities": "Lcn",
+    "LcnEntitiesAdd": "LcnEntities",
+    "LcnEntitiesDelete": "LcnEntities",
+    "LlmApiList": "LlmApi",
+    "LogbookEventStream": "Logbook",
+    "LogbookGetActionCalls": "Logbook",
+    "LogbookGetEvents": "Logbook",
+    "LoggerIntegrationLogLevel": "Logger",
+    "LoggerLogInfo": "Logger",
+    "LoggerLogLevel": "Logger",
+    "LorawanDevicesList": "LorawanDevices",
+    "LorawanDevicesSubscribe": "LorawanDevices",
+    "LovelaceConfig": "Lovelace",
+    "LovelaceConfigDelete": "LovelaceConfig",
+    "LovelaceConfigSave": "LovelaceConfig",
+    "LovelaceDashboardsCreate": "LovelaceDashboards",
+    "LovelaceDashboardsDelete": "LovelaceDashboards",
+    "LovelaceDashboardsList": "LovelaceDashboards",
+    "LovelaceDashboardsSubscribe": "LovelaceDashboards",
+    "LovelaceDashboardsUpdate": "LovelaceDashboards",
+    "LovelaceInfo": "Lovelace",
+    "LovelaceResources": "Lovelace",
+    "LovelaceResourcesCreate": "LovelaceResources",
+    "LovelaceResourcesDelete": "LovelaceResources",
+    "LovelaceResourcesList": "LovelaceResources",
+    "LovelaceResourcesSubscribe": "LovelaceResources",
+    "LovelaceResourcesUpdate": "LovelaceResources",
+    "ManifestGet": "Manifest",
+    "ManifestList": "Manifest",
+    "MapTilesAccessToken": "MapTiles",
+    "MarketplaceCriticalAcknowledge": "MarketplaceCritical",
+    "MarketplaceCriticalList": "MarketplaceCritical",
+    "MarketplaceGithubConnect": "MarketplaceGithub",
+    "MarketplaceInfo": "Marketplace",
+    "MarketplaceRepositoriesAdd": "MarketplaceRepositories",
+    "MarketplaceRepositoriesClearNew": "MarketplaceRepositories",
+    "MarketplaceRepositoriesDetect": "MarketplaceRepositories",
+    "MarketplaceRepositoriesList": "MarketplaceRepositories",
+    "MarketplaceRepositoriesRemove": "MarketplaceRepositories",
+    "MarketplaceRepositoriesRemoved": "MarketplaceRepositories",
+    "MarketplaceRepositoryBeta": "MarketplaceRepository",
+    "MarketplaceRepositoryIgnore": "MarketplaceRepository",
+    "MarketplaceRepositoryInfo": "MarketplaceRepository",
+    "MarketplaceRepositoryInstall": "MarketplaceRepository",
+    "MarketplaceRepositoryRefresh": "MarketplaceRepository",
+    "MarketplaceRepositoryReleases": "MarketplaceRepository",
+    "MarketplaceRepositoryUninstall": "MarketplaceRepository",
+    "MarketplaceRepositoryVersion": "MarketplaceRepository",
+    "MarketplaceSubscribe": "Marketplace",
+    "MarketplaceWarningAccept": "MarketplaceWarning",
+    "MatterCommission": "Matter",
+    "MatterCommissionOnNetwork": "Matter",
+    "MatterInterviewNode": "Matter",
+    "MatterNetworkTopology": "Matter",
+    "MatterNodeDiagnostics": "Matter",
+    "MatterOpenCommissioningWindow": "Matter",
+    "MatterPingNode": "Matter",
+    "MatterRemoveMatterFabric": "Matter",
+    "MatterSetThread": "Matter",
+    "MatterSetWifiCredentials": "Matter",
+    "MatterSubscribeNetworkTopology": "Matter",
+    "MediaPlayerBrowseMedia": "MediaPlayer",
+    "MediaPlayerSearchMedia": "MediaPlayer",
+    "MediaSourceBrowseMedia": "MediaSource",
+    "MediaSourceLocalSourceRemove": "MediaSourceLocalSource",
+    "MediaSourceResolveMedia": "MediaSource",
+    "MediaSourceSearchMedia": "MediaSource",
+    "MobileAppPushNotificationChannel": "MobileApp",
+    "MobileAppPushNotificationConfirm": "MobileApp",
+    "ModbusConnectionsList": "ModbusConnections",
+    "MoldIndicatorStartPreview": "MoldIndicator",
+    "MqttDeviceDebugInfo": "MqttDevice",
+    "MqttSubscribe": "Mqtt",
+    "Network": "Core",
+    "NetworkConfigure": "Network",
+    "NetworkUrl": "Network",
+    "NotifyHtml5Appkey": "NotifyHtml5",
+    "NumberDeviceClassConvertibleUnits": "Number",
+    "OtbrCreateNetwork": "Otbr",
+    "OtbrInfo": "Otbr",
+    "OtbrSetChannel": "Otbr",
+    "OtbrSetNetwork": "Otbr",
+    "PersistentNotificationGet": "PersistentNotification",
+    "PersistentNotificationSubscribe": "PersistentNotification",
+    "PersonCreate": "Person",
+    "PersonDelete": "Person",
+    "PersonList": "Person",
+    "PersonSubscribe": "Person",
+    "PersonUpdate": "Person",
+    "PersonUpdateOwnProfile": "Person",
+    "Ping": "Core",
+    "RadioFrequencyList": "RadioFrequency",
+    "RecorderAdjustSumStatistics": "Recorder",
+    "RecorderChangeStatisticsUnit": "Recorder",
+    "RecorderClearStatistics": "Recorder",
+    "RecorderDatabaseUsage": "Recorder",
+    "RecorderEntityOptionsGet": "RecorderEntityOptions",
+    "RecorderGetStatisticsMetadata": "Recorder",
+    "RecorderImportStatistics": "Recorder",
+    "RecorderInfo": "Recorder",
+    "RecorderListStatisticIds": "Recorder",
+    "RecorderStatisticDuringPeriod": "Recorder",
+    "RecorderStatisticsDuringPeriod": "Recorder",
+    "RecorderUpdateStatisticsIssues": "Recorder",
+    "RecorderUpdateStatisticsMetadata": "Recorder",
+    "RecorderValidateStatistics": "Recorder",
+    "RenderTemplate": "Core",
+    "RepairsGetIssueData": "Repairs",
+    "RepairsIgnoreIssue": "Repairs",
+    "RepairsListIssues": "Repairs",
+    "ScheduleCreate": "Schedule",
+    "ScheduleDelete": "Schedule",
+    "ScheduleList": "Schedule",
+    "ScheduleSubscribe": "Schedule",
+    "ScheduleUpdate": "Schedule",
+    "ScriptConfig": "Script",
+    "SearchRelated": "Search",
+    "SendspinGetPairingToken": "Sendspin",
+    "SendspinSubscribeClients": "Sendspin",
+    "SensorDeviceClassConvertibleUnits": "Sensor",
+    "SensorNumericDeviceClasses": "Sensor",
+    "ShoppingListItems": "ShoppingList",
+    "ShoppingListItemsAdd": "ShoppingListItems",
+    "ShoppingListItemsClear": "ShoppingListItems",
+    "ShoppingListItemsRemove": "ShoppingListItems",
+    "ShoppingListItemsReorder": "ShoppingListItems",
+    "ShoppingListItemsUpdate": "ShoppingListItems",
+    "Slugify": "Core",
+    "SsdpSubscribeDiscovery": "Ssdp",
+    "StatisticsStartPreview": "Statistics",
+    "SttEngineList": "SttEngine",
+    "SubscribeBootstrapIntegrations": "Core",
+    "SubscribeBootstrapProgress": "Core",
+    "SubscribeCondition": "Core",
+    "SubscribeEntities": "Core",
+    "SubscribeEvents": "Core",
+    "SubscribeSystemState": "Core",
+    "SubscribeTrigger": "Core",
+    "SupervisorApi": "Supervisor",
+    "SupervisorEvent": "Supervisor",
+    "SupervisorIngressInfo": "SupervisorIngress",
+    "SupervisorIngressSession": "SupervisorIngress",
+    "SupervisorIngressValidateSession": "SupervisorIngress",
+    "SupervisorSubscribe": "Supervisor",
+    "SupportedFeatures": "Core",
+    "SystemHealthInfo": "SystemHealth",
+    "SystemLogList": "SystemLog",
+    "SystemLogSubscribeRaw": "SystemLog",
+    "TagCreate": "Tag",
+    "TagDelete": "Tag",
+    "TagList": "Tag",
+    "TagSubscribe": "Tag",
+    "TagUpdate": "Tag",
+    "TemplateStartPreview": "Template",
+    "TestCondition": "Core",
+    "ThreadAddDatasetTlv": "Thread",
+    "ThreadDeleteDataset": "Thread",
+    "ThreadDiscoverRouters": "Thread",
+    "ThreadGetDatasetTlv": "Thread",
+    "ThreadListDatasets": "Thread",
+    "ThreadSetPreferredBorderAgent": "Thread",
+    "ThreadSetPreferredDataset": "Thread",
+    "ThresholdStartPreview": "Threshold",
+    "TimeDateStartPreview": "TimeDate",
+    "TimerCreate": "Timer",
+    "TimerDelete": "Timer",
+    "TimerList": "Timer",
+    "TimerListItemList": "TimerListItem",
+    "TimerListItemSubscribe": "TimerListItem",
+    "TimerSubscribe": "Timer",
+    "TimerUpdate": "Timer",
+    "TodoItemList": "TodoItem",
+    "TodoItemMove": "TodoItem",
+    "TodoItemSubscribe": "TodoItem",
+    "TraceContexts": "Trace",
+    "TraceDebugBreakpointClear": "TraceDebugBreakpoint",
+    "TraceDebugBreakpointList": "TraceDebugBreakpoint",
+    "TraceDebugBreakpointSet": "TraceDebugBreakpoint",
+    "TraceDebugBreakpointSubscribe": "TraceDebugBreakpoint",
+    "TraceDebugContinue": "TraceDebug",
+    "TraceDebugStep": "TraceDebug",
+    "TraceDebugStop": "TraceDebug",
+    "TraceGet": "Trace",
+    "TraceList": "Trace",
+    "TriggerPlatformsSubscribe": "TriggerPlatforms",
+    "TtsEngineGet": "TtsEngine",
+    "TtsEngineList": "TtsEngine",
+    "TtsEngineVoices": "TtsEngine",
+    "UnsubscribeEvents": "Core",
+    "UpdateReleaseNotes": "Update",
+    "UsagePredictionCommonControl": "UsagePrediction",
+    "UsbListSerialIntegrations": "Usb",
+    "UsbListSerialPorts": "Usb",
+    "UsbScan": "Usb",
+    "VacuumGetSegments": "Vacuum",
+    "ValidateConfig": "Core",
+    "WakeWordInfo": "WakeWord",
+    "WeatherConvertibleUnits": "Weather",
+    "WeatherSubscribeForecast": "Weather",
+    "WebRtcIceServers": "WebRtc",
+    "WebhookHandle": "Webhook",
+    "WebhookList": "Webhook",
+    "WyomingInfo": "Wyoming",
+    "ZeroconfSubscribeDiscovery": "Zeroconf",
+    "ZhaConfiguration": "Zha",
+    "ZhaConfigurationUpdate": "ZhaConfiguration",
+    "ZhaDevice": "Zha",
+    "ZhaDevices": "Zha",
+    "ZhaDevicesBind": "ZhaDevices",
+    "ZhaDevicesBindable": "ZhaDevices",
+    "ZhaDevicesClusters": "ZhaDevices",
+    "ZhaDevicesClustersAttributes": "ZhaDevicesClusters",
+    "ZhaDevicesClustersAttributesValue": "ZhaDevicesClustersAttributes",
+    "ZhaDevicesClustersCommands": "ZhaDevicesClusters",
+    "ZhaDevicesGroupable": "ZhaDevices",
+    "ZhaDevicesPermit": "ZhaDevices",
+    "ZhaDevicesReconfigure": "ZhaDevices",
+    "ZhaDevicesUnbind": "ZhaDevices",
+    "ZhaGroup": "Zha",
+    "ZhaGroupAdd": "ZhaGroup",
+    "ZhaGroupMembersAdd": "ZhaGroupMembers",
+    "ZhaGroupMembersRemove": "ZhaGroupMembers",
+    "ZhaGroupRemove": "ZhaGroup",
+    "ZhaGroups": "Zha",
+    "ZhaGroupsBind": "ZhaGroups",
+    "ZhaGroupsUnbind": "ZhaGroups",
+    "ZhaNetworkBackupsCreate": "ZhaNetworkBackups",
+    "ZhaNetworkBackupsList": "ZhaNetworkBackups",
+    "ZhaNetworkBackupsRestore": "ZhaNetworkBackups",
+    "ZhaNetworkChangeChannel": "ZhaNetwork",
+    "ZhaNetworkSettings": "ZhaNetwork",
+    "ZhaTopologyUpdate": "ZhaTopology",
+    "ZoneCreate": "Zone",
+    "ZoneDelete": "Zone",
+    "ZoneList": "Zone",
+    "ZoneSubscribe": "Zone",
+    "ZoneUpdate": "Zone",
+    "ZwaveJsAbortFirmwareUpdate": "ZwaveJs",
+    "ZwaveJsAddNode": "ZwaveJs",
+    "ZwaveJsBackupNvm": "ZwaveJs",
+    "ZwaveJsBeginRebuildingRoutes": "ZwaveJs",
+    "ZwaveJsCancelSecureBootstrapS2": "ZwaveJs",
+    "ZwaveJsCheckForConfigUpdates": "ZwaveJs",
+    "ZwaveJsDataCollectionStatus": "ZwaveJs",
+    "ZwaveJsGetConfigParameters": "ZwaveJs",
+    "ZwaveJsGetLogConfig": "ZwaveJs",
+    "ZwaveJsGetNodeFirmwareUpdateCapabilities": "ZwaveJs",
+    "ZwaveJsGetProvisioningEntries": "ZwaveJs",
+    "ZwaveJsGetRawConfigParameter": "ZwaveJs",
+    "ZwaveJsGrantSecurityClasses": "ZwaveJs",
+    "ZwaveJsHardResetController": "ZwaveJs",
+    "ZwaveJsInstallConfigUpdate": "ZwaveJs",
+    "ZwaveJsInvokeCcApi": "ZwaveJs",
+    "ZwaveJsIsAnyOtaFirmwareUpdateInProgress": "ZwaveJs",
+    "ZwaveJsIsNodeFirmwareUpdateInProgress": "ZwaveJs",
+    "ZwaveJsLookupDevice": "ZwaveJs",
+    "ZwaveJsNetworkNeighbors": "ZwaveJs",
+    "ZwaveJsNetworkStatus": "ZwaveJs",
+    "ZwaveJsNodeAlerts": "ZwaveJs",
+    "ZwaveJsNodeCapabilities": "ZwaveJs",
+    "ZwaveJsNodeMetadata": "ZwaveJs",
+    "ZwaveJsNodeStatus": "ZwaveJs",
+    "ZwaveJsParseQrCodeString": "ZwaveJs",
+    "ZwaveJsProvisionSmartStartNode": "ZwaveJs",
+    "ZwaveJsRebuildNodeRoutes": "ZwaveJs",
+    "ZwaveJsRefreshNodeCcValues": "ZwaveJs",
+    "ZwaveJsRefreshNodeInfo": "ZwaveJs",
+    "ZwaveJsRefreshNodeValues": "ZwaveJs",
+    "ZwaveJsRemoveFailedNode": "ZwaveJs",
+    "ZwaveJsRemoveNode": "ZwaveJs",
+    "ZwaveJsReplaceFailedNode": "ZwaveJs",
+    "ZwaveJsRestoreNvm": "ZwaveJs",
+    "ZwaveJsSetConfigParameter": "ZwaveJs",
+    "ZwaveJsSetRawConfigParameter": "ZwaveJs",
+    "ZwaveJsStopExclusion": "ZwaveJs",
+    "ZwaveJsStopInclusion": "ZwaveJs",
+    "ZwaveJsStopRebuildingRoutes": "ZwaveJs",
+    "ZwaveJsSubscribeConfigParameterUpdates": "ZwaveJs",
+    "ZwaveJsSubscribeControllerStatistics": "ZwaveJs",
+    "ZwaveJsSubscribeFirmwareUpdateStatus": "ZwaveJs",
+    "ZwaveJsSubscribeLogUpdates": "ZwaveJs",
+    "ZwaveJsSubscribeNewDevices": "ZwaveJs",
+    "ZwaveJsSubscribeNodeStatistics": "ZwaveJs",
+    "ZwaveJsSubscribeNodeStatus": "ZwaveJs",
+    "ZwaveJsSubscribeRebuildRoutesProgress": "ZwaveJs",
+    "ZwaveJsSubscribeS2Inclusion": "ZwaveJs",
+    "ZwaveJsSupportsFeature": "ZwaveJs",
+    "ZwaveJsTryParseDskFromQrCodeString": "ZwaveJs",
+    "ZwaveJsUnprovisionSmartStartNode": "ZwaveJs",
+    "ZwaveJsUpdateDataCollectionPreference": "ZwaveJs",
+    "ZwaveJsUpdateLogConfig": "ZwaveJs",
+    "ZwaveJsValidateDskAndEnterPin": "ZwaveJs"
+  }
+}

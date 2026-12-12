@@ -1,0 +1,244 @@
+{
+  "Name": "Services",
+  "Tag": "services",
+  "Operations": [
+    {
+      "Name": "GetServices",
+      "OperationId": "get__api_services",
+      "Method": "GET",
+      "Path": "/api/services",
+      "Description": "Declared by APIServicesView at homeassistant/components/api/__init__.py:372.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetServicesAnswer"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostServicesByDomainByService",
+      "OperationId": "post__api_services_domain_service",
+      "Method": "POST",
+      "Path": "/api/services/{domain}/{service}",
+      "Description": "Declared by APIDomainServicesView at homeassistant/components/api/__init__.py:384.",
+      "PathParameters": [
+        {
+          "Name": "domain",
+          "Argument": "domain",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "service",
+          "Argument": "service",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "return_response",
+          "Field": "ReturnResponse",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GetServicesAnswer",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Services",
+          "JsonName": "services",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "GetServicesAnswerServices"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetServicesAnswerServices",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "DescriptionPlaceholders",
+          "JsonName": "description_placeholders",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetServicesAnswerServicesDescriptionPlaceholders"
+          }
+        },
+        {
+          "Name": "Fields",
+          "JsonName": "fields",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Dictionary",
+              "NestedItem": {
+                "Type": "Any"
+              }
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Response",
+          "JsonName": "response",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Boolean"
+            }
+          }
+        },
+        {
+          "Name": "Target",
+          "JsonName": "target",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "List",
+              "NestedItem": {
+                "Type": "Reference",
+                "ReferenceName": "GetServicesAnswerServicesTarget"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetServicesAnswerServicesDescriptionPlaceholders",
+      "Fields": [
+        {
+          "Name": "Meep1",
+          "JsonName": "meep_1",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Meep2",
+          "JsonName": "meep_2",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Meep3",
+          "JsonName": "meep_3",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Meep4",
+          "JsonName": "meep_4",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Meep5",
+          "JsonName": "meep_5",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetServicesAnswerServicesTarget",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Integration",
+          "JsonName": "integration",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "SupportedFeatures",
+          "JsonName": "supported_features",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Integer"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

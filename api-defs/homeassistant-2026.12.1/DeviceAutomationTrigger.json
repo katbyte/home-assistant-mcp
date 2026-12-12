@@ -1,0 +1,267 @@
+{
+  "Name": "DeviceAutomationTrigger",
+  "Tag": "device_automation/trigger",
+  "Operations": [
+    {
+      "Name": "DeviceAutomationTriggerCapabilities",
+      "OperationId": "device_automation/trigger/capabilities",
+      "Method": "CALL",
+      "Path": "device_automation/trigger/capabilities",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "device_automation/trigger/capabilities",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceAutomationTriggerCapabilitiesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeviceAutomationTriggerList",
+      "OperationId": "device_automation/trigger/list",
+      "Method": "CALL",
+      "Path": "device_automation/trigger/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceAutomationTriggerListResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "device_automation/trigger/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceAutomationTriggerListFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "DeviceAutomationTriggerCapabilitiesFields",
+      "SchemaName": "DeviceAutomationTriggerCapabilitiesFields",
+      "Fields": [
+        {
+          "Name": "Trigger",
+          "JsonName": "trigger",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceAutomationTriggerCapabilitiesFieldsTrigger"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeviceAutomationTriggerCapabilitiesFieldsTrigger",
+      "SchemaName": "DeviceAutomationTriggerCapabilitiesFieldsTrigger",
+      "Fields": [
+        {
+          "Name": "Alias",
+          "JsonName": "alias",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Enabled",
+          "JsonName": "enabled",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Metadata",
+          "JsonName": "metadata",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "Note",
+          "JsonName": "note",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceAutomationTriggerCapabilitiesFieldsTriggerPlatform"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Variables",
+          "JsonName": "variables",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "DeviceAutomationTriggerListFields",
+      "SchemaName": "DeviceAutomationTriggerListFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeviceAutomationTriggerListResultItem",
+      "SchemaName": "DeviceAutomationTriggerListResultItem",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Metadata",
+          "JsonName": "metadata",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DeviceAutomationTriggerListResultItemMetadata"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DeviceAutomationTriggerListResultItemMetadata",
+      "SchemaName": "DeviceAutomationTriggerListResultItemMetadata",
+      "Fields": [
+        {
+          "Name": "Secondary",
+          "JsonName": "secondary",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "DeviceAutomationTriggerCapabilitiesFieldsTriggerPlatform",
+      "SchemaName": "DeviceAutomationTriggerCapabilitiesFieldsTriggerPlatform",
+      "Values": [
+        {
+          "Name": "DeviceAutomationTriggerCapabilitiesFieldsTriggerPlatformDevice",
+          "Value": "device"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "Name": "Wyoming",
+  "Tag": "wyoming",
+  "Operations": [
+    {
+      "Name": "WyomingInfo",
+      "OperationId": "wyoming/info",
+      "Method": "CALL",
+      "Path": "wyoming/info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "wyoming/info",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ]
+}

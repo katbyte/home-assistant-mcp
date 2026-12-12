@@ -1,0 +1,84 @@
+{
+  "Name": "Core",
+  "Tag": "core",
+  "Operations": [
+    {
+      "Name": "GetCoreHttpConfig",
+      "OperationId": "get__api_core_http_config",
+      "Method": "GET",
+      "Path": "/api/core/http_config",
+      "Description": "Declared by HassioHTTPConfigView at homeassistant/components/http/server.py:771.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetCoreState",
+      "OperationId": "get__api_core_state",
+      "Method": "GET",
+      "Path": "/api/core/state",
+      "Description": "Declared by APICoreStateView at homeassistant/components/api/__init__.py:109.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetCoreStateAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GetCoreStateAnswer",
+      "Fields": [
+        {
+          "Name": "RecorderState",
+          "JsonName": "recorder_state",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetCoreStateAnswerRecorderState"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetCoreStateAnswerRecorderState",
+      "Fields": [
+        {
+          "Name": "MigrationInProgress",
+          "JsonName": "migration_in_progress",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MigrationIsLive",
+          "JsonName": "migration_is_live",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

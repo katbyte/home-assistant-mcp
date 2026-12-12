@@ -1,0 +1,96 @@
+{
+  "Name": "InsteonConfigDeviceOverride",
+  "Tag": "insteon/config/device_override",
+  "Operations": [
+    {
+      "Name": "InsteonConfigDeviceOverrideAdd",
+      "OperationId": "insteon/config/device_override/add",
+      "Method": "CALL",
+      "Path": "insteon/config/device_override/add",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/config/device_override/add",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonConfigDeviceOverrideAddFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonConfigDeviceOverrideRemove",
+      "OperationId": "insteon/config/device_override/remove",
+      "Method": "CALL",
+      "Path": "insteon/config/device_override/remove",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "insteon/config/device_override/remove",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InsteonConfigDeviceOverrideRemoveFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "InsteonConfigDeviceOverrideAddFields",
+      "SchemaName": "InsteonConfigDeviceOverrideAddFields",
+      "Fields": [
+        {
+          "Name": "Override",
+          "JsonName": "override",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InsteonConfigDeviceOverrideRemoveFields",
+      "SchemaName": "InsteonConfigDeviceOverrideRemoveFields",
+      "Fields": [
+        {
+          "Name": "DeviceAddress",
+          "JsonName": "device_address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

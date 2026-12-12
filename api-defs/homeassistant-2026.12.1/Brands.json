@@ -1,0 +1,25 @@
+{
+  "Name": "Brands",
+  "Tag": "brands",
+  "Operations": [
+    {
+      "Name": "BrandsAccessToken",
+      "OperationId": "brands/access_token",
+      "Method": "CALL",
+      "Path": "brands/access_token",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "brands/access_token",
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ]
+}

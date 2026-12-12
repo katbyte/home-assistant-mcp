@@ -1,0 +1,138 @@
+{
+  "Name": "ZhaGroup",
+  "Tag": "zha/group",
+  "Operations": [
+    {
+      "Name": "ZhaGroupAdd",
+      "OperationId": "zha/group/add",
+      "Method": "CALL",
+      "Path": "zha/group/add",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/group/add",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaGroupAddFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupRemove",
+      "OperationId": "zha/group/remove",
+      "Method": "CALL",
+      "Path": "zha/group/remove",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/group/remove",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaGroupRemoveFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ZhaGroupAddFields",
+      "SchemaName": "ZhaGroupAddFields",
+      "Fields": [
+        {
+          "Name": "GroupId",
+          "JsonName": "group_id",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "GroupName",
+          "JsonName": "group_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Members",
+          "JsonName": "members",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ZhaGroupAddFieldsMembers"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupAddFieldsMembers",
+      "Fields": [
+        {
+          "Name": "EndpointId",
+          "JsonName": "endpoint_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ieee",
+          "JsonName": "ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupRemoveFields",
+      "SchemaName": "ZhaGroupRemoveFields",
+      "Fields": [
+        {
+          "Name": "GroupIds",
+          "JsonName": "group_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Integer"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

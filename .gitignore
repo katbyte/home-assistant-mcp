@@ -1,0 +1,14 @@
+.claude/
+.DS_Store
+.idea/
+dist/
+home-assistant-mcp
+.tools/bin/
+.tools/venv/
+.tools/npm/
+.env
+.home-assistant-mcp
+.testenv*.sh
+.testacc-*.log
+.coverage/
+/pandorest

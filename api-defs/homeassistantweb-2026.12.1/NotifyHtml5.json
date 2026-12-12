@@ -1,0 +1,72 @@
+{
+  "Name": "NotifyHtml5",
+  "Tag": "notify_html5",
+  "Operations": [
+    {
+      "Name": "DeleteNotifyHtml5",
+      "OperationId": "delete__api_notify_html5",
+      "Method": "DELETE",
+      "Path": "/api/notify.html5",
+      "Description": "Declared by HTML5PushRegistrationView at homeassistant/components/html5/http.py:92.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostNotifyHtml5",
+      "OperationId": "post__api_notify_html5",
+      "Method": "POST",
+      "Path": "/api/notify.html5",
+      "Description": "Declared by HTML5PushRegistrationView at homeassistant/components/html5/http.py:92.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostNotifyHtml5Callback",
+      "OperationId": "post__api_notify_html5_callback",
+      "Method": "POST",
+      "Path": "/api/notify.html5/callback",
+      "Description": "Declared by HTML5PushCallbackView at homeassistant/components/html5/http.py:189.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

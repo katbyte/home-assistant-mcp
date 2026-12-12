@@ -1,0 +1,172 @@
+{
+  "Name": "ZhaConfiguration",
+  "Tag": "zha/configuration",
+  "Operations": [
+    {
+      "Name": "ZhaConfigurationUpdate",
+      "OperationId": "zha/configuration/update",
+      "Method": "CALL",
+      "Path": "zha/configuration/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/configuration/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaConfigurationUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ZhaConfigurationUpdateFields",
+      "SchemaName": "ZhaConfigurationUpdateFields",
+      "Fields": [
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaConfigurationUpdateFieldsData"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaConfigurationUpdateFieldsData",
+      "SchemaName": "ZhaConfigurationUpdateFieldsData",
+      "Fields": [
+        {
+          "Name": "ZhaAlarmOptions",
+          "JsonName": "zha_alarm_options",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaConfigurationUpdateFieldsDataZhaAlarmOptions"
+          }
+        },
+        {
+          "Name": "ZhaOptions",
+          "JsonName": "zha_options",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaConfigurationUpdateFieldsDataZhaOptions"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ZhaConfigurationUpdateFieldsDataZhaAlarmOptions",
+      "SchemaName": "ZhaConfigurationUpdateFieldsDataZhaAlarmOptions",
+      "Fields": [
+        {
+          "Name": "AlarmArmRequiresCode",
+          "JsonName": "alarm_arm_requires_code",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "AlarmFailedTries",
+          "JsonName": "alarm_failed_tries",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "AlarmMasterCode",
+          "JsonName": "alarm_master_code",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaConfigurationUpdateFieldsDataZhaOptions",
+      "SchemaName": "ZhaConfigurationUpdateFieldsDataZhaOptions",
+      "Fields": [
+        {
+          "Name": "ConsiderUnavailableBattery",
+          "JsonName": "consider_unavailable_battery",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "ConsiderUnavailableMains",
+          "JsonName": "consider_unavailable_mains",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "DefaultLightTransition",
+          "JsonName": "default_light_transition",
+          "Type": {
+            "Type": "Double"
+          }
+        },
+        {
+          "Name": "EnableIdentifyOnJoin",
+          "JsonName": "enable_identify_on_join",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EnableMainsStartupPolling",
+          "JsonName": "enable_mains_startup_polling",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EnhancedLightTransition",
+          "JsonName": "enhanced_light_transition",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "GroupMembersAssumeState",
+          "JsonName": "group_members_assume_state",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LightTransitioningFlag",
+          "JsonName": "light_transitioning_flag",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

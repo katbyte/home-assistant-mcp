@@ -1,0 +1,25 @@
+{
+  "Name": "TriggerPlatforms",
+  "Tag": "trigger_platforms",
+  "Operations": [
+    {
+      "Name": "TriggerPlatformsSubscribe",
+      "OperationId": "trigger_platforms/subscribe",
+      "Method": "CALL",
+      "Path": "trigger_platforms/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "trigger_platforms/subscribe",
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ]
+}

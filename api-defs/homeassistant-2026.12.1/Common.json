@@ -1,0 +1,340 @@
+{
+  "Name": "Common",
+  "Models": [
+    {
+      "Name": "AnalyticsResultPreferences",
+      "SchemaName": "AnalyticsResultPreferences",
+      "Fields": [
+        {
+          "Name": "Base",
+          "JsonName": "base",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Diagnostics",
+          "JsonName": "diagnostics",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Snapshots",
+          "JsonName": "snapshots",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Statistics",
+          "JsonName": "statistics",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Usage",
+          "JsonName": "usage",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BrowseMedia",
+      "SchemaName": "BrowseMedia",
+      "Fields": [
+        {
+          "Name": "CanExpand",
+          "JsonName": "can_expand",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "CanPlay",
+          "JsonName": "can_play",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "CanSearch",
+          "JsonName": "can_search",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Children",
+          "JsonName": "children",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "BrowseMediaChildrenItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ChildrenMediaClass",
+          "JsonName": "children_media_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediaClass",
+          "JsonName": "media_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediaContentId",
+          "JsonName": "media_content_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediaContentType",
+          "JsonName": "media_content_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NotShown",
+          "JsonName": "not_shown",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SearchMediaClasses",
+          "JsonName": "search_media_classes",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Thumbnail",
+          "JsonName": "thumbnail",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BrowseMediaChildrenItem",
+      "SchemaName": "BrowseMediaChildrenItem",
+      "Fields": [
+        {
+          "Name": "CanExpand",
+          "JsonName": "can_expand",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "CanPlay",
+          "JsonName": "can_play",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "CanSearch",
+          "JsonName": "can_search",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ChildrenMediaClass",
+          "JsonName": "children_media_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "MediaClass",
+          "JsonName": "media_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediaContentId",
+          "JsonName": "media_content_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MediaContentType",
+          "JsonName": "media_content_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SearchMediaClasses",
+          "JsonName": "search_media_classes",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Thumbnail",
+          "JsonName": "thumbnail",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LovelaceResource",
+      "SchemaName": "LovelaceResource",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SubscribeEventsFields",
+      "SchemaName": "SubscribeEventsFields",
+      "Fields": [
+        {
+          "Name": "EventType",
+          "JsonName": "event_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TtsEngineGetResultProvider",
+      "SchemaName": "TtsEngineGetResultProvider",
+      "Fields": [
+        {
+          "Name": "EngineId",
+          "JsonName": "engine_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SupportedLanguages",
+          "JsonName": "supported_languages",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "ConfigBy",
+      "SchemaName": "ConfigBy",
+      "Values": [
+        {
+          "Name": "ConfigByUser",
+          "Value": "user"
+        }
+      ]
+    },
+    {
+      "Name": "TraceFieldsDomain",
+      "SchemaName": "TraceFieldsDomain",
+      "Values": [
+        {
+          "Name": "TraceFieldsDomainAutomation",
+          "Value": "automation"
+        },
+        {
+          "Name": "TraceFieldsDomainScript",
+          "Value": "script"
+        }
+      ]
+    }
+  ]
+}

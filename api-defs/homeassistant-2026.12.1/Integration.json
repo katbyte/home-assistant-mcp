@@ -1,0 +1,498 @@
+{
+  "Name": "Integration",
+  "Tag": "integration",
+  "Operations": [
+    {
+      "Name": "IntegrationDescriptions",
+      "OperationId": "integration/descriptions",
+      "Method": "CALL",
+      "Path": "integration/descriptions",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "IntegrationDescriptionsResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "integration/descriptions",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "IntegrationSetupInfo",
+      "OperationId": "integration/setup_info",
+      "Method": "CALL",
+      "Path": "integration/setup_info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "IntegrationSetupInfoResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "integration/setup_info",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "IntegrationWait",
+      "OperationId": "integration/wait",
+      "Method": "CALL",
+      "Path": "integration/wait",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "integration/wait",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "IntegrationWaitFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "IntegrationDescriptionsResult",
+      "SchemaName": "IntegrationDescriptionsResult",
+      "Fields": [
+        {
+          "Name": "Core",
+          "JsonName": "core",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "IntegrationDescriptionsResultCore"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Custom",
+          "JsonName": "custom",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "IntegrationDescriptionsResultCustom"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "IntegrationDescriptionsResultCore",
+      "SchemaName": "IntegrationDescriptionsResultCore",
+      "Fields": [
+        {
+          "Name": "Helper",
+          "JsonName": "helper",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "IntegrationDescriptionsResultCoreHelperValue"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Integration",
+          "JsonName": "integration",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "IntegrationDescriptionsResultCoreIntegrationValue"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "TranslatedName",
+          "JsonName": "translated_name",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "IntegrationDescriptionsResultCoreHelperValue",
+      "SchemaName": "IntegrationDescriptionsResultCoreHelperValue",
+      "Fields": [
+        {
+          "Name": "Categories",
+          "JsonName": "categories",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConfigFlow",
+          "JsonName": "config_flow",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IntegrationType",
+          "JsonName": "integration_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IotClass",
+          "JsonName": "iot_class",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "IntegrationDescriptionsResultCoreIntegrationValue",
+      "SchemaName": "IntegrationDescriptionsResultCoreIntegrationValue",
+      "Fields": [
+        {
+          "Name": "Categories",
+          "JsonName": "categories",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "ConfigFlow",
+          "JsonName": "config_flow",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Connectivity",
+          "JsonName": "connectivity",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "IntegrationType",
+          "JsonName": "integration_type",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Integrations",
+          "JsonName": "integrations",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "IntegrationDescriptionsResultCoreIntegrationValueIntegrationsValue"
+            }
+          }
+        },
+        {
+          "Name": "IotClass",
+          "JsonName": "iot_class",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "IotStandards",
+          "JsonName": "iot_standards",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "SingleConfigEntry",
+          "JsonName": "single_config_entry",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "SupportedBy",
+          "JsonName": "supported_by",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "IntegrationDescriptionsResultCoreIntegrationValueIntegrationsValue",
+      "SchemaName": "IntegrationDescriptionsResultCoreIntegrationValueIntegrationsValue",
+      "Fields": [
+        {
+          "Name": "Categories",
+          "JsonName": "categories",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "ConfigFlow",
+          "JsonName": "config_flow",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Connectivity",
+          "JsonName": "connectivity",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "IntegrationType",
+          "JsonName": "integration_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IotClass",
+          "JsonName": "iot_class",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "IotStandards",
+          "JsonName": "iot_standards",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "SupportedBy",
+          "JsonName": "supported_by",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "IntegrationDescriptionsResultCustom",
+      "SchemaName": "IntegrationDescriptionsResultCustom",
+      "Fields": [
+        {
+          "Name": "Helper",
+          "JsonName": "helper",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Integration",
+          "JsonName": "integration",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "IntegrationDescriptionsResultCustomIntegrationValue"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "IntegrationDescriptionsResultCustomIntegrationValue",
+      "SchemaName": "IntegrationDescriptionsResultCustomIntegrationValue",
+      "Fields": [
+        {
+          "Name": "Categories",
+          "JsonName": "categories",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConfigFlow",
+          "JsonName": "config_flow",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Connectivity",
+          "JsonName": "connectivity",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "IntegrationType",
+          "JsonName": "integration_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IotClass",
+          "JsonName": "iot_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "OverwritesBuiltIn",
+          "JsonName": "overwrites_built_in",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SingleConfigEntry",
+          "JsonName": "single_config_entry",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "IntegrationSetupInfoResultItem",
+      "SchemaName": "IntegrationSetupInfoResultItem",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Seconds",
+          "JsonName": "seconds",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "IntegrationWaitFields",
+      "SchemaName": "IntegrationWaitFields",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

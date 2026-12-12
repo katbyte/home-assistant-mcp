@@ -1,0 +1,25 @@
+{
+  "Name": "DebugConsoleWarning",
+  "Tag": "debug_console/warning",
+  "Operations": [
+    {
+      "Name": "DebugConsoleWarningAccept",
+      "OperationId": "debug_console/warning/accept",
+      "Method": "CALL",
+      "Path": "debug_console/warning/accept",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "debug_console/warning/accept",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ]
+}

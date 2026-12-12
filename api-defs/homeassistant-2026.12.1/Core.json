@@ -1,0 +1,2550 @@
+{
+  "Name": "Core",
+  "Tag": "core",
+  "Operations": [
+    {
+      "Name": "Analytics",
+      "OperationId": "analytics",
+      "Method": "CALL",
+      "Path": "analytics",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "AnalyticsResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "analytics",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "CallService",
+      "OperationId": "call_service",
+      "Method": "CALL",
+      "Path": "call_service",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CallServiceResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "call_service",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CallServiceFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DismissSystemState",
+      "OperationId": "dismiss_system_state",
+      "Method": "CALL",
+      "Path": "dismiss_system_state",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "dismiss_system_state",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "ExecuteScript",
+      "OperationId": "execute_script",
+      "Method": "CALL",
+      "Path": "execute_script",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "execute_script",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ExecuteScriptFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ExplainTarget",
+      "OperationId": "explain_target",
+      "Method": "CALL",
+      "Path": "explain_target",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ExplainTargetResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "explain_target",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ExplainTargetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ExtractFromTarget",
+      "OperationId": "extract_from_target",
+      "Method": "CALL",
+      "Path": "extract_from_target",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ExtractFromTargetResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "extract_from_target",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ExtractFromTargetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FireEvent",
+      "OperationId": "fire_event",
+      "Method": "CALL",
+      "Path": "fire_event",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "fire_event",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FireEventFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetConditionsForTarget",
+      "OperationId": "get_conditions_for_target",
+      "Method": "CALL",
+      "Path": "get_conditions_for_target",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "String"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "get_conditions_for_target",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetConditionsForTargetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetConfig",
+      "OperationId": "get_config",
+      "Method": "CALL",
+      "Path": "get_config",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetConfigResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "get_config",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "GetPanels",
+      "OperationId": "get_panels",
+      "Method": "CALL",
+      "Path": "get_panels",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "GetPanelsResultValue"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "get_panels",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "GetServices",
+      "OperationId": "get_services",
+      "Method": "CALL",
+      "Path": "get_services",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Dictionary",
+          "NestedItem": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "GetServicesResultValueValue"
+            }
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "get_services",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "GetServicesForTarget",
+      "OperationId": "get_services_for_target",
+      "Method": "CALL",
+      "Path": "get_services_for_target",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "String"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "get_services_for_target",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetServicesForTargetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetStates",
+      "OperationId": "get_states",
+      "Method": "CALL",
+      "Path": "get_states",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "State"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "get_states",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "GetTriggersForTarget",
+      "OperationId": "get_triggers_for_target",
+      "Method": "CALL",
+      "Path": "get_triggers_for_target",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "String"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "get_triggers_for_target",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetTriggersForTargetFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "Network",
+      "OperationId": "network",
+      "Method": "CALL",
+      "Path": "network",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "NetworkResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "network",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "Ping",
+      "OperationId": "ping",
+      "Method": "CALL",
+      "Path": "ping",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "ping",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "RenderTemplate",
+      "OperationId": "render_template",
+      "Method": "CALL",
+      "Path": "render_template",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "render_template",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RenderTemplateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "Slugify",
+      "OperationId": "slugify",
+      "Method": "CALL",
+      "Path": "slugify",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "SlugifyResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "slugify",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SlugifyFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SubscribeBootstrapIntegrations",
+      "OperationId": "subscribe_bootstrap_integrations",
+      "Method": "CALL",
+      "Path": "subscribe_bootstrap_integrations",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "subscribe_bootstrap_integrations",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "SubscribeBootstrapProgress",
+      "OperationId": "subscribe_bootstrap_progress",
+      "Method": "CALL",
+      "Path": "subscribe_bootstrap_progress",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "subscribe_bootstrap_progress",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "SubscribeCondition",
+      "OperationId": "subscribe_condition",
+      "Method": "CALL",
+      "Path": "subscribe_condition",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "subscribe_condition",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SubscribeConditionFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SubscribeEntities",
+      "OperationId": "subscribe_entities",
+      "Method": "CALL",
+      "Path": "subscribe_entities",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "subscribe_entities",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SubscribeEntitiesFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "SubscribeEvents",
+      "OperationId": "subscribe_events",
+      "Method": "CALL",
+      "Path": "subscribe_events",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "subscribe_events",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SubscribeEventsFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "SubscribeSystemState",
+      "OperationId": "subscribe_system_state",
+      "Method": "CALL",
+      "Path": "subscribe_system_state",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "subscribe_system_state",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "SubscribeTrigger",
+      "OperationId": "subscribe_trigger",
+      "Method": "CALL",
+      "Path": "subscribe_trigger",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "subscribe_trigger",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SubscribeTriggerFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SupportedFeatures",
+      "OperationId": "supported_features",
+      "Method": "CALL",
+      "Path": "supported_features",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "supported_features",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SupportedFeaturesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TestCondition",
+      "OperationId": "test_condition",
+      "Method": "CALL",
+      "Path": "test_condition",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "TestConditionResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "test_condition",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TestConditionFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "UnsubscribeEvents",
+      "OperationId": "unsubscribe_events",
+      "Method": "CALL",
+      "Path": "unsubscribe_events",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "unsubscribe_events",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "UnsubscribeEventsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ValidateConfig",
+      "OperationId": "validate_config",
+      "Method": "CALL",
+      "Path": "validate_config",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ValidateConfigResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "validate_config",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ValidateConfigFields"
+          }
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "AnalyticsResult",
+      "SchemaName": "AnalyticsResult",
+      "Fields": [
+        {
+          "Name": "Onboarded",
+          "JsonName": "onboarded",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Preferences",
+          "JsonName": "preferences",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "AnalyticsResultPreferences"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CallServiceFields",
+      "SchemaName": "CallServiceFields",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ReturnResponse",
+          "JsonName": "return_response",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Service",
+          "JsonName": "service",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ServiceData",
+          "JsonName": "service_data",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "Target",
+          "JsonName": "target",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FieldsTarget"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CallServiceResult",
+      "SchemaName": "CallServiceResult",
+      "Fields": [
+        {
+          "Name": "Context",
+          "JsonName": "context",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CallServiceResultContext"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "CallServiceResultContext",
+      "SchemaName": "CallServiceResultContext",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ParentId",
+          "JsonName": "parent_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "UserId",
+          "JsonName": "user_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "UserID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ExecuteScriptFields",
+      "SchemaName": "ExecuteScriptFields",
+      "Fields": [
+        {
+          "Name": "Sequence",
+          "JsonName": "sequence",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Variables",
+          "JsonName": "variables",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ExplainTargetFields",
+      "SchemaName": "ExplainTargetFields",
+      "Fields": [
+        {
+          "Name": "ExpandGroup",
+          "JsonName": "expand_group",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "PrimaryEntitiesOnly",
+          "JsonName": "primary_entities_only",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Target",
+          "JsonName": "target",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FieldsTarget"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ExplainTargetResult",
+      "SchemaName": "ExplainTargetResult",
+      "Fields": [
+        {
+          "Name": "Excludes",
+          "JsonName": "excludes",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Includes",
+          "JsonName": "includes",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ExplainTargetResultIncludesItem"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ExplainTargetResultIncludesItem",
+      "SchemaName": "ExplainTargetResultIncludesItem",
+      "Fields": [
+        {
+          "Name": "Entities",
+          "JsonName": "entities",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ReferencedAreas",
+          "JsonName": "referenced_areas",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ReferencedDevices",
+          "JsonName": "referenced_devices",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ExtractFromTargetFields",
+      "SchemaName": "ExtractFromTargetFields",
+      "Fields": [
+        {
+          "Name": "ExpandGroup",
+          "JsonName": "expand_group",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "PrimaryEntitiesOnly",
+          "JsonName": "primary_entities_only",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Target",
+          "JsonName": "target",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TargetFieldsTarget"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ExtractFromTargetResult",
+      "SchemaName": "ExtractFromTargetResult",
+      "Fields": [
+        {
+          "Name": "MissingAreas",
+          "JsonName": "missing_areas",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "MissingDevices",
+          "JsonName": "missing_devices",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "MissingFloors",
+          "JsonName": "missing_floors",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "MissingLabels",
+          "JsonName": "missing_labels",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ReferencedAreas",
+          "JsonName": "referenced_areas",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ReferencedDevices",
+          "JsonName": "referenced_devices",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ReferencedEntities",
+          "JsonName": "referenced_entities",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "FieldsTarget",
+      "SchemaName": "FieldsTarget",
+      "Fields": [
+        {
+          "Name": "AreaId",
+          "JsonName": "area_id",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Exclude",
+          "JsonName": "exclude",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FieldsTargetExclude"
+          }
+        },
+        {
+          "Name": "FloorId",
+          "JsonName": "floor_id",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "LabelId",
+          "JsonName": "label_id",
+          "Type": {
+            "Type": "Any"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FieldsTargetExclude",
+      "SchemaName": "FieldsTargetExclude",
+      "Fields": [
+        {
+          "Name": "AreaId",
+          "JsonName": "area_id",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "AreaID"
+            }
+          }
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "DeviceID"
+            }
+          }
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "EntityID"
+            }
+          }
+        },
+        {
+          "Name": "FloorId",
+          "JsonName": "floor_id",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "FloorID"
+            }
+          }
+        },
+        {
+          "Name": "LabelId",
+          "JsonName": "label_id",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "LabelID"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "FireEventFields",
+      "SchemaName": "FireEventFields",
+      "Fields": [
+        {
+          "Name": "EventData",
+          "JsonName": "event_data",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "EventType",
+          "JsonName": "event_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetConditionsForTargetFields",
+      "SchemaName": "GetConditionsForTargetFields",
+      "Fields": [
+        {
+          "Name": "ExpandGroup",
+          "JsonName": "expand_group",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Target",
+          "JsonName": "target",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TargetFieldsTarget"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetConfigResult",
+      "SchemaName": "GetConfigResult",
+      "Fields": [
+        {
+          "Name": "AllowlistExternalDirs",
+          "JsonName": "allowlist_external_dirs",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "AllowlistExternalUrls",
+          "JsonName": "allowlist_external_urls",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Components",
+          "JsonName": "components",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConfigDir",
+          "JsonName": "config_dir",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConfigSource",
+          "JsonName": "config_source",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Country",
+          "JsonName": "country",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Currency",
+          "JsonName": "currency",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Debug",
+          "JsonName": "debug",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Elevation",
+          "JsonName": "elevation",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ExternalUrl",
+          "JsonName": "external_url",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "InternalUrl",
+          "JsonName": "internal_url",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Latitude",
+          "JsonName": "latitude",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LocationName",
+          "JsonName": "location_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Logging",
+          "JsonName": "logging",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetConfigResultLogging"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Longitude",
+          "JsonName": "longitude",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Radius",
+          "JsonName": "radius",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RecoveryMode",
+          "JsonName": "recovery_mode",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SafeMode",
+          "JsonName": "safe_mode",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TimeZone",
+          "JsonName": "time_zone",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UnitSystem",
+          "JsonName": "unit_system",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "GetConfigResultUnitSystem"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "WhitelistExternalDirs",
+          "JsonName": "whitelist_external_dirs",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetConfigResultLogging",
+      "SchemaName": "GetConfigResultLogging",
+      "Fields": [
+        {
+          "Name": "LogFileDisabledReason",
+          "JsonName": "log_file_disabled_reason",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetConfigResultUnitSystem",
+      "SchemaName": "GetConfigResultUnitSystem",
+      "Fields": [
+        {
+          "Name": "AccumulatedPrecipitation",
+          "JsonName": "accumulated_precipitation",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Area",
+          "JsonName": "area",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Length",
+          "JsonName": "length",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Mass",
+          "JsonName": "mass",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Pressure",
+          "JsonName": "pressure",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Temperature",
+          "JsonName": "temperature",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Volume",
+          "JsonName": "volume",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "WindSpeed",
+          "JsonName": "wind_speed",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetPanelsResultValue",
+      "SchemaName": "GetPanelsResultValue",
+      "Fields": [
+        {
+          "Name": "ComponentName",
+          "JsonName": "component_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Config",
+          "JsonName": "config",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "ConfigPanelDomain",
+          "JsonName": "config_panel_domain",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DefaultVisible",
+          "JsonName": "default_visible",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "RequireAdmin",
+          "JsonName": "require_admin",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ShowInSidebar",
+          "JsonName": "show_in_sidebar",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "UrlPath",
+          "JsonName": "url_path",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetServicesForTargetFields",
+      "SchemaName": "GetServicesForTargetFields",
+      "Fields": [
+        {
+          "Name": "ExpandGroup",
+          "JsonName": "expand_group",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Target",
+          "JsonName": "target",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TargetFieldsTarget"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetServicesResultValueValue",
+      "SchemaName": "GetServicesResultValueValue",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "DescriptionPlaceholders",
+          "JsonName": "description_placeholders",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Fields",
+          "JsonName": "fields",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Dictionary",
+              "NestedItem": {
+                "Type": "Any"
+              }
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Response",
+          "JsonName": "response",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Boolean"
+            }
+          }
+        },
+        {
+          "Name": "Target",
+          "JsonName": "target",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "List",
+              "NestedItem": {
+                "Type": "Reference",
+                "ReferenceName": "GetServicesResultValueValueTargetValueItem"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetServicesResultValueValueTargetValueItem",
+      "SchemaName": "GetServicesResultValueValueTargetValueItem",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Integration",
+          "JsonName": "integration",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "SupportedFeatures",
+          "JsonName": "supported_features",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Integer"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GetTriggersForTargetFields",
+      "SchemaName": "GetTriggersForTargetFields",
+      "Fields": [
+        {
+          "Name": "ExpandGroup",
+          "JsonName": "expand_group",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Target",
+          "JsonName": "target",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TargetFieldsTarget"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "NetworkResult",
+      "SchemaName": "NetworkResult",
+      "Fields": [
+        {
+          "Name": "Adapters",
+          "JsonName": "adapters",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "NetworkResultAdaptersItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConfiguredAdapters",
+          "JsonName": "configured_adapters",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "NetworkResultAdaptersItem",
+      "SchemaName": "NetworkResultAdaptersItem",
+      "Fields": [
+        {
+          "Name": "Auto",
+          "JsonName": "auto",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Default",
+          "JsonName": "default",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Enabled",
+          "JsonName": "enabled",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Index",
+          "JsonName": "index",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ipv4",
+          "JsonName": "ipv4",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "NetworkResultAdaptersItemIpv4Item"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ipv6",
+          "JsonName": "ipv6",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "NetworkResultAdaptersItemIpv6Item"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "NetworkResultAdaptersItemIpv4Item",
+      "SchemaName": "NetworkResultAdaptersItemIpv4Item",
+      "Fields": [
+        {
+          "Name": "Address",
+          "JsonName": "address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NetworkPrefix",
+          "JsonName": "network_prefix",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "NetworkResultAdaptersItemIpv6Item",
+      "SchemaName": "NetworkResultAdaptersItemIpv6Item",
+      "Fields": [
+        {
+          "Name": "Address",
+          "JsonName": "address",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Flowinfo",
+          "JsonName": "flowinfo",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NetworkPrefix",
+          "JsonName": "network_prefix",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ScopeId",
+          "JsonName": "scope_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "RenderTemplateFields",
+      "SchemaName": "RenderTemplateFields",
+      "Fields": [
+        {
+          "Name": "EntityIds",
+          "JsonName": "entity_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "EntityID"
+            }
+          }
+        },
+        {
+          "Name": "ReportErrors",
+          "JsonName": "report_errors",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Strict",
+          "JsonName": "strict",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Template",
+          "JsonName": "template",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Timeout",
+          "JsonName": "timeout",
+          "Type": {
+            "Type": "Double"
+          }
+        },
+        {
+          "Name": "Variables",
+          "JsonName": "variables",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "SlugifyFields",
+      "SchemaName": "SlugifyFields",
+      "Fields": [
+        {
+          "Name": "Text",
+          "JsonName": "text",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SlugifyResult",
+      "SchemaName": "SlugifyResult",
+      "Fields": [
+        {
+          "Name": "Slug",
+          "JsonName": "slug",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "State",
+      "SchemaName": "State",
+      "Fields": [
+        {
+          "Name": "Attributes",
+          "JsonName": "attributes",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Context",
+          "JsonName": "context",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "StateContext"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastChanged",
+          "JsonName": "last_changed",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastReported",
+          "JsonName": "last_reported",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastUpdated",
+          "JsonName": "last_updated",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "StateContext",
+      "SchemaName": "StateContext",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ParentId",
+          "JsonName": "parent_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "UserId",
+          "JsonName": "user_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "UserID"
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SubscribeConditionFields",
+      "SchemaName": "SubscribeConditionFields",
+      "Fields": [
+        {
+          "Name": "Condition",
+          "JsonName": "condition",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SubscribeEntitiesFields",
+      "SchemaName": "SubscribeEntitiesFields",
+      "Fields": [
+        {
+          "Name": "EntityIds",
+          "JsonName": "entity_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "EntityID"
+            }
+          }
+        },
+        {
+          "Name": "Exclude",
+          "JsonName": "exclude",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SubscribeEntitiesFieldsExclude"
+          }
+        },
+        {
+          "Name": "Include",
+          "JsonName": "include",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SubscribeEntitiesFieldsInclude"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "SubscribeEntitiesFieldsExclude",
+      "SchemaName": "SubscribeEntitiesFieldsExclude",
+      "Fields": [
+        {
+          "Name": "Domains",
+          "JsonName": "domains",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Entities",
+          "JsonName": "entities",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "EntityGlobs",
+          "JsonName": "entity_globs",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "SubscribeEntitiesFieldsInclude",
+      "SchemaName": "SubscribeEntitiesFieldsInclude",
+      "Fields": [
+        {
+          "Name": "Domains",
+          "JsonName": "domains",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Entities",
+          "JsonName": "entities",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "EntityGlobs",
+          "JsonName": "entity_globs",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "SubscribeTriggerFields",
+      "SchemaName": "SubscribeTriggerFields",
+      "Fields": [
+        {
+          "Name": "Trigger",
+          "JsonName": "trigger",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Variables",
+          "JsonName": "variables",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "SupportedFeaturesFields",
+      "SchemaName": "SupportedFeaturesFields",
+      "Fields": [
+        {
+          "Name": "Features",
+          "JsonName": "features",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Integer"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "TargetFieldsTarget",
+      "SchemaName": "TargetFieldsTarget",
+      "Fields": [
+        {
+          "Name": "AreaId",
+          "JsonName": "area_id",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "AreaID"
+            }
+          }
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "DeviceID"
+            }
+          }
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "EntityID"
+            }
+          }
+        },
+        {
+          "Name": "Exclude",
+          "JsonName": "exclude",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "FieldsTargetExclude"
+          }
+        },
+        {
+          "Name": "FloorId",
+          "JsonName": "floor_id",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "FloorID"
+            }
+          }
+        },
+        {
+          "Name": "LabelId",
+          "JsonName": "label_id",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "LabelID"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "TestConditionFields",
+      "SchemaName": "TestConditionFields",
+      "Fields": [
+        {
+          "Name": "Condition",
+          "JsonName": "condition",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Variables",
+          "JsonName": "variables",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "TestConditionResult",
+      "SchemaName": "TestConditionResult",
+      "Fields": [
+        {
+          "Name": "Result",
+          "JsonName": "result",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "UnsubscribeEventsFields",
+      "SchemaName": "UnsubscribeEventsFields",
+      "Fields": [
+        {
+          "Name": "Subscription",
+          "JsonName": "subscription",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ValidateConfigFields",
+      "SchemaName": "ValidateConfigFields",
+      "Fields": [
+        {
+          "Name": "Actions",
+          "JsonName": "actions",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Conditions",
+          "JsonName": "conditions",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Triggers",
+          "JsonName": "triggers",
+          "Type": {
+            "Type": "Any"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ValidateConfigResult",
+      "SchemaName": "ValidateConfigResult",
+      "Fields": [
+        {
+          "Name": "Conditions",
+          "JsonName": "conditions",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ValidateConfigResultConditions"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ValidateConfigResultConditions",
+      "SchemaName": "ValidateConfigResultConditions",
+      "Fields": [
+        {
+          "Name": "Error",
+          "JsonName": "error",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Errors",
+          "JsonName": "errors",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Valid",
+          "JsonName": "valid",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

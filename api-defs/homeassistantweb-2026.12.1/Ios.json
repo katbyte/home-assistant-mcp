@@ -1,0 +1,60 @@
+{
+  "Name": "Ios",
+  "Tag": "ios",
+  "Operations": [
+    {
+      "Name": "GetIosConfig",
+      "OperationId": "get__api_ios_config",
+      "Method": "GET",
+      "Path": "/api/ios/config",
+      "Description": "Declared by iOSConfigView at homeassistant/components/ios/__init__.py:312.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetIosPush",
+      "OperationId": "get__api_ios_push",
+      "Method": "GET",
+      "Path": "/api/ios/push",
+      "Description": "Declared by iOSPushConfigView at homeassistant/components/ios/__init__.py:296.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostIosIdentify",
+      "OperationId": "post__api_ios_identify",
+      "Method": "POST",
+      "Path": "/api/ios/identify",
+      "Description": "Declared by iOSIdentifyDeviceView at homeassistant/components/ios/__init__.py:328.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

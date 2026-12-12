@@ -1,0 +1,45 @@
+{
+  "Name": "CloudAlexa",
+  "Tag": "cloud/alexa",
+  "Operations": [
+    {
+      "Name": "CloudAlexaEntities",
+      "OperationId": "cloud/alexa/entities",
+      "Method": "CALL",
+      "Path": "cloud/alexa/entities",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/alexa/entities",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "CloudAlexaSync",
+      "OperationId": "cloud/alexa/sync",
+      "Method": "CALL",
+      "Path": "cloud/alexa/sync",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/alexa/sync",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ]
+}

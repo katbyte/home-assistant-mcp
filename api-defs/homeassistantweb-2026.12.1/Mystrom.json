@@ -1,0 +1,22 @@
+{
+  "Name": "Mystrom",
+  "Tag": "mystrom",
+  "Operations": [
+    {
+      "Name": "GetMystrom",
+      "OperationId": "get__api_mystrom",
+      "Method": "GET",
+      "Path": "/api/mystrom",
+      "Description": "Declared by MyStromView at homeassistant/components/mystrom/binary_sensor.py:28.",
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

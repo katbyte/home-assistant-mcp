@@ -1,0 +1,191 @@
+{
+  "Name": "Unifiprotect",
+  "Tag": "unifiprotect",
+  "Operations": [
+    {
+      "Name": "GetUnifiprotectSnapshotByNvrIdByCameraIdByTimestamp",
+      "OperationId": "get__api_unifiprotect_snapshot_nvr_id_camera_id_timestamp",
+      "Method": "GET",
+      "Path": "/api/unifiprotect/snapshot/{nvr_id}/{camera_id}/{timestamp}",
+      "Description": "Declared by SnapshotProxyView at homeassistant/components/unifiprotect/views.py:223.",
+      "PathParameters": [
+        {
+          "Name": "nvr_id",
+          "Argument": "nvrId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "camera_id",
+          "Argument": "cameraId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "timestamp",
+          "Argument": "timestamp",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "height",
+          "Field": "Height",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "width",
+          "Field": "Width",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetUnifiprotectThumbnailByNvrIdByEventId",
+      "OperationId": "get__api_unifiprotect_thumbnail_nvr_id_event_id",
+      "Method": "GET",
+      "Path": "/api/unifiprotect/thumbnail/{nvr_id}/{event_id}",
+      "Description": "Declared by ThumbnailProxyView at homeassistant/components/unifiprotect/views.py:181.",
+      "PathParameters": [
+        {
+          "Name": "nvr_id",
+          "Argument": "nvrId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "event_id",
+          "Argument": "eventId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "height",
+          "Field": "Height",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "width",
+          "Field": "Width",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetUnifiprotectVideoByNvrIdByCameraIdByStartByEnd",
+      "OperationId": "get__api_unifiprotect_video_nvr_id_camera_id_start_end",
+      "Method": "GET",
+      "Path": "/api/unifiprotect/video/{nvr_id}/{camera_id}/{start}/{end}",
+      "Description": "Declared by VideoProxyView at homeassistant/components/unifiprotect/views.py:276.",
+      "PathParameters": [
+        {
+          "Name": "nvr_id",
+          "Argument": "nvrId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "camera_id",
+          "Argument": "cameraId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "start",
+          "Argument": "start",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "end",
+          "Argument": "end",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetUnifiprotectVideoByNvrIdByEventId",
+      "OperationId": "get__api_unifiprotect_video_nvr_id_event_id",
+      "Method": "GET",
+      "Path": "/api/unifiprotect/video/{nvr_id}/{event_id}",
+      "Description": "Declared by VideoEventProxyView at homeassistant/components/unifiprotect/views.py:333.",
+      "PathParameters": [
+        {
+          "Name": "nvr_id",
+          "Argument": "nvrId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "event_id",
+          "Argument": "eventId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

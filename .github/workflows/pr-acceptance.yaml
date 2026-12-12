@@ -1,0 +1,169 @@
+---
+name: tests
+on:
+  push:
+    branches: [ 'main' ]
+  pull_request:
+    types: ['opened', 'synchronize']
+    paths:
+      - '**.go'
+      - 'go.mod'
+      - 'go.sum'
+      - 'vendor/**'
+      - 'makefile'
+      - '.scripts/testenv.sh'
+      - '.scripts/haosenv.sh'
+      - 'acceptance/**'
+      - 'lib/testenv/**'
+      # sdk/pandorest's tests re-import the spec and regenerate the SDK,
+      # failing when api-defs/ or a generated SDK is stale
+      - 'api-defs/**'
+      - '.github/workflows/pr-acceptance.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # the unit tests need no server: the tools against a canned one, and the
+  # parsers, scoring and SDK generation on their own
+  unit:
+    name: unit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: ./.go-version
+      - run: make test
+
+  # one job per suite, so a failure names which layer broke: the client's
+  # view of the API, or the tools' behaviour on top of it
+  sdk:
+    name: acceptance (the SDKs against a real Home Assistant)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: ./.go-version
+
+      # the script that starts the test server needs these, and says so itself when one is missing
+      - name: Check prerequisites
+        run: command -v python3 curl docker
+
+      # make owns the containers, so CI runs exactly what a developer runs
+      - name: Run the SDK suite
+        run: make testacc-sdk
+
+      - name: Tear down
+        if: always()
+        run: |
+          HOME_ASSISTANT_TEST_CONTAINER=home-assistant-mcp-sdk \
+            HOME_ASSISTANT_TEST_DATA="$HOME/.cache/home-assistant-mcp/testenv/sdk" \
+            .scripts/testenv.sh down || true
+
+  tools:
+    name: acceptance (the tools against a real Home Assistant)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: ./.go-version
+
+      - name: Check prerequisites
+        run: command -v python3 curl docker
+
+      - name: Run the tool suite
+        run: make testacc-tools
+
+      - name: Tear down
+        if: always()
+        run: |
+          HOME_ASSISTANT_TEST_CONTAINER=home-assistant-mcp-tools \
+            HOME_ASSISTANT_TEST_DATA="$HOME/.cache/home-assistant-mcp/testenv/tools" \
+            .scripts/testenv.sh down || true
+
+  # the same two suites on Home Assistant OS, in a QEMU machine with KVM; the disk it starts from is kept between runs
+  haos-sdk:
+    name: acceptance (the SDKs against Home Assistant OS)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: ./.go-version
+
+      - name: Install QEMU and let it use KVM
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends qemu-system-x86 qemu-utils ovmf
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Name the disk Home Assistant OS starts from
+        id: disk
+        run: echo "versions=$(.scripts/haosenv.sh versions)" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the disk between runs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/home-assistant-mcp/haos
+          key: haos-${{ steps.disk.outputs.versions }}
+
+      - name: Run the SDK suite
+        run: make testacc-haos-sdk
+
+      - name: Tear down
+        if: always()
+        run: HOME_ASSISTANT_TEST_CONTAINER=home-assistant-mcp-haos-sdk HOME_ASSISTANT_TEST_DATA="$HOME/.cache/home-assistant-mcp/testenv/haos-sdk" HOME_ASSISTANT_TEST_PORT=18423 .scripts/haosenv.sh down || true
+
+  haos-tools:
+    name: acceptance (the tools against Home Assistant OS)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: ./.go-version
+
+      - name: Install QEMU and let it use KVM
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends qemu-system-x86 qemu-utils ovmf
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Name the disk Home Assistant OS starts from
+        id: disk
+        run: echo "versions=$(.scripts/haosenv.sh versions)" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the disk between runs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/home-assistant-mcp/haos
+          key: haos-${{ steps.disk.outputs.versions }}
+
+      - name: Run the tool suite
+        run: make testacc-haos-tools
+
+      - name: Tear down
+        if: always()
+        run: HOME_ASSISTANT_TEST_CONTAINER=home-assistant-mcp-haos-tools HOME_ASSISTANT_TEST_DATA="$HOME/.cache/home-assistant-mcp/testenv/haos-tools" HOME_ASSISTANT_TEST_PORT=18323 .scripts/haosenv.sh down || true

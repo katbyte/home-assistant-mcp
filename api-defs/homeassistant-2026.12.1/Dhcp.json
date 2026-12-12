@@ -1,0 +1,25 @@
+{
+  "Name": "Dhcp",
+  "Tag": "dhcp",
+  "Operations": [
+    {
+      "Name": "DhcpSubscribeDiscovery",
+      "OperationId": "dhcp/subscribe_discovery",
+      "Method": "CALL",
+      "Path": "dhcp/subscribe_discovery",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "dhcp/subscribe_discovery",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ]
+}

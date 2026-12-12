@@ -1,0 +1,52 @@
+{
+  "Name": "TtsGetUrl",
+  "Tag": "tts_get_url",
+  "Operations": [
+    {
+      "Name": "PostTtsGetUrl",
+      "OperationId": "post__api_tts_get_url",
+      "Method": "POST",
+      "Path": "/api/tts_get_url",
+      "Description": "Declared by TextToSpeechUrlView at homeassistant/components/tts/__init__.py:1796.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostTtsGetUrlAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "PostTtsGetUrlAnswer",
+      "Fields": [
+        {
+          "Name": "Path",
+          "JsonName": "path",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

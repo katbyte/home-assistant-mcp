@@ -1,0 +1,39 @@
+{
+  "Name": "SynologyDsm",
+  "Tag": "synology_dsm",
+  "Operations": [
+    {
+      "Name": "GetSynologyDsmBySourceDirIdByLocation",
+      "OperationId": "get__synology_dsm_source_dir_id_location",
+      "Method": "GET",
+      "Path": "/synology_dsm/{source_dir_id}/{location}",
+      "Description": "Declared by SynologyDsmMediaView at homeassistant/components/synology_dsm/media_source.py:268.",
+      "PathParameters": [
+        {
+          "Name": "source_dir_id",
+          "Argument": "sourceDirId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "location",
+          "Argument": "location",
+          "Type": {
+            "Type": "String"
+          },
+          "RestOfPath": true
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "Name": "Esphome",
+  "Tag": "esphome",
+  "Operations": [
+    {
+      "Name": "GetEsphomeFfmpegProxyByDeviceIdByFilename",
+      "OperationId": "get__api_esphome_ffmpeg_proxy_device_id_filename",
+      "Method": "GET",
+      "Path": "/api/esphome/ffmpeg_proxy/{device_id}/{filename}",
+      "Description": "Declared by FFmpegProxyView at homeassistant/components/esphome/ffmpeg_proxy.py:324.",
+      "PathParameters": [
+        {
+          "Name": "device_id",
+          "Argument": "deviceId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "filename",
+          "Argument": "filename",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

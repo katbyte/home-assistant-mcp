@@ -1,0 +1,195 @@
+{
+  "Name": "HassioIngress",
+  "Tag": "hassio_ingress",
+  "Operations": [
+    {
+      "Name": "DeleteHassioIngressByTokenByPath",
+      "OperationId": "delete__api_hassio_ingress_token_path",
+      "Method": "DELETE",
+      "Path": "/api/hassio_ingress/{token}/{path}",
+      "Description": "Declared by HassIOIngress at homeassistant/components/hassio/ingress.py:58.",
+      "PathParameters": [
+        {
+          "Name": "token",
+          "Argument": "token",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "path",
+          "Argument": "path",
+          "Type": {
+            "Type": "String"
+          },
+          "RestOfPath": true
+        }
+      ],
+      "Request": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetHassioIngressByTokenByPath",
+      "OperationId": "get__api_hassio_ingress_token_path",
+      "Method": "GET",
+      "Path": "/api/hassio_ingress/{token}/{path}",
+      "Description": "Declared by HassIOIngress at homeassistant/components/hassio/ingress.py:58.",
+      "PathParameters": [
+        {
+          "Name": "token",
+          "Argument": "token",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "path",
+          "Argument": "path",
+          "Type": {
+            "Type": "String"
+          },
+          "RestOfPath": true
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PatchHassioIngressByTokenByPath",
+      "OperationId": "patch__api_hassio_ingress_token_path",
+      "Method": "PATCH",
+      "Path": "/api/hassio_ingress/{token}/{path}",
+      "Description": "Declared by HassIOIngress at homeassistant/components/hassio/ingress.py:58.",
+      "PathParameters": [
+        {
+          "Name": "token",
+          "Argument": "token",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "path",
+          "Argument": "path",
+          "Type": {
+            "Type": "String"
+          },
+          "RestOfPath": true
+        }
+      ],
+      "Request": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostHassioIngressByTokenByPath",
+      "OperationId": "post__api_hassio_ingress_token_path",
+      "Method": "POST",
+      "Path": "/api/hassio_ingress/{token}/{path}",
+      "Description": "Declared by HassIOIngress at homeassistant/components/hassio/ingress.py:58.",
+      "PathParameters": [
+        {
+          "Name": "token",
+          "Argument": "token",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "path",
+          "Argument": "path",
+          "Type": {
+            "Type": "String"
+          },
+          "RestOfPath": true
+        }
+      ],
+      "Request": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PutHassioIngressByTokenByPath",
+      "OperationId": "put__api_hassio_ingress_token_path",
+      "Method": "PUT",
+      "Path": "/api/hassio_ingress/{token}/{path}",
+      "Description": "Declared by HassIOIngress at homeassistant/components/hassio/ingress.py:58.",
+      "PathParameters": [
+        {
+          "Name": "token",
+          "Argument": "token",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "path",
+          "Argument": "path",
+          "Type": {
+            "Type": "String"
+          },
+          "RestOfPath": true
+        }
+      ],
+      "Request": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

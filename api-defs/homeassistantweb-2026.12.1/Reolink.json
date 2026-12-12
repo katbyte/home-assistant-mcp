@@ -1,0 +1,91 @@
+{
+  "Name": "Reolink",
+  "Tag": "reolink",
+  "Operations": [
+    {
+      "Name": "GetReolinkHlsByConfigEntryIdByTokenByFilename",
+      "OperationId": "get__api_reolink_hls_config_entry_id_token_filename",
+      "Method": "GET",
+      "Path": "/api/reolink/hls/{config_entry_id}/{token}/{filename}",
+      "Description": "Declared by PlaybackProxyView at homeassistant/components/reolink/views.py:50.",
+      "PathParameters": [
+        {
+          "Name": "config_entry_id",
+          "Argument": "configEntryId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "token",
+          "Argument": "token",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "filename",
+          "Argument": "filename",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetReolinkThumbnailByConfigEntryIdByChannelByStreamByTimeId",
+      "OperationId": "get__api_reolink_thumbnail_config_entry_id_channel_stream_time_id",
+      "Method": "GET",
+      "Path": "/api/reolink/thumbnail/{config_entry_id}/{channel}/{stream}/{time_id}",
+      "Description": "Declared by ThumbnailView at homeassistant/components/reolink/views.py:85.",
+      "PathParameters": [
+        {
+          "Name": "config_entry_id",
+          "Argument": "configEntryId",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "channel",
+          "Argument": "channel",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "stream",
+          "Argument": "stream",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "time_id",
+          "Argument": "timeId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

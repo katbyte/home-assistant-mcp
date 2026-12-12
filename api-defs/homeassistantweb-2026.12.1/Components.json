@@ -1,0 +1,25 @@
+{
+  "Name": "Components",
+  "Tag": "components",
+  "Operations": [
+    {
+      "Name": "GetComponents",
+      "OperationId": "get__api_components",
+      "Method": "GET",
+      "Path": "/api/components",
+      "Description": "Declared by APIComponentsView at homeassistant/components/api/__init__.py:494.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "String"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

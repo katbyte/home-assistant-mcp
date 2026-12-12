@@ -1,0 +1,427 @@
+{
+  "Name": "DebugConsole",
+  "Tag": "debug_console",
+  "Operations": [
+    {
+      "Name": "DebugConsoleCheckInput",
+      "OperationId": "debug_console/check_input",
+      "Method": "CALL",
+      "Path": "debug_console/check_input",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "debug_console/check_input",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DebugConsoleCheckInputFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DebugConsoleClear",
+      "OperationId": "debug_console/clear",
+      "Method": "CALL",
+      "Path": "debug_console/clear",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "debug_console/clear",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DebugConsoleClearFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DebugConsoleComplete",
+      "OperationId": "debug_console/complete",
+      "Method": "CALL",
+      "Path": "debug_console/complete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "debug_console/complete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DebugConsoleCompleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DebugConsoleExecute",
+      "OperationId": "debug_console/execute",
+      "Method": "CALL",
+      "Path": "debug_console/execute",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "debug_console/execute",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DebugConsoleExecuteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DebugConsoleGetAttribute",
+      "OperationId": "debug_console/get_attribute",
+      "Method": "CALL",
+      "Path": "debug_console/get_attribute",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "debug_console/get_attribute",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DebugConsoleGetAttributeFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DebugConsoleInfo",
+      "OperationId": "debug_console/info",
+      "Method": "CALL",
+      "Path": "debug_console/info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "debug_console/info",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "DebugConsoleInspect",
+      "OperationId": "debug_console/inspect",
+      "Method": "CALL",
+      "Path": "debug_console/inspect",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "debug_console/inspect",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DebugConsoleInspectFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DebugConsoleSignature",
+      "OperationId": "debug_console/signature",
+      "Method": "CALL",
+      "Path": "debug_console/signature",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "debug_console/signature",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DebugConsoleSignatureFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DebugConsoleStop",
+      "OperationId": "debug_console/stop",
+      "Method": "CALL",
+      "Path": "debug_console/stop",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "debug_console/stop",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DebugConsoleStopFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "DebugConsoleCheckInputFields",
+      "SchemaName": "DebugConsoleCheckInputFields",
+      "Fields": [
+        {
+          "Name": "Code",
+          "JsonName": "code",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DebugConsoleClearFields",
+      "SchemaName": "DebugConsoleClearFields",
+      "Fields": [
+        {
+          "Name": "SessionId",
+          "JsonName": "session_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DebugConsoleCompleteFields",
+      "SchemaName": "DebugConsoleCompleteFields",
+      "Fields": [
+        {
+          "Name": "Code",
+          "JsonName": "code",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SessionId",
+          "JsonName": "session_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DebugConsoleExecuteFields",
+      "SchemaName": "DebugConsoleExecuteFields",
+      "Fields": [
+        {
+          "Name": "Code",
+          "JsonName": "code",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SessionId",
+          "JsonName": "session_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DebugConsoleGetAttributeFields",
+      "SchemaName": "DebugConsoleGetAttributeFields",
+      "Fields": [
+        {
+          "Name": "Attribute",
+          "JsonName": "attribute",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ObjectId",
+          "JsonName": "object_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SessionId",
+          "JsonName": "session_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DebugConsoleInspectFields",
+      "SchemaName": "DebugConsoleInspectFields",
+      "Fields": [
+        {
+          "Name": "ObjectId",
+          "JsonName": "object_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SessionId",
+          "JsonName": "session_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DebugConsoleSignatureFields",
+      "SchemaName": "DebugConsoleSignatureFields",
+      "Fields": [
+        {
+          "Name": "Code",
+          "JsonName": "code",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SessionId",
+          "JsonName": "session_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DebugConsoleStopFields",
+      "SchemaName": "DebugConsoleStopFields",
+      "Fields": [
+        {
+          "Name": "SessionId",
+          "JsonName": "session_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

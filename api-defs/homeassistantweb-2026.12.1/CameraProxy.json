@@ -1,0 +1,57 @@
+{
+  "Name": "CameraProxy",
+  "Tag": "camera_proxy",
+  "Operations": [
+    {
+      "Name": "GetCameraProxyByEntityId",
+      "OperationId": "get__api_camera_proxy_entity_id",
+      "Method": "GET",
+      "Path": "/api/camera_proxy/{entity_id}",
+      "Description": "Declared by CameraImageView at homeassistant/components/camera/__init__.py:373.",
+      "PathParameters": [
+        {
+          "Name": "entity_id",
+          "Argument": "entityId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "height",
+          "Field": "Height",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "token",
+          "Field": "Token",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "width",
+          "Field": "Width",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

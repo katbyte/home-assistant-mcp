@@ -1,0 +1,25 @@
+{
+  "Name": "ZhaTopology",
+  "Tag": "zha/topology",
+  "Operations": [
+    {
+      "Name": "ZhaTopologyUpdate",
+      "OperationId": "zha/topology/update",
+      "Method": "CALL",
+      "Path": "zha/topology/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "zha/topology/update",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ]
+}

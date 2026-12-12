@@ -1,0 +1,54 @@
+{
+  "Name": "CloudAlexaEntities",
+  "Tag": "cloud/alexa/entities",
+  "Operations": [
+    {
+      "Name": "CloudAlexaEntitiesGet",
+      "OperationId": "cloud/alexa/entities/get",
+      "Method": "CALL",
+      "Path": "cloud/alexa/entities/get",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "cloud/alexa/entities/get",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "CloudAlexaEntitiesGetFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "CloudAlexaEntitiesGetFields",
+      "SchemaName": "CloudAlexaEntitiesGetFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

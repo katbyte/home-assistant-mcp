@@ -1,0 +1,67 @@
+{
+  "Name": "Doorbird",
+  "Tag": "doorbird",
+  "Operations": [
+    {
+      "Name": "GetDoorbird",
+      "OperationId": "get__api_doorbird",
+      "Method": "GET",
+      "Path": "/api/doorbird",
+      "Description": "Declared by DoorBirdRequestView at homeassistant/components/doorbird/view.py:14.",
+      "Options": [
+        {
+          "Name": "token",
+          "Field": "Token",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetDoorbirdByEvent",
+      "OperationId": "get__api_doorbird_event",
+      "Method": "GET",
+      "Path": "/api/doorbird/{event}",
+      "Description": "Declared by DoorBirdRequestView at homeassistant/components/doorbird/view.py:14.",
+      "PathParameters": [
+        {
+          "Name": "event",
+          "Argument": "event",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "token",
+          "Field": "Token",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

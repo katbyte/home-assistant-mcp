@@ -1,0 +1,254 @@
+{
+  "Name": "Conversation",
+  "Tag": "conversation",
+  "Operations": [
+    {
+      "Name": "PostConversationProcess",
+      "OperationId": "post__api_conversation_process",
+      "Method": "POST",
+      "Path": "/api/conversation/process",
+      "Description": "Declared by ConversationProcessView at homeassistant/components/conversation/http.py:240.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostConversationProcessRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostConversationProcessAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "PostConversationProcessAnswer",
+      "Fields": [
+        {
+          "Name": "ContinueConversation",
+          "JsonName": "continue_conversation",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConversationId",
+          "JsonName": "conversation_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Response",
+          "JsonName": "response",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "PostConversationProcessAnswerResponse"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostConversationProcessAnswerResponse",
+      "Fields": [
+        {
+          "Name": "Card",
+          "JsonName": "card",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "PostConversationProcessAnswerResponseData"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ResponseType",
+          "JsonName": "response_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Speech",
+          "JsonName": "speech",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "PostConversationProcessAnswerResponseSpeech"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostConversationProcessAnswerResponseData",
+      "Fields": [
+        {
+          "Name": "Failed",
+          "JsonName": "failed",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Success",
+          "JsonName": "success",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "PostConversationProcessAnswerResponseDataSuccess"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostConversationProcessAnswerResponseDataSuccess",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostConversationProcessAnswerResponseSpeech",
+      "Fields": [
+        {
+          "Name": "Plain",
+          "JsonName": "plain",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "PostConversationProcessAnswerResponseSpeechPlain"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostConversationProcessAnswerResponseSpeechPlain",
+      "Fields": [
+        {
+          "Name": "ExtraData",
+          "JsonName": "extra_data",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Speech",
+          "JsonName": "speech",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostConversationProcessRequest",
+      "Fields": [
+        {
+          "Name": "AgentId",
+          "JsonName": "agent_id",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "ConversationId",
+          "JsonName": "conversation_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "SatelliteId",
+          "JsonName": "satellite_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Text",
+          "JsonName": "text",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "Name": "ManifestJson",
+  "Tag": "manifest_json",
+  "Operations": [
+    {
+      "Name": "GetManifestJson",
+      "OperationId": "get__manifest_json",
+      "Method": "GET",
+      "Path": "/manifest.json",
+      "Description": "Declared by ManifestJSONView at homeassistant/components/frontend/__init__.py:702.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GetManifestJsonAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GetManifestJsonAnswer",
+      "Fields": [
+        {
+          "Name": "BackgroundColor",
+          "JsonName": "background_color",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Dir",
+          "JsonName": "dir",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Display",
+          "JsonName": "display",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Icons",
+          "JsonName": "icons",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "GetManifestJsonAnswerIcons"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Lang",
+          "JsonName": "lang",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PreferRelatedApplications",
+          "JsonName": "prefer_related_applications",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RelatedApplications",
+          "JsonName": "related_applications",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "GetManifestJsonAnswerRelatedApplications"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Screenshots",
+          "JsonName": "screenshots",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "GetManifestJsonAnswerScreenshots"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ShortName",
+          "JsonName": "short_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "StartUrl",
+          "JsonName": "start_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ThemeColor",
+          "JsonName": "theme_color",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetManifestJsonAnswerIcons",
+      "Fields": [
+        {
+          "Name": "Purpose",
+          "JsonName": "purpose",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Sizes",
+          "JsonName": "sizes",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Src",
+          "JsonName": "src",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetManifestJsonAnswerRelatedApplications",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Platform",
+          "JsonName": "platform",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "GetManifestJsonAnswerScreenshots",
+      "Fields": [
+        {
+          "Name": "Sizes",
+          "JsonName": "sizes",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Src",
+          "JsonName": "src",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

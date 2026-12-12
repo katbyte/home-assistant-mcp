@@ -1,0 +1,182 @@
+{
+  "Name": "Dynalite",
+  "Tag": "dynalite",
+  "Operations": [
+    {
+      "Name": "DynaliteGetConfig",
+      "OperationId": "dynalite/get-config",
+      "Method": "CALL",
+      "Path": "dynalite/get-config",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "dynalite/get-config",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "DynaliteSaveConfig",
+      "OperationId": "dynalite/save-config",
+      "Method": "CALL",
+      "Path": "dynalite/save-config",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "dynalite/save-config",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DynaliteSaveConfigFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "DynaliteSaveConfigFields",
+      "SchemaName": "DynaliteSaveConfigFields",
+      "Fields": [
+        {
+          "Name": "Config",
+          "JsonName": "config",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DynaliteSaveConfigFieldsConfig"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "DynaliteSaveConfigFieldsConfig",
+      "SchemaName": "DynaliteSaveConfigFieldsConfig",
+      "Fields": [
+        {
+          "Name": "Active",
+          "JsonName": "active",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Area",
+          "JsonName": "area",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "Autodiscover",
+          "JsonName": "autodiscover",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Default",
+          "JsonName": "default",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "DynaliteSaveConfigFieldsConfigDefault"
+          }
+        },
+        {
+          "Name": "Host",
+          "JsonName": "host",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Polltimer",
+          "JsonName": "polltimer",
+          "Type": {
+            "Type": "Double"
+          }
+        },
+        {
+          "Name": "Port",
+          "JsonName": "port",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "Preset",
+          "JsonName": "preset",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "Template",
+          "JsonName": "template",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "RawObject"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "DynaliteSaveConfigFieldsConfigDefault",
+      "SchemaName": "DynaliteSaveConfigFieldsConfigDefault",
+      "Fields": [
+        {
+          "Name": "Fade",
+          "JsonName": "fade",
+          "Type": {
+            "Type": "Double"
+          }
+        }
+      ]
+    }
+  ]
+}

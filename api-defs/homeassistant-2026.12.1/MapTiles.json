@@ -1,0 +1,25 @@
+{
+  "Name": "MapTiles",
+  "Tag": "map_tiles",
+  "Operations": [
+    {
+      "Name": "MapTilesAccessToken",
+      "OperationId": "map_tiles/access_token",
+      "Method": "CALL",
+      "Path": "map_tiles/access_token",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "map_tiles/access_token",
+        "Roles": [
+          "user"
+        ]
+      }
+    }
+  ]
+}

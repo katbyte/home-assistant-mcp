@@ -1,0 +1,156 @@
+{
+  "Name": "Bluetooth",
+  "Tag": "bluetooth",
+  "Operations": [
+    {
+      "Name": "BluetoothSubscribeAdvertisements",
+      "OperationId": "bluetooth/subscribe_advertisements",
+      "Method": "CALL",
+      "Path": "bluetooth/subscribe_advertisements",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "bluetooth/subscribe_advertisements",
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "BluetoothSubscribeConnectionAllocations",
+      "OperationId": "bluetooth/subscribe_connection_allocations",
+      "Method": "CALL",
+      "Path": "bluetooth/subscribe_connection_allocations",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "bluetooth/subscribe_connection_allocations",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BluetoothSubscribeConnectionAllocationsFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "BluetoothSubscribeScannerDetails",
+      "OperationId": "bluetooth/subscribe_scanner_details",
+      "Method": "CALL",
+      "Path": "bluetooth/subscribe_scanner_details",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "bluetooth/subscribe_scanner_details",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BluetoothSubscribeScannerDetailsFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "BluetoothSubscribeScannerState",
+      "OperationId": "bluetooth/subscribe_scanner_state",
+      "Method": "CALL",
+      "Path": "bluetooth/subscribe_scanner_state",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "bluetooth/subscribe_scanner_state",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BluetoothSubscribeScannerStateFields"
+          }
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "BluetoothSubscribeConnectionAllocationsFields",
+      "SchemaName": "BluetoothSubscribeConnectionAllocationsFields",
+      "Fields": [
+        {
+          "Name": "ConfigEntryId",
+          "JsonName": "config_entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "BluetoothSubscribeScannerDetailsFields",
+      "SchemaName": "BluetoothSubscribeScannerDetailsFields",
+      "Fields": [
+        {
+          "Name": "ConfigEntryId",
+          "JsonName": "config_entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "BluetoothSubscribeScannerStateFields",
+      "SchemaName": "BluetoothSubscribeScannerStateFields",
+      "Fields": [
+        {
+          "Name": "ConfigEntryId",
+          "JsonName": "config_entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "Name": "Esphome",
+  "Tag": "esphome",
+  "Operations": [
+    {
+      "Name": "EsphomeGetDeviceCapabilities",
+      "OperationId": "esphome/get_device_capabilities",
+      "Method": "CALL",
+      "Path": "esphome/get_device_capabilities",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "esphome/get_device_capabilities",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "EsphomeGetDeviceCapabilitiesFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "EsphomeGetDeviceWizard",
+      "OperationId": "esphome/get_device_wizard",
+      "Method": "CALL",
+      "Path": "esphome/get_device_wizard",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "esphome/get_device_wizard",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "EsphomeGetDeviceWizardFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "EsphomeGetEncryptionKey",
+      "OperationId": "esphome/get_encryption_key",
+      "Method": "CALL",
+      "Path": "esphome/get_encryption_key",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "esphome/get_encryption_key",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "EsphomeGetEncryptionKeyFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "EsphomeGetDeviceCapabilitiesFields",
+      "SchemaName": "EsphomeGetDeviceCapabilitiesFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "EsphomeGetDeviceWizardFields",
+      "SchemaName": "EsphomeGetDeviceWizardFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "EsphomeGetEncryptionKeyFields",
+      "SchemaName": "EsphomeGetEncryptionKeyFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

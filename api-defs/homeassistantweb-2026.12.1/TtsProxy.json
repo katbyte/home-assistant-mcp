@@ -1,0 +1,31 @@
+{
+  "Name": "TtsProxy",
+  "Tag": "tts_proxy",
+  "Operations": [
+    {
+      "Name": "GetTtsProxyByToken",
+      "OperationId": "get__api_tts_proxy_token",
+      "Method": "GET",
+      "Path": "/api/tts_proxy/{token}",
+      "Description": "Declared by TextToSpeechView at homeassistant/components/tts/__init__.py:1845.",
+      "PathParameters": [
+        {
+          "Name": "token",
+          "Argument": "token",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

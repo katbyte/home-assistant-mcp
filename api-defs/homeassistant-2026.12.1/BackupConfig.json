@@ -1,0 +1,506 @@
+{
+  "Name": "BackupConfig",
+  "Tag": "backup/config",
+  "Operations": [
+    {
+      "Name": "BackupConfigInfo",
+      "OperationId": "backup/config/info",
+      "Method": "CALL",
+      "Path": "backup/config/info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "BackupConfigInfoResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "backup/config/info",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "Name": "BackupConfigUpdate",
+      "OperationId": "backup/config/update",
+      "Method": "CALL",
+      "Path": "backup/config/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "backup/config/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BackupConfigUpdateFields"
+          }
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "BackupConfigInfoResult",
+      "SchemaName": "BackupConfigInfoResult",
+      "Fields": [
+        {
+          "Name": "Config",
+          "JsonName": "config",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BackupConfigInfoResultConfig"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupConfigInfoResultConfig",
+      "SchemaName": "BackupConfigInfoResultConfig",
+      "Fields": [
+        {
+          "Name": "Agents",
+          "JsonName": "agents",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "AutomaticBackupsConfigured",
+          "JsonName": "automatic_backups_configured",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "CreateBackup",
+          "JsonName": "create_backup",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BackupConfigInfoResultConfigCreateBackup"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastAttemptedAutomaticBackup",
+          "JsonName": "last_attempted_automatic_backup",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastCompletedAutomaticBackup",
+          "JsonName": "last_completed_automatic_backup",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastCompletedAutomaticBackupSize",
+          "JsonName": "last_completed_automatic_backup_size",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NextAutomaticBackup",
+          "JsonName": "next_automatic_backup",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NextAutomaticBackupAdditional",
+          "JsonName": "next_automatic_backup_additional",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Retention",
+          "JsonName": "retention",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BackupConfigInfoResultConfigRetention"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Schedule",
+          "JsonName": "schedule",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BackupConfigInfoResultConfigSchedule"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupConfigInfoResultConfigCreateBackup",
+      "SchemaName": "BackupConfigInfoResultConfigCreateBackup",
+      "Fields": [
+        {
+          "Name": "AgentIds",
+          "JsonName": "agent_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "IncludeAddons",
+          "JsonName": "include_addons",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IncludeAllAddons",
+          "JsonName": "include_all_addons",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IncludeDatabase",
+          "JsonName": "include_database",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "IncludeFolders",
+          "JsonName": "include_folders",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupConfigInfoResultConfigRetention",
+      "SchemaName": "BackupConfigInfoResultConfigRetention",
+      "Fields": [
+        {
+          "Name": "Copies",
+          "JsonName": "copies",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Days",
+          "JsonName": "days",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupConfigInfoResultConfigSchedule",
+      "SchemaName": "BackupConfigInfoResultConfigSchedule",
+      "Fields": [
+        {
+          "Name": "Days",
+          "JsonName": "days",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Recurrence",
+          "JsonName": "recurrence",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Time",
+          "JsonName": "time",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupConfigUpdateFields",
+      "SchemaName": "BackupConfigUpdateFields",
+      "Fields": [
+        {
+          "Name": "Agents",
+          "JsonName": "agents",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "BackupConfigUpdateFieldsAgents"
+            }
+          }
+        },
+        {
+          "Name": "AutomaticBackupsConfigured",
+          "JsonName": "automatic_backups_configured",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "CreateBackup",
+          "JsonName": "create_backup",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BackupConfigUpdateFieldsCreateBackup"
+          }
+        },
+        {
+          "Name": "Retention",
+          "JsonName": "retention",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BackupConfigUpdateFieldsRetention"
+          }
+        },
+        {
+          "Name": "Schedule",
+          "JsonName": "schedule",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BackupConfigUpdateFieldsSchedule"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "BackupConfigUpdateFieldsAgents",
+      "Fields": [
+        {
+          "Name": "Protected",
+          "JsonName": "protected",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Retention",
+          "JsonName": "retention",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BackupConfigUpdateFieldsRetention"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupConfigUpdateFieldsCreateBackup",
+      "SchemaName": "BackupConfigUpdateFieldsCreateBackup",
+      "Fields": [
+        {
+          "Name": "AgentIds",
+          "JsonName": "agent_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "IncludeAddons",
+          "JsonName": "include_addons",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "IncludeAllAddons",
+          "JsonName": "include_all_addons",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "IncludeDatabase",
+          "JsonName": "include_database",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "IncludeFolders",
+          "JsonName": "include_folders",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupConfigUpdateFieldsRetention",
+      "SchemaName": "BackupConfigUpdateFieldsRetention",
+      "Fields": [
+        {
+          "Name": "Copies",
+          "JsonName": "copies",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        },
+        {
+          "Name": "Days",
+          "JsonName": "days",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "BackupConfigUpdateFieldsSchedule",
+      "SchemaName": "BackupConfigUpdateFieldsSchedule",
+      "Fields": [
+        {
+          "Name": "Days",
+          "JsonName": "days",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Recurrence",
+          "JsonName": "recurrence",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BackupConfigUpdateFieldsScheduleRecurrence"
+          }
+        },
+        {
+          "Name": "Time",
+          "JsonName": "time",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "SendsNull": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "BackupConfigUpdateFieldsScheduleRecurrence",
+      "SchemaName": "BackupConfigUpdateFieldsScheduleRecurrence",
+      "Values": [
+        {
+          "Name": "BackupConfigUpdateFieldsScheduleRecurrenceNever",
+          "Value": "never"
+        },
+        {
+          "Name": "BackupConfigUpdateFieldsScheduleRecurrenceDaily",
+          "Value": "daily"
+        },
+        {
+          "Name": "BackupConfigUpdateFieldsScheduleRecurrenceCustomDays",
+          "Value": "custom_days"
+        }
+      ]
+    }
+  ]
+}

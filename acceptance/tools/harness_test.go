@@ -1,0 +1,177 @@
+//go:build acceptance
+
+package tools_test
+
+import (
+	"context"
+	"fmt"
+	"maps"
+	"os"
+	"testing"
+
+	"github.com/katbyte/go-kt/mcp/acctest"
+	"github.com/katbyte/go-kt/mcp/registry"
+	"github.com/katbyte/home-assistant-mcp/lib/testenv"
+	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
+	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant/homeassistantclient"
+	"github.com/katbyte/home-assistant-mcp/sdk/homeassistantws"
+	"github.com/katbyte/home-assistant-mcp/tools"
+	"github.com/modelcontextprotocol/go-sdk/mcp"
+)
+
+var (
+	// env is the throwaway Home Assistant the run is against
+	env *testenv.Env
+	// suite is the one client session every test calls the tools through, with every tool registered, and the record of what was called
+	suite = &acctest.Suite{NotReady: "the live tests need the throwaway Home Assistant: make testacc-tools"}
+	// planting is a connection of the suite's own for making what a test needs and checking what a tool said, apart from the tools' one
+	planting *homeassistantws.Conn
+	ha       *homeassistantclient.Client
+)
+
+// runSuite connects to the Home Assistant, runs the tests and holds the run to having called every tool and shown no secret, returning
+// the code to exit with.
+func runSuite(m *testing.M) int {
+	var err error
+	if env, err = testenv.FromEnv(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+
+		return 1
+	}
+
+	conn, err := start(context.Background())
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "acceptance setup:", err)
+
+		return 1
+	}
+	defer func() { _, _ = conn.Close(), planting.Close() }()
+
+	code := m.Run()
+	removeBinary()
+
+	// every registered tool must have answered something above, not only refused it. Only a whole run can say that, so a -run or -skip
+	// filter skips the check
+	if acctest.WholeRun() {
+		report, err := suite.CoverageReport()
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "\n"+err.Error())
+			code = 1
+		}
+		if report != "" {
+			fmt.Fprint(os.Stderr, report)
+			code = 1
+		}
+	}
+	if report := suite.LeakReport(); report != "" {
+		fmt.Fprint(os.Stderr, report)
+		code = 1
+	}
+	if err := env.Save(); err != nil {
+		fmt.Fprintln(os.Stderr, "noting what the commands answered:", err)
+		code = 1
+	}
+
+	return code
+}
+
+// start connects the suite to an MCP server registering every tool on the Home Assistant, and makes the suite's own connection.
+func start(ctx context.Context) (*homeassistantws.Conn, error) {
+	conn, err := env.Connect()
+	if err != nil {
+		return nil, err
+	}
+	if planting, err = env.Connect(); err != nil {
+		return nil, err
+	}
+	if ha, err = homeassistantclient.New(planting); err != nil {
+		return nil, err
+	}
+
+	// a Home Assistant that is not the release the client was made for is refused here, before a test fails on it less plainly
+	release, err := conn.Version(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if release != homeassistant.DocumentVersion {
+		return nil, fmt.Errorf("the Home Assistant at %s is %s, and the client was generated from %s", env.Server, release, homeassistant.DocumentVersion)
+	}
+
+	// the pretend devices the audits are held to finding: a battery nearly flat, a plug that cannot be reached
+	if err := env.Broker(ctx); err != nil {
+		return nil, err
+	}
+	if err := testenv.Pretending(ha).Standing(ctx); err != nil {
+		return nil, err
+	}
+
+	connected, err := served(ctx, conn, tools.Options{Toolsets: []string{registry.All}, EnableWrite: true, EnableDelete: true})
+	if err != nil {
+		return nil, err
+	}
+	suite = connected
+	for _, secret := range []string{env.Token, os.Getenv("HOME_ASSISTANT_TEST_PASSWORD")} {
+		suite.Secret(secret)
+	}
+
+	return conn, nil
+}
+
+// served is a client session to an MCP server registering the tools the options ask for on a connection.
+func served(ctx context.Context, conn *homeassistantws.Conn, opts tools.Options) (*acctest.Suite, error) {
+	srv := mcp.NewServer(&mcp.Implementation{Name: "home-assistant-mcp-acceptance", Version: "test"}, nil)
+	if _, err := tools.RegisterAll(srv, conn, opts); err != nil {
+		return nil, err
+	}
+
+	return acctest.Connect(ctx, srv)
+}
+
+// call calls a tool that is expected to answer.
+func call(t *testing.T, tool string, args map[string]any) map[string]any {
+	t.Helper()
+
+	if !suite.Ready {
+		t.Skip(suite.NotReady)
+	}
+
+	return suite.Call(t, tool, args)
+}
+
+// refused calls a tool that is expected to refuse, and answers what it said.
+func refused(t *testing.T, tool string, args map[string]any) string {
+	t.Helper()
+
+	if !suite.Ready {
+		t.Skip(suite.NotReady)
+	}
+
+	return suite.CallErr(t, tool, args)
+}
+
+// everyRow reads every page of a list a tool gives, a few rows at a time so that the paging is walked, and answers all its rows.
+func everyRow(t *testing.T, tool, field string, args map[string]any) []map[string]any {
+	t.Helper()
+
+	var rows []map[string]any
+	for offset := 0; ; {
+		paged := map[string]any{"limit": 40, "offset": offset}
+		maps.Copy(paged, args)
+
+		got := call(t, tool, paged)
+		rows = append(rows, acctest.Rows(t, got[field], field)...)
+
+		next := acctest.NumOr0(got["next_offset"])
+		if next == 0 {
+			if total := acctest.Num(t, got["total"], "total"); total != len(rows) {
+				t.Fatalf("%s says there are %d rows in all, and its pages held %d", tool, total, len(rows))
+			}
+
+			return rows
+		}
+		if next <= offset {
+			t.Fatalf("%s answered a next_offset of %d from %d", tool, next, offset)
+		}
+		offset = next
+	}
+}

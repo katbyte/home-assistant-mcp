@@ -1,0 +1,196 @@
+{
+  "Name": "Logger",
+  "Tag": "logger",
+  "Operations": [
+    {
+      "Name": "LoggerIntegrationLogLevel",
+      "OperationId": "logger/integration_log_level",
+      "Method": "CALL",
+      "Path": "logger/integration_log_level",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "logger/integration_log_level",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LoggerIntegrationLogLevelFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LoggerLogInfo",
+      "OperationId": "logger/log_info",
+      "Method": "CALL",
+      "Path": "logger/log_info",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "LoggerLogInfoResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "logger/log_info",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "LoggerLogLevel",
+      "OperationId": "logger/log_level",
+      "Method": "CALL",
+      "Path": "logger/log_level",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "logger/log_level",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LoggerLogLevelFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "LoggerIntegrationLogLevelFields",
+      "SchemaName": "LoggerIntegrationLogLevelFields",
+      "Fields": [
+        {
+          "Name": "Integration",
+          "JsonName": "integration",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Level",
+          "JsonName": "level",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Persistence",
+          "JsonName": "persistence",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LoggerLogLevelFieldsPersistence"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LoggerLogInfoResultItem",
+      "SchemaName": "LoggerLogInfoResultItem",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Level",
+          "JsonName": "level",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LoggerLogLevelFields",
+      "SchemaName": "LoggerLogLevelFields",
+      "Fields": [
+        {
+          "Name": "Level",
+          "JsonName": "level",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Module",
+          "JsonName": "module",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Persistence",
+          "JsonName": "persistence",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LoggerLogLevelFieldsPersistence"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Constants": [
+    {
+      "Name": "LoggerLogLevelFieldsPersistence",
+      "SchemaName": "LoggerLogLevelFieldsPersistence",
+      "Values": [
+        {
+          "Name": "LoggerLogLevelFieldsPersistenceNone",
+          "Value": "none"
+        },
+        {
+          "Name": "LoggerLogLevelFieldsPersistenceOnce",
+          "Value": "once"
+        },
+        {
+          "Name": "LoggerLogLevelFieldsPersistencePermanent",
+          "Value": "permanent"
+        }
+      ]
+    }
+  ]
+}

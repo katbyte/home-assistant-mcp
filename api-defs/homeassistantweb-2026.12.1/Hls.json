@@ -1,0 +1,170 @@
+{
+  "Name": "Hls",
+  "Tag": "hls",
+  "Operations": [
+    {
+      "Name": "GetHlsByTokenInitMp4",
+      "OperationId": "get__api_hls_token_init_mp4",
+      "Method": "GET",
+      "Path": "/api/hls/{token}/init.mp4",
+      "Description": "Declared by HlsInitView at homeassistant/components/stream/hls.py:350.",
+      "PathParameters": [
+        {
+          "Name": "token",
+          "Argument": "token",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetHlsByTokenMasterPlaylistM3u8",
+      "OperationId": "get__api_hls_token_master_playlist_m3u8",
+      "Method": "GET",
+      "Path": "/api/hls/{token}/master_playlist.m3u8",
+      "Description": "Declared by HlsMasterPlaylistView at homeassistant/components/stream/hls.py:115.",
+      "PathParameters": [
+        {
+          "Name": "token",
+          "Argument": "token",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetHlsByTokenPlaylistM3u8",
+      "OperationId": "get__api_hls_token_playlist_m3u8",
+      "Method": "GET",
+      "Path": "/api/hls/{token}/playlist.m3u8",
+      "Description": "Declared by HlsPlaylistView at homeassistant/components/stream/hls.py:163.",
+      "PathParameters": [
+        {
+          "Name": "token",
+          "Argument": "token",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "_HLS_msn",
+          "Field": "HLSMsn",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "_HLS_part",
+          "Field": "HLSPart",
+          "In": "Query",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetHlsByTokenSegmentBySequenceByPartNumM4s",
+      "OperationId": "get__api_hls_token_segment_sequence_part_num_m4s",
+      "Method": "GET",
+      "Path": "/api/hls/{token}/segment/{sequence}.{part_num}.m4s",
+      "Description": "Declared by HlsPartView at homeassistant/components/stream/hls.py:371.",
+      "PathParameters": [
+        {
+          "Name": "token",
+          "Argument": "token",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "sequence",
+          "Argument": "sequence",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "part_num",
+          "Argument": "partNum",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetHlsByTokenSegmentBySequenceM4s",
+      "OperationId": "get__api_hls_token_segment_sequence_m4s",
+      "Method": "GET",
+      "Path": "/api/hls/{token}/segment/{sequence}.m4s",
+      "Description": "Declared by HlsSegmentView at homeassistant/components/stream/hls.py:414.",
+      "PathParameters": [
+        {
+          "Name": "token",
+          "Argument": "token",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "sequence",
+          "Argument": "sequence",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ]
+}

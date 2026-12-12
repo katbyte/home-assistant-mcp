@@ -1,0 +1,339 @@
+{
+  "Name": "Logbook",
+  "Tag": "logbook",
+  "Operations": [
+    {
+      "Name": "LogbookEventStream",
+      "OperationId": "logbook/event_stream",
+      "Method": "CALL",
+      "Path": "logbook/event_stream",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "logbook/event_stream",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LogbookEventStreamFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LogbookGetActionCalls",
+      "OperationId": "logbook/get_action_calls",
+      "Method": "CALL",
+      "Path": "logbook/get_action_calls",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "logbook/get_action_calls",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LogbookGetActionCallsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LogbookGetEvents",
+      "OperationId": "logbook/get_events",
+      "Method": "CALL",
+      "Path": "logbook/get_events",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "LogbookGetEventsResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "logbook/get_events",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "LogbookGetEventsFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "LogbookEventStreamFields",
+      "SchemaName": "LogbookEventStreamFields",
+      "Fields": [
+        {
+          "Name": "DeviceIds",
+          "JsonName": "device_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "DeviceID"
+            }
+          }
+        },
+        {
+          "Name": "EndTime",
+          "JsonName": "end_time",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "EntityIds",
+          "JsonName": "entity_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "EntityID"
+            }
+          }
+        },
+        {
+          "Name": "StartTime",
+          "JsonName": "start_time",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LogbookGetActionCallsFields",
+      "SchemaName": "LogbookGetActionCallsFields",
+      "Fields": [
+        {
+          "Name": "EndTime",
+          "JsonName": "end_time",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "StartTime",
+          "JsonName": "start_time",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LogbookGetEventsFields",
+      "SchemaName": "LogbookGetEventsFields",
+      "Fields": [
+        {
+          "Name": "ContextId",
+          "JsonName": "context_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "DeviceIds",
+          "JsonName": "device_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "DeviceID"
+            }
+          }
+        },
+        {
+          "Name": "EndTime",
+          "JsonName": "end_time",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "EntityIds",
+          "JsonName": "entity_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "ID",
+              "ReferenceName": "EntityID"
+            }
+          }
+        },
+        {
+          "Name": "StartTime",
+          "JsonName": "start_time",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "LogbookGetEventsResultItem",
+      "SchemaName": "LogbookGetEventsResultItem",
+      "Fields": [
+        {
+          "Name": "Attributes",
+          "JsonName": "attributes",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "SubscribeEventsFields"
+          }
+        },
+        {
+          "Name": "ContextDomain",
+          "JsonName": "context_domain",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ContextEventType",
+          "JsonName": "context_event_type",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ContextId",
+          "JsonName": "context_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ContextService",
+          "JsonName": "context_service",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ContextUserId",
+          "JsonName": "context_user_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "UserID"
+          }
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          }
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ItemId",
+          "JsonName": "item_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "RunId",
+          "JsonName": "run_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Source",
+          "JsonName": "source",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "When",
+          "JsonName": "when",
+          "Type": {
+            "Type": "UnixFloat"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

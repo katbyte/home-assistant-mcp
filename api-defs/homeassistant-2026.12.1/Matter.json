@@ -1,0 +1,502 @@
+{
+  "Name": "Matter",
+  "Tag": "matter",
+  "Operations": [
+    {
+      "Name": "MatterCommission",
+      "OperationId": "matter/commission",
+      "Method": "CALL",
+      "Path": "matter/commission",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "matter/commission",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MatterCommissionFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MatterCommissionOnNetwork",
+      "OperationId": "matter/commission_on_network",
+      "Method": "CALL",
+      "Path": "matter/commission_on_network",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "matter/commission_on_network",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MatterCommissionOnNetworkFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MatterInterviewNode",
+      "OperationId": "matter/interview_node",
+      "Method": "CALL",
+      "Path": "matter/interview_node",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "matter/interview_node",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MatterInterviewNodeFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MatterNetworkTopology",
+      "OperationId": "matter/network_topology",
+      "Method": "CALL",
+      "Path": "matter/network_topology",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "matter/network_topology",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MatterNetworkTopologyFields"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "MatterNodeDiagnostics",
+      "OperationId": "matter/node_diagnostics",
+      "Method": "CALL",
+      "Path": "matter/node_diagnostics",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "matter/node_diagnostics",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MatterNodeDiagnosticsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MatterOpenCommissioningWindow",
+      "OperationId": "matter/open_commissioning_window",
+      "Method": "CALL",
+      "Path": "matter/open_commissioning_window",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "matter/open_commissioning_window",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MatterOpenCommissioningWindowFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MatterPingNode",
+      "OperationId": "matter/ping_node",
+      "Method": "CALL",
+      "Path": "matter/ping_node",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "matter/ping_node",
+        "Roles": [
+          "user"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MatterPingNodeFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MatterRemoveMatterFabric",
+      "OperationId": "matter/remove_matter_fabric",
+      "Method": "CALL",
+      "Path": "matter/remove_matter_fabric",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "matter/remove_matter_fabric",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MatterRemoveMatterFabricFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MatterSetThread",
+      "OperationId": "matter/set_thread",
+      "Method": "CALL",
+      "Path": "matter/set_thread",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "matter/set_thread",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MatterSetThreadFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MatterSetWifiCredentials",
+      "OperationId": "matter/set_wifi_credentials",
+      "Method": "CALL",
+      "Path": "matter/set_wifi_credentials",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "matter/set_wifi_credentials",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "MatterSetWifiCredentialsFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MatterSubscribeNetworkTopology",
+      "OperationId": "matter/subscribe_network_topology",
+      "Method": "CALL",
+      "Path": "matter/subscribe_network_topology",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "matter/subscribe_network_topology",
+        "Roles": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "Models": [
+    {
+      "Name": "MatterCommissionFields",
+      "SchemaName": "MatterCommissionFields",
+      "Fields": [
+        {
+          "Name": "Code",
+          "JsonName": "code",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NetworkOnly",
+          "JsonName": "network_only",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "MatterCommissionOnNetworkFields",
+      "SchemaName": "MatterCommissionOnNetworkFields",
+      "Fields": [
+        {
+          "Name": "IpAddr",
+          "JsonName": "ip_addr",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Pin",
+          "JsonName": "pin",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MatterInterviewNodeFields",
+      "SchemaName": "MatterInterviewNodeFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MatterNetworkTopologyFields",
+      "SchemaName": "MatterNetworkTopologyFields",
+      "Fields": [
+        {
+          "Name": "Refresh",
+          "JsonName": "refresh",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "MatterNodeDiagnosticsFields",
+      "SchemaName": "MatterNodeDiagnosticsFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MatterOpenCommissioningWindowFields",
+      "SchemaName": "MatterOpenCommissioningWindowFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MatterPingNodeFields",
+      "SchemaName": "MatterPingNodeFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MatterRemoveMatterFabricFields",
+      "SchemaName": "MatterRemoveMatterFabricFields",
+      "Fields": [
+        {
+          "Name": "DeviceId",
+          "JsonName": "device_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FabricIndex",
+          "JsonName": "fabric_index",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MatterSetThreadFields",
+      "SchemaName": "MatterSetThreadFields",
+      "Fields": [
+        {
+          "Name": "ThreadOperationDataset",
+          "JsonName": "thread_operation_dataset",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "MatterSetWifiCredentialsFields",
+      "SchemaName": "MatterSetWifiCredentialsFields",
+      "Fields": [
+        {
+          "Name": "NetworkName",
+          "JsonName": "network_name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

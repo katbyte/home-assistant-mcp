@@ -1,0 +1,87 @@
+{
+  "Name": "Update",
+  "Tag": "update",
+  "Operations": [
+    {
+      "Name": "UpdateReleaseNotes",
+      "OperationId": "update/release_notes",
+      "Method": "CALL",
+      "Path": "update/release_notes",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "UpdateReleaseNotesResult"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "update/release_notes",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "UpdateReleaseNotesFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "UpdateReleaseNotesFields",
+      "SchemaName": "UpdateReleaseNotesFields",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "UpdateReleaseNotesResult",
+      "SchemaName": "UpdateReleaseNotesResult",
+      "Fields": [
+        {
+          "Name": "Messages",
+          "JsonName": "messages",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ReleaseNotes",
+          "JsonName": "release_notes",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

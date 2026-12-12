@@ -1,0 +1,157 @@
+{
+  "Name": "ShoppingList",
+  "Tag": "shopping_list",
+  "Operations": [
+    {
+      "Name": "GetShoppingList",
+      "OperationId": "get__api_shopping_list",
+      "Method": "GET",
+      "Path": "/api/shopping_list",
+      "Description": "Declared by ShoppingListView at homeassistant/components/shopping_list/__init__.py:67.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ShoppingListItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostShoppingListClearCompleted",
+      "OperationId": "post__api_shopping_list_clear_completed",
+      "Method": "POST",
+      "Path": "/api/shopping_list/clear_completed",
+      "Description": "Declared by ClearCompletedItemsView at homeassistant/components/shopping_list/__init__.py:113.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostShoppingListClearCompletedAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostShoppingListItem",
+      "OperationId": "post__api_shopping_list_item",
+      "Method": "POST",
+      "Path": "/api/shopping_list/item",
+      "Description": "Declared by CreateShoppingListItemView at homeassistant/components/shopping_list/__init__.py:99.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostShoppingListItemRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ShoppingListItem"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostShoppingListItemByItemId",
+      "OperationId": "post__api_shopping_list_item_item_id",
+      "Method": "POST",
+      "Path": "/api/shopping_list/item/{item_id}",
+      "Description": "Declared by UpdateShoppingListItemView at homeassistant/components/shopping_list/__init__.py:79.",
+      "PathParameters": [
+        {
+          "Name": "item_id",
+          "Argument": "itemId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ShoppingListItem"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "PostShoppingListClearCompletedAnswer",
+      "Fields": [
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostShoppingListItemRequest",
+      "Fields": [
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ShoppingListItem",
+      "SchemaName": "ShoppingListItem",
+      "Fields": [
+        {
+          "Name": "Complete",
+          "JsonName": "complete",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

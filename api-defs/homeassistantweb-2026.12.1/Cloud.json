@@ -1,0 +1,273 @@
+{
+  "Name": "Cloud",
+  "Tag": "cloud",
+  "Operations": [
+    {
+      "Name": "GetCloudSupportPackage",
+      "OperationId": "get__api_cloud_support_package",
+      "Method": "GET",
+      "Path": "/api/cloud/support_package",
+      "Description": "Declared by DownloadSupportPackageView at homeassistant/components/cloud/http_api.py:483. For administrators only.",
+      "Response": {
+        "ContentType": "application/octet-stream",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostCloudForgotPassword",
+      "OperationId": "post__api_cloud_forgot_password",
+      "Method": "POST",
+      "Path": "/api/cloud/forgot_password",
+      "Description": "Declared by CloudForgotPasswordView at homeassistant/components/cloud/http_api.py:459. For administrators only.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostCloudForgotPasswordRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostCloudGoogleActionsSync",
+      "OperationId": "post__api_cloud_google_actions_sync",
+      "Method": "POST",
+      "Path": "/api/cloud/google_actions/sync",
+      "Description": "Declared by GoogleActionsSyncView at homeassistant/components/cloud/http_api.py:249. For administrators only.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostCloudLogin",
+      "OperationId": "post__api_cloud_login",
+      "Method": "POST",
+      "Path": "/api/cloud/login",
+      "Description": "Declared by CloudLoginView at homeassistant/components/cloud/http_api.py:266. For administrators only.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostCloudLoginRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostCloudLogout",
+      "OperationId": "post__api_cloud_logout",
+      "Method": "POST",
+      "Path": "/api/cloud/logout",
+      "Description": "Declared by CloudLogoutView at homeassistant/components/cloud/http_api.py:338. For administrators only.",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostCloudRegister",
+      "OperationId": "post__api_cloud_register",
+      "Method": "POST",
+      "Path": "/api/cloud/register",
+      "Description": "Declared by CloudRegisterView at homeassistant/components/cloud/http_api.py:387. For administrators only.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostCloudRegisterRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostCloudRegisterAutoLogin",
+      "OperationId": "post__api_cloud_register_auto_login",
+      "Method": "POST",
+      "Path": "/api/cloud/register_auto_login",
+      "Description": "Declared by CloudRegisterAutoLoginView at homeassistant/components/cloud/http_api.py:413. For administrators only.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostCloudRegisterAutoLoginRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "PostCloudResendConfirm",
+      "OperationId": "post__api_cloud_resend_confirm",
+      "Method": "POST",
+      "Path": "/api/cloud/resend_confirm",
+      "Description": "Declared by CloudResendConfirmView at homeassistant/components/cloud/http_api.py:439. For administrators only.",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PostCloudResendConfirmRequest"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "PostCloudForgotPasswordRequest",
+      "Fields": [
+        {
+          "Name": "Email",
+          "JsonName": "email",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostCloudLoginRequest",
+      "Fields": [
+        {
+          "Name": "CheckConnection",
+          "JsonName": "check_connection",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Code",
+          "JsonName": "code",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Email",
+          "JsonName": "email",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PostCloudRegisterAutoLoginRequest",
+      "Fields": [
+        {
+          "Name": "Email",
+          "JsonName": "email",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostCloudRegisterRequest",
+      "Fields": [
+        {
+          "Name": "Email",
+          "JsonName": "email",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "PostCloudResendConfirmRequest",
+      "Fields": [
+        {
+          "Name": "Email",
+          "JsonName": "email",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

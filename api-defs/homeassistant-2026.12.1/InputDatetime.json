@@ -1,0 +1,294 @@
+{
+  "Name": "InputDatetime",
+  "Tag": "input_datetime",
+  "Operations": [
+    {
+      "Name": "InputDatetimeCreate",
+      "OperationId": "input_datetime/create",
+      "Method": "CALL",
+      "Path": "input_datetime/create",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "InputDatetime"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_datetime/create",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputDatetimeCreateFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputDatetimeDelete",
+      "OperationId": "input_datetime/delete",
+      "Method": "CALL",
+      "Path": "input_datetime/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_datetime/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputDatetimeDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputDatetimeList",
+      "OperationId": "input_datetime/list",
+      "Method": "CALL",
+      "Path": "input_datetime/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "InputDatetime"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_datetime/list",
+        "Read": true,
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "InputDatetimeSubscribe",
+      "OperationId": "input_datetime/subscribe",
+      "Method": "CALL",
+      "Path": "input_datetime/subscribe",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_datetime/subscribe",
+        "Roles": [
+          "user"
+        ]
+      }
+    },
+    {
+      "Name": "InputDatetimeUpdate",
+      "OperationId": "input_datetime/update",
+      "Method": "CALL",
+      "Path": "input_datetime/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "InputDatetime"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "input_datetime/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InputDatetimeUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "InputDatetime",
+      "SchemaName": "InputDatetime",
+      "Fields": [
+        {
+          "Name": "HasDate",
+          "JsonName": "has_date",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "HasTime",
+          "JsonName": "has_time",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputDatetimeCreateFields",
+      "SchemaName": "InputDatetimeCreateFields",
+      "Fields": [
+        {
+          "Name": "HasDate",
+          "JsonName": "has_date",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "HasTime",
+          "JsonName": "has_time",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Initial",
+          "JsonName": "initial",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputDatetimeDeleteFields",
+      "SchemaName": "InputDatetimeDeleteFields",
+      "Fields": [
+        {
+          "Name": "InputDatetimeId",
+          "JsonName": "input_datetime_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "InputDatetimeUpdateFields",
+      "SchemaName": "InputDatetimeUpdateFields",
+      "Fields": [
+        {
+          "Name": "HasDate",
+          "JsonName": "has_date",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "HasTime",
+          "JsonName": "has_time",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Icon",
+          "JsonName": "icon",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Initial",
+          "JsonName": "initial",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "InputDatetimeId",
+          "JsonName": "input_datetime_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ]
+}

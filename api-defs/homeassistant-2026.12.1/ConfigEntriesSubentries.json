@@ -1,0 +1,210 @@
+{
+  "Name": "ConfigEntriesSubentries",
+  "Tag": "config_entries/subentries",
+  "Operations": [
+    {
+      "Name": "ConfigEntriesSubentriesDelete",
+      "OperationId": "config_entries/subentries/delete",
+      "Method": "CALL",
+      "Path": "config_entries/subentries/delete",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config_entries/subentries/delete",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntriesSubentriesDeleteFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesSubentriesList",
+      "OperationId": "config_entries/subentries/list",
+      "Method": "CALL",
+      "Path": "config_entries/subentries/list",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntriesSubentriesListResultItem"
+          }
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config_entries/subentries/list",
+        "Read": true,
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntriesSubentriesListFields"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesSubentriesUpdate",
+      "OperationId": "config_entries/subentries/update",
+      "Method": "CALL",
+      "Path": "config_entries/subentries/update",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": null,
+      "Call": {
+        "Method": "config_entries/subentries/update",
+        "Roles": [
+          "admin"
+        ]
+      },
+      "Arguments": [
+        {
+          "Name": "fields",
+          "Argument": "fields",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntriesSubentriesUpdateFields"
+          },
+          "Required": true
+        }
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ConfigEntriesSubentriesDeleteFields",
+      "SchemaName": "ConfigEntriesSubentriesDeleteFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SubentryId",
+          "JsonName": "subentry_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesSubentriesListFields",
+      "SchemaName": "ConfigEntriesSubentriesListFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesSubentriesListResultItem",
+      "SchemaName": "ConfigEntriesSubentriesListResultItem",
+      "Fields": [
+        {
+          "Name": "SubentryId",
+          "JsonName": "subentry_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SubentryType",
+          "JsonName": "subentry_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UniqueId",
+          "JsonName": "unique_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesSubentriesUpdateFields",
+      "SchemaName": "ConfigEntriesSubentriesUpdateFields",
+      "Fields": [
+        {
+          "Name": "EntryId",
+          "JsonName": "entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SubentryId",
+          "JsonName": "subentry_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ]
+}
