@@ -613,48 +613,7 @@
     }
   },
   "GET /api/config/automation/config/{config_key}": {
-    "kinds": [
-      "object"
-    ],
-    "fields": {
-      "actions": {
-        "kinds": [
-          "array"
-        ]
-      },
-      "alias": {
-        "kinds": [
-          "string"
-        ]
-      },
-      "id": {
-        "kinds": [
-          "string"
-        ]
-      },
-      "triggers": {
-        "kinds": [
-          "array"
-        ],
-        "items": {
-          "kinds": [
-            "object"
-          ],
-          "fields": {
-            "event_type": {
-              "kinds": [
-                "string"
-              ]
-            },
-            "trigger": {
-              "kinds": [
-                "string"
-              ]
-            }
-          }
-        }
-      }
-    }
+    "any": true
   },
   "GET /api/config/config_entries/entry": {
     "kinds": [
@@ -913,29 +872,7 @@
               ]
             },
             "schema": {
-              "kinds": [
-                "array"
-              ],
-              "items": {
-                "kinds": [
-                  "object"
-                ],
-                "keyed": {
-                  "kinds": [
-                    "boolean",
-                    "integer",
-                    "object",
-                    "string"
-                  ],
-                  "fields": {
-                    "suggested_value": {
-                      "kinds": [
-                        "integer"
-                      ]
-                    }
-                  }
-                }
-              }
+              "any": true
             },
             "type": {
               "kinds": [
@@ -1051,43 +988,10 @@
     }
   },
   "GET /api/config/scene/config/{config_key}": {
-    "kinds": [
-      "object"
-    ],
-    "fields": {
-      "entities": {
-        "kinds": [
-          "object"
-        ]
-      },
-      "id": {
-        "kinds": [
-          "string"
-        ]
-      },
-      "name": {
-        "kinds": [
-          "string"
-        ]
-      }
-    }
+    "any": true
   },
   "GET /api/config/script/config/{config_key}": {
-    "kinds": [
-      "object"
-    ],
-    "fields": {
-      "alias": {
-        "kinds": [
-          "string"
-        ]
-      },
-      "sequence": {
-        "kinds": [
-          "array"
-        ]
-      }
-    }
+    "any": true
   },
   "GET /api/core/state": {
     "kinds": [
@@ -1824,6 +1728,16 @@
             "string"
           ]
         },
+        "context_message": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "context_name": {
+          "kinds": [
+            "string"
+          ]
+        },
         "context_service": {
           "kinds": [
             "string"
@@ -1877,7 +1791,8 @@
         "source": {
           "kinds": [
             "string"
-          ]
+          ],
+          "null": true
         },
         "state": {
           "kinds": [
@@ -1897,6 +1812,8 @@
         "context_entity_id_name",
         "context_event_type",
         "context_id",
+        "context_message",
+        "context_name",
         "context_service",
         "context_state",
         "context_user_id",
@@ -1955,6 +1872,16 @@
             "string"
           ]
         },
+        "context_message": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "context_name": {
+          "kinds": [
+            "string"
+          ]
+        },
         "context_service": {
           "kinds": [
             "string"
@@ -2008,7 +1935,8 @@
         "source": {
           "kinds": [
             "string"
-          ]
+          ],
+          "null": true
         },
         "state": {
           "kinds": [
@@ -2028,6 +1956,8 @@
         "context_entity_id_name",
         "context_event_type",
         "context_id",
+        "context_message",
+        "context_name",
         "context_service",
         "context_state",
         "context_user_id",
@@ -4695,19 +4625,7 @@
               ]
             },
             "options": {
-              "kinds": [
-                "array"
-              ],
-              "items": {
-                "kinds": [
-                  "array"
-                ],
-                "items": {
-                  "kinds": [
-                    "string"
-                  ]
-                }
-              }
+              "any": true
             },
             "required": {
               "kinds": [
@@ -4715,60 +4633,7 @@
               ]
             },
             "schema": {
-              "kinds": [
-                "array"
-              ],
-              "items": {
-                "kinds": [
-                  "object"
-                ],
-                "fields": {
-                  "default": {
-                    "kinds": [
-                      "string"
-                    ]
-                  },
-                  "name": {
-                    "kinds": [
-                      "string"
-                    ]
-                  },
-                  "optional": {
-                    "kinds": [
-                      "boolean"
-                    ]
-                  },
-                  "required": {
-                    "kinds": [
-                      "boolean"
-                    ]
-                  },
-                  "secret": {
-                    "kinds": [
-                      "boolean"
-                    ]
-                  },
-                  "selector": {
-                    "kinds": [
-                      "object"
-                    ],
-                    "keyed": {
-                      "any": true
-                    }
-                  },
-                  "type": {
-                    "kinds": [
-                      "string"
-                    ]
-                  }
-                },
-                "optional": [
-                  "default",
-                  "optional",
-                  "secret",
-                  "type"
-                ]
-              }
+              "any": true
             },
             "secret": {
               "kinds": [
@@ -4836,19 +4701,27 @@
         "null": true
       },
       "menu_options": {
-        "kinds": [
-          "array"
-        ],
-        "items": {
-          "kinds": [
-            "string"
-          ]
-        }
+        "any": true
       },
       "preview": {
         "null": true
       },
+      "reason": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "sort": {
+        "kinds": [
+          "boolean"
+        ]
+      },
       "step_id": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "translation_domain": {
         "kinds": [
           "string"
         ]
@@ -4860,10 +4733,16 @@
       }
     },
     "optional": [
+      "data_schema",
+      "description_placeholders",
       "errors",
       "last_step",
       "menu_options",
-      "preview"
+      "preview",
+      "reason",
+      "sort",
+      "step_id",
+      "translation_domain"
     ]
   },
   "POST /api/config/config_entries/flow/{flow_id}": {
@@ -4907,60 +4786,7 @@
               ]
             },
             "schema": {
-              "kinds": [
-                "array"
-              ],
-              "items": {
-                "kinds": [
-                  "object"
-                ],
-                "fields": {
-                  "default": {
-                    "kinds": [
-                      "string"
-                    ]
-                  },
-                  "name": {
-                    "kinds": [
-                      "string"
-                    ]
-                  },
-                  "optional": {
-                    "kinds": [
-                      "boolean"
-                    ]
-                  },
-                  "required": {
-                    "kinds": [
-                      "boolean"
-                    ]
-                  },
-                  "secret": {
-                    "kinds": [
-                      "boolean"
-                    ]
-                  },
-                  "selector": {
-                    "kinds": [
-                      "object"
-                    ],
-                    "keyed": {
-                      "any": true
-                    }
-                  },
-                  "type": {
-                    "kinds": [
-                      "string"
-                    ]
-                  }
-                },
-                "optional": [
-                  "default",
-                  "optional",
-                  "secret",
-                  "type"
-                ]
-              }
+              "any": true
             },
             "secret": {
               "kinds": [
@@ -5002,6 +4828,7 @@
         "kinds": [
           "object"
         ],
+        "null": true,
         "keyed": {}
       },
       "flow_id": {
@@ -5015,6 +4842,9 @@
         ]
       },
       "last_step": {
+        "kinds": [
+          "boolean"
+        ],
         "null": true
       },
       "minor_version": {
@@ -5023,52 +4853,12 @@
         ]
       },
       "options": {
-        "kinds": [
-          "object"
-        ],
-        "fields": {
-          "name": {
-            "kinds": [
-              "string"
-            ]
-          },
-          "round": {
-            "kinds": [
-              "number"
-            ]
-          },
-          "source": {
-            "kinds": [
-              "string"
-            ]
-          },
-          "time_window": {
-            "kinds": [
-              "object"
-            ],
-            "fields": {
-              "seconds": {
-                "kinds": [
-                  "integer"
-                ]
-              }
-            }
-          },
-          "unit_time": {
-            "kinds": [
-              "string"
-            ]
-          }
-        },
-        "optional": [
-          "name",
-          "round",
-          "source",
-          "time_window",
-          "unit_time"
-        ]
+        "any": true
       },
       "preview": {
+        "kinds": [
+          "string"
+        ],
         "null": true
       },
       "result": {
@@ -5283,29 +5073,7 @@
               ]
             },
             "schema": {
-              "kinds": [
-                "array"
-              ],
-              "items": {
-                "kinds": [
-                  "object"
-                ],
-                "keyed": {
-                  "kinds": [
-                    "boolean",
-                    "integer",
-                    "object",
-                    "string"
-                  ],
-                  "fields": {
-                    "suggested_value": {
-                      "kinds": [
-                        "integer"
-                      ]
-                    }
-                  }
-                }
-              }
+              "any": true
             },
             "selector": {
               "kinds": [

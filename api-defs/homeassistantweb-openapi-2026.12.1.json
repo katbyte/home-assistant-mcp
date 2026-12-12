@@ -341,25 +341,11 @@
                 "optional": {
                   "type": "boolean"
                 },
-                "options": {
-                  "items": {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  },
-                  "type": "array"
-                },
+                "options": {},
                 "required": {
                   "type": "boolean"
                 },
-                "schema": {
-                  "items": {
-                    "additionalProperties": {},
-                    "type": "object"
-                  },
-                  "type": "array"
-                },
+                "schema": {},
                 "secret": {
                   "type": "boolean"
                 },
@@ -404,46 +390,18 @@
             "nullable": true,
             "type": "boolean"
           },
-          "menu_options": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
+          "menu_options": {},
           "minor_version": {
             "type": "integer"
           },
-          "options": {
-            "properties": {
-              "name": {
-                "type": "string"
-              },
-              "round": {
-                "type": "number"
-              },
-              "source": {
-                "type": "string"
-              },
-              "time_window": {
-                "properties": {
-                  "seconds": {
-                    "type": "integer"
-                  }
-                },
-                "required": [
-                  "seconds"
-                ],
-                "title": "FlowResultOptionsTimeWindow",
-                "type": "object"
-              },
-              "unit_time": {
-                "type": "string"
-              }
-            },
-            "title": "FlowResultOptions",
-            "type": "object"
+          "options": {},
+          "preview": {
+            "nullable": true,
+            "type": "string"
           },
-          "preview": {},
+          "reason": {
+            "type": "string"
+          },
           "result": {
             "properties": {
               "created_at": {
@@ -543,6 +501,9 @@
             "title": "FlowResultResult",
             "type": "object"
           },
+          "sort": {
+            "type": "boolean"
+          },
           "step_id": {
             "type": "string"
           },
@@ -550,6 +511,9 @@
             "type": "array"
           },
           "title": {
+            "type": "string"
+          },
+          "translation_domain": {
             "type": "string"
           },
           "type": {
@@ -561,7 +525,6 @@
           }
         },
         "required": [
-          "description_placeholders",
           "flow_id",
           "handler",
           "type"
@@ -590,6 +553,12 @@
             "type": "string"
           },
           "context_id": {
+            "type": "string"
+          },
+          "context_message": {
+            "type": "string"
+          },
+          "context_name": {
             "type": "string"
           },
           "context_service": {
@@ -624,6 +593,7 @@
             "type": "string"
           },
           "source": {
+            "nullable": true,
             "type": "string"
           },
           "state": {
@@ -691,7 +661,10 @@
             "nullable": true,
             "type": "boolean"
           },
-          "preview": {},
+          "preview": {
+            "nullable": true,
+            "type": "string"
+          },
           "result": {
             "type": "string"
           },
@@ -2251,46 +2224,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "actions": {
-                      "type": "array"
-                    },
-                    "alias": {
-                      "type": "string"
-                    },
-                    "id": {
-                      "type": "string"
-                    },
-                    "triggers": {
-                      "items": {
-                        "properties": {
-                          "event_type": {
-                            "type": "string"
-                          },
-                          "trigger": {
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "event_type",
-                          "trigger"
-                        ],
-                        "title": "GetConfigAutomationConfigConfigKeyAnswerTriggersItem",
-                        "type": "object"
-                      },
-                      "type": "array"
-                    }
-                  },
-                  "required": [
-                    "actions",
-                    "alias",
-                    "id",
-                    "triggers"
-                  ],
-                  "title": "GetConfigAutomationConfigConfigKeyAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -3035,26 +2969,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "entities": {
-                      "type": "object"
-                    },
-                    "id": {
-                      "type": "string"
-                    },
-                    "name": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "entities",
-                    "id",
-                    "name"
-                  ],
-                  "title": "GetConfigSceneConfigConfigKeyAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -3172,22 +3087,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "alias": {
-                      "type": "string"
-                    },
-                    "sequence": {
-                      "type": "array"
-                    }
-                  },
-                  "required": [
-                    "alias",
-                    "sequence"
-                  ],
-                  "title": "GetConfigScriptConfigConfigKeyAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -7583,7 +7483,10 @@
                       "nullable": true,
                       "type": "boolean"
                     },
-                    "preview": {},
+                    "preview": {
+                      "nullable": true,
+                      "type": "string"
+                    },
                     "step_id": {
                       "type": "string"
                     },

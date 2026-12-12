@@ -4,8 +4,10 @@ package homeassistant
 
 // ConfigEntriesFlowProgressResultItemContext is the "ConfigEntriesFlowProgressResultItemContext" schema.
 type ConfigEntriesFlowProgressResultItemContext struct {
-	EntryId           ConfigEntryID     `json:"entry_id"`
-	Source            string            `json:"source"`
-	TitlePlaceholders map[string]string `json:"title_placeholders"`
-	UniqueId          string            `json:"unique_id"`
+	DiscoveryKey      *ConfigEntriesFlowProgressResultItemContextDiscoveryKey `json:"discovery_key,omitempty"`
+	DismissProtected  bool                                                    `json:"dismiss_protected"`
+	EntryId           ConfigEntryID                                           `json:"entry_id,omitempty"`
+	Source            string                                                  `json:"source"`
+	TitlePlaceholders map[string]string                                       `json:"title_placeholders,omitzero"`
+	UniqueId          string                                                  `json:"unique_id"`
 }

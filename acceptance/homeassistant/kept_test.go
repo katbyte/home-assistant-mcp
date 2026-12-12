@@ -39,48 +39,48 @@ const suiteItem = "Suite Kept Item"
 func everyKept() []kept {
 	return []kept{
 		{"input_boolean", "input_boolean", "name", true, "icon", "mdi:pencil", func(ctx context.Context, ha *homeassistantclient.Client) (any, error) {
-			res, err := ha.InputBoolean.Create(ctx, homeassistant.InputBooleanCreateFields{Name: suiteItem, Icon: "mdi:test-tube"})
+			res, err := ha.InputBoolean.Create(ctx, homeassistant.InputBooleanCreateFields{Name: suiteItem, Icon: "mdi:test-tube", Initial: new(true)})
 
 			return res.Answer, err
 		}},
 		{"input_button", "input_button", "name", true, "icon", "mdi:pencil", func(ctx context.Context, ha *homeassistantclient.Client) (any, error) {
-			res, err := ha.InputButton.Create(ctx, homeassistant.InputButtonCreateFields{Name: suiteItem})
+			res, err := ha.InputButton.Create(ctx, homeassistant.InputButtonCreateFields{Name: suiteItem, Icon: "mdi:gesture-tap"})
 
 			return res.Answer, err
 		}},
 		{"input_datetime", "input_datetime", "name", true, "icon", "mdi:pencil", func(ctx context.Context, ha *homeassistantclient.Client) (any, error) {
-			res, err := ha.InputDatetime.Create(ctx, homeassistant.InputDatetimeCreateFields{Name: suiteItem, HasDate: new(true), HasTime: new(true)})
+			res, err := ha.InputDatetime.Create(ctx, homeassistant.InputDatetimeCreateFields{Name: suiteItem, Icon: "mdi:calendar", HasDate: new(true), HasTime: new(true), Initial: "2026-01-02 03:04:05"})
 
 			return res.Answer, err
 		}},
 		// from 0, which is a lowest value and not one left out
 		{"input_number", "input_number", "name", true, "icon", "mdi:pencil", func(ctx context.Context, ha *homeassistantclient.Client) (any, error) {
-			res, err := ha.InputNumber.Create(ctx, homeassistant.InputNumberCreateFields{Name: suiteItem, Min: 0, Max: 10, Step: 0.5, Mode: "slider"})
+			res, err := ha.InputNumber.Create(ctx, homeassistant.InputNumberCreateFields{Name: suiteItem, Icon: "mdi:gauge", Min: 0, Max: 10, Step: 0.5, Initial: new(2.5), Mode: "slider", UnitOfMeasurement: "W", DeviceClass: "power"})
 
 			return res.Answer, err
 		}},
 		{"input_select", "input_select", "name", true, "icon", "mdi:pencil", func(ctx context.Context, ha *homeassistantclient.Client) (any, error) {
-			res, err := ha.InputSelect.Create(ctx, homeassistant.InputSelectCreateFields{Name: suiteItem, Options: []string{"one", "two"}})
+			res, err := ha.InputSelect.Create(ctx, homeassistant.InputSelectCreateFields{Name: suiteItem, Icon: "mdi:format-list-bulleted", Options: []string{"one", "two"}, Initial: "two"})
 
 			return res.Answer, err
 		}},
 		{"input_text", "input_text", "name", true, "icon", "mdi:pencil", func(ctx context.Context, ha *homeassistantclient.Client) (any, error) {
-			res, err := ha.InputText.Create(ctx, homeassistant.InputTextCreateFields{Name: suiteItem, Max: 20})
+			res, err := ha.InputText.Create(ctx, homeassistant.InputTextCreateFields{Name: suiteItem, Icon: "mdi:form-textbox", Min: 1, Max: 20, Initial: "hello", Pattern: "[a-z]+", Mode: "text", UnitOfMeasurement: "letters"})
 
 			return res.Answer, err
 		}},
 		{"counter", "counter", "name", true, "icon", "mdi:pencil", func(ctx context.Context, ha *homeassistantclient.Client) (any, error) {
-			res, err := ha.Counter.Create(ctx, homeassistant.CounterCreateFields{Name: suiteItem, Step: 2, Minimum: client.NullableOf(0), Maximum: client.NullableOf(10)})
+			res, err := ha.Counter.Create(ctx, homeassistant.CounterCreateFields{Name: suiteItem, Icon: "mdi:counter", Initial: 4, Step: 2, Minimum: client.NullableOf(0), Maximum: client.NullableOf(10), Restore: new(false)})
 
 			return res.Answer, err
 		}},
 		{"timer", "timer", "name", true, "icon", "mdi:pencil", func(ctx context.Context, ha *homeassistantclient.Client) (any, error) {
-			res, err := ha.Timer.Create(ctx, homeassistant.TimerCreateFields{Name: suiteItem, Duration: "00:05:00"})
+			res, err := ha.Timer.Create(ctx, homeassistant.TimerCreateFields{Name: suiteItem, Icon: "mdi:timer", Duration: "00:05:00", Restore: new(true)})
 
 			return res.Answer, err
 		}},
 		{"schedule", "schedule", "name", true, "icon", "mdi:pencil", func(ctx context.Context, ha *homeassistantclient.Client) (any, error) {
-			res, err := ha.Schedule.Create(ctx, homeassistant.ScheduleCreateFields{Name: suiteItem})
+			res, err := ha.Schedule.Create(ctx, homeassistant.ScheduleCreateFields{Name: suiteItem, Icon: "mdi:calendar-clock", Monday: []homeassistant.ScheduleTime{{From: "07:00:00", To: "09:00:00", Data: map[string]any{"mode": "comfort", "level": 2}}}, Tuesday: []homeassistant.ScheduleTime{{From: "07:00:00", To: "08:00:00"}}, Wednesday: []homeassistant.ScheduleTime{{From: "06:00:00", To: "07:00:00"}}, Thursday: []homeassistant.ScheduleTime{{From: "08:00:00", To: "09:00:00"}}, Friday: []homeassistant.ScheduleTime{{From: "17:00:00", To: "23:00:00"}}, Saturday: []homeassistant.ScheduleTime{{From: "09:00:00", To: "12:00:00"}}, Sunday: []homeassistant.ScheduleTime{{From: "22:00:00", To: "24:00:00"}}})
 
 			return res.Answer, err
 		}},

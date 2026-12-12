@@ -181,7 +181,7 @@ Needs no Home Assistant: it reports what would be registered, not what a Home As
 			}
 			_, _ = fmt.Fprintf(out, "\ntoolsets: all, %s\n", strings.Join(tools.ToolsetNames(), ", "))
 			_, _ = fmt.Fprintf(out, "families: %s\n", strings.Join(tools.FamilyNames(), ", "))
-			_, _ = fmt.Fprintf(out, "select with --toolsets / HOME_ASSISTANT_TOOLSETS; core is always included. Default is %s - use --toolsets all for every tool. --allow-tools adds tools to the sets by name, and with no --toolsets registers only the tools it names; --deny-tools takes tools away.\n", strings.Join(DefaultToolsets, ","))
+			_, _ = fmt.Fprintf(out, "select with --toolsets / HOME_ASSISTANT_TOOLSETS; core is always included. Default is %s - use --toolsets all for every tool but service_call and backup_restore, which --toolsets all,actions,backups adds. --allow-tools adds tools to the sets by name, and with no --toolsets registers only the tools it names; --deny-tools takes tools away.\n", strings.Join(DefaultToolsets, ","))
 
 			return nil
 		},

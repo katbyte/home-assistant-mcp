@@ -4,14 +4,14 @@ package homeassistant
 
 // EntityEntry is the "EntityEntry" schema.
 type EntityEntry struct {
-	Aliases             []string                  `json:"aliases"`
+	Aliases             []*string                 `json:"aliases"`
 	AreaId              AreaID                    `json:"area_id"`
 	Capabilities        map[string]any            `json:"capabilities"`
 	Categories          map[string]any            `json:"categories"`
 	ConfigEntryId       ConfigEntryID             `json:"config_entry_id"`
 	ConfigSubentryId    any                       `json:"config_subentry_id"`
 	CreatedAt           UnixFloat                 `json:"created_at"`
-	DeviceClass         any                       `json:"device_class"`
+	DeviceClass         string                    `json:"device_class"`
 	DeviceId            DeviceID                  `json:"device_id"`
 	DisabledBy          string                    `json:"disabled_by"`
 	EntityCategory      EntityCategory            `json:"entity_category"`
@@ -24,7 +24,7 @@ type EntityEntry struct {
 	Name                string                    `json:"name"`
 	NextNamePart        string                    `json:"next_name_part"`
 	Options             map[string]map[string]any `json:"options"`
-	OriginalDeviceClass any                       `json:"original_device_class"`
+	OriginalDeviceClass string                    `json:"original_device_class"`
 	OriginalIcon        any                       `json:"original_icon"`
 	OriginalName        string                    `json:"original_name"`
 	Platform            string                    `json:"platform"`

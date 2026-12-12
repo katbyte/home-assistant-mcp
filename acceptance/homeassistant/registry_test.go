@@ -174,10 +174,13 @@ func TestTheRegistriesAreWrittenAndReadBack(t *testing.T) {
 
 	// a field is cleared by sending it as null, and a list by sending it empty
 	clearedDevice := homeassistant.ConfigDeviceRegistryUpdateFields{DeviceId: device, AreaId: client.Null[homeassistant.AreaID](), NameByUser: client.Null[string](), Labels: []homeassistant.LabelID{}}
-	clearedEntity := homeassistant.ConfigEntityRegistryUpdateFields{EntityId: entity, AreaId: client.Null[homeassistant.AreaID](), Name: client.Null[string](), Icon: client.Null[string](), HiddenBy: client.Null[homeassistant.ConfigBy](), Labels: []homeassistant.LabelID{}, Aliases: []string{}}
+	clearedEntity := homeassistant.ConfigEntityRegistryUpdateFields{EntityId: entity, AreaId: client.Null[homeassistant.AreaID](), Name: client.Null[string](), Icon: client.Null[string](), HiddenBy: client.Null[homeassistant.ConfigBy](), Labels: []homeassistant.LabelID{}, Aliases: []*string{}}
 	t.Cleanup(func() {
+		// left with its own name as its one alias, as it started
+		restored := clearedEntity
+		restored.Aliases = []*string{nil}
 		_, _ = ha.ConfigDeviceRegistry.Update(after, clearedDevice)
-		_, _ = ha.ConfigEntityRegistry.Update(after, clearedEntity)
+		_, _ = ha.ConfigEntityRegistry.Update(after, restored)
 	})
 
 	if _, err := ha.ConfigDeviceRegistry.Update(ctx, homeassistant.ConfigDeviceRegistryUpdateFields{DeviceId: device, AreaId: client.NullableOf(area), NameByUser: client.NullableOf("Suite Device"), Labels: []homeassistant.LabelID{label}}); err != nil {
@@ -191,7 +194,7 @@ func TestTheRegistriesAreWrittenAndReadBack(t *testing.T) {
 		t.Errorf("the device is not listed in the area under its new name: %+v", devices.Answer)
 	}
 
-	if _, err := ha.ConfigEntityRegistry.Update(ctx, homeassistant.ConfigEntityRegistryUpdateFields{EntityId: entity, AreaId: client.NullableOf(area), Name: client.NullableOf("Suite Entity"), Icon: client.NullableOf("mdi:test-tube"), HiddenBy: client.NullableOf(homeassistant.ConfigBy("user")), Labels: []homeassistant.LabelID{label}, Aliases: []string{"the suite's entity"}}); err != nil {
+	if _, err := ha.ConfigEntityRegistry.Update(ctx, homeassistant.ConfigEntityRegistryUpdateFields{EntityId: entity, AreaId: client.NullableOf(area), Name: client.NullableOf("Suite Entity"), Icon: client.NullableOf("mdi:test-tube"), HiddenBy: client.NullableOf(homeassistant.ConfigBy("user")), Labels: []homeassistant.LabelID{label}, Aliases: []*string{nil, new("the suite's entity")}}); err != nil {
 		t.Fatal(err)
 	}
 	one, err := ha.ConfigEntityRegistry.Get(ctx, homeassistant.ConfigEntityRegistryGetFields{EntityId: entity})
@@ -200,6 +203,11 @@ func TestTheRegistriesAreWrittenAndReadBack(t *testing.T) {
 	}
 	if got := one.Answer; got == nil || got.AreaId != area || got.Name != "Suite Entity" || got.HiddenBy != "user" || !slices.Equal(got.Labels, []homeassistant.LabelID{label}) {
 		t.Errorf("the entity reads back as %+v", got)
+	}
+
+	// an alias with no text is the entity's own name, sent and read back as null
+	if got := one.Answer.Aliases; len(got) != 2 || got[0] != nil || got[1] == nil || *got[1] != "the suite's entity" {
+		t.Errorf("the entity's aliases read back as %v, want its own name and then the one given", got)
 	}
 
 	// listed once more while it is changed, so the lists are seen with these fields set, and searched for from the entity and from its area, so

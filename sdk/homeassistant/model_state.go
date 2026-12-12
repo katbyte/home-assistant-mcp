@@ -5,7 +5,7 @@ package homeassistant
 // State is the "State" schema.
 type State struct {
 	Attributes   map[string]any `json:"attributes"`
-	Context      *StateContext  `json:"context"`
+	Context      *Context       `json:"context"`
 	EntityId     EntityID       `json:"entity_id"`
 	LastChanged  Time           `json:"last_changed"`
 	LastReported Time           `json:"last_reported"`

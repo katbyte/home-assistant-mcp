@@ -771,7 +771,8 @@
             "NestedItem": {
               "Type": "String"
             }
-          }
+          },
+          "KeepsNull": true
         },
         {
           "Name": "AreaId",
@@ -914,7 +915,8 @@
               "Type": "String"
             }
           },
-          "Required": true
+          "Required": true,
+          "KeepsNull": true
         },
         {
           "Name": "AreaId",
@@ -956,6 +958,7 @@
             "Type": "ID",
             "ReferenceName": "ConfigEntryID"
           },
+          "Nullable": true,
           "Required": true
         },
         {
@@ -978,8 +981,9 @@
           "Name": "DeviceClass",
           "JsonName": "device_class",
           "Type": {
-            "Type": "Any"
+            "Type": "String"
           },
+          "Nullable": true,
           "Required": true
         },
         {
@@ -989,6 +993,7 @@
             "Type": "ID",
             "ReferenceName": "DeviceID"
           },
+          "Nullable": true,
           "Required": true
         },
         {
@@ -1080,6 +1085,7 @@
           "Type": {
             "Type": "String"
           },
+          "Nullable": true,
           "Required": true
         },
         {
@@ -1100,8 +1106,9 @@
           "Name": "OriginalDeviceClass",
           "JsonName": "original_device_class",
           "Type": {
-            "Type": "Any"
+            "Type": "String"
           },
+          "Nullable": true,
           "Required": true
         },
         {

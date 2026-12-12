@@ -215,7 +215,7 @@
           "JsonName": "context",
           "Type": {
             "Type": "Reference",
-            "ReferenceName": "TraceGetResultContext"
+            "ReferenceName": "Context"
           },
           "Required": true
         },
@@ -226,6 +226,13 @@
             "Type": "String"
           },
           "Required": true
+        },
+        {
+          "Name": "Error",
+          "JsonName": "error",
+          "Type": {
+            "Type": "String"
+          }
         },
         {
           "Name": "ItemId",
@@ -290,38 +297,14 @@
             }
           },
           "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "TraceGetResultContext",
-      "SchemaName": "TraceGetResultContext",
-      "Fields": [
+        },
         {
-          "Name": "Id",
-          "JsonName": "id",
+          "Name": "Trigger",
+          "JsonName": "trigger",
           "Type": {
             "Type": "String"
           },
-          "Required": true
-        },
-        {
-          "Name": "ParentId",
-          "JsonName": "parent_id",
-          "Type": {
-            "Type": "String"
-          },
-          "Nullable": true,
-          "Required": true
-        },
-        {
-          "Name": "UserId",
-          "JsonName": "user_id",
-          "Type": {
-            "Type": "ID",
-            "ReferenceName": "UserID"
-          },
-          "Required": true
+          "Nullable": true
         }
       ]
     },
@@ -355,10 +338,8 @@
           "Name": "ChangedVariables",
           "JsonName": "changed_variables",
           "Type": {
-            "Type": "Reference",
-            "ReferenceName": "TraceGetResultTraceValueItemChangedVariables"
-          },
-          "Required": true
+            "Type": "Any"
+          }
         },
         {
           "Name": "ChildId",
@@ -366,8 +347,14 @@
           "Type": {
             "Type": "Reference",
             "ReferenceName": "TraceGetResultTraceValueItemChildId"
-          },
-          "Required": true
+          }
+        },
+        {
+          "Name": "Error",
+          "JsonName": "error",
+          "Type": {
+            "Type": "String"
+          }
         },
         {
           "Name": "Path",
@@ -381,10 +368,8 @@
           "Name": "Result",
           "JsonName": "result",
           "Type": {
-            "Type": "Reference",
-            "ReferenceName": "TraceGetResultTraceValueItemResult"
-          },
-          "Required": true
+            "Type": "Any"
+          }
         },
         {
           "Name": "Timestamp",
@@ -392,198 +377,6 @@
           "Type": {
             "Type": "DateTime"
           },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "TraceGetResultTraceValueItemChangedVariables",
-      "SchemaName": "TraceGetResultTraceValueItemChangedVariables",
-      "Fields": [
-        {
-          "Name": "Context",
-          "JsonName": "context",
-          "Type": {
-            "Type": "Reference",
-            "ReferenceName": "TraceGetResultTraceValueItemChangedVariablesContext"
-          },
-          "Required": true
-        },
-        {
-          "Name": "This",
-          "JsonName": "this",
-          "Type": {
-            "Type": "Reference",
-            "ReferenceName": "TraceGetResultTraceValueItemChangedVariablesThis"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "TraceGetResultTraceValueItemChangedVariablesContext",
-      "SchemaName": "TraceGetResultTraceValueItemChangedVariablesContext",
-      "Fields": [
-        {
-          "Name": "Id",
-          "JsonName": "id",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        },
-        {
-          "Name": "ParentId",
-          "JsonName": "parent_id",
-          "Type": {
-            "Type": "String"
-          },
-          "Nullable": true,
-          "Required": true
-        },
-        {
-          "Name": "UserId",
-          "JsonName": "user_id",
-          "Type": {
-            "Type": "ID",
-            "ReferenceName": "UserID"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "TraceGetResultTraceValueItemChangedVariablesThis",
-      "SchemaName": "TraceGetResultTraceValueItemChangedVariablesThis",
-      "Fields": [
-        {
-          "Name": "Attributes",
-          "JsonName": "attributes",
-          "Type": {
-            "Type": "Reference",
-            "ReferenceName": "TraceGetResultTraceValueItemChangedVariablesThisAttributes"
-          },
-          "Required": true
-        },
-        {
-          "Name": "Context",
-          "JsonName": "context",
-          "Type": {
-            "Type": "Reference",
-            "ReferenceName": "TraceGetResultTraceValueItemChangedVariablesThisContext"
-          },
-          "Required": true
-        },
-        {
-          "Name": "EntityId",
-          "JsonName": "entity_id",
-          "Type": {
-            "Type": "ID",
-            "ReferenceName": "EntityID"
-          },
-          "Required": true
-        },
-        {
-          "Name": "LastChanged",
-          "JsonName": "last_changed",
-          "Type": {
-            "Type": "DateTime"
-          },
-          "Required": true
-        },
-        {
-          "Name": "LastReported",
-          "JsonName": "last_reported",
-          "Type": {
-            "Type": "DateTime"
-          },
-          "Required": true
-        },
-        {
-          "Name": "LastUpdated",
-          "JsonName": "last_updated",
-          "Type": {
-            "Type": "DateTime"
-          },
-          "Required": true
-        },
-        {
-          "Name": "State",
-          "JsonName": "state",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "TraceGetResultTraceValueItemChangedVariablesThisAttributes",
-      "SchemaName": "TraceGetResultTraceValueItemChangedVariablesThisAttributes",
-      "Fields": [
-        {
-          "Name": "Current",
-          "JsonName": "current",
-          "Type": {
-            "Type": "Integer"
-          },
-          "Required": true
-        },
-        {
-          "Name": "FriendlyName",
-          "JsonName": "friendly_name",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        },
-        {
-          "Name": "LastTriggered",
-          "JsonName": "last_triggered",
-          "Type": {
-            "Type": "Any"
-          },
-          "Required": true
-        },
-        {
-          "Name": "Mode",
-          "JsonName": "mode",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "TraceGetResultTraceValueItemChangedVariablesThisContext",
-      "SchemaName": "TraceGetResultTraceValueItemChangedVariablesThisContext",
-      "Fields": [
-        {
-          "Name": "Id",
-          "JsonName": "id",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        },
-        {
-          "Name": "ParentId",
-          "JsonName": "parent_id",
-          "Type": {
-            "Type": "String"
-          },
-          "Nullable": true,
-          "Required": true
-        },
-        {
-          "Name": "UserId",
-          "JsonName": "user_id",
-          "Type": {
-            "Type": "ID",
-            "ReferenceName": "UserID"
-          },
-          "Nullable": true,
           "Required": true
         }
       ]
@@ -613,89 +406,6 @@
           "JsonName": "run_id",
           "Type": {
             "Type": "String"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "TraceGetResultTraceValueItemResult",
-      "SchemaName": "TraceGetResultTraceValueItemResult",
-      "Fields": [
-        {
-          "Name": "Params",
-          "JsonName": "params",
-          "Type": {
-            "Type": "Reference",
-            "ReferenceName": "TraceGetResultTraceValueItemResultParams"
-          },
-          "Required": true
-        },
-        {
-          "Name": "RunningScript",
-          "JsonName": "running_script",
-          "Type": {
-            "Type": "Boolean"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "TraceGetResultTraceValueItemResultParams",
-      "SchemaName": "TraceGetResultTraceValueItemResultParams",
-      "Fields": [
-        {
-          "Name": "Domain",
-          "JsonName": "domain",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        },
-        {
-          "Name": "Service",
-          "JsonName": "service",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        },
-        {
-          "Name": "ServiceData",
-          "JsonName": "service_data",
-          "Type": {
-            "Type": "Dictionary",
-            "NestedItem": {
-              "Type": "Any"
-            }
-          },
-          "Required": true
-        },
-        {
-          "Name": "Target",
-          "JsonName": "target",
-          "Type": {
-            "Type": "Reference",
-            "ReferenceName": "TraceGetResultTraceValueItemResultParamsTarget"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "TraceGetResultTraceValueItemResultParamsTarget",
-      "SchemaName": "TraceGetResultTraceValueItemResultParamsTarget",
-      "Fields": [
-        {
-          "Name": "EntityId",
-          "JsonName": "entity_id",
-          "Type": {
-            "Type": "List",
-            "NestedItem": {
-              "Type": "ID",
-              "ReferenceName": "EntityID"
-            }
           },
           "Required": true
         }
@@ -734,6 +444,13 @@
             "Type": "String"
           },
           "Required": true
+        },
+        {
+          "Name": "Error",
+          "JsonName": "error",
+          "Type": {
+            "Type": "String"
+          }
         },
         {
           "Name": "ItemId",
@@ -789,7 +506,8 @@
           "JsonName": "trigger",
           "Type": {
             "Type": "String"
-          }
+          },
+          "Nullable": true
         }
       ]
     }

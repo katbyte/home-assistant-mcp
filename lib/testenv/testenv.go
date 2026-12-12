@@ -21,7 +21,26 @@ const (
 	EnvAnswers = "HOME_ASSISTANT_TEST_ANSWERS"
 	// EnvOffline says why the Home Assistant cannot reach the internet, when it cannot: .scripts/haosenv.sh closes its machine's network.
 	EnvOffline = "HOME_ASSISTANT_TEST_OFFLINE"
+	// EnvInside is where the Home Assistant reaches its own web server, which differs from where the suites reach it: 8123 in a container,
+	// 80 under the Supervisor.
+	EnvInside = "HOME_ASSISTANT_TEST_INSIDE"
+	// EnvApp is the pretend app .scripts/haosenv.sh offers in its Supervisor's store, by slug, for a suite to install, run and remove.
+	EnvApp = "HOME_ASSISTANT_TEST_APP"
 )
+
+// App is the slug of the pretend app the Supervisor offers, or nothing for a Home Assistant with no Supervisor, as in a container.
+func App() string { return os.Getenv(EnvApp) }
+
+// Local is the address the Home Assistant serves a file of its config/www folder at, as it reaches itself: for it to fetch one as it would
+// from the web. A Home Assistant started by hand, which says nothing of it, is taken to listen on 8123.
+func Local(file string) string {
+	inside := os.Getenv(EnvInside)
+	if inside == "" {
+		inside = "http://127.0.0.1:8123"
+	}
+
+	return inside + "/local/" + file
+}
 
 // Offline is why the Home Assistant cannot reach the internet, or nothing when it can, for a test of a read that fetches from there to skip.
 func Offline() string { return os.Getenv(EnvOffline) }

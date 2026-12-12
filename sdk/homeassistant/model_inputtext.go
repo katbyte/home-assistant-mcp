@@ -4,12 +4,15 @@ package homeassistant
 
 // InputText is the "InputText" schema.
 type InputText struct {
-	Icon string `json:"icon,omitempty"`
-	Id   string `json:"id"`
-	Max  int    `json:"max"`
-	Min  int    `json:"min"`
-	Mode string `json:"mode"`
-	Name string `json:"name"`
+	Icon              string `json:"icon,omitempty"`
+	Id                string `json:"id"`
+	Initial           string `json:"initial,omitempty"`
+	Max               int    `json:"max"`
+	Min               int    `json:"min"`
+	Mode              string `json:"mode"`
+	Name              string `json:"name"`
+	Pattern           string `json:"pattern,omitempty"`
+	UnitOfMeasurement string `json:"unit_of_measurement,omitempty"`
 }
 
 // GetName is the record's Name, for code that handles records of several types alike.

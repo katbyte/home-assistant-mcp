@@ -10,14 +10,23 @@
 - Pretend devices the suites control, announced over MQTT: one with a flat battery, one that cannot be reached.
 - Read tools for integrations, devices, entities, areas, repairs and the log.
 - Nine audits and `audit_all`.
+- Automations, scripts, scenes and blueprints: read, trace, check, save, run and remove, with the logbook, history, templates and conditions to debug them.
+- Devices and entities: rename, move, label, hide, disable and remove them, and suggest icons.
+- Areas, floors, labels and zones: list, make, change and remove them.
+- Integrations: add, set up, change, reload, ignore and remove them.
+- Helpers: list, make, change and remove them.
+- Dashboards: make them and change them a view or a card at a time.
+- To-do lists and calendars: add, change and remove items and events.
+- Apps on Home Assistant OS: install, set up, start, stop and remove them, tested in a virtual machine with an app of its own.
+- The server: check, reload, restart, settings, debug logging, updates and repairs.
+- Backups: list, make and restore them, restoring off unless asked for by name.
+- Running any action, off unless asked for by name.
 
 ## Next
 
-1. **Home Assistant OS.** Add-ons, host and backups, tested in a virtual machine.
+1. **The Home Assistant OS machine.** Its network, disks and restarts.
 2. **Zigbee.** Which integration, which radio, signal strength, devices that have gone quiet. Needs a pretend radio to test against.
 3. **More audits.** Helpers nothing uses, automations that name things that are gone.
-4. **Write tools.** Rename and move devices and entities, restart, reload. Off unless asked for, with `dry_run` and a read-back.
-5. **Automations.**
 
 ## Design rules
 

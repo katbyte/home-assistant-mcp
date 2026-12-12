@@ -43,6 +43,7 @@ var keyedPlaces = map[string]bool{
 	"application_credentials/config.integrations":                true,
 	"automation/config.config":                                   true,
 	"blueprint/list{}.metadata.input":                            true,
+	"blueprint/import.blueprint.metadata.input":                  true,
 	"frontend/get_icons.resources":                               true,
 	"frontend/get_icons.resources{}":                             true,
 	"frontend/get_icons.resources{}{}.state_attributes":          true,
@@ -87,6 +88,8 @@ var keyedEnds = map[string][]string{
 	"config_entries/": {".supported_subentry_types", ".context.title_placeholders"},
 	// what an integration matches over SSDP, and the features it lets people try early, are named by the integration
 	"manifest/": {".ssdp[]", ".preview_features"},
+	// a state's attributes as the history keeps them, under a
+	"history/": {".a"},
 
 	// the web API's: a state's attributes wherever a state is answered, and what a flow's question is made of
 	"GET /api/states":                  {".attributes"},
@@ -114,8 +117,19 @@ var whateverEnds = map[string][]string{
 	"config/entity_registry/": {".capabilities{}", ".options{}{}"},
 	// what a panel is set up with is its own, and the frontend keeps whatever it likes for everyone and for each person
 	"get_panels": {".config{}"},
-	// what a blueprint's input starts as is whatever its selector picks: a number of seconds, a text, a list of entities
-	"blueprint/list":           {".input{}.default"},
+	// what one step of a run did and the variables it set are that step's own: a call's settings, a condition's verdict, a light's state
+	"trace/get": {".trace{}[].result", ".trace{}[].changed_variables", ".trace{}[].variables"},
+	// what a blueprint's input starts as is whatever its selector picks: a number of seconds, a text, a list of entities; and the selector is
+	// one of dozens of kinds, each with settings of its own
+	"blueprint/": {".input{}.default", ".input{}.selector"},
+	// what an action answers is its own: a script's response variable, a weather forecast, a calendar's events
+	"call_service": {".response"},
+	// an attribute is whatever the integration set it to: a light's brightness, a list of effects, a colour
+	"history/": {".a{}"},
+	// what a schedule's state carries while one of its times is on is whatever its owner gave it: a mode, a temperature, a flag
+	"schedule/": {".data"},
+	// what a repair puts in its text is usually text, but the statistics repair puts a number
+	"repairs/list_issues":      {".issues[].translation_placeholders{}"},
 	"frontend/get_system_data": {".value"},
 	"frontend/get_user_data":   {".value"},
 	// a way to find an integration's devices on the network is a name, or a record of what to match, and a LoRaWAN network's id is a number or
@@ -123,9 +137,15 @@ var whateverEnds = map[string][]string{
 	"manifest/": {".zeroconf[]", ".lorawan[][]"},
 
 	// the web API's: what an integration says of itself for a bug report, and what each kind of question takes
-	"GET /api/diagnostics/":            {".data"},
-	"GET /api/config/config_entries/":  {".selector{}"},
-	"POST /api/config/config_entries/": {".selector{}"},
+	"GET /api/diagnostics/": {".data"},
+	// a saved automation, script or scene is whatever its owner wrote, read whole so that it can be written back with nothing lost
+	"GET /api/config/automation/config/": {"{config_key}"},
+	"GET /api/config/script/config/":     {"{config_key}"},
+	"GET /api/config/scene/config/":      {"{config_key}"},
+	// what a setup asks is its integration's own: choices of numbers or of texts, a section of more questions, a menu named by a list or by
+	// labels; and the options one was set up with are whatever it keeps
+	"GET /api/config/config_entries/":  {".selector{}", ".data_schema[].options", ".data_schema[].schema", ".menu_options", ".options"},
+	"POST /api/config/config_entries/": {".selector{}", ".data_schema[].options", ".data_schema[].schema", ".menu_options", ".options"},
 	"GET /api/repairs/":                {".selector{}"},
 	"POST /api/repairs/":               {".selector{}"},
 	"POST /auth/login_flow":            {".selector{}"},

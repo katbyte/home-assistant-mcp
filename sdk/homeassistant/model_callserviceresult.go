@@ -4,5 +4,6 @@ package homeassistant
 
 // CallServiceResult is the "CallServiceResult" schema.
 type CallServiceResult struct {
-	Context *CallServiceResultContext `json:"context"`
+	Context  *Context `json:"context"`
+	Response any      `json:"response,omitempty"`
 }

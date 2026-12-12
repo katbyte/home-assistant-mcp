@@ -162,6 +162,7 @@ linters:
         - "organization"
         - "recognized"
         - "favorite" # ONLY for identifiers/strings mirroring the API (IsFavorite, FavoriteItems); our own text uses favourite
+        - "mosquitto" # the MQTT broker Home Assistant offers as an app, by its name
     tagalign:
       sort: true
     predeclared:

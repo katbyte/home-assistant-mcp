@@ -11,8 +11,14 @@ import (
 
 // Import calls blueprint/import.
 func (c Client) Import(ctx context.Context, fields homeassistant.BlueprintImportFields) (result homeassistant.BlueprintImportResponse, err error) {
+	result.BlueprintImportResult = &homeassistant.BlueprintImportResult{}
 	params := client.CallParams(1, fields)
-	err = c.Caller.Call(ctx, "blueprint/import", params, &result.Answer)
+	var answer homeassistant.BlueprintImportResult
+	if err := c.Caller.Call(ctx, "blueprint/import", params, &answer); err != nil {
+		return result, err
+	}
+	result.Answer = &answer
+	result.BlueprintImportResult = result.Answer
 
-	return result, err
+	return result, nil
 }

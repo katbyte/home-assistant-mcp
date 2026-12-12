@@ -13,7 +13,6 @@ import (
 
 // GetConfigSceneConfigByConfigKey calls GET /api/config/scene/config/{config_key}. Declared by EditSceneConfigView at homeassistant/components/config/scene.py:55.
 func (c Client) GetConfigSceneConfigByConfigKey(ctx context.Context, configKey string) (result homeassistantweb.GetConfigSceneConfigByConfigKeyResponse, err error) {
-	result.GetConfigSceneConfigByConfigKeyAnswer = &homeassistantweb.GetConfigSceneConfigByConfigKeyAnswer{}
 	opts := client.RequestOptions{
 		ExpectedStatusCodes: []int{
 			http.StatusOK,
@@ -37,12 +36,9 @@ func (c Client) GetConfigSceneConfigByConfigKey(ctx context.Context, configKey s
 		return result, err
 	}
 
-	var answer homeassistantweb.GetConfigSceneConfigByConfigKeyAnswer
-	result.Answer = &answer
-	if err := resp.Unmarshal(result.Answer); err != nil {
+	if err := resp.Unmarshal(&result.Answer); err != nil {
 		return result, err
 	}
-	result.GetConfigSceneConfigByConfigKeyAnswer = result.Answer
 
 	return result, nil
 }

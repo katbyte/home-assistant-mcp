@@ -10,6 +10,8 @@ type LogbookEntry struct {
 	ContextEntityIdName string            `json:"context_entity_id_name,omitempty"`
 	ContextEventType    string            `json:"context_event_type,omitempty"`
 	ContextId           string            `json:"context_id,omitempty"`
+	ContextMessage      string            `json:"context_message,omitempty"`
+	ContextName         string            `json:"context_name,omitempty"`
 	ContextService      string            `json:"context_service,omitempty"`
 	ContextState        Time              `json:"context_state,omitzero"`
 	ContextUserId       string            `json:"context_user_id,omitempty"`

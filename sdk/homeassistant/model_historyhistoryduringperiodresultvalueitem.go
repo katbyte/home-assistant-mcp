@@ -4,7 +4,7 @@ package homeassistant
 
 // HistoryHistoryDuringPeriodResultValueItem is the "HistoryHistoryDuringPeriodResultValueItem" schema.
 type HistoryHistoryDuringPeriodResultValueItem struct {
-	A  *HistoryHistoryDuringPeriodResultValueItemA `json:"a"`
-	Lu float64                                     `json:"lu"`
-	S  string                                      `json:"s"`
+	A  map[string]any `json:"a"`
+	Lu float64        `json:"lu"`
+	S  string         `json:"s"`
 }

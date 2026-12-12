@@ -141,8 +141,10 @@
           "Name": "A",
           "JsonName": "a",
           "Type": {
-            "Type": "Reference",
-            "ReferenceName": "HistoryHistoryDuringPeriodResultValueItemA"
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
           },
           "Required": true
         },
@@ -161,41 +163,6 @@
             "Type": "String"
           },
           "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "HistoryHistoryDuringPeriodResultValueItemA",
-      "SchemaName": "HistoryHistoryDuringPeriodResultValueItemA",
-      "Fields": [
-        {
-          "Name": "DeviceClass",
-          "JsonName": "device_class",
-          "Type": {
-            "Type": "String"
-          }
-        },
-        {
-          "Name": "FriendlyName",
-          "JsonName": "friendly_name",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        },
-        {
-          "Name": "StateClass",
-          "JsonName": "state_class",
-          "Type": {
-            "Type": "String"
-          }
-        },
-        {
-          "Name": "UnitOfMeasurement",
-          "JsonName": "unit_of_measurement",
-          "Type": {
-            "Type": "String"
-          }
         }
       ]
     },

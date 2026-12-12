@@ -10,7 +10,8 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "RawObject"
+          "Type": "Reference",
+          "ReferenceName": "HomeassistantExposeEntityResult"
         }
       },
       "ExpectedStatusCodes": null,
@@ -66,6 +67,23 @@
           "JsonName": "should_expose",
           "Type": {
             "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "HomeassistantExposeEntityResult",
+      "SchemaName": "HomeassistantExposeEntityResult",
+      "Fields": [
+        {
+          "Name": "ChangedEntityIds",
+          "JsonName": "changed_entity_ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
           },
           "Required": true
         }

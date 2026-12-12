@@ -6,7 +6,7 @@ import "github.com/katbyte/pandorest/client"
 
 // ConfigEntityRegistryUpdateFields is the "ConfigEntityRegistryUpdateFields" schema.
 type ConfigEntityRegistryUpdateFields struct {
-	Aliases       []string                        `json:"aliases,omitzero"`
+	Aliases       []*string                       `json:"aliases,omitzero"`
 	AreaId        client.Nullable[AreaID]         `json:"area_id,omitzero"`
 	Categories    any                             `json:"categories,omitempty"`
 	DeviceClass   client.Nullable[string]         `json:"device_class,omitzero"`

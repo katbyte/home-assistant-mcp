@@ -2928,9 +2928,7 @@
       }
     ],
     "returns": [
-      {
-        "title": "result"
-      }
+      {}
     ],
     "source": "homeassistant/components/blueprint/websocket_api.py:222"
   },
@@ -2957,7 +2955,99 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "object",
+        "title": "BlueprintImportResult",
+        "properties": {
+          "blueprint": {
+            "type": "object",
+            "title": "BlueprintImportResultBlueprint",
+            "properties": {
+              "metadata": {
+                "type": "object",
+                "title": "BlueprintMetadata",
+                "properties": {
+                  "author": {
+                    "type": "string",
+                    "_name_": "author",
+                    "_required_": false
+                  },
+                  "description": {
+                    "type": "string",
+                    "_name_": "description",
+                    "_required_": true
+                  },
+                  "domain": {
+                    "type": "string",
+                    "_name_": "domain",
+                    "_required_": true
+                  },
+                  "input": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "object",
+                      "title": "BlueprintMetadataInputValue",
+                      "properties": {
+                        "default": {
+                          "_name_": "default",
+                          "_required_": false
+                        },
+                        "description": {
+                          "type": "string",
+                          "_name_": "description",
+                          "_required_": false
+                        },
+                        "name": {
+                          "type": "string",
+                          "_name_": "name",
+                          "_required_": true
+                        },
+                        "selector": {
+                          "_name_": "selector",
+                          "_required_": true
+                        }
+                      }
+                    },
+                    "_name_": "input",
+                    "_required_": true
+                  },
+                  "name": {
+                    "type": "string",
+                    "_name_": "name",
+                    "_required_": true
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "_name_": "source_url",
+                    "_required_": false
+                  }
+                },
+                "_name_": "metadata",
+                "_required_": true
+              }
+            },
+            "_name_": "blueprint",
+            "_required_": true
+          },
+          "exists": {
+            "type": "boolean",
+            "_name_": "exists",
+            "_required_": true
+          },
+          "raw_data": {
+            "type": "string",
+            "_name_": "raw_data",
+            "_required_": true
+          },
+          "suggested_filename": {
+            "type": "string",
+            "_name_": "suggested_filename",
+            "_required_": true
+          },
+          "validation_errors": {
+            "_name_": "validation_errors",
+            "_required_": true
+          }
+        }
       }
     ],
     "source": "homeassistant/components/blueprint/websocket_api.py:108"
@@ -2992,7 +3082,7 @@
           "properties": {
             "metadata": {
               "type": "object",
-              "title": "BlueprintListResultValueMetadata",
+              "title": "BlueprintMetadata",
               "properties": {
                 "author": {
                   "type": "string",
@@ -3013,7 +3103,7 @@
                   "type": "object",
                   "additionalProperties": {
                     "type": "object",
-                    "title": "BlueprintListResultValueMetadataInputValue",
+                    "title": "BlueprintMetadataInputValue",
                     "properties": {
                       "default": {
                         "_name_": "default",
@@ -3030,165 +3120,6 @@
                         "_required_": true
                       },
                       "selector": {
-                        "type": "object",
-                        "title": "BlueprintListResultValueMetadataInputValueSelector",
-                        "properties": {
-                          "device": {
-                            "type": "object",
-                            "title": "BlueprintListResultValueMetadataInputValueSelectorDevice",
-                            "properties": {
-                              "filter": {
-                                "type": "array",
-                                "items": {
-                                  "type": "object",
-                                  "title": "BlueprintListResultValueMetadataInputValueSelectorDeviceFilterItem",
-                                  "properties": {
-                                    "integration": {
-                                      "type": "string",
-                                      "_name_": "integration",
-                                      "_required_": true
-                                    }
-                                  }
-                                },
-                                "_name_": "filter",
-                                "_required_": false
-                              },
-                              "integration": {
-                                "type": "string",
-                                "_name_": "integration",
-                                "_required_": false
-                              },
-                              "multiple": {
-                                "type": "boolean",
-                                "_name_": "multiple",
-                                "_required_": true
-                              }
-                            },
-                            "_name_": "device",
-                            "_required_": false
-                          },
-                          "entity": {
-                            "type": "object",
-                            "title": "BlueprintListResultValueMetadataInputValueSelectorEntity",
-                            "properties": {
-                              "device_class": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "_name_": "device_class",
-                                "_required_": false
-                              },
-                              "domain": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "_name_": "domain",
-                                "_required_": false
-                              },
-                              "filter": {
-                                "type": "array",
-                                "items": {
-                                  "type": "object",
-                                  "title": "BlueprintListResultValueMetadataInputValueSelectorEntityFilterItem",
-                                  "properties": {
-                                    "device_class": {
-                                      "type": "array",
-                                      "items": {
-                                        "type": "string"
-                                      },
-                                      "_name_": "device_class",
-                                      "_required_": false
-                                    },
-                                    "domain": {
-                                      "type": "array",
-                                      "items": {
-                                        "type": "string"
-                                      },
-                                      "_name_": "domain",
-                                      "_required_": true
-                                    }
-                                  }
-                                },
-                                "_name_": "filter",
-                                "_required_": false
-                              },
-                              "multiple": {
-                                "type": "boolean",
-                                "_name_": "multiple",
-                                "_required_": true
-                              },
-                              "reorder": {
-                                "type": "boolean",
-                                "_name_": "reorder",
-                                "_required_": true
-                              }
-                            },
-                            "_name_": "entity",
-                            "_required_": false
-                          },
-                          "number": {
-                            "type": "object",
-                            "title": "BlueprintListResultValueMetadataInputValueSelectorNumber",
-                            "properties": {
-                              "max": {
-                                "type": "number",
-                                "_name_": "max",
-                                "_required_": true
-                              },
-                              "min": {
-                                "type": "number",
-                                "_name_": "min",
-                                "_required_": true
-                              },
-                              "mode": {
-                                "type": "string",
-                                "_name_": "mode",
-                                "_required_": true
-                              },
-                              "step": {
-                                "type": "number",
-                                "_name_": "step",
-                                "_required_": true
-                              },
-                              "unit_of_measurement": {
-                                "type": "string",
-                                "_name_": "unit_of_measurement",
-                                "_required_": true
-                              }
-                            },
-                            "_name_": "number",
-                            "_required_": false
-                          },
-                          "target": {
-                            "type": "object",
-                            "title": "BlueprintListResultValueMetadataInputValueSelectorTarget",
-                            "properties": {
-                              "entity": {
-                                "type": "array",
-                                "items": {
-                                  "type": "object",
-                                  "title": "BlueprintListResultValueMetadataInputValueSelectorTargetEntityItem",
-                                  "properties": {
-                                    "domain": {
-                                      "type": "array",
-                                      "items": {
-                                        "type": "string"
-                                      },
-                                      "_name_": "domain",
-                                      "_required_": true
-                                    }
-                                  }
-                                },
-                                "_name_": "entity",
-                                "_required_": true
-                              }
-                            },
-                            "_name_": "target",
-                            "_required_": false
-                          }
-                        },
                         "_name_": "selector",
                         "_required_": true
                       }
@@ -3264,7 +3195,15 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "object",
+        "title": "BlueprintSaveResult",
+        "properties": {
+          "overrides_existing": {
+            "type": "boolean",
+            "_name_": "overrides_existing",
+            "_required_": true
+          }
+        }
       }
     ],
     "source": "homeassistant/components/blueprint/websocket_api.py:167"
@@ -3884,7 +3823,7 @@
         "properties": {
           "context": {
             "type": "object",
-            "title": "CallServiceResultContext",
+            "title": "Context",
             "properties": {
               "id": {
                 "type": "string",
@@ -3904,13 +3843,24 @@
                 "_required_": true
               },
               "user_id": {
-                "type": "string",
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
                 "_name_": "user_id",
                 "_required_": true
               }
             },
             "_name_": "context",
             "_required_": true
+          },
+          "response": {
+            "_name_": "response",
+            "_required_": false
           }
         }
       }
@@ -4851,6 +4801,14 @@
             "_required_": true
           },
           "temperature_entity_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "_name_": "temperature_entity_id",
             "_required_": true
           }
@@ -4977,6 +4935,14 @@
               "_required_": true
             },
             "temperature_entity_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
               "_name_": "temperature_entity_id",
               "_required_": true
             }
@@ -5206,6 +5172,14 @@
             "_required_": true
           },
           "temperature_entity_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "_name_": "temperature_entity_id",
             "_required_": true
           }
@@ -6619,9 +6593,7 @@
       }
     ],
     "returns": [
-      {
-        "title": "result"
-      }
+      {}
     ],
     "source": "homeassistant/components/config/device_registry.py:294"
   },
@@ -7033,7 +7005,14 @@
             "_required_": true
           },
           "config_entry_id": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "_name_": "config_entry_id",
             "_required_": true
           },
@@ -7047,11 +7026,26 @@
             "_required_": true
           },
           "device_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "_name_": "device_class",
             "_required_": true
           },
           "device_id": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "_name_": "device_id",
             "_required_": true
           },
@@ -7139,7 +7133,14 @@
             "_required_": true
           },
           "next_name_part": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "_name_": "next_name_part",
             "_required_": true
           },
@@ -7153,6 +7154,14 @@
             "_required_": true
           },
           "original_device_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "_name_": "original_device_class",
             "_required_": true
           },
@@ -7348,7 +7357,14 @@
               "_required_": true
             },
             "config_entry_id": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
               "_name_": "config_entry_id",
               "_required_": true
             },
@@ -7362,11 +7378,26 @@
               "_required_": true
             },
             "device_class": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
               "_name_": "device_class",
               "_required_": true
             },
             "device_id": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
               "_name_": "device_id",
               "_required_": true
             },
@@ -7454,7 +7485,14 @@
               "_required_": true
             },
             "next_name_part": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
               "_name_": "next_name_part",
               "_required_": true
             },
@@ -7468,6 +7506,14 @@
               "_required_": true
             },
             "original_device_class": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
               "_name_": "original_device_class",
               "_required_": true
             },
@@ -7931,9 +7977,7 @@
       }
     ],
     "returns": [
-      {
-        "title": "result"
-      }
+      {}
     ],
     "source": "homeassistant/components/config/entity_registry.py:329"
   },
@@ -8218,7 +8262,14 @@
                 "_required_": true
               },
               "config_entry_id": {
-                "type": "string",
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
                 "_name_": "config_entry_id",
                 "_required_": true
               },
@@ -8232,11 +8283,26 @@
                 "_required_": true
               },
               "device_class": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
                 "_name_": "device_class",
                 "_required_": true
               },
               "device_id": {
-                "type": "string",
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
                 "_name_": "device_id",
                 "_required_": true
               },
@@ -8324,7 +8390,14 @@
                 "_required_": true
               },
               "next_name_part": {
-                "type": "string",
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
                 "_name_": "next_name_part",
                 "_required_": true
               },
@@ -8338,6 +8411,14 @@
                 "_required_": true
               },
               "original_device_class": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
                 "_name_": "original_device_class",
                 "_required_": true
               },
@@ -9212,7 +9293,15 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "object",
+        "title": "ConfigEntriesDisableResult",
+        "properties": {
+          "require_restart": {
+            "type": "boolean",
+            "_name_": "require_restart",
+            "_required_": true
+          }
+        }
       }
     ],
     "source": "homeassistant/components/config/config_entries.py:598"
@@ -9234,10 +9323,38 @@
               "type": "object",
               "title": "ConfigEntriesFlowProgressResultItemContext",
               "properties": {
+                "discovery_key": {
+                  "type": "object",
+                  "title": "ConfigEntriesFlowProgressResultItemContextDiscoveryKey",
+                  "properties": {
+                    "domain": {
+                      "type": "string",
+                      "_name_": "domain",
+                      "_required_": true
+                    },
+                    "key": {
+                      "type": "string",
+                      "_name_": "key",
+                      "_required_": true
+                    },
+                    "version": {
+                      "type": "integer",
+                      "_name_": "version",
+                      "_required_": true
+                    }
+                  },
+                  "_name_": "discovery_key",
+                  "_required_": false
+                },
+                "dismiss_protected": {
+                  "type": "boolean",
+                  "_name_": "dismiss_protected",
+                  "_required_": false
+                },
                 "entry_id": {
                   "type": "string",
                   "_name_": "entry_id",
-                  "_required_": true
+                  "_required_": false
                 },
                 "source": {
                   "type": "string",
@@ -9250,7 +9367,7 @@
                     "type": "string"
                   },
                   "_name_": "title_placeholders",
-                  "_required_": true
+                  "_required_": false
                 },
                 "unique_id": {
                   "anyOf": [
@@ -9710,9 +9827,7 @@
       }
     ],
     "returns": [
-      {
-        "title": "result"
-      }
+      {}
     ],
     "source": "homeassistant/components/config/config_entries.py:638"
   },
@@ -9921,7 +10036,172 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "object",
+        "title": "ConfigEntriesUpdateResult",
+        "properties": {
+          "config_entry": {
+            "type": "object",
+            "title": "ConfigEntry",
+            "properties": {
+              "created_at": {
+                "type": "number",
+                "_name_": "created_at",
+                "_required_": true
+              },
+              "disabled_by": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "_name_": "disabled_by",
+                "_required_": true
+              },
+              "domain": {
+                "type": "string",
+                "_name_": "domain",
+                "_required_": true
+              },
+              "entry_id": {
+                "type": "string",
+                "_name_": "entry_id",
+                "_required_": true
+              },
+              "error_reason_translation_domain": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "_name_": "error_reason_translation_domain",
+                "_required_": true
+              },
+              "error_reason_translation_key": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "_name_": "error_reason_translation_key",
+                "_required_": true
+              },
+              "error_reason_translation_placeholders": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "_name_": "error_reason_translation_placeholders",
+                "_required_": true
+              },
+              "modified_at": {
+                "type": "number",
+                "_name_": "modified_at",
+                "_required_": true
+              },
+              "num_subentries": {
+                "type": "integer",
+                "_name_": "num_subentries",
+                "_required_": true
+              },
+              "pref_disable_new_entities": {
+                "type": "boolean",
+                "_name_": "pref_disable_new_entities",
+                "_required_": true
+              },
+              "pref_disable_polling": {
+                "type": "boolean",
+                "_name_": "pref_disable_polling",
+                "_required_": true
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "_name_": "reason",
+                "_required_": true
+              },
+              "source": {
+                "type": "string",
+                "_name_": "source",
+                "_required_": true
+              },
+              "state": {
+                "type": "string",
+                "_name_": "state",
+                "_required_": true
+              },
+              "supported_subentry_types": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "title": "ConfigEntrySupportedSubentryTypesValue",
+                  "properties": {
+                    "supports_reconfigure": {
+                      "type": "boolean",
+                      "_name_": "supports_reconfigure",
+                      "_required_": true
+                    }
+                  }
+                },
+                "_name_": "supported_subentry_types",
+                "_required_": true
+              },
+              "supports_options": {
+                "type": "boolean",
+                "_name_": "supports_options",
+                "_required_": true
+              },
+              "supports_reconfigure": {
+                "type": "boolean",
+                "_name_": "supports_reconfigure",
+                "_required_": true
+              },
+              "supports_remove_device": {
+                "type": "boolean",
+                "_name_": "supports_remove_device",
+                "_required_": true
+              },
+              "supports_unload": {
+                "type": "boolean",
+                "_name_": "supports_unload",
+                "_required_": true
+              },
+              "title": {
+                "type": "string",
+                "_name_": "title",
+                "_required_": true
+              }
+            },
+            "_name_": "config_entry",
+            "_required_": true
+          },
+          "require_restart": {
+            "type": "boolean",
+            "_name_": "require_restart",
+            "_required_": true
+          }
+        }
       }
     ],
     "source": "homeassistant/components/config/config_entries.py:548"
@@ -14005,7 +14285,7 @@
             },
             "context": {
               "type": "object",
-              "title": "StateContext",
+              "title": "Context",
               "properties": {
                 "id": {
                   "type": "string",
@@ -14493,29 +14773,7 @@
             "properties": {
               "a": {
                 "type": "object",
-                "title": "HistoryHistoryDuringPeriodResultValueItemA",
-                "properties": {
-                  "device_class": {
-                    "type": "string",
-                    "_name_": "device_class",
-                    "_required_": false
-                  },
-                  "friendly_name": {
-                    "type": "string",
-                    "_name_": "friendly_name",
-                    "_required_": true
-                  },
-                  "state_class": {
-                    "type": "string",
-                    "_name_": "state_class",
-                    "_required_": false
-                  },
-                  "unit_of_measurement": {
-                    "type": "string",
-                    "_name_": "unit_of_measurement",
-                    "_required_": false
-                  }
-                },
+                "additionalProperties": {},
                 "_name_": "a",
                 "_required_": true
               },
@@ -14693,7 +14951,18 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "object",
+        "title": "HomeassistantExposeEntityResult",
+        "properties": {
+          "changed_entity_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "_name_": "changed_entity_ids",
+            "_required_": true
+          }
+        }
       }
     ],
     "source": "homeassistant/components/homeassistant/exposed_entities.py:563"
@@ -15371,6 +15640,11 @@
             "_name_": "id",
             "_required_": true
           },
+          "initial": {
+            "type": "boolean",
+            "_name_": "initial",
+            "_required_": false
+          },
           "name": {
             "type": "string",
             "_name_": "name",
@@ -15429,6 +15703,11 @@
               "type": "string",
               "_name_": "id",
               "_required_": true
+            },
+            "initial": {
+              "type": "boolean",
+              "_name_": "initial",
+              "_required_": false
             },
             "name": {
               "type": "string",
@@ -15507,6 +15786,11 @@
             "type": "string",
             "_name_": "id",
             "_required_": true
+          },
+          "initial": {
+            "type": "boolean",
+            "_name_": "initial",
+            "_required_": false
           },
           "name": {
             "type": "string",
@@ -15771,6 +16055,11 @@
             "_name_": "id",
             "_required_": true
           },
+          "initial": {
+            "type": "string",
+            "_name_": "initial",
+            "_required_": false
+          },
           "name": {
             "type": "string",
             "_name_": "name",
@@ -15839,6 +16128,11 @@
               "type": "string",
               "_name_": "id",
               "_required_": true
+            },
+            "initial": {
+              "type": "string",
+              "_name_": "initial",
+              "_required_": false
             },
             "name": {
               "type": "string",
@@ -15939,6 +16233,11 @@
             "type": "string",
             "_name_": "id",
             "_required_": true
+          },
+          "initial": {
+            "type": "string",
+            "_name_": "initial",
+            "_required_": false
           },
           "name": {
             "type": "string",
@@ -16088,6 +16387,11 @@
         "type": "object",
         "title": "InputNumber",
         "properties": {
+          "device_class": {
+            "type": "string",
+            "_name_": "device_class",
+            "_required_": false
+          },
           "icon": {
             "type": "string",
             "_name_": "icon",
@@ -16127,6 +16431,11 @@
             "type": "number",
             "_name_": "step",
             "_required_": true
+          },
+          "unit_of_measurement": {
+            "type": "string",
+            "_name_": "unit_of_measurement",
+            "_required_": false
           }
         }
       }
@@ -16172,6 +16481,11 @@
           "type": "object",
           "title": "InputNumber",
           "properties": {
+            "device_class": {
+              "type": "string",
+              "_name_": "device_class",
+              "_required_": false
+            },
             "icon": {
               "type": "string",
               "_name_": "icon",
@@ -16211,6 +16525,11 @@
               "type": "number",
               "_name_": "step",
               "_required_": true
+            },
+            "unit_of_measurement": {
+              "type": "string",
+              "_name_": "unit_of_measurement",
+              "_required_": false
             }
           }
         }
@@ -16375,6 +16694,11 @@
         "type": "object",
         "title": "InputNumber",
         "properties": {
+          "device_class": {
+            "type": "string",
+            "_name_": "device_class",
+            "_required_": false
+          },
           "icon": {
             "type": "string",
             "_name_": "icon",
@@ -16414,6 +16738,11 @@
             "type": "number",
             "_name_": "step",
             "_required_": true
+          },
+          "unit_of_measurement": {
+            "type": "string",
+            "_name_": "unit_of_measurement",
+            "_required_": false
           }
         }
       }
@@ -16476,6 +16805,11 @@
             "type": "string",
             "_name_": "id",
             "_required_": true
+          },
+          "initial": {
+            "type": "string",
+            "_name_": "initial",
+            "_required_": false
           },
           "name": {
             "type": "string",
@@ -16543,6 +16877,11 @@
               "type": "string",
               "_name_": "id",
               "_required_": true
+            },
+            "initial": {
+              "type": "string",
+              "_name_": "initial",
+              "_required_": false
             },
             "name": {
               "type": "string",
@@ -16638,6 +16977,11 @@
             "type": "string",
             "_name_": "id",
             "_required_": true
+          },
+          "initial": {
+            "type": "string",
+            "_name_": "initial",
+            "_required_": false
           },
           "name": {
             "type": "string",
@@ -16739,6 +17083,11 @@
             "_name_": "id",
             "_required_": true
           },
+          "initial": {
+            "type": "string",
+            "_name_": "initial",
+            "_required_": false
+          },
           "max": {
             "type": "integer",
             "_name_": "max",
@@ -16758,6 +17107,16 @@
             "type": "string",
             "_name_": "name",
             "_required_": true
+          },
+          "pattern": {
+            "type": "string",
+            "_name_": "pattern",
+            "_required_": false
+          },
+          "unit_of_measurement": {
+            "type": "string",
+            "_name_": "unit_of_measurement",
+            "_required_": false
           }
         }
       }
@@ -16813,6 +17172,11 @@
               "_name_": "id",
               "_required_": true
             },
+            "initial": {
+              "type": "string",
+              "_name_": "initial",
+              "_required_": false
+            },
             "max": {
               "type": "integer",
               "_name_": "max",
@@ -16832,6 +17196,16 @@
               "type": "string",
               "_name_": "name",
               "_required_": true
+            },
+            "pattern": {
+              "type": "string",
+              "_name_": "pattern",
+              "_required_": false
+            },
+            "unit_of_measurement": {
+              "type": "string",
+              "_name_": "unit_of_measurement",
+              "_required_": false
             }
           }
         }
@@ -16940,6 +17314,11 @@
             "_name_": "id",
             "_required_": true
           },
+          "initial": {
+            "type": "string",
+            "_name_": "initial",
+            "_required_": false
+          },
           "max": {
             "type": "integer",
             "_name_": "max",
@@ -16959,6 +17338,16 @@
             "type": "string",
             "_name_": "name",
             "_required_": true
+          },
+          "pattern": {
+            "type": "string",
+            "_name_": "pattern",
+            "_required_": false
+          },
+          "unit_of_measurement": {
+            "type": "string",
+            "_name_": "unit_of_measurement",
+            "_required_": false
           }
         }
       }
@@ -19957,6 +20346,11 @@
               "_name_": "context_domain",
               "_required_": false
             },
+            "context_entity_id": {
+              "type": "string",
+              "_name_": "context_entity_id",
+              "_required_": false
+            },
             "context_event_type": {
               "type": "string",
               "_name_": "context_event_type",
@@ -19965,6 +20359,16 @@
             "context_id": {
               "type": "string",
               "_name_": "context_id",
+              "_required_": false
+            },
+            "context_message": {
+              "type": "string",
+              "_name_": "context_message",
+              "_required_": false
+            },
+            "context_name": {
+              "type": "string",
+              "_name_": "context_name",
               "_required_": false
             },
             "context_service": {
@@ -20013,7 +20417,14 @@
               "_required_": false
             },
             "source": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
               "_name_": "source",
               "_required_": false
             },
@@ -26216,9 +26627,7 @@
                   "anyOf": [
                     {
                       "type": "object",
-                      "additionalProperties": {
-                        "type": "string"
-                      }
+                      "additionalProperties": {}
                     },
                     {
                       "type": "null"
@@ -26271,6 +26680,26 @@
         "properties": {
           "friday": {
             "type": "array",
+            "items": {
+              "type": "object",
+              "title": "ScheduleTime",
+              "properties": {
+                "data": {
+                  "_name_": "data",
+                  "_required_": false
+                },
+                "from": {
+                  "type": "string",
+                  "_name_": "from",
+                  "_required_": true
+                },
+                "to": {
+                  "type": "string",
+                  "_name_": "to",
+                  "_required_": true
+                }
+              }
+            },
             "_name_": "friday",
             "_required_": true
           },
@@ -26286,6 +26715,26 @@
           },
           "monday": {
             "type": "array",
+            "items": {
+              "type": "object",
+              "title": "ScheduleTime",
+              "properties": {
+                "data": {
+                  "_name_": "data",
+                  "_required_": false
+                },
+                "from": {
+                  "type": "string",
+                  "_name_": "from",
+                  "_required_": true
+                },
+                "to": {
+                  "type": "string",
+                  "_name_": "to",
+                  "_required_": true
+                }
+              }
+            },
             "_name_": "monday",
             "_required_": true
           },
@@ -26296,26 +26745,126 @@
           },
           "saturday": {
             "type": "array",
+            "items": {
+              "type": "object",
+              "title": "ScheduleTime",
+              "properties": {
+                "data": {
+                  "_name_": "data",
+                  "_required_": false
+                },
+                "from": {
+                  "type": "string",
+                  "_name_": "from",
+                  "_required_": true
+                },
+                "to": {
+                  "type": "string",
+                  "_name_": "to",
+                  "_required_": true
+                }
+              }
+            },
             "_name_": "saturday",
             "_required_": true
           },
           "sunday": {
             "type": "array",
+            "items": {
+              "type": "object",
+              "title": "ScheduleTime",
+              "properties": {
+                "data": {
+                  "_name_": "data",
+                  "_required_": false
+                },
+                "from": {
+                  "type": "string",
+                  "_name_": "from",
+                  "_required_": true
+                },
+                "to": {
+                  "type": "string",
+                  "_name_": "to",
+                  "_required_": true
+                }
+              }
+            },
             "_name_": "sunday",
             "_required_": true
           },
           "thursday": {
             "type": "array",
+            "items": {
+              "type": "object",
+              "title": "ScheduleTime",
+              "properties": {
+                "data": {
+                  "_name_": "data",
+                  "_required_": false
+                },
+                "from": {
+                  "type": "string",
+                  "_name_": "from",
+                  "_required_": true
+                },
+                "to": {
+                  "type": "string",
+                  "_name_": "to",
+                  "_required_": true
+                }
+              }
+            },
             "_name_": "thursday",
             "_required_": true
           },
           "tuesday": {
             "type": "array",
+            "items": {
+              "type": "object",
+              "title": "ScheduleTime",
+              "properties": {
+                "data": {
+                  "_name_": "data",
+                  "_required_": false
+                },
+                "from": {
+                  "type": "string",
+                  "_name_": "from",
+                  "_required_": true
+                },
+                "to": {
+                  "type": "string",
+                  "_name_": "to",
+                  "_required_": true
+                }
+              }
+            },
             "_name_": "tuesday",
             "_required_": true
           },
           "wednesday": {
             "type": "array",
+            "items": {
+              "type": "object",
+              "title": "ScheduleTime",
+              "properties": {
+                "data": {
+                  "_name_": "data",
+                  "_required_": false
+                },
+                "from": {
+                  "type": "string",
+                  "_name_": "from",
+                  "_required_": true
+                },
+                "to": {
+                  "type": "string",
+                  "_name_": "to",
+                  "_required_": true
+                }
+              }
+            },
             "_name_": "wednesday",
             "_required_": true
           }
@@ -26365,6 +26914,26 @@
           "properties": {
             "friday": {
               "type": "array",
+              "items": {
+                "type": "object",
+                "title": "ScheduleTime",
+                "properties": {
+                  "data": {
+                    "_name_": "data",
+                    "_required_": false
+                  },
+                  "from": {
+                    "type": "string",
+                    "_name_": "from",
+                    "_required_": true
+                  },
+                  "to": {
+                    "type": "string",
+                    "_name_": "to",
+                    "_required_": true
+                  }
+                }
+              },
               "_name_": "friday",
               "_required_": true
             },
@@ -26380,6 +26949,26 @@
             },
             "monday": {
               "type": "array",
+              "items": {
+                "type": "object",
+                "title": "ScheduleTime",
+                "properties": {
+                  "data": {
+                    "_name_": "data",
+                    "_required_": false
+                  },
+                  "from": {
+                    "type": "string",
+                    "_name_": "from",
+                    "_required_": true
+                  },
+                  "to": {
+                    "type": "string",
+                    "_name_": "to",
+                    "_required_": true
+                  }
+                }
+              },
               "_name_": "monday",
               "_required_": true
             },
@@ -26390,26 +26979,126 @@
             },
             "saturday": {
               "type": "array",
+              "items": {
+                "type": "object",
+                "title": "ScheduleTime",
+                "properties": {
+                  "data": {
+                    "_name_": "data",
+                    "_required_": false
+                  },
+                  "from": {
+                    "type": "string",
+                    "_name_": "from",
+                    "_required_": true
+                  },
+                  "to": {
+                    "type": "string",
+                    "_name_": "to",
+                    "_required_": true
+                  }
+                }
+              },
               "_name_": "saturday",
               "_required_": true
             },
             "sunday": {
               "type": "array",
+              "items": {
+                "type": "object",
+                "title": "ScheduleTime",
+                "properties": {
+                  "data": {
+                    "_name_": "data",
+                    "_required_": false
+                  },
+                  "from": {
+                    "type": "string",
+                    "_name_": "from",
+                    "_required_": true
+                  },
+                  "to": {
+                    "type": "string",
+                    "_name_": "to",
+                    "_required_": true
+                  }
+                }
+              },
               "_name_": "sunday",
               "_required_": true
             },
             "thursday": {
               "type": "array",
+              "items": {
+                "type": "object",
+                "title": "ScheduleTime",
+                "properties": {
+                  "data": {
+                    "_name_": "data",
+                    "_required_": false
+                  },
+                  "from": {
+                    "type": "string",
+                    "_name_": "from",
+                    "_required_": true
+                  },
+                  "to": {
+                    "type": "string",
+                    "_name_": "to",
+                    "_required_": true
+                  }
+                }
+              },
               "_name_": "thursday",
               "_required_": true
             },
             "tuesday": {
               "type": "array",
+              "items": {
+                "type": "object",
+                "title": "ScheduleTime",
+                "properties": {
+                  "data": {
+                    "_name_": "data",
+                    "_required_": false
+                  },
+                  "from": {
+                    "type": "string",
+                    "_name_": "from",
+                    "_required_": true
+                  },
+                  "to": {
+                    "type": "string",
+                    "_name_": "to",
+                    "_required_": true
+                  }
+                }
+              },
               "_name_": "tuesday",
               "_required_": true
             },
             "wednesday": {
               "type": "array",
+              "items": {
+                "type": "object",
+                "title": "ScheduleTime",
+                "properties": {
+                  "data": {
+                    "_name_": "data",
+                    "_required_": false
+                  },
+                  "from": {
+                    "type": "string",
+                    "_name_": "from",
+                    "_required_": true
+                  },
+                  "to": {
+                    "type": "string",
+                    "_name_": "to",
+                    "_required_": true
+                  }
+                }
+              },
               "_name_": "wednesday",
               "_required_": true
             }
@@ -26472,6 +27161,26 @@
         "properties": {
           "friday": {
             "type": "array",
+            "items": {
+              "type": "object",
+              "title": "ScheduleTime",
+              "properties": {
+                "data": {
+                  "_name_": "data",
+                  "_required_": false
+                },
+                "from": {
+                  "type": "string",
+                  "_name_": "from",
+                  "_required_": true
+                },
+                "to": {
+                  "type": "string",
+                  "_name_": "to",
+                  "_required_": true
+                }
+              }
+            },
             "_name_": "friday",
             "_required_": true
           },
@@ -26487,6 +27196,26 @@
           },
           "monday": {
             "type": "array",
+            "items": {
+              "type": "object",
+              "title": "ScheduleTime",
+              "properties": {
+                "data": {
+                  "_name_": "data",
+                  "_required_": false
+                },
+                "from": {
+                  "type": "string",
+                  "_name_": "from",
+                  "_required_": true
+                },
+                "to": {
+                  "type": "string",
+                  "_name_": "to",
+                  "_required_": true
+                }
+              }
+            },
             "_name_": "monday",
             "_required_": true
           },
@@ -26497,26 +27226,126 @@
           },
           "saturday": {
             "type": "array",
+            "items": {
+              "type": "object",
+              "title": "ScheduleTime",
+              "properties": {
+                "data": {
+                  "_name_": "data",
+                  "_required_": false
+                },
+                "from": {
+                  "type": "string",
+                  "_name_": "from",
+                  "_required_": true
+                },
+                "to": {
+                  "type": "string",
+                  "_name_": "to",
+                  "_required_": true
+                }
+              }
+            },
             "_name_": "saturday",
             "_required_": true
           },
           "sunday": {
             "type": "array",
+            "items": {
+              "type": "object",
+              "title": "ScheduleTime",
+              "properties": {
+                "data": {
+                  "_name_": "data",
+                  "_required_": false
+                },
+                "from": {
+                  "type": "string",
+                  "_name_": "from",
+                  "_required_": true
+                },
+                "to": {
+                  "type": "string",
+                  "_name_": "to",
+                  "_required_": true
+                }
+              }
+            },
             "_name_": "sunday",
             "_required_": true
           },
           "thursday": {
             "type": "array",
+            "items": {
+              "type": "object",
+              "title": "ScheduleTime",
+              "properties": {
+                "data": {
+                  "_name_": "data",
+                  "_required_": false
+                },
+                "from": {
+                  "type": "string",
+                  "_name_": "from",
+                  "_required_": true
+                },
+                "to": {
+                  "type": "string",
+                  "_name_": "to",
+                  "_required_": true
+                }
+              }
+            },
             "_name_": "thursday",
             "_required_": true
           },
           "tuesday": {
             "type": "array",
+            "items": {
+              "type": "object",
+              "title": "ScheduleTime",
+              "properties": {
+                "data": {
+                  "_name_": "data",
+                  "_required_": false
+                },
+                "from": {
+                  "type": "string",
+                  "_name_": "from",
+                  "_required_": true
+                },
+                "to": {
+                  "type": "string",
+                  "_name_": "to",
+                  "_required_": true
+                }
+              }
+            },
             "_name_": "tuesday",
             "_required_": true
           },
           "wednesday": {
             "type": "array",
+            "items": {
+              "type": "object",
+              "title": "ScheduleTime",
+              "properties": {
+                "data": {
+                  "_name_": "data",
+                  "_required_": false
+                },
+                "from": {
+                  "type": "string",
+                  "_name_": "from",
+                  "_required_": true
+                },
+                "to": {
+                  "type": "string",
+                  "_name_": "to",
+                  "_required_": true
+                }
+              }
+            },
             "_name_": "wednesday",
             "_required_": true
           }
@@ -26638,7 +27467,7 @@
               "type": "string"
             },
             "_name_": "config_entry",
-            "_required_": true
+            "_required_": false
           },
           "device": {
             "type": "array",
@@ -26646,7 +27475,7 @@
               "type": "string"
             },
             "_name_": "device",
-            "_required_": true
+            "_required_": false
           },
           "entity": {
             "type": "array",
@@ -29053,7 +29882,7 @@
           },
           "context": {
             "type": "object",
-            "title": "TraceGetResultContext",
+            "title": "Context",
             "properties": {
               "id": {
                 "type": "string",
@@ -29073,7 +29902,14 @@
                 "_required_": true
               },
               "user_id": {
-                "type": "string",
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
                 "_name_": "user_id",
                 "_required_": true
               }
@@ -29085,6 +29921,11 @@
             "type": "string",
             "_name_": "domain",
             "_required_": true
+          },
+          "error": {
+            "type": "string",
+            "_name_": "error",
+            "_required_": false
           },
           "item_id": {
             "type": "string",
@@ -29140,142 +29981,8 @@
                 "title": "TraceGetResultTraceValueItem",
                 "properties": {
                   "changed_variables": {
-                    "type": "object",
-                    "title": "TraceGetResultTraceValueItemChangedVariables",
-                    "properties": {
-                      "context": {
-                        "type": "object",
-                        "title": "TraceGetResultTraceValueItemChangedVariablesContext",
-                        "properties": {
-                          "id": {
-                            "type": "string",
-                            "_name_": "id",
-                            "_required_": true
-                          },
-                          "parent_id": {
-                            "anyOf": [
-                              {
-                                "type": "string"
-                              },
-                              {
-                                "type": "null"
-                              }
-                            ],
-                            "_name_": "parent_id",
-                            "_required_": true
-                          },
-                          "user_id": {
-                            "type": "string",
-                            "_name_": "user_id",
-                            "_required_": true
-                          }
-                        },
-                        "_name_": "context",
-                        "_required_": true
-                      },
-                      "this": {
-                        "type": "object",
-                        "title": "TraceGetResultTraceValueItemChangedVariablesThis",
-                        "properties": {
-                          "attributes": {
-                            "type": "object",
-                            "title": "TraceGetResultTraceValueItemChangedVariablesThisAttributes",
-                            "properties": {
-                              "current": {
-                                "type": "integer",
-                                "_name_": "current",
-                                "_required_": true
-                              },
-                              "friendly_name": {
-                                "type": "string",
-                                "_name_": "friendly_name",
-                                "_required_": true
-                              },
-                              "last_triggered": {
-                                "_name_": "last_triggered",
-                                "_required_": true
-                              },
-                              "mode": {
-                                "type": "string",
-                                "_name_": "mode",
-                                "_required_": true
-                              }
-                            },
-                            "_name_": "attributes",
-                            "_required_": true
-                          },
-                          "context": {
-                            "type": "object",
-                            "title": "TraceGetResultTraceValueItemChangedVariablesThisContext",
-                            "properties": {
-                              "id": {
-                                "type": "string",
-                                "_name_": "id",
-                                "_required_": true
-                              },
-                              "parent_id": {
-                                "anyOf": [
-                                  {
-                                    "type": "string"
-                                  },
-                                  {
-                                    "type": "null"
-                                  }
-                                ],
-                                "_name_": "parent_id",
-                                "_required_": true
-                              },
-                              "user_id": {
-                                "anyOf": [
-                                  {
-                                    "type": "string"
-                                  },
-                                  {
-                                    "type": "null"
-                                  }
-                                ],
-                                "_name_": "user_id",
-                                "_required_": true
-                              }
-                            },
-                            "_name_": "context",
-                            "_required_": true
-                          },
-                          "entity_id": {
-                            "type": "string",
-                            "_name_": "entity_id",
-                            "_required_": true
-                          },
-                          "last_changed": {
-                            "type": "string",
-                            "format": "date-time",
-                            "_name_": "last_changed",
-                            "_required_": true
-                          },
-                          "last_reported": {
-                            "type": "string",
-                            "format": "date-time",
-                            "_name_": "last_reported",
-                            "_required_": true
-                          },
-                          "last_updated": {
-                            "type": "string",
-                            "format": "date-time",
-                            "_name_": "last_updated",
-                            "_required_": true
-                          },
-                          "state": {
-                            "type": "string",
-                            "_name_": "state",
-                            "_required_": true
-                          }
-                        },
-                        "_name_": "this",
-                        "_required_": true
-                      }
-                    },
                     "_name_": "changed_variables",
-                    "_required_": true
+                    "_required_": false
                   },
                   "child_id": {
                     "type": "object",
@@ -29298,7 +30005,12 @@
                       }
                     },
                     "_name_": "child_id",
-                    "_required_": true
+                    "_required_": false
+                  },
+                  "error": {
+                    "type": "string",
+                    "_name_": "error",
+                    "_required_": false
                   },
                   "path": {
                     "type": "string",
@@ -29306,56 +30018,8 @@
                     "_required_": true
                   },
                   "result": {
-                    "type": "object",
-                    "title": "TraceGetResultTraceValueItemResult",
-                    "properties": {
-                      "params": {
-                        "type": "object",
-                        "title": "TraceGetResultTraceValueItemResultParams",
-                        "properties": {
-                          "domain": {
-                            "type": "string",
-                            "_name_": "domain",
-                            "_required_": true
-                          },
-                          "service": {
-                            "type": "string",
-                            "_name_": "service",
-                            "_required_": true
-                          },
-                          "service_data": {
-                            "type": "object",
-                            "_name_": "service_data",
-                            "_required_": true
-                          },
-                          "target": {
-                            "type": "object",
-                            "title": "TraceGetResultTraceValueItemResultParamsTarget",
-                            "properties": {
-                              "entity_id": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "_name_": "entity_id",
-                                "_required_": true
-                              }
-                            },
-                            "_name_": "target",
-                            "_required_": true
-                          }
-                        },
-                        "_name_": "params",
-                        "_required_": true
-                      },
-                      "running_script": {
-                        "type": "boolean",
-                        "_name_": "running_script",
-                        "_required_": true
-                      }
-                    },
                     "_name_": "result",
-                    "_required_": true
+                    "_required_": false
                   },
                   "timestamp": {
                     "type": "string",
@@ -29368,6 +30032,18 @@
             },
             "_name_": "trace",
             "_required_": true
+          },
+          "trigger": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "_name_": "trigger",
+            "_required_": false
           }
         }
       }
@@ -29417,6 +30093,11 @@
               "_name_": "domain",
               "_required_": true
             },
+            "error": {
+              "type": "string",
+              "_name_": "error",
+              "_required_": false
+            },
             "item_id": {
               "type": "string",
               "_name_": "item_id",
@@ -29463,7 +30144,14 @@
               "_required_": true
             },
             "trigger": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
               "_name_": "trigger",
               "_required_": false
             }
@@ -29970,6 +30658,72 @@
         "type": "object",
         "title": "ValidateConfigResult",
         "properties": {
+          "actions": {
+            "type": "object",
+            "title": "ValidateConfigResultActions",
+            "properties": {
+              "error": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "_name_": "error",
+                "_required_": true
+              },
+              "errors": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "title": "ValidateConfigResultActionsErrorsItem",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "_name_": "code",
+                      "_required_": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "_name_": "message",
+                      "_required_": true
+                    },
+                    "path": {
+                      "type": "array",
+                      "items": {},
+                      "_name_": "path",
+                      "_required_": true
+                    },
+                    "translation_domain": {
+                      "_name_": "translation_domain",
+                      "_required_": true
+                    },
+                    "translation_key": {
+                      "type": "string",
+                      "_name_": "translation_key",
+                      "_required_": true
+                    },
+                    "translation_placeholders": {
+                      "type": "object",
+                      "_name_": "translation_placeholders",
+                      "_required_": true
+                    }
+                  }
+                },
+                "_name_": "errors",
+                "_required_": true
+              },
+              "valid": {
+                "type": "boolean",
+                "_name_": "valid",
+                "_required_": true
+              }
+            },
+            "_name_": "actions",
+            "_required_": false
+          },
           "conditions": {
             "type": "object",
             "title": "ValidateConfigResultConditions",
@@ -29998,7 +30752,89 @@
               }
             },
             "_name_": "conditions",
-            "_required_": true
+            "_required_": false
+          },
+          "triggers": {
+            "type": "object",
+            "title": "ValidateConfigResultTriggers",
+            "properties": {
+              "error": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "_name_": "error",
+                "_required_": true
+              },
+              "errors": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "title": "ValidateConfigResultTriggersErrorsItem",
+                  "properties": {
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "_name_": "code",
+                      "_required_": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "_name_": "message",
+                      "_required_": true
+                    },
+                    "path": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      },
+                      "_name_": "path",
+                      "_required_": true
+                    },
+                    "translation_domain": {
+                      "_name_": "translation_domain",
+                      "_required_": true
+                    },
+                    "translation_key": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "_name_": "translation_key",
+                      "_required_": true
+                    },
+                    "translation_placeholders": {
+                      "type": "object",
+                      "_name_": "translation_placeholders",
+                      "_required_": true
+                    }
+                  }
+                },
+                "_name_": "errors",
+                "_required_": true
+              },
+              "valid": {
+                "type": "boolean",
+                "_name_": "valid",
+                "_required_": true
+              }
+            },
+            "_name_": "triggers",
+            "_required_": false
           }
         }
       }

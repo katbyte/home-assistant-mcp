@@ -4,16 +4,16 @@ package homeassistant
 
 // Issue is the "Issue" schema.
 type Issue struct {
-	BreaksInHaVersion       string            `json:"breaks_in_ha_version"`
-	Created                 Time              `json:"created"`
-	DismissedVersion        any               `json:"dismissed_version"`
-	Domain                  string            `json:"domain"`
-	Ignored                 bool              `json:"ignored"`
-	IsFixable               bool              `json:"is_fixable"`
-	IssueDomain             string            `json:"issue_domain"`
-	IssueId                 string            `json:"issue_id"`
-	LearnMoreUrl            string            `json:"learn_more_url"`
-	Severity                IssueSeverity     `json:"severity"`
-	TranslationKey          string            `json:"translation_key"`
-	TranslationPlaceholders map[string]string `json:"translation_placeholders"`
+	BreaksInHaVersion       string         `json:"breaks_in_ha_version"`
+	Created                 Time           `json:"created"`
+	DismissedVersion        any            `json:"dismissed_version"`
+	Domain                  string         `json:"domain"`
+	Ignored                 bool           `json:"ignored"`
+	IsFixable               bool           `json:"is_fixable"`
+	IssueDomain             string         `json:"issue_domain"`
+	IssueId                 string         `json:"issue_id"`
+	LearnMoreUrl            string         `json:"learn_more_url"`
+	Severity                IssueSeverity  `json:"severity"`
+	TranslationKey          string         `json:"translation_key"`
+	TranslationPlaceholders map[string]any `json:"translation_placeholders"`
 }

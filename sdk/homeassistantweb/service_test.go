@@ -17,7 +17,10 @@ func TestWhatHomeAssistantSaidWentWrongIsReadFromItsAnswer(t *testing.T) {
 		`{"message": "Entity not found."}`: {"Entity not found."},
 		`{"message": "  "}`:                nil,
 		`{"message": `:                     nil,
-		"401: Unauthorized":                {"401: Unauthorized"},
+		// a setup's answers, each one that would not do
+		`{"errors": {"state": "required key not provided", "name": "expected str"}}`: {"name: expected str", "state: required key not provided"},
+		`{"errors": {}}`:    nil,
+		"401: Unauthorized": {"401: Unauthorized"},
 		// the web server's own answer for an address nothing has
 		"404: Not Found":                  nil,
 		"<html><body>login</body>":        nil,

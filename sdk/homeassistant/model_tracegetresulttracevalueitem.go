@@ -4,9 +4,10 @@ package homeassistant
 
 // TraceGetResultTraceValueItem is the "TraceGetResultTraceValueItem" schema.
 type TraceGetResultTraceValueItem struct {
-	ChangedVariables *TraceGetResultTraceValueItemChangedVariables `json:"changed_variables"`
-	ChildId          *TraceGetResultTraceValueItemChildId          `json:"child_id"`
-	Path             string                                        `json:"path"`
-	Result           *TraceGetResultTraceValueItemResult           `json:"result"`
-	Timestamp        Time                                          `json:"timestamp"`
+	ChangedVariables any                                  `json:"changed_variables,omitempty"`
+	ChildId          *TraceGetResultTraceValueItemChildId `json:"child_id,omitempty"`
+	Error            string                               `json:"error,omitempty"`
+	Path             string                               `json:"path"`
+	Result           any                                  `json:"result,omitempty"`
+	Timestamp        Time                                 `json:"timestamp"`
 }

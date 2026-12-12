@@ -113,6 +113,29 @@ logger:
   default: warning
 EOF
 
+  # a blueprint Home Assistant serves itself at /local/, for the suites to import from an address as one is from the web; the folder has to be
+  # there when it starts for it to serve it
+  mkdir -p "${DATA}/config/www"
+  cat > "${DATA}/config/www/suite_import_blueprint.yaml" <<'EOF'
+blueprint:
+  name: Suite Imported Blueprint
+  description: Turn a light on when an event is fired.
+  domain: automation
+  input:
+    light:
+      name: Light
+      selector:
+        entity:
+          domain: light
+triggers:
+  - trigger: event
+    event_type: suite_blueprint_go
+actions:
+  - action: light.turn_on
+    target:
+      entity_id: !input light
+EOF
+
   # empty, and left alone when a run before this one wrote to them
   [ -f "${DATA}/config/automations.yaml" ] || echo '[]' > "${DATA}/config/automations.yaml"
   [ -f "${DATA}/config/scenes.yaml" ] || echo '[]' > "${DATA}/config/scenes.yaml"
@@ -155,6 +178,22 @@ EOF
       "error_message": "address already in use"
     },
     "yaml_migration_done": true
+  }
+}
+EOF
+
+  # an entity whose integration is gone, as a home has after one is removed: Home Assistant keeps its record and shows it unavailable, restored
+  # from that record, which is what lets it be removed. The suites' own integration below is never set up, so nothing provides it. Written as
+  # the oldest records were, for Home Assistant to bring up to date, and only when there are none yet
+  [ -f "${DATA}/config/.storage/core.entity_registry" ] || cat > "${DATA}/config/.storage/core.entity_registry" <<'EOF'
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "core.entity_registry",
+  "data": {
+    "entities": [
+      {"entity_id": "sensor.suite_left_behind", "platform": "suite_custom", "unique_id": "suite_left_behind", "original_name": "Suite Left Behind"}
+    ]
   }
 }
 EOF
@@ -331,6 +370,8 @@ up() {
   # the broker: where the suites reach it, and where the Home Assistant does
   echo "export HOME_ASSISTANT_TEST_BROKER='127.0.0.1:${BROKER_PORT}'"
   echo "export HOME_ASSISTANT_TEST_BROKER_INSIDE='${BROKER}:1883'"
+  # where Home Assistant reaches itself, to fetch a file it serves as it would one from the web
+  echo "export HOME_ASSISTANT_TEST_INSIDE='http://127.0.0.1:${INSIDE_PORT}'"
 }
 
 down() {

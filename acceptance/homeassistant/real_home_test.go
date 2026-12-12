@@ -148,11 +148,20 @@ func TestABlueprintWrittenTheOlderWayKeepsWhatItsSelectorsPick(t *testing.T) {
 		t.Fatalf("the older blueprint is not listed: %v", blueprints.Answer)
 	}
 
-	entity := older.Input["motion_entity"].Selector.Entity
-	if entity == nil || !reflect.DeepEqual(entity.Domain, []string{"binary_sensor"}) || !reflect.DeepEqual(entity.DeviceClass, []string{"motion"}) {
+	// a selector is one of dozens of kinds, each with settings of its own, so it is read by name
+	picks := func(input, kind string) map[string]any {
+		if selector, ok := older.Input[input].Selector.(map[string]any); ok {
+			if settings, ok := selector[kind].(map[string]any); ok {
+				return settings
+			}
+		}
+
+		return nil
+	}
+	if entity := picks("motion_entity", "entity"); !reflect.DeepEqual(entity["domain"], []any{"binary_sensor"}) || !reflect.DeepEqual(entity["device_class"], []any{"motion"}) {
 		t.Errorf("the motion sensor's selector picks %+v", entity)
 	}
-	if device := older.Input["notify_device"].Selector.Device; device == nil || device.Integration != "mobile_app" {
+	if device := picks("notify_device", "device"); device["integration"] != "mobile_app" {
 		t.Errorf("the phone's selector picks %+v", device)
 	}
 }
@@ -186,7 +195,7 @@ func TestASensorsHistorySaysWhatItMeasures(t *testing.T) {
 	if len(states) == 0 || states[0].A == nil {
 		t.Fatalf("the pretend sensor's history is %+v", history.Answer)
 	}
-	if got := states[0].A; got.DeviceClass != "temperature" || got.UnitOfMeasurement != "°C" || got.StateClass != "measurement" {
+	if got := states[0].A; got["device_class"] != "temperature" || got["unit_of_measurement"] != "°C" || got["state_class"] != "measurement" {
 		t.Errorf("the pretend sensor measures %+v", got)
 	}
 }

@@ -1,14 +1,16 @@
 // Package homeassistanttest is a stand-in Home Assistant for unit tests: a socket that takes the login a real one takes, answers each
-// command with what a test told it to, and keeps what it was sent. It is for the tests that need no real Home Assistant, such as what a
+// command with what a test told it to, and keeps what it was sent, and beside it the web addresses a test tells it to answer. It is for the tests that need no real Home Assistant, such as what a
 // connection does when it is dropped; what a real one answers is the live suites' to prove.
 package homeassistanttest
 
 import (
 	"context"
 	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"slices"
+	"strings"
 	"sync"
 	"testing"
 
@@ -42,6 +44,10 @@ type Refusal struct {
 // Handler answers one command from the fields it was sent with: a result, or a refusal.
 type Handler func(fields map[string]json.RawMessage) (result any, refused *Refusal)
 
+// WebHandler answers one request to a web address from the body it was sent with: the status, and what to answer, which is sent as JSON
+// unless it is text.
+type WebHandler func(body json.RawMessage) (status int, answer any)
+
 // Home is the stand-in.
 type Home struct {
 	// Release is the release it says it runs when logged into.
@@ -52,6 +58,9 @@ type Home struct {
 	mu       sync.Mutex
 	handlers map[string]Handler
 	sent     map[string][]map[string]json.RawMessage
+	web      map[string]WebHandler
+	webUnder map[string]func(rest string, body json.RawMessage) (int, any)
+	webSent  map[string][]json.RawMessage
 	sockets  []*websocket.Conn
 	logins   int
 	streams  map[string]bool
@@ -71,7 +80,7 @@ type subscription struct {
 func New(tb testing.TB) *Home {
 	tb.Helper()
 
-	h := &Home{Release: Release, handlers: map[string]Handler{}, sent: map[string][]map[string]json.RawMessage{}, streams: map[string]bool{}}
+	h := &Home{Release: Release, handlers: map[string]Handler{}, sent: map[string][]map[string]json.RawMessage{}, streams: map[string]bool{}, web: map[string]WebHandler{}, webUnder: map[string]func(string, json.RawMessage) (int, any){}, webSent: map[string][]json.RawMessage{}}
 	h.server = httptest.NewServer(http.HandlerFunc(h.serve))
 	tb.Cleanup(h.server.Close)
 
@@ -97,6 +106,37 @@ func (h *Home) Handle(command string, handler Handler) {
 	defer h.mu.Unlock()
 
 	h.handlers[command] = handler
+}
+
+// WebAnswer has a web address answered, whatever it is sent: the method and the path as the request has them, POST /api/template.
+func (h *Home) WebAnswer(method, path string, status int, answer any) {
+	h.WebHandle(method, path, func(json.RawMessage) (int, any) { return status, answer })
+}
+
+// WebHandle has a web address answered by a function of what it is sent.
+func (h *Home) WebHandle(method, path string, handler WebHandler) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+
+	h.web[method+" "+path] = handler
+}
+
+// WebHandleUnder has every web address under a path answered by a function of the rest of the address and what it is sent, for addresses
+// that end in a key a test cannot know ahead: POST /api/config/automation/config/ and the id a new automation is saved under. An address a
+// test named whole is answered by its own handler first.
+func (h *Home) WebHandleUnder(method, path string, handler func(rest string, body json.RawMessage) (status int, answer any)) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+
+	h.webUnder[method+" "+path] = handler
+}
+
+// WebSent is the body of every request to a web address so far, in order.
+func (h *Home) WebSent(method, path string) []json.RawMessage {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+
+	return append([]json.RawMessage(nil), h.webSent[method+" "+path]...)
 }
 
 // Stream has a command taken as one that subscribes: it is answered with nothing, and every Event of it after is sent to whoever sent it.
@@ -174,7 +214,7 @@ func (h *Home) Drop() {
 // serve takes one connection: the login, then commands until it ends.
 func (h *Home) serve(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/api/websocket" {
-		http.NotFound(w, r)
+		h.serveWeb(w, r)
 
 		return
 	}
@@ -254,6 +294,54 @@ func (h *Home) serve(w http.ResponseWriter, r *http.Request) {
 		}
 		write(ctx, socket, answer)
 	}
+}
+
+// serveWeb answers a request to a web address as a test told it to, once it carries the token. An address no test named is answered as a
+// real Home Assistant's web server answers one nothing has.
+func (h *Home) serveWeb(w http.ResponseWriter, r *http.Request) {
+	if r.Header.Get("Authorization") != "Bearer "+Token {
+		http.Error(w, "401: Unauthorized", http.StatusUnauthorized)
+
+		return
+	}
+
+	body, err := io.ReadAll(r.Body)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+
+		return
+	}
+
+	key := r.Method + " " + r.URL.Path
+	h.mu.Lock()
+	handler := h.web[key]
+	if handler == nil {
+		for under, answer := range h.webUnder {
+			if rest, ok := strings.CutPrefix(key, under); ok {
+				handler = func(body json.RawMessage) (int, any) { return answer(rest, body) }
+			}
+		}
+	}
+	h.webSent[key] = append(h.webSent[key], body)
+	h.mu.Unlock()
+
+	if handler == nil {
+		http.Error(w, "404: Not Found", http.StatusNotFound)
+
+		return
+	}
+
+	status, answer := handler(body)
+	if text, ok := answer.(string); ok {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.WriteHeader(status)
+		_, _ = io.WriteString(w, text)
+
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(answer)
 }
 
 // login asks for the token as a real Home Assistant does, and reports whether the right one was given.

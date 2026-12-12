@@ -2,7 +2,10 @@ package homeassistantweb
 
 import (
 	"encoding/json"
+	"fmt"
+	"maps"
 	"net/http"
+	"slices"
 	"strings"
 	"unicode/utf8"
 
@@ -40,8 +43,9 @@ func note(f client.Failure) string {
 // maxMessage is the longest plain-text body read as what the server said, rather than as a page or a dump.
 const maxMessage = 500
 
-// errorMessages reads what Home Assistant said went wrong out of an error body: its own refusals are JSON with a message, and the web server
-// under it answers a line of plain text, "404: Not Found". A web page, or anything else, is neither.
+// errorMessages reads what Home Assistant said went wrong out of an error body: its own refusals are JSON with a message, or with what was
+// wrong with each answer to a setup's question, and the web server under it answers a line of plain text, "404: Not Found". A web page, or
+// anything else, is none of these.
 func errorMessages(body []byte) []string {
 	text := strings.TrimSpace(string(body))
 	if text == "" {
@@ -50,13 +54,25 @@ func errorMessages(body []byte) []string {
 
 	if strings.HasPrefix(text, "{") {
 		var e struct {
-			Message string `json:"message"`
+			Message string         `json:"message"`
+			Errors  map[string]any `json:"errors"`
 		}
-		if err := json.Unmarshal(body, &e); err != nil || strings.TrimSpace(e.Message) == "" {
+		if err := json.Unmarshal(body, &e); err != nil {
+			return nil
+		}
+		if message := strings.TrimSpace(e.Message); message != "" {
+			return []string{message}
+		}
+
+		said := make([]string, 0, len(e.Errors))
+		for _, field := range slices.Sorted(maps.Keys(e.Errors)) {
+			said = append(said, fmt.Sprintf("%s: %v", field, e.Errors[field]))
+		}
+		if len(said) == 0 {
 			return nil
 		}
 
-		return []string{strings.TrimSpace(e.Message)}
+		return said
 	}
 
 	// the web server's own answer to an address nothing has says nothing of Home Assistant's

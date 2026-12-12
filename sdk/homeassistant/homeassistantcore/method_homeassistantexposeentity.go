@@ -11,8 +11,14 @@ import (
 
 // ExposeEntity calls homeassistant/expose_entity.
 func (c Client) ExposeEntity(ctx context.Context, fields homeassistant.HomeassistantExposeEntityFields) (result homeassistant.HomeassistantExposeEntityResponse, err error) {
+	result.HomeassistantExposeEntityResult = &homeassistant.HomeassistantExposeEntityResult{}
 	params := client.CallParams(1, fields)
-	err = c.Caller.Call(ctx, "homeassistant/expose_entity", params, &result.Answer)
+	var answer homeassistant.HomeassistantExposeEntityResult
+	if err := c.Caller.Call(ctx, "homeassistant/expose_entity", params, &answer); err != nil {
+		return result, err
+	}
+	result.Answer = &answer
+	result.HomeassistantExposeEntityResult = result.Answer
 
-	return result, err
+	return result, nil
 }

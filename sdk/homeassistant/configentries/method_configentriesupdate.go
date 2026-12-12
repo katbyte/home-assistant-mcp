@@ -11,8 +11,14 @@ import (
 
 // Update calls config_entries/update.
 func (c Client) Update(ctx context.Context, fields homeassistant.ConfigEntriesUpdateFields) (result homeassistant.ConfigEntriesUpdateResponse, err error) {
+	result.ConfigEntriesUpdateResult = &homeassistant.ConfigEntriesUpdateResult{}
 	params := client.CallParams(1, fields)
-	err = c.Caller.Call(ctx, "config_entries/update", params, &result.Answer)
+	var answer homeassistant.ConfigEntriesUpdateResult
+	if err := c.Caller.Call(ctx, "config_entries/update", params, &answer); err != nil {
+		return result, err
+	}
+	result.Answer = &answer
+	result.ConfigEntriesUpdateResult = result.Answer
 
-	return result, err
+	return result, nil
 }

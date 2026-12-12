@@ -149,7 +149,8 @@
           "Type": {
             "Type": "List",
             "NestedItem": {
-              "Type": "Any"
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
             }
           },
           "Required": true
@@ -175,7 +176,8 @@
           "Type": {
             "Type": "List",
             "NestedItem": {
-              "Type": "Any"
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
             }
           },
           "Required": true
@@ -194,7 +196,8 @@
           "Type": {
             "Type": "List",
             "NestedItem": {
-              "Type": "Any"
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
             }
           },
           "Required": true
@@ -205,7 +208,8 @@
           "Type": {
             "Type": "List",
             "NestedItem": {
-              "Type": "Any"
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
             }
           },
           "Required": true
@@ -216,7 +220,8 @@
           "Type": {
             "Type": "List",
             "NestedItem": {
-              "Type": "Any"
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
             }
           },
           "Required": true
@@ -227,7 +232,8 @@
           "Type": {
             "Type": "List",
             "NestedItem": {
-              "Type": "Any"
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
             }
           },
           "Required": true
@@ -238,7 +244,8 @@
           "Type": {
             "Type": "List",
             "NestedItem": {
-              "Type": "Any"
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
             }
           },
           "Required": true
@@ -250,10 +257,32 @@
       "SchemaName": "ScheduleCreateFields",
       "Fields": [
         {
+          "Name": "Friday",
+          "JsonName": "friday",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
+            }
+          }
+        },
+        {
           "Name": "Icon",
           "JsonName": "icon",
           "Type": {
             "Type": "String"
+          }
+        },
+        {
+          "Name": "Monday",
+          "JsonName": "monday",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
+            }
           }
         },
         {
@@ -263,6 +292,61 @@
             "Type": "String"
           },
           "Required": true
+        },
+        {
+          "Name": "Saturday",
+          "JsonName": "saturday",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
+            }
+          }
+        },
+        {
+          "Name": "Sunday",
+          "JsonName": "sunday",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
+            }
+          }
+        },
+        {
+          "Name": "Thursday",
+          "JsonName": "thursday",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
+            }
+          }
+        },
+        {
+          "Name": "Tuesday",
+          "JsonName": "tuesday",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
+            }
+          }
+        },
+        {
+          "Name": "Wednesday",
+          "JsonName": "wednesday",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
+            }
+          }
         }
       ]
     },
@@ -281,14 +365,65 @@
       ]
     },
     {
+      "Name": "ScheduleTime",
+      "SchemaName": "ScheduleTime",
+      "Fields": [
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "From",
+          "JsonName": "from",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "To",
+          "JsonName": "to",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
       "Name": "ScheduleUpdateFields",
       "SchemaName": "ScheduleUpdateFields",
       "Fields": [
+        {
+          "Name": "Friday",
+          "JsonName": "friday",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
+            }
+          }
+        },
         {
           "Name": "Icon",
           "JsonName": "icon",
           "Type": {
             "Type": "String"
+          }
+        },
+        {
+          "Name": "Monday",
+          "JsonName": "monday",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
+            }
           }
         },
         {
@@ -300,12 +435,67 @@
           "Required": true
         },
         {
+          "Name": "Saturday",
+          "JsonName": "saturday",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
+            }
+          }
+        },
+        {
           "Name": "ScheduleId",
           "JsonName": "schedule_id",
           "Type": {
             "Type": "String"
           },
           "Required": true
+        },
+        {
+          "Name": "Sunday",
+          "JsonName": "sunday",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
+            }
+          }
+        },
+        {
+          "Name": "Thursday",
+          "JsonName": "thursday",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
+            }
+          }
+        },
+        {
+          "Name": "Tuesday",
+          "JsonName": "tuesday",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
+            }
+          }
+        },
+        {
+          "Name": "Wednesday",
+          "JsonName": "wednesday",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ScheduleTime"
+            }
+          }
         }
       ]
     }

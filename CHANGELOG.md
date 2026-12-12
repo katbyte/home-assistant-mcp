@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased
+
+- **Changing a home, not only reading it.** Write tools load with `--enable-write`, removing ones with `--enable-delete` too; each takes `dry_run`.
+- **Automations, scripts, scenes and blueprints.** Read, debug, save, run and remove them with the `automations` toolset.
+- **Devices and entities.** Rename, move, label, hide, disable and remove them, and find icons, with the `devices` toolset.
+- **Areas, floors, labels and zones.** List, make, change and remove them with the `areas` toolset.
+- **Integrations.** Add, set up, change, reload, ignore and remove them with the `integrations` toolset.
+- **Helpers.** List, make, change and remove toggles, counters, timers, schedules and the rest with the `helpers` toolset.
+- **Dashboards.** Make dashboards and change them a view or a card at a time with the `dashboards` toolset.
+- **To-do lists and calendars.** Add, tick off and remove items, and make and change events, with the `todos` and `calendars` toolsets.
+- **Apps (add-ons).** Install, set up, start, stop and remove Home Assistant OS apps, and read their logs, with the `apps` toolset.
+- **Looking after the server.** Check, reload and restart it, change its settings and install updates with the `server` toolset.
+- **Backups.** List, make and restore them with the `backups` toolset; restoring loads only when asked for by name.
+- **Running actions.** Turn lights on, send notifications and more with the `actions` toolset, loaded only when asked for by name.
+- **SDK: one `Context` type.** `StateContext`, `CallServiceResultContext` and `TraceGetResultContext` are now `homeassistant.Context`.
+- **SDK: free-form answers kept whole.** History attributes, blueprint selectors, saved automations, scripts and scenes, and action responses keep every field.
+- **SDK: entity aliases keep the entity's own name.** It is nil in `EntityEntry.Aliases`, and can be sent back.
+- **SDK: setup and repair answers read whole.** A stopped setup keeps its `Reason`; repair placeholders can be numbers; refusals name the field.
+- **SDK: helpers hold every setting.** A schedule's days are lists of `ScheduleTime`, sent and answered.
+- **SDK: the web client can read only.** `homeassistantweb.ReadsOnly` refuses anything that changes something.
+
 ## 0.1.1 (2026-12-11)
 
 - **Security fixes.** Built with Go 1.27.4 and golang.org/x/text 0.45.0, which fix three flaws found in 0.1.0.

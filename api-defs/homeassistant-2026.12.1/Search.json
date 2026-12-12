@@ -101,8 +101,7 @@
               "Type": "ID",
               "ReferenceName": "ConfigEntryID"
             }
-          },
-          "Required": true
+          }
         },
         {
           "Name": "Device",
@@ -113,8 +112,7 @@
               "Type": "ID",
               "ReferenceName": "DeviceID"
             }
-          },
-          "Required": true
+          }
         },
         {
           "Name": "Entity",

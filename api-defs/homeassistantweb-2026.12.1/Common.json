@@ -33,8 +33,7 @@
               "Type": "String"
             }
           },
-          "Nullable": true,
-          "Required": true
+          "Nullable": true
         },
         {
           "Name": "Errors",
@@ -75,10 +74,7 @@
           "Name": "MenuOptions",
           "JsonName": "menu_options",
           "Type": {
-            "Type": "List",
-            "NestedItem": {
-              "Type": "String"
-            }
+            "Type": "Any"
           }
         },
         {
@@ -92,15 +88,22 @@
           "Name": "Options",
           "JsonName": "options",
           "Type": {
-            "Type": "Reference",
-            "ReferenceName": "FlowResultOptions"
+            "Type": "Any"
           }
         },
         {
           "Name": "Preview",
           "JsonName": "preview",
           "Type": {
-            "Type": "Any"
+            "Type": "String"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Reason",
+          "JsonName": "reason",
+          "Type": {
+            "Type": "String"
           }
         },
         {
@@ -109,6 +112,13 @@
           "Type": {
             "Type": "Reference",
             "ReferenceName": "FlowResultResult"
+          }
+        },
+        {
+          "Name": "Sort",
+          "JsonName": "sort",
+          "Type": {
+            "Type": "Boolean"
           }
         },
         {
@@ -131,6 +141,13 @@
         {
           "Name": "Title",
           "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "TranslationDomain",
+          "JsonName": "translation_domain",
           "Type": {
             "Type": "String"
           }
@@ -203,13 +220,7 @@
           "Name": "Options",
           "JsonName": "options",
           "Type": {
-            "Type": "List",
-            "NestedItem": {
-              "Type": "List",
-              "NestedItem": {
-                "Type": "String"
-              }
-            }
+            "Type": "Any"
           }
         },
         {
@@ -224,13 +235,7 @@
           "Name": "Schema",
           "JsonName": "schema",
           "Type": {
-            "Type": "List",
-            "NestedItem": {
-              "Type": "Dictionary",
-              "NestedItem": {
-                "Type": "Any"
-              }
-            }
+            "Type": "Any"
           }
         },
         {
@@ -267,60 +272,6 @@
           "JsonName": "suggested_value",
           "Type": {
             "Type": "Any"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "FlowResultOptions",
-      "Fields": [
-        {
-          "Name": "Name",
-          "JsonName": "name",
-          "Type": {
-            "Type": "String"
-          }
-        },
-        {
-          "Name": "Round",
-          "JsonName": "round",
-          "Type": {
-            "Type": "Double"
-          }
-        },
-        {
-          "Name": "Source",
-          "JsonName": "source",
-          "Type": {
-            "Type": "String"
-          }
-        },
-        {
-          "Name": "TimeWindow",
-          "JsonName": "time_window",
-          "Type": {
-            "Type": "Reference",
-            "ReferenceName": "FlowResultOptionsTimeWindow"
-          }
-        },
-        {
-          "Name": "UnitTime",
-          "JsonName": "unit_time",
-          "Type": {
-            "Type": "String"
-          }
-        }
-      ]
-    },
-    {
-      "Name": "FlowResultOptionsTimeWindow",
-      "Fields": [
-        {
-          "Name": "Seconds",
-          "JsonName": "seconds",
-          "Type": {
-            "Type": "Integer"
           },
           "Required": true
         }

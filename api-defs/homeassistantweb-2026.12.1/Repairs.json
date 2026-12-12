@@ -183,8 +183,9 @@
           "Name": "Preview",
           "JsonName": "preview",
           "Type": {
-            "Type": "Any"
+            "Type": "String"
           },
+          "Nullable": true,
           "Required": true
         },
         {

@@ -14,5 +14,5 @@ type Area struct {
 	ModifiedAt          UnixFloat `json:"modified_at"`
 	Name                string    `json:"name"`
 	Picture             string    `json:"picture"`
-	TemperatureEntityId any       `json:"temperature_entity_id"`
+	TemperatureEntityId string    `json:"temperature_entity_id"`
 }

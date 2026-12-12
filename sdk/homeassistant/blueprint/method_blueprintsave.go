@@ -11,8 +11,14 @@ import (
 
 // Save calls blueprint/save.
 func (c Client) Save(ctx context.Context, fields homeassistant.BlueprintSaveFields) (result homeassistant.BlueprintSaveResponse, err error) {
+	result.BlueprintSaveResult = &homeassistant.BlueprintSaveResult{}
 	params := client.CallParams(1, fields)
-	err = c.Caller.Call(ctx, "blueprint/save", params, &result.Answer)
+	var answer homeassistant.BlueprintSaveResult
+	if err := c.Caller.Call(ctx, "blueprint/save", params, &answer); err != nil {
+		return result, err
+	}
+	result.Answer = &answer
+	result.BlueprintSaveResult = result.Answer
 
-	return result, err
+	return result, nil
 }

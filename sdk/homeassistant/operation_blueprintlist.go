@@ -4,7 +4,7 @@ package homeassistant
 
 // BlueprintListResponse is the result of BlueprintList.
 type BlueprintListResponse struct {
-	Answer map[string]BlueprintListResultValue
+	Answer map[string]BlueprintImportResultBlueprint
 }
 
 // Answered reports whether the server answered and the answer was decoded:

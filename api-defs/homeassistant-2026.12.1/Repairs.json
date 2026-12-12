@@ -189,7 +189,7 @@
           "Type": {
             "Type": "Dictionary",
             "NestedItem": {
-              "Type": "String"
+              "Type": "Any"
             }
           },
           "Nullable": true,

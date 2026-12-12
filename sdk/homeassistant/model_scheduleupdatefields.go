@@ -4,7 +4,14 @@ package homeassistant
 
 // ScheduleUpdateFields is the "ScheduleUpdateFields" schema.
 type ScheduleUpdateFields struct {
-	Icon       string `json:"icon,omitempty"`
-	Name       string `json:"name"`
-	ScheduleId string `json:"schedule_id"`
+	Friday     []ScheduleTime `json:"friday,omitzero"`
+	Icon       string         `json:"icon,omitempty"`
+	Monday     []ScheduleTime `json:"monday,omitzero"`
+	Name       string         `json:"name"`
+	Saturday   []ScheduleTime `json:"saturday,omitzero"`
+	ScheduleId string         `json:"schedule_id"`
+	Sunday     []ScheduleTime `json:"sunday,omitzero"`
+	Thursday   []ScheduleTime `json:"thursday,omitzero"`
+	Tuesday    []ScheduleTime `json:"tuesday,omitzero"`
+	Wednesday  []ScheduleTime `json:"wednesday,omitzero"`
 }

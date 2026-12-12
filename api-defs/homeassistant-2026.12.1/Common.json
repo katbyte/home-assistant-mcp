@@ -242,6 +242,39 @@
       ]
     },
     {
+      "Name": "Context",
+      "SchemaName": "Context",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ParentId",
+          "JsonName": "parent_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "UserId",
+          "JsonName": "user_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "UserID"
+          },
+          "Nullable": true,
+          "Required": true
+        }
+      ]
+    },
+    {
       "Name": "LovelaceResource",
       "SchemaName": "LovelaceResource",
       "Fields": [

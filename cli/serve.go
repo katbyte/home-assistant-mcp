@@ -50,6 +50,10 @@ Home Assistant is not called at start: one that is down is something the tools r
 				return err
 			}
 			defer func() { _ = ha.Close() }()
+			web, err := f.NewWeb()
+			if err != nil {
+				return err
+			}
 
 			srv := mcp.NewServer(&mcp.Implementation{
 				Name:    "home-assistant",
@@ -57,7 +61,7 @@ Home Assistant is not called at start: one that is down is something the tools r
 				Version: version.Version,
 			}, &mcp.ServerOptions{Instructions: server.Instructions(tools.Instructions...)})
 
-			registered, err := tools.RegisterAll(srv, ha, opts)
+			registered, err := tools.RegisterAll(srv, ha, web, opts)
 			if err != nil {
 				return err
 			}

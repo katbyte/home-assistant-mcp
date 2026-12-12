@@ -159,6 +159,13 @@
           "Required": true
         },
         {
+          "Name": "Initial",
+          "JsonName": "initial",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
           "Name": "Max",
           "JsonName": "max",
           "Type": {
@@ -189,6 +196,20 @@
             "Type": "String"
           },
           "Required": true
+        },
+        {
+          "Name": "Pattern",
+          "JsonName": "pattern",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "UnitOfMeasurement",
+          "JsonName": "unit_of_measurement",
+          "Type": {
+            "Type": "String"
+          }
         }
       ]
     },

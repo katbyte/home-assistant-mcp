@@ -45,11 +45,21 @@ INSIDE_PORT=80
 # where Home Assistant in the machine finds the broker, the one place its closed network reaches
 BROKER_INSIDE=10.0.2.100:1883
 
+# the pretend app the tools suite installs, runs and removes: its image is kept in a registry beside the machine, which the machine reaches
+# over an SSH link as 127.0.0.1:5000, an address Docker pulls from without HTTPS. The app is offered in the Supervisor's folder of local apps.
+REGISTRY_IMAGE="${HOME_ASSISTANT_TEST_REGISTRY_IMAGE:-registry:3.0.0}"
+APP_BASE_IMAGE="${HOME_ASSISTANT_TEST_APP_BASE_IMAGE:-busybox:1.37.0}"
+REGISTRY_PORT="${HOME_ASSISTANT_TEST_REGISTRY_PORT:-$((PORT + 3))}"
+REGISTRY="${NAME}-registry"
+REGISTRY_INSIDE=127.0.0.1:5000
+APPS=/mnt/data/supervisor/apps/local
+APP=tools_suite
+
 # machine picks the QEMU, download, firmware and acceleration for the host's kind.
 machine() {
   case "$(uname -m)" in
-    arm64 | aarch64) ARCH=aarch64 QEMU=qemu-system-aarch64 MACHINE=virt SHA256=$OS_SHA256_AARCH64 FILE="haos_generic-aarch64-${OS_VERSION}.qcow2.xz" ;;
-    x86_64 | amd64) ARCH=x86_64 QEMU=qemu-system-x86_64 MACHINE=q35 SHA256=$OS_SHA256_X86_64 FILE="haos_ova-${OS_VERSION}.qcow2.xz" ;;
+    arm64 | aarch64) ARCH=aarch64 APP_ARCH=aarch64 QEMU=qemu-system-aarch64 MACHINE=virt SHA256=$OS_SHA256_AARCH64 FILE="haos_generic-aarch64-${OS_VERSION}.qcow2.xz" ;;
+    x86_64 | amd64) ARCH=x86_64 APP_ARCH=amd64 QEMU=qemu-system-x86_64 MACHINE=q35 SHA256=$OS_SHA256_X86_64 FILE="haos_ova-${OS_VERSION}.qcow2.xz" ;;
     *) echo "no Home Assistant OS for a $(uname -m) host" >&2; exit 1 ;;
   esac
   command -v "$QEMU" >/dev/null || { echo "${QEMU} is required: brew install qemu, or apt-get install qemu-system" >&2; exit 1; }
@@ -210,6 +220,50 @@ make_disk() {
   MAKING=""
 }
 
+# app starts the registry with the pretend app's image in it, links the machine to it, and offers the app in the Supervisor's local folder.
+# The app prints its options when it starts, so a test reads them back in its log.
+app() {
+  local tag="127.0.0.1:${REGISTRY_PORT}/tools-suite/${APP_ARCH}-app:1.0.0"
+  log "starting ${REGISTRY_IMAGE} as ${REGISTRY} on ${REGISTRY_PORT}, with the tools suite's app in it"
+  docker run -d --name "$REGISTRY" -p "127.0.0.1:${REGISTRY_PORT}:5000" "$REGISTRY_IMAGE" >/dev/null
+  docker build -q -t "$tag" - >/dev/null <<EOF
+FROM ${APP_BASE_IMAGE}
+CMD ["/bin/sh", "-c", "echo tools suite app started; cat /data/options.json; echo; trap 'echo tools suite app stopped; exit 0' TERM; sleep 2147483647 & wait"]
+EOF
+  wait_for "the registry" 15 "curl -fsS http://127.0.0.1:${REGISTRY_PORT}/v2/"
+  docker push -q "$tag" >/dev/null
+  docker rmi "$tag" >/dev/null
+
+  # the link lasts until down stops it; its output is let go, or eval "$(.scripts/haosenv.sh up)" would wait on it
+  ssh -N -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -i "$KEY" -p "$SSH_PORT" -R "${REGISTRY_INSIDE}:127.0.0.1:${REGISTRY_PORT}" root@127.0.0.1 </dev/null >/dev/null 2>&1 &
+  echo $! > "${DATA}/link.pid"
+  wait_for "the machine to reach the registry" 15 "vm curl -fsS http://${REGISTRY_INSIDE}/v2/"
+
+  vm "mkdir -p ${APPS}/${APP} && cat > ${APPS}/${APP}/config.yaml" <<EOF
+name: Tools Suite App
+version: "1.0.0"
+slug: ${APP}
+description: A pretend app the tools suite installs, runs and removes
+arch: [${APP_ARCH}]
+image: ${REGISTRY_INSIDE}/tools-suite/{arch}-app
+init: false
+startup: application
+boot: manual
+ports:
+  8080/tcp: 8080
+ports_description:
+  8080/tcp: Nothing listens here
+options:
+  greeting: hello
+  loud: false
+schema:
+  greeting: str
+  loud: bool
+  name: str?
+EOF
+  ha_free store reload
+}
+
 # cleanup stops a machine left making the kept disk, and lets go of the lock, however a run ends.
 cleanup() {
   if [ -n "${MAKING:-}" ]; then
@@ -266,6 +320,7 @@ up() {
   wait_for "Home Assistant to be running" 90 "curl -fsS -H 'Authorization: Bearer ${access}' ${URL}/api/config | grep -q '\"state\":\"RUNNING\"'"
   token=$(long_lived_token "$access")
   older_blueprint
+  app
 
   # consumed with eval "$(.scripts/haosenv.sh up)", as .scripts/testenv.sh's are
   echo "export HOME_ASSISTANT_SERVER='${URL}'"
@@ -277,13 +332,16 @@ up() {
   # the machine reaches the host, and the broker published on it, at QEMU's address for it
   echo "export HOME_ASSISTANT_TEST_BROKER='127.0.0.1:${BROKER_PORT}'"
   echo "export HOME_ASSISTANT_TEST_BROKER_INSIDE='${BROKER_INSIDE}'"
-  echo "export HOME_ASSISTANT_TEST_OFFLINE='the machine Home Assistant OS runs in reaches only the broker'"
+  echo "export HOME_ASSISTANT_TEST_INSIDE='http://127.0.0.1:${INSIDE_PORT}'"
+  echo "export HOME_ASSISTANT_TEST_OFFLINE='the machine Home Assistant OS runs in reaches only the broker and the registry'"
+  echo "export HOME_ASSISTANT_TEST_APP='local_${APP}'"
 }
 
 down() {
   log "removing ${NAME}"
+  [ ! -f "${DATA}/link.pid" ] || kill "$(cat "${DATA}/link.pid")" 2>/dev/null || true
   stop "$DATA"
-  docker rm -f "$BROKER" >/dev/null 2>&1 || true
+  docker rm -f "$BROKER" "$REGISTRY" >/dev/null 2>&1 || true
   rm -rf "$DATA"
 }
 

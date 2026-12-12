@@ -171,6 +171,20 @@
           }
         },
         {
+          "Name": "ContextMessage",
+          "JsonName": "context_message",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ContextName",
+          "JsonName": "context_name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
           "Name": "ContextService",
           "JsonName": "context_service",
           "Type": {
@@ -246,7 +260,8 @@
           "JsonName": "source",
           "Type": {
             "Type": "String"
-          }
+          },
+          "Nullable": true
         },
         {
           "Name": "State",

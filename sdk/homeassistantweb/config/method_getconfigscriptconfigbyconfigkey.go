@@ -13,7 +13,6 @@ import (
 
 // GetConfigScriptConfigByConfigKey calls GET /api/config/script/config/{config_key}. Declared by EditScriptConfigView at homeassistant/components/config/script.py:50.
 func (c Client) GetConfigScriptConfigByConfigKey(ctx context.Context, configKey string) (result homeassistantweb.GetConfigScriptConfigByConfigKeyResponse, err error) {
-	result.GetConfigScriptConfigByConfigKeyAnswer = &homeassistantweb.GetConfigScriptConfigByConfigKeyAnswer{}
 	opts := client.RequestOptions{
 		ExpectedStatusCodes: []int{
 			http.StatusOK,
@@ -37,12 +36,9 @@ func (c Client) GetConfigScriptConfigByConfigKey(ctx context.Context, configKey 
 		return result, err
 	}
 
-	var answer homeassistantweb.GetConfigScriptConfigByConfigKeyAnswer
-	result.Answer = &answer
-	if err := resp.Unmarshal(result.Answer); err != nil {
+	if err := resp.Unmarshal(&result.Answer); err != nil {
 		return result, err
 	}
-	result.GetConfigScriptConfigByConfigKeyAnswer = result.Answer
 
 	return result, nil
 }

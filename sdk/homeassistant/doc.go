@@ -50,4 +50,5 @@
 //   - homeassistant-moments
 //   - homeassistant-words
 //   - homeassistant-statistics
+//   - homeassistant-schedule-days
 package homeassistant

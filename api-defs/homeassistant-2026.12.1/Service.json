@@ -9,7 +9,8 @@
     "homeassistant-dates",
     "homeassistant-moments",
     "homeassistant-words",
-    "homeassistant-statistics"
+    "homeassistant-statistics",
+    "homeassistant-schedule-days"
   ],
   "Dates": [
     "2006-01-02T15:04:05.999999999Z07:00"

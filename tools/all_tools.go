@@ -8,9 +8,15 @@ package tools
 
 import (
 	"errors"
+	"maps"
+	"path"
+	"slices"
+	"strings"
+	"sync"
 
 	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant/homeassistantclient"
+	"github.com/katbyte/home-assistant-mcp/sdk/homeassistantweb/homeassistantwebclient"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistantws"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
@@ -43,10 +49,59 @@ var Toolsets = map[string][]string{
 	"audit": {
 		"audit_all", "audit_integrations", "audit_repairs", "audit_entities", "audit_devices", "audit_batteries", "audit_updates", "audit_automations", "audit_backups", "audit_names",
 	},
+	// read, debug, write and run automations, scripts, scenes and blueprints: what one is set up as, how its runs went step by step, what
+	// changed and why, whether a template or a condition does what is meant; and with --enable-write make, change and run them, and with
+	// --enable-delete remove them
+	"automations": {
+		"automation_get", "automation_trace", "automation_check", "automation_save", "automation_update", "automation_run", "automation_delete",
+		"script_get", "script_save", "script_run", "script_delete",
+		"scene_get", "scene_save", "scene_apply", "scene_delete",
+		"blueprint_list", "blueprint_import", "blueprint_delete",
+		"logbook_list", "history_get", "template_render", "condition_test",
+	},
+	// change devices and entities as their pages in the app do: names, areas, labels, icons, what Assist sees, enabled or not; and remove the
+	// ones left behind
+	"devices": {
+		"device_update", "device_delete", "entity_update", "entity_delete", "icon_suggest",
+	},
+	// the places of the home and what sorts its things: areas, the floors they are on, labels and zones, listed, made, changed and removed
+	"areas": {
+		"area_create", "area_update", "area_delete", "floor_list", "floor_create", "floor_update", "floor_delete",
+		"label_list", "label_create", "label_update", "label_delete", "zone_list", "zone_create", "zone_update", "zone_delete",
+	},
+	// add, set up and change integrations as Settings > Devices & services does: what was found, the questions a setup asks, its options,
+	// and whether it is enabled; and reload, ignore and remove them
+	"integrations": {
+		"integration_discovered", "integration_add", "integration_flow", "integration_options", "integration_update", "integration_reload", "integration_ignore", "integration_delete",
+	},
+	// the helpers made in the app: toggles, numbers, dropdowns, texts, dates and times, buttons, counters, timers and schedules, listed, made,
+	// changed and removed
+	"helpers": {"helper_list", "helper_create", "helper_update", "helper_delete"},
+	// the dashboards and their cards, as Settings > Dashboards and each dashboard's editor do: listed, read, made, saved a view or a card at a
+	// time, and removed
+	"dashboards": {
+		"dashboard_list", "dashboard_get", "dashboard_create", "dashboard_update", "dashboard_save", "dashboard_delete",
+		"dashboard_card_add", "dashboard_card_update", "dashboard_card_move", "dashboard_card_remove",
+	},
+	// the apps Home Assistant OS runs beside Home Assistant, called add-ons before 2026, as Settings > Apps does: listed, read with their log,
+	// installed, set up, started, stopped and removed
+	"apps": {"app_list", "app_get", "app_install", "app_update", "app_start", "app_stop", "app_restart", "app_uninstall"},
+	// the to-do lists, as the app's To-do lists page does: listed, read, and their items added, changed, moved and removed
+	"todos": {"todo_list", "todo_get", "todo_item_add", "todo_item_update", "todo_item_move", "todo_item_remove"},
+	// the calendars, as the app's Calendar page does: listed, their events read over a stretch of time, made, changed and removed
+	"calendars": {"calendar_list", "calendar_get", "calendar_event_create", "calendar_event_update", "calendar_event_delete"},
+	// look after Home Assistant itself, as Settings > System and Developer tools > YAML do: check, reload and restart it, change its name,
+	// place and units, raise one integration's logging, install or skip updates and ignore repairs
+	"server": {"server_check", "server_reload", "server_restart", "server_update", "log_level", "update_install", "update_skip", "repair_ignore"},
+	// the backups, as Settings > System > Backups does: listed and made; all does not bring backup_restore, which is there only when this set
+	// is asked for by name
+	backupsSet: {"backup_list", "backup_create", "backup_restore"},
+	// run any action, as Developer tools > Actions does; all does not bring service_call, which is there only when this set is asked for by name
+	actionsSet: {"service_list", "service_call"},
 }
 
 // ToolsetOrder is the order a listing shows the sets in: the base first.
-var ToolsetOrder = []string{mcpregistry.Core, "audit"}
+var ToolsetOrder = []string{mcpregistry.Core, "audit", "automations", "devices", "areas", "integrations", "helpers", "dashboards", "todos", "calendars", "apps", "server", backupsSet, actionsSet}
 
 // EssentialTools is the preset --allow-tools essential asks for: enough to know which Home Assistant this is and find a device or an entity.
 var EssentialTools = []string{
@@ -55,25 +110,102 @@ var EssentialTools = []string{
 
 // The kinds a tool is added with, in go-kt's registry's terms.
 const (
-	readTool = mcpregistry.Read
+	readTool   = mcpregistry.Read
+	writeTool  = mcpregistry.Write
+	deleteTool = mcpregistry.Delete
 )
 
 // registry is this application's tools and what they share. Which of them a session gets, and what each tells a client about itself, is
 // go-kt's registry's work.
 type registry struct {
-	// conn is the connection to the one Home Assistant this process works on, and ha the generated client, which calls through it
+	// conn is the connection to the one Home Assistant this process works on, and ha the generated client, which calls through it. web is
+	// its web API, for what the socket cannot do: an automation, a script or a scene saved, a template worked out.
 	conn *homeassistantws.Conn
 	ha   *homeassistantclient.Client
+	web  *homeassistantwebclient.Client
 	opts Options
 	// tools holds every tool queued, made when the first is (see queued)
 	tools *mcpregistry.Registry
 	// errorLog is where a handler's panic is logged; nil is the process's log
 	errorLog func(format string, args ...any)
+	// icons is the list of icons Home Assistant offers, read the first time icon_suggest is called, under iconsOnce
+	icons     []icon
+	iconsOnce sync.Mutex
 }
 
 // toolHints are what a write tool tells a client about itself beyond its kind: additive when it only ever adds, idempotent when calling it
 // again with the same arguments changes nothing more. Every write tool has an entry (TestEveryWriteToolIsHinted).
-var toolHints = map[string]mcpregistry.Hints{}
+var toolHints = map[string]mcpregistry.Hints{
+	// replaces what is saved, and makes a new one each time it is not told which
+	"automation_save":   {},
+	"automation_update": {Idempotent: true},
+	"script_save":       {},
+	"scene_save":        {},
+	// replaces a blueprint only when told to, and saves another each time it is given a new path
+	"blueprint_import": {},
+	// its actions really run, and do whatever they do
+	"automation_run": {},
+	"script_run":     {},
+	// sets each entity to what the scene says, which a second time changes nothing more
+	"scene_apply": {Idempotent: true},
+	// set what they are given, which a second time changes nothing more
+	"device_update": {Idempotent: true},
+	"entity_update": {Idempotent: true},
+	"area_update":   {Idempotent: true},
+	"floor_update":  {Idempotent: true},
+	"label_update":  {Idempotent: true},
+	"zone_update":   {Idempotent: true},
+	// make one more each time, or refuse a name already taken
+	"area_create":  {},
+	"floor_create": {},
+	"label_create": {},
+	"zone_create":  {},
+	// start or move a setup along a step, which a second time starts another or answers the next step
+	"integration_add":     {},
+	"integration_flow":    {},
+	"integration_options": {},
+	"integration_update":  {Idempotent: true},
+	"integration_reload":  {Idempotent: true},
+	"integration_ignore":  {Idempotent: true},
+	// makes one more each time; sets what it is given, which a second time changes nothing more
+	"helper_create": {},
+	"helper_update": {Idempotent: true},
+	// make a dashboard or add a card each time, or refuse a url already taken; a save adds a view each time it is told to, and a move a second
+	// time moves whatever is then at the place named
+	"dashboard_create":    {},
+	"dashboard_save":      {},
+	"dashboard_card_add":  {},
+	"dashboard_card_move": {},
+	// set what they are given, which a second time changes nothing more
+	"dashboard_update":      {Idempotent: true},
+	"dashboard_card_update": {Idempotent: true},
+	// installs one, or refuses one installed already; a restart stops it for a while each time
+	"app_install": {},
+	"app_restart": {},
+	// set what they are given, or leave one as asked, which a second time changes nothing more
+	"app_update": {Idempotent: true},
+	"app_start":  {Idempotent: true},
+	"app_stop":   {Idempotent: true},
+	// adds one more item or event each time, and a move a second time moves whatever is then at the place named
+	"todo_item_add":         {},
+	"todo_item_move":        {},
+	"calendar_event_create": {},
+	// set what they are given, which a second time changes nothing more
+	"todo_item_update":      {Idempotent: true},
+	"calendar_event_update": {Idempotent: true},
+	// reloading or setting the same again changes nothing more
+	"server_reload": {Idempotent: true},
+	"server_update": {Idempotent: true},
+	"log_level":     {Idempotent: true},
+	"update_skip":   {Idempotent: true},
+	"repair_ignore": {Idempotent: true},
+	// each stops everything for a while, or makes one more
+	"server_restart": {},
+	"update_install": {},
+	"backup_create":  {},
+	// an action does whatever it does, and many do more each time they are run
+	"service_call": {},
+}
 
 // queued is every tool queued so far, in go-kt's registry, which is made when the first tool is.
 func (r *registry) queued() *mcpregistry.Registry {
@@ -107,6 +239,27 @@ func queueTools(r *registry) {
 	registerAreaTools(r)
 	registerDiagnoseTools(r)
 	registerAudits(r)
+	registerAutomationTools(r)
+	registerScriptTools(r)
+	registerSceneTools(r)
+	registerBlueprintTools(r)
+	registerDebugTools(r)
+	registerDeviceWriteTools(r)
+	registerEntityWriteTools(r)
+	registerAreaWriteTools(r)
+	registerFloorTools(r)
+	registerLabelTools(r)
+	registerZoneTools(r)
+	registerIntegrationWriteTools(r)
+	registerHelperTools(r)
+	registerDashboardTools(r)
+	registerTodoTools(r)
+	registerCalendarTools(r)
+	registerAppTools(r)
+	registerSystemTools(r)
+	registerUpkeepTools(r)
+	registerBackupTools(r)
+	registerActionTools(r)
 }
 
 // check refuses options that contradict each other.
@@ -118,14 +271,48 @@ func (o *Options) check() error {
 	return nil
 }
 
-// selection is the options in go-kt's registry's terms.
-func (o *Options) selection() mcpregistry.Selection {
-	return mcpregistry.Selection{ReadOnly: !o.EnableWrite, EnableDelete: o.EnableDelete, Toolsets: o.Toolsets, Allow: o.Allow, Deny: o.Deny}
+// askedByName are the tools all does not bring, each with the set and the family that bring it when named: an action does to the home what a
+// person would, unlocking a door as readily as turning on a light, and a restore puts an older home back over the one there is.
+var askedByName = map[string][2]string{"service_call": {actionsSet, "service"}, "backup_restore": {backupsSet, "backup"}}
+
+// askedFor reports whether a tool all leaves out was asked for by name: its set or family among the toolsets, or itself among the tools allowed.
+func (o *Options) askedFor(tool string) bool {
+	named := askedByName[tool]
+	for _, sets := range o.Toolsets {
+		for set := range strings.SplitSeq(sets, ",") {
+			if set = strings.TrimSpace(set); set == named[0] || set == named[1] {
+				return true
+			}
+		}
+	}
+	for _, allowed := range o.Allow {
+		for one := range strings.SplitSeq(allowed, ",") {
+			// a name, or a pattern with one "*" at either end
+			if matched, _ := path.Match(strings.TrimSpace(one), tool); matched {
+				return true
+			}
+		}
+	}
+
+	return false
 }
 
-// RegisterAll adds every tool the options permit to the MCP server and returns the names registered. A toolset or pattern that names no
-// tool is refused, so a typo cannot quietly hide one. Home Assistant is not called: one that is down is something the tools report.
-func RegisterAll(server *mcp.Server, conn *homeassistantws.Conn, opts Options) ([]string, error) {
+// selection is the options in go-kt's registry's terms, with the tools all does not bring left out unless they were asked for by name.
+func (o *Options) selection() mcpregistry.Selection {
+	deny := slices.Clone(o.Deny)
+	for _, tool := range slices.Sorted(maps.Keys(askedByName)) {
+		if !o.askedFor(tool) {
+			deny = append(deny, tool)
+		}
+	}
+
+	return mcpregistry.Selection{ReadOnly: !o.EnableWrite, EnableDelete: o.EnableDelete, Toolsets: o.Toolsets, Allow: o.Allow, Deny: deny}
+}
+
+// RegisterAll adds every tool the options permit to the MCP server and returns the names registered, the tools calling Home Assistant over
+// conn and, for what the socket cannot do, its web API over web. A toolset or pattern that names no tool is refused, so a typo cannot quietly
+// hide one. Home Assistant is not called: one that is down is something the tools report.
+func RegisterAll(server *mcp.Server, conn *homeassistantws.Conn, web *homeassistantwebclient.Client, opts Options) ([]string, error) {
 	if err := opts.check(); err != nil {
 		return nil, err
 	}
@@ -134,7 +321,7 @@ func RegisterAll(server *mcp.Server, conn *homeassistantws.Conn, opts Options) (
 	if err != nil {
 		return nil, err
 	}
-	r := &registry{conn: conn, ha: ha, opts: opts}
+	r := &registry{conn: conn, ha: ha, web: web, opts: opts}
 	queueTools(r)
 
 	return r.queued().Register(server, opts.selection())

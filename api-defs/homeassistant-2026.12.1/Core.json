@@ -877,41 +877,16 @@
           "JsonName": "context",
           "Type": {
             "Type": "Reference",
-            "ReferenceName": "CallServiceResultContext"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "CallServiceResultContext",
-      "SchemaName": "CallServiceResultContext",
-      "Fields": [
-        {
-          "Name": "Id",
-          "JsonName": "id",
-          "Type": {
-            "Type": "String"
+            "ReferenceName": "Context"
           },
           "Required": true
         },
         {
-          "Name": "ParentId",
-          "JsonName": "parent_id",
+          "Name": "Response",
+          "JsonName": "response",
           "Type": {
-            "Type": "String"
-          },
-          "Nullable": true,
-          "Required": true
-        },
-        {
-          "Name": "UserId",
-          "JsonName": "user_id",
-          "Type": {
-            "Type": "ID",
-            "ReferenceName": "UserID"
-          },
-          "Required": true
+            "Type": "Any"
+          }
         }
       ]
     },
@@ -2109,7 +2084,7 @@
           "JsonName": "context",
           "Type": {
             "Type": "Reference",
-            "ReferenceName": "StateContext"
+            "ReferenceName": "Context"
           },
           "Required": true
         },
@@ -2152,39 +2127,6 @@
           "Type": {
             "Type": "String"
           },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "StateContext",
-      "SchemaName": "StateContext",
-      "Fields": [
-        {
-          "Name": "Id",
-          "JsonName": "id",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        },
-        {
-          "Name": "ParentId",
-          "JsonName": "parent_id",
-          "Type": {
-            "Type": "String"
-          },
-          "Nullable": true,
-          "Required": true
-        },
-        {
-          "Name": "UserId",
-          "JsonName": "user_id",
-          "Type": {
-            "Type": "ID",
-            "ReferenceName": "UserID"
-          },
-          "Nullable": true,
           "Required": true
         }
       ]
@@ -2502,11 +2444,121 @@
       "SchemaName": "ValidateConfigResult",
       "Fields": [
         {
+          "Name": "Actions",
+          "JsonName": "actions",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ValidateConfigResultActions"
+          }
+        },
+        {
           "Name": "Conditions",
           "JsonName": "conditions",
           "Type": {
             "Type": "Reference",
             "ReferenceName": "ValidateConfigResultConditions"
+          }
+        },
+        {
+          "Name": "Triggers",
+          "JsonName": "triggers",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ValidateConfigResultTriggers"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ValidateConfigResultActions",
+      "SchemaName": "ValidateConfigResultActions",
+      "Fields": [
+        {
+          "Name": "Error",
+          "JsonName": "error",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Errors",
+          "JsonName": "errors",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ValidateConfigResultActionsErrorsItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Valid",
+          "JsonName": "valid",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ValidateConfigResultActionsErrorsItem",
+      "SchemaName": "ValidateConfigResultActionsErrorsItem",
+      "Fields": [
+        {
+          "Name": "Code",
+          "JsonName": "code",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Path",
+          "JsonName": "path",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "TranslationDomain",
+          "JsonName": "translation_domain",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TranslationKey",
+          "JsonName": "translation_key",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TranslationPlaceholders",
+          "JsonName": "translation_placeholders",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
           },
           "Required": true
         }
@@ -2541,6 +2593,103 @@
           "JsonName": "valid",
           "Type": {
             "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ValidateConfigResultTriggers",
+      "SchemaName": "ValidateConfigResultTriggers",
+      "Fields": [
+        {
+          "Name": "Error",
+          "JsonName": "error",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Errors",
+          "JsonName": "errors",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ValidateConfigResultTriggersErrorsItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Valid",
+          "JsonName": "valid",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ValidateConfigResultTriggersErrorsItem",
+      "SchemaName": "ValidateConfigResultTriggersErrorsItem",
+      "Fields": [
+        {
+          "Name": "Code",
+          "JsonName": "code",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Path",
+          "JsonName": "path",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Integer"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "TranslationDomain",
+          "JsonName": "translation_domain",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TranslationKey",
+          "JsonName": "translation_key",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "TranslationPlaceholders",
+          "JsonName": "translation_placeholders",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
           },
           "Required": true
         }

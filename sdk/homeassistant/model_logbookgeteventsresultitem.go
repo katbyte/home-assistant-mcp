@@ -6,8 +6,11 @@ package homeassistant
 type LogbookGetEventsResultItem struct {
 	Attributes       *SubscribeEventsFields `json:"attributes,omitempty"`
 	ContextDomain    string                 `json:"context_domain,omitempty"`
+	ContextEntityId  string                 `json:"context_entity_id,omitempty"`
 	ContextEventType string                 `json:"context_event_type,omitempty"`
 	ContextId        string                 `json:"context_id,omitempty"`
+	ContextMessage   string                 `json:"context_message,omitempty"`
+	ContextName      string                 `json:"context_name,omitempty"`
 	ContextService   string                 `json:"context_service,omitempty"`
 	ContextUserId    UserID                 `json:"context_user_id,omitempty"`
 	Domain           string                 `json:"domain,omitempty"`

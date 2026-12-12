@@ -3,33 +3,16 @@
 package homeassistantweb
 
 import (
-	"errors"
+	"encoding/json"
 	"net/http"
 )
 
 // GetConfigAutomationConfigByConfigKeyResponse is the result of GetConfigAutomationConfigByConfigKey.
-//
-// Answer is the GetConfigAutomationConfigByConfigKeyAnswer answered, nil when the server answered none (a 204), which
-// Answered tells. The same record is embedded, so res.Answer.Name may be read as
-// res.Name; when nothing was answered the embedded record is a zero one, so that
-// read is empty rather than a panic. Only the method sets the two; a response built
-// by hand sets both or neither.
 type GetConfigAutomationConfigByConfigKeyResponse struct {
 	HttpResponse *http.Response
-	Answer       *GetConfigAutomationConfigByConfigKeyAnswer
-	*GetConfigAutomationConfigByConfigKeyAnswer
+	Answer       json.RawMessage
 }
 
 // Answered reports whether the server answered with a body that was decoded:
 // false for a 204, or a call that failed before one came.
 func (r GetConfigAutomationConfigByConfigKeyResponse) Answered() bool { return r.Answer != nil }
-
-// Record is the GetConfigAutomationConfigByConfigKeyAnswer answered, as a value to change and write back, or an
-// error when the server answered none.
-func (r GetConfigAutomationConfigByConfigKeyResponse) Record() (GetConfigAutomationConfigByConfigKeyAnswer, error) {
-	if r.Answer == nil {
-		return GetConfigAutomationConfigByConfigKeyAnswer{}, errors.New("no GetConfigAutomationConfigByConfigKeyAnswer answered by GetConfigAutomationConfigByConfigKey")
-	}
-
-	return *r.Answer, nil
-}

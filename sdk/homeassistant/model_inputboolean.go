@@ -4,9 +4,10 @@ package homeassistant
 
 // InputBoolean is the "InputBoolean" schema.
 type InputBoolean struct {
-	Icon string `json:"icon"`
-	Id   string `json:"id"`
-	Name string `json:"name"`
+	Icon    string `json:"icon"`
+	Id      string `json:"id"`
+	Initial bool   `json:"initial"`
+	Name    string `json:"name"`
 }
 
 // GetName is the record's Name, for code that handles records of several types alike.

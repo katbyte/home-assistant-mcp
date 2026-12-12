@@ -160,6 +160,13 @@
           "Required": true
         },
         {
+          "Name": "Initial",
+          "JsonName": "initial",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
           "Name": "Name",
           "JsonName": "name",
           "Type": {

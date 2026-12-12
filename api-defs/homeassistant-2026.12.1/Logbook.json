@@ -233,6 +233,13 @@
           }
         },
         {
+          "Name": "ContextEntityId",
+          "JsonName": "context_entity_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
           "Name": "ContextEventType",
           "JsonName": "context_event_type",
           "Type": {
@@ -242,6 +249,20 @@
         {
           "Name": "ContextId",
           "JsonName": "context_id",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ContextMessage",
+          "JsonName": "context_message",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ContextName",
+          "JsonName": "context_name",
           "Type": {
             "Type": "String"
           }
@@ -316,7 +337,8 @@
           "JsonName": "source",
           "Type": {
             "Type": "String"
-          }
+          },
+          "Nullable": true
         },
         {
           "Name": "State",

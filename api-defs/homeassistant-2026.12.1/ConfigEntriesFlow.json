@@ -91,13 +91,27 @@
       "SchemaName": "ConfigEntriesFlowProgressResultItemContext",
       "Fields": [
         {
+          "Name": "DiscoveryKey",
+          "JsonName": "discovery_key",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntriesFlowProgressResultItemContextDiscoveryKey"
+          }
+        },
+        {
+          "Name": "DismissProtected",
+          "JsonName": "dismiss_protected",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
           "Name": "EntryId",
           "JsonName": "entry_id",
           "Type": {
             "Type": "ID",
             "ReferenceName": "ConfigEntryID"
-          },
-          "Required": true
+          }
         },
         {
           "Name": "Source",
@@ -115,8 +129,7 @@
             "NestedItem": {
               "Type": "String"
             }
-          },
-          "Required": true
+          }
         },
         {
           "Name": "UniqueId",
@@ -125,6 +138,36 @@
             "Type": "String"
           },
           "Nullable": true,
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesFlowProgressResultItemContextDiscoveryKey",
+      "SchemaName": "ConfigEntriesFlowProgressResultItemContextDiscoveryKey",
+      "Fields": [
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Key",
+          "JsonName": "key",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "Integer"
+          },
           "Required": true
         }
       ]

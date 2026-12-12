@@ -943,6 +943,88 @@
       }
     }
   },
+  "blueprint/delete": {
+    "null": true
+  },
+  "blueprint/import": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "blueprint": {
+        "kinds": [
+          "object"
+        ],
+        "fields": {
+          "metadata": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "description": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "domain": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "input": {
+                "kinds": [
+                  "object"
+                ],
+                "keyed": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "name": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "selector": {
+                      "any": true
+                    }
+                  }
+                }
+              },
+              "name": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "source_url": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "exists": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "raw_data": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "suggested_filename": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "validation_errors": {
+        "null": true
+      }
+    }
+  },
   "blueprint/list": {
     "kinds": [
       "object"
@@ -995,193 +1077,7 @@
                     ]
                   },
                   "selector": {
-                    "kinds": [
-                      "object"
-                    ],
-                    "fields": {
-                      "device": {
-                        "kinds": [
-                          "object"
-                        ],
-                        "fields": {
-                          "filter": {
-                            "kinds": [
-                              "array"
-                            ],
-                            "items": {
-                              "kinds": [
-                                "object"
-                              ],
-                              "fields": {
-                                "integration": {
-                                  "kinds": [
-                                    "string"
-                                  ]
-                                }
-                              }
-                            }
-                          },
-                          "integration": {
-                            "kinds": [
-                              "string"
-                            ]
-                          },
-                          "multiple": {
-                            "kinds": [
-                              "boolean"
-                            ]
-                          }
-                        },
-                        "optional": [
-                          "filter",
-                          "integration"
-                        ]
-                      },
-                      "entity": {
-                        "kinds": [
-                          "object"
-                        ],
-                        "fields": {
-                          "device_class": {
-                            "kinds": [
-                              "array"
-                            ],
-                            "items": {
-                              "kinds": [
-                                "string"
-                              ]
-                            }
-                          },
-                          "domain": {
-                            "kinds": [
-                              "array"
-                            ],
-                            "items": {
-                              "kinds": [
-                                "string"
-                              ]
-                            }
-                          },
-                          "filter": {
-                            "kinds": [
-                              "array"
-                            ],
-                            "items": {
-                              "kinds": [
-                                "object"
-                              ],
-                              "fields": {
-                                "device_class": {
-                                  "kinds": [
-                                    "array"
-                                  ],
-                                  "items": {
-                                    "kinds": [
-                                      "string"
-                                    ]
-                                  }
-                                },
-                                "domain": {
-                                  "kinds": [
-                                    "array"
-                                  ],
-                                  "items": {
-                                    "kinds": [
-                                      "string"
-                                    ]
-                                  }
-                                }
-                              },
-                              "optional": [
-                                "device_class"
-                              ]
-                            }
-                          },
-                          "multiple": {
-                            "kinds": [
-                              "boolean"
-                            ]
-                          },
-                          "reorder": {
-                            "kinds": [
-                              "boolean"
-                            ]
-                          }
-                        },
-                        "optional": [
-                          "device_class",
-                          "domain",
-                          "filter"
-                        ]
-                      },
-                      "number": {
-                        "kinds": [
-                          "object"
-                        ],
-                        "fields": {
-                          "max": {
-                            "kinds": [
-                              "number"
-                            ]
-                          },
-                          "min": {
-                            "kinds": [
-                              "number"
-                            ]
-                          },
-                          "mode": {
-                            "kinds": [
-                              "string"
-                            ]
-                          },
-                          "step": {
-                            "kinds": [
-                              "number"
-                            ]
-                          },
-                          "unit_of_measurement": {
-                            "kinds": [
-                              "string"
-                            ]
-                          }
-                        }
-                      },
-                      "target": {
-                        "kinds": [
-                          "object"
-                        ],
-                        "fields": {
-                          "entity": {
-                            "kinds": [
-                              "array"
-                            ],
-                            "items": {
-                              "kinds": [
-                                "object"
-                              ],
-                              "fields": {
-                                "domain": {
-                                  "kinds": [
-                                    "array"
-                                  ],
-                                  "items": {
-                                    "kinds": [
-                                      "string"
-                                    ]
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "optional": [
-                      "device",
-                      "entity",
-                      "number",
-                      "target"
-                    ]
+                    "any": true
                   }
                 },
                 "optional": [
@@ -1209,6 +1105,18 @@
       }
     }
   },
+  "blueprint/save": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "overrides_existing": {
+        "kinds": [
+          "boolean"
+        ]
+      }
+    }
+  },
   "call_service": {
     "kinds": [
       "object"
@@ -1233,8 +1141,14 @@
             ]
           }
         }
+      },
+      "response": {
+        "any": true
       }
-    }
+    },
+    "optional": [
+      "response"
+    ]
   },
   "camera/capabilities": {
     "kinds": [
@@ -1386,6 +1300,9 @@
         "null": true
       },
       "temperature_entity_id": {
+        "kinds": [
+          "string"
+        ],
         "null": true
       }
     }
@@ -1463,6 +1380,9 @@
           "null": true
         },
         "temperature_entity_id": {
+          "kinds": [
+            "string"
+          ],
           "null": true
         }
       }
@@ -1773,6 +1693,9 @@
           ]
         },
         "disabled_by": {
+          "kinds": [
+            "string"
+          ],
           "null": true
         },
         "entry_type": {
@@ -1912,6 +1835,9 @@
       }
     }
   },
+  "config/device_registry/remove": {
+    "null": true
+  },
   "config/device_registry/update": {
     "kinds": [
       "object"
@@ -1968,6 +1894,9 @@
         ]
       },
       "disabled_by": {
+        "kinds": [
+          "string"
+        ],
         "null": true
       },
       "entry_type": {
@@ -2007,9 +1936,15 @@
         }
       },
       "manufacturer": {
+        "kinds": [
+          "string"
+        ],
         "null": true
       },
       "model": {
+        "kinds": [
+          "string"
+        ],
         "null": true
       },
       "model_id": {
@@ -2096,7 +2031,8 @@
       "config_entry_id": {
         "kinds": [
           "string"
-        ]
+        ],
+        "null": true
       },
       "config_subentry_id": {
         "null": true
@@ -2112,7 +2048,8 @@
       "device_id": {
         "kinds": [
           "string"
-        ]
+        ],
+        "null": true
       },
       "disabled_by": {
         "null": true
@@ -2166,7 +2103,8 @@
       "next_name_part": {
         "kinds": [
           "string"
-        ]
+        ],
+        "null": true
       },
       "options": {
         "kinds": [
@@ -2182,6 +2120,9 @@
         }
       },
       "original_device_class": {
+        "kinds": [
+          "string"
+        ],
         "null": true
       },
       "original_icon": {
@@ -2601,6 +2542,9 @@
       }
     }
   },
+  "config/entity_registry/remove": {
+    "null": true
+  },
   "config/entity_registry/settings/get": {
     "kinds": [
       "object"
@@ -2628,7 +2572,8 @@
             "items": {
               "kinds": [
                 "string"
-              ]
+              ],
+              "null": true
             }
           },
           "area_id": {
@@ -2638,7 +2583,13 @@
             "null": true
           },
           "capabilities": {
-            "null": true
+            "kinds": [
+              "object"
+            ],
+            "null": true,
+            "keyed": {
+              "any": true
+            }
           },
           "categories": {
             "kinds": [
@@ -2735,6 +2686,9 @@
             }
           },
           "original_device_class": {
+            "kinds": [
+              "string"
+            ],
             "null": true
           },
           "original_icon": {
@@ -2743,7 +2697,8 @@
           "original_name": {
             "kinds": [
               "string"
-            ]
+            ],
+            "null": true
           },
           "platform": {
             "kinds": [
@@ -2751,6 +2706,9 @@
             ]
           },
           "translation_key": {
+            "kinds": [
+              "string"
+            ],
             "null": true
           },
           "unique_id": {
@@ -3032,7 +2990,8 @@
       "description": {
         "kinds": [
           "string"
-        ]
+        ],
+        "null": true
       },
       "icon": {
         "kinds": [
@@ -3056,6 +3015,18 @@
       }
     }
   },
+  "config_entries/disable": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "require_restart": {
+        "kinds": [
+          "boolean"
+        ]
+      }
+    }
+  },
   "config_entries/flow/progress": {
     "kinds": [
       "array"
@@ -3070,6 +3041,33 @@
             "object"
           ],
           "fields": {
+            "discovery_key": {
+              "kinds": [
+                "object"
+              ],
+              "fields": {
+                "domain": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "key": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "version": {
+                  "kinds": [
+                    "integer"
+                  ]
+                }
+              }
+            },
+            "dismiss_protected": {
+              "kinds": [
+                "boolean"
+              ]
+            },
             "entry_id": {
               "kinds": [
                 "string"
@@ -3091,9 +3089,18 @@
               }
             },
             "unique_id": {
+              "kinds": [
+                "string"
+              ],
               "null": true
             }
-          }
+          },
+          "optional": [
+            "discovery_key",
+            "dismiss_protected",
+            "entry_id",
+            "title_placeholders"
+          ]
         },
         "flow_id": {
           "kinds": [
@@ -3128,6 +3135,9 @@
           ]
         },
         "disabled_by": {
+          "kinds": [
+            "string"
+          ],
           "null": true
         },
         "domain": {
@@ -3260,6 +3270,9 @@
             ]
           },
           "disabled_by": {
+            "kinds": [
+              "string"
+            ],
             "null": true
           },
           "domain": {
@@ -3349,6 +3362,9 @@
       }
     }
   },
+  "config_entries/ignore_flow": {
+    "null": true
+  },
   "config_entries/subentries/delete": {
     "null": true
   },
@@ -3379,6 +3395,116 @@
         "unique_id": {
           "null": true
         }
+      }
+    }
+  },
+  "config_entries/update": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "config_entry": {
+        "kinds": [
+          "object"
+        ],
+        "fields": {
+          "created_at": {
+            "kinds": [
+              "number"
+            ]
+          },
+          "disabled_by": {
+            "null": true
+          },
+          "domain": {
+            "kinds": [
+              "string"
+            ]
+          },
+          "entry_id": {
+            "kinds": [
+              "string"
+            ]
+          },
+          "error_reason_translation_domain": {
+            "null": true
+          },
+          "error_reason_translation_key": {
+            "null": true
+          },
+          "error_reason_translation_placeholders": {
+            "null": true
+          },
+          "modified_at": {
+            "kinds": [
+              "number"
+            ]
+          },
+          "num_subentries": {
+            "kinds": [
+              "integer"
+            ]
+          },
+          "pref_disable_new_entities": {
+            "kinds": [
+              "boolean"
+            ]
+          },
+          "pref_disable_polling": {
+            "kinds": [
+              "boolean"
+            ]
+          },
+          "reason": {
+            "null": true
+          },
+          "source": {
+            "kinds": [
+              "string"
+            ]
+          },
+          "state": {
+            "kinds": [
+              "string"
+            ]
+          },
+          "supported_subentry_types": {
+            "kinds": [
+              "object"
+            ],
+            "keyed": {}
+          },
+          "supports_options": {
+            "kinds": [
+              "boolean"
+            ]
+          },
+          "supports_reconfigure": {
+            "kinds": [
+              "boolean"
+            ]
+          },
+          "supports_remove_device": {
+            "kinds": [
+              "boolean"
+            ]
+          },
+          "supports_unload": {
+            "kinds": [
+              "boolean"
+            ]
+          },
+          "title": {
+            "kinds": [
+              "string"
+            ]
+          }
+        }
+      },
+      "require_restart": {
+        "kinds": [
+          "boolean"
+        ]
       }
     }
   },
@@ -3477,6 +3603,11 @@
       "object"
     ],
     "fields": {
+      "icon": {
+        "kinds": [
+          "string"
+        ]
+      },
       "id": {
         "kinds": [
           "string"
@@ -3514,7 +3645,10 @@
           "integer"
         ]
       }
-    }
+    },
+    "optional": [
+      "icon"
+    ]
   },
   "counter/delete": {
     "null": true
@@ -6518,33 +6652,9 @@
             "kinds": [
               "object"
             ],
-            "fields": {
-              "device_class": {
-                "kinds": [
-                  "string"
-                ]
-              },
-              "friendly_name": {
-                "kinds": [
-                  "string"
-                ]
-              },
-              "state_class": {
-                "kinds": [
-                  "string"
-                ]
-              },
-              "unit_of_measurement": {
-                "kinds": [
-                  "string"
-                ]
-              }
-            },
-            "optional": [
-              "device_class",
-              "state_class",
-              "unit_of_measurement"
-            ]
+            "keyed": {
+              "any": true
+            }
           },
           "lu": {
             "kinds": [
@@ -6556,6 +6666,23 @@
               "string"
             ]
           }
+        }
+      }
+    }
+  },
+  "homeassistant/expose_entity": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "changed_entity_ids": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "string"
+          ]
         }
       }
     }
@@ -6832,12 +6959,20 @@
           "string"
         ]
       },
+      "initial": {
+        "kinds": [
+          "boolean"
+        ]
+      },
       "name": {
         "kinds": [
           "string"
         ]
       }
-    }
+    },
+    "optional": [
+      "initial"
+    ]
   },
   "input_boolean/delete": {
     "null": true
@@ -6861,15 +6996,53 @@
             "string"
           ]
         },
+        "initial": {
+          "kinds": [
+            "boolean"
+          ]
+        },
         "name": {
           "kinds": [
             "string"
           ]
         }
-      }
+      },
+      "optional": [
+        "initial"
+      ]
     }
   },
   "input_boolean/update": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "icon": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "id": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "initial": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "name": {
+        "kinds": [
+          "string"
+        ]
+      }
+    },
+    "optional": [
+      "initial"
+    ]
+  },
+  "input_button/create": {
     "kinds": [
       "object"
     ],
@@ -6889,24 +7062,10 @@
           "string"
         ]
       }
-    }
-  },
-  "input_button/create": {
-    "kinds": [
-      "object"
-    ],
-    "fields": {
-      "id": {
-        "kinds": [
-          "string"
-        ]
-      },
-      "name": {
-        "kinds": [
-          "string"
-        ]
-      }
-    }
+    },
+    "optional": [
+      "icon"
+    ]
   },
   "input_button/delete": {
     "null": true
@@ -6978,7 +7137,17 @@
           "boolean"
         ]
       },
+      "icon": {
+        "kinds": [
+          "string"
+        ]
+      },
       "id": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "initial": {
         "kinds": [
           "string"
         ]
@@ -6988,7 +7157,11 @@
           "string"
         ]
       }
-    }
+    },
+    "optional": [
+      "icon",
+      "initial"
+    ]
   },
   "input_datetime/delete": {
     "null": true
@@ -7022,6 +7195,11 @@
             "string"
           ]
         },
+        "initial": {
+          "kinds": [
+            "string"
+          ]
+        },
         "name": {
           "kinds": [
             "string"
@@ -7029,7 +7207,8 @@
         }
       },
       "optional": [
-        "icon"
+        "icon",
+        "initial"
       ]
     }
   },
@@ -7058,18 +7237,36 @@
           "string"
         ]
       },
+      "initial": {
+        "kinds": [
+          "string"
+        ]
+      },
       "name": {
         "kinds": [
           "string"
         ]
       }
-    }
+    },
+    "optional": [
+      "initial"
+    ]
   },
   "input_number/create": {
     "kinds": [
       "object"
     ],
     "fields": {
+      "device_class": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "icon": {
+        "kinds": [
+          "string"
+        ]
+      },
       "id": {
         "kinds": [
           "string"
@@ -7104,10 +7301,18 @@
         "kinds": [
           "number"
         ]
+      },
+      "unit_of_measurement": {
+        "kinds": [
+          "string"
+        ]
       }
     },
     "optional": [
-      "initial"
+      "device_class",
+      "icon",
+      "initial",
+      "unit_of_measurement"
     ]
   },
   "input_number/delete": {
@@ -7122,6 +7327,11 @@
         "object"
       ],
       "fields": {
+        "device_class": {
+          "kinds": [
+            "string"
+          ]
+        },
         "icon": {
           "kinds": [
             "string"
@@ -7130,6 +7340,11 @@
         "id": {
           "kinds": [
             "string"
+          ]
+        },
+        "initial": {
+          "kinds": [
+            "number"
           ]
         },
         "max": {
@@ -7156,10 +7371,18 @@
           "kinds": [
             "number"
           ]
+        },
+        "unit_of_measurement": {
+          "kinds": [
+            "string"
+          ]
         }
       },
       "optional": [
-        "icon"
+        "device_class",
+        "icon",
+        "initial",
+        "unit_of_measurement"
       ]
     }
   },
@@ -7168,6 +7391,11 @@
       "object"
     ],
     "fields": {
+      "device_class": {
+        "kinds": [
+          "string"
+        ]
+      },
       "icon": {
         "kinds": [
           "string"
@@ -7176,6 +7404,11 @@
       "id": {
         "kinds": [
           "string"
+        ]
+      },
+      "initial": {
+        "kinds": [
+          "number"
         ]
       },
       "max": {
@@ -7202,15 +7435,35 @@
         "kinds": [
           "number"
         ]
+      },
+      "unit_of_measurement": {
+        "kinds": [
+          "string"
+        ]
       }
-    }
+    },
+    "optional": [
+      "device_class",
+      "initial",
+      "unit_of_measurement"
+    ]
   },
   "input_select/create": {
     "kinds": [
       "object"
     ],
     "fields": {
+      "icon": {
+        "kinds": [
+          "string"
+        ]
+      },
       "id": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "initial": {
         "kinds": [
           "string"
         ]
@@ -7230,7 +7483,11 @@
           ]
         }
       }
-    }
+    },
+    "optional": [
+      "icon",
+      "initial"
+    ]
   },
   "input_select/delete": {
     "null": true
@@ -7254,6 +7511,11 @@
             "string"
           ]
         },
+        "initial": {
+          "kinds": [
+            "string"
+          ]
+        },
         "name": {
           "kinds": [
             "string"
@@ -7271,7 +7533,8 @@
         }
       },
       "optional": [
-        "icon"
+        "icon",
+        "initial"
       ]
     }
   },
@@ -7286,6 +7549,11 @@
         ]
       },
       "id": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "initial": {
         "kinds": [
           "string"
         ]
@@ -7305,14 +7573,27 @@
           ]
         }
       }
-    }
+    },
+    "optional": [
+      "initial"
+    ]
   },
   "input_text/create": {
     "kinds": [
       "object"
     ],
     "fields": {
+      "icon": {
+        "kinds": [
+          "string"
+        ]
+      },
       "id": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "initial": {
         "kinds": [
           "string"
         ]
@@ -7336,8 +7617,24 @@
         "kinds": [
           "string"
         ]
+      },
+      "pattern": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "unit_of_measurement": {
+        "kinds": [
+          "string"
+        ]
       }
-    }
+    },
+    "optional": [
+      "icon",
+      "initial",
+      "pattern",
+      "unit_of_measurement"
+    ]
   },
   "input_text/delete": {
     "null": true
@@ -7361,6 +7658,11 @@
             "string"
           ]
         },
+        "initial": {
+          "kinds": [
+            "string"
+          ]
+        },
         "max": {
           "kinds": [
             "integer"
@@ -7380,10 +7682,23 @@
           "kinds": [
             "string"
           ]
+        },
+        "pattern": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "unit_of_measurement": {
+          "kinds": [
+            "string"
+          ]
         }
       },
       "optional": [
-        "icon"
+        "icon",
+        "initial",
+        "pattern",
+        "unit_of_measurement"
       ]
     }
   },
@@ -7398,6 +7713,11 @@
         ]
       },
       "id": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "initial": {
         "kinds": [
           "string"
         ]
@@ -7421,8 +7741,23 @@
         "kinds": [
           "string"
         ]
+      },
+      "pattern": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "unit_of_measurement": {
+        "kinds": [
+          "string"
+        ]
       }
-    }
+    },
+    "optional": [
+      "initial",
+      "pattern",
+      "unit_of_measurement"
+    ]
   },
   "integration/descriptions": {
     "kinds": [
@@ -7854,12 +8189,27 @@
             "string"
           ]
         },
+        "context_entity_id": {
+          "kinds": [
+            "string"
+          ]
+        },
         "context_event_type": {
           "kinds": [
             "string"
           ]
         },
         "context_id": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "context_message": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "context_name": {
           "kinds": [
             "string"
           ]
@@ -7912,7 +8262,8 @@
         "source": {
           "kinds": [
             "string"
-          ]
+          ],
+          "null": true
         },
         "state": {
           "kinds": [
@@ -7928,8 +8279,11 @@
       "optional": [
         "attributes",
         "context_domain",
+        "context_entity_id",
         "context_event_type",
         "context_id",
+        "context_message",
+        "context_name",
         "context_service",
         "context_user_id",
         "domain",
@@ -10309,9 +10663,8 @@
               ],
               "null": true,
               "keyed": {
-                "kinds": [
-                  "string"
-                ]
+                "null": true,
+                "any": true
               }
             }
           }
@@ -10327,6 +10680,28 @@
       "friday": {
         "kinds": [
           "array"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "from": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "to": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
+      },
+      "icon": {
+        "kinds": [
+          "string"
         ]
       },
       "id": {
@@ -10337,7 +10712,27 @@
       "monday": {
         "kinds": [
           "array"
-        ]
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "data": {
+              "any": true
+            },
+            "from": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "to": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
       },
       "name": {
         "kinds": [
@@ -10347,29 +10742,117 @@
       "saturday": {
         "kinds": [
           "array"
-        ]
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "from": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "to": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
       },
       "sunday": {
         "kinds": [
           "array"
-        ]
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "from": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "to": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
       },
       "thursday": {
         "kinds": [
           "array"
-        ]
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "from": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "to": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
       },
       "tuesday": {
         "kinds": [
           "array"
-        ]
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "from": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "to": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
       },
       "wednesday": {
         "kinds": [
           "array"
-        ]
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "from": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "to": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
       }
-    }
+    },
+    "optional": [
+      "icon"
+    ]
   },
   "schedule/delete": {
     "null": true
@@ -10386,7 +10869,24 @@
         "friday": {
           "kinds": [
             "array"
-          ]
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "from": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "to": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          }
         },
         "icon": {
           "kinds": [
@@ -10401,7 +10901,27 @@
         "monday": {
           "kinds": [
             "array"
-          ]
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "data": {
+                "any": true
+              },
+              "from": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "to": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          }
         },
         "name": {
           "kinds": [
@@ -10411,27 +10931,112 @@
         "saturday": {
           "kinds": [
             "array"
-          ]
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "from": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "to": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          }
         },
         "sunday": {
           "kinds": [
             "array"
-          ]
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "from": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "to": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          }
         },
         "thursday": {
           "kinds": [
             "array"
-          ]
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "from": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "to": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          }
         },
         "tuesday": {
           "kinds": [
             "array"
-          ]
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "from": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "to": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          }
         },
         "wednesday": {
           "kinds": [
             "array"
-          ]
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "from": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "to": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          }
         }
       },
       "optional": [
@@ -10447,7 +11052,24 @@
       "friday": {
         "kinds": [
           "array"
-        ]
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "from": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "to": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
       },
       "icon": {
         "kinds": [
@@ -10462,7 +11084,27 @@
       "monday": {
         "kinds": [
           "array"
-        ]
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "data": {
+              "any": true
+            },
+            "from": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "to": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
       },
       "name": {
         "kinds": [
@@ -10472,27 +11114,112 @@
       "saturday": {
         "kinds": [
           "array"
-        ]
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "from": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "to": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
       },
       "sunday": {
         "kinds": [
           "array"
-        ]
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "from": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "to": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
       },
       "thursday": {
         "kinds": [
           "array"
-        ]
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "from": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "to": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
       },
       "tuesday": {
         "kinds": [
           "array"
-        ]
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "from": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "to": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
       },
       "wednesday": {
         "kinds": [
           "array"
-        ]
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "from": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "to": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
       }
     }
   },
@@ -10647,6 +11374,8 @@
     "optional": [
       "area",
       "automation",
+      "config_entry",
+      "device",
       "entity",
       "floor",
       "integration",
@@ -10919,6 +11648,11 @@
           "string"
         ]
       },
+      "icon": {
+        "kinds": [
+          "string"
+        ]
+      },
       "id": {
         "kinds": [
           "string"
@@ -10934,7 +11668,10 @@
           "boolean"
         ]
       }
-    }
+    },
+    "optional": [
+      "icon"
+    ]
   },
   "timer/delete": {
     "null": true
@@ -11092,6 +11829,8 @@
         "keyed": {
           "kinds": [
             "array",
+            "integer",
+            "object",
             "string"
           ],
           "items": {
@@ -11100,6 +11839,26 @@
             ],
             "fields": {
               "action": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "condition": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "event_type": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "response_variable": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "stop": {
                 "kinds": [
                   "string"
                 ]
@@ -11114,6 +11873,74 @@
                       "string"
                     ]
                   }
+                }
+              },
+              "trigger": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "value_template": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "variables": {
+                "kinds": [
+                  "object"
+                ],
+                "fields": {
+                  "answer": {
+                    "kinds": [
+                      "object"
+                    ],
+                    "fields": {
+                      "doubled": {
+                        "kinds": [
+                          "string"
+                        ]
+                      }
+                    }
+                  },
+                  "step": {
+                    "kinds": [
+                      "integer"
+                    ]
+                  }
+                },
+                "optional": [
+                  "answer",
+                  "step"
+                ]
+              }
+            },
+            "optional": [
+              "action",
+              "condition",
+              "event_type",
+              "response_variable",
+              "stop",
+              "target",
+              "trigger",
+              "value_template",
+              "variables"
+            ]
+          },
+          "fields": {
+            "given": {
+              "kinds": [
+                "object"
+              ],
+              "fields": {
+                "description": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "required": {
+                  "kinds": [
+                    "boolean"
+                  ]
                 }
               }
             }
@@ -11131,16 +11958,25 @@
             ]
           },
           "parent_id": {
+            "kinds": [
+              "string"
+            ],
             "null": true
           },
           "user_id": {
             "kinds": [
               "string"
-            ]
+            ],
+            "null": true
           }
         }
       },
       "domain": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "error": {
         "kinds": [
           "string"
         ]
@@ -11201,106 +12037,7 @@
             ],
             "fields": {
               "changed_variables": {
-                "kinds": [
-                  "object"
-                ],
-                "fields": {
-                  "context": {
-                    "kinds": [
-                      "object"
-                    ],
-                    "fields": {
-                      "id": {
-                        "kinds": [
-                          "string"
-                        ]
-                      },
-                      "parent_id": {
-                        "null": true
-                      },
-                      "user_id": {
-                        "kinds": [
-                          "string"
-                        ]
-                      }
-                    }
-                  },
-                  "this": {
-                    "kinds": [
-                      "object"
-                    ],
-                    "fields": {
-                      "attributes": {
-                        "kinds": [
-                          "object"
-                        ],
-                        "fields": {
-                          "current": {
-                            "kinds": [
-                              "integer"
-                            ]
-                          },
-                          "friendly_name": {
-                            "kinds": [
-                              "string"
-                            ]
-                          },
-                          "last_triggered": {
-                            "null": true
-                          },
-                          "mode": {
-                            "kinds": [
-                              "string"
-                            ]
-                          }
-                        }
-                      },
-                      "context": {
-                        "kinds": [
-                          "object"
-                        ],
-                        "fields": {
-                          "id": {
-                            "kinds": [
-                              "string"
-                            ]
-                          },
-                          "parent_id": {
-                            "null": true
-                          },
-                          "user_id": {
-                            "null": true
-                          }
-                        }
-                      },
-                      "entity_id": {
-                        "kinds": [
-                          "string"
-                        ]
-                      },
-                      "last_changed": {
-                        "kinds": [
-                          "date"
-                        ]
-                      },
-                      "last_reported": {
-                        "kinds": [
-                          "date"
-                        ]
-                      },
-                      "last_updated": {
-                        "kinds": [
-                          "date"
-                        ]
-                      },
-                      "state": {
-                        "kinds": [
-                          "string"
-                        ]
-                      }
-                    }
-                  }
-                }
+                "any": true
               },
               "child_id": {
                 "kinds": [
@@ -11324,72 +12061,42 @@
                   }
                 }
               },
+              "error": {
+                "kinds": [
+                  "string"
+                ]
+              },
               "path": {
                 "kinds": [
                   "string"
                 ]
               },
               "result": {
-                "kinds": [
-                  "object"
-                ],
-                "fields": {
-                  "params": {
-                    "kinds": [
-                      "object"
-                    ],
-                    "fields": {
-                      "domain": {
-                        "kinds": [
-                          "string"
-                        ]
-                      },
-                      "service": {
-                        "kinds": [
-                          "string"
-                        ]
-                      },
-                      "service_data": {
-                        "kinds": [
-                          "object"
-                        ]
-                      },
-                      "target": {
-                        "kinds": [
-                          "object"
-                        ],
-                        "fields": {
-                          "entity_id": {
-                            "kinds": [
-                              "array"
-                            ],
-                            "items": {
-                              "kinds": [
-                                "string"
-                              ]
-                            }
-                          }
-                        }
-                      }
-                    }
-                  },
-                  "running_script": {
-                    "kinds": [
-                      "boolean"
-                    ]
-                  }
-                }
+                "any": true
               },
               "timestamp": {
                 "kinds": [
                   "date"
                 ]
               }
-            }
+            },
+            "optional": [
+              "changed_variables",
+              "child_id",
+              "error",
+              "result"
+            ]
           }
         }
+      },
+      "trigger": {
+        "null": true
       }
-    }
+    },
+    "optional": [
+      "error",
+      "trigger"
+    ]
   },
   "trace/list": {
     "kinds": [
@@ -11401,6 +12108,11 @@
       ],
       "fields": {
         "domain": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "error": {
           "kinds": [
             "string"
           ]
@@ -11450,10 +12162,12 @@
         "trigger": {
           "kinds": [
             "string"
-          ]
+          ],
+          "null": true
         }
       },
       "optional": [
+        "error",
         "trigger"
       ]
     }
@@ -11672,6 +12386,70 @@
       "object"
     ],
     "fields": {
+      "actions": {
+        "kinds": [
+          "object"
+        ],
+        "fields": {
+          "error": {
+            "kinds": [
+              "string"
+            ],
+            "null": true
+          },
+          "errors": {
+            "kinds": [
+              "array"
+            ],
+            "items": {
+              "kinds": [
+                "object"
+              ],
+              "fields": {
+                "code": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "message": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "path": {
+                  "kinds": [
+                    "array"
+                  ],
+                  "items": {
+                    "kinds": [
+                      "integer",
+                      "string"
+                    ]
+                  }
+                },
+                "translation_domain": {
+                  "null": true
+                },
+                "translation_key": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "translation_placeholders": {
+                  "kinds": [
+                    "object"
+                  ]
+                }
+              }
+            }
+          },
+          "valid": {
+            "kinds": [
+              "boolean"
+            ]
+          }
+        }
+      },
       "conditions": {
         "kinds": [
           "object"
@@ -11691,8 +12469,72 @@
             ]
           }
         }
+      },
+      "triggers": {
+        "kinds": [
+          "object"
+        ],
+        "fields": {
+          "error": {
+            "kinds": [
+              "string"
+            ],
+            "null": true
+          },
+          "errors": {
+            "kinds": [
+              "array"
+            ],
+            "items": {
+              "kinds": [
+                "object"
+              ],
+              "fields": {
+                "code": {
+                  "null": true
+                },
+                "message": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "path": {
+                  "kinds": [
+                    "array"
+                  ],
+                  "items": {
+                    "kinds": [
+                      "integer"
+                    ]
+                  }
+                },
+                "translation_domain": {
+                  "null": true
+                },
+                "translation_key": {
+                  "null": true
+                },
+                "translation_placeholders": {
+                  "kinds": [
+                    "object"
+                  ]
+                }
+              }
+            }
+          },
+          "valid": {
+            "kinds": [
+              "boolean"
+            ]
+          }
+        }
       }
-    }
+    },
+    "optional": [
+      "actions",
+      "conditions",
+      "triggers"
+    ]
   },
   "weather/convertible_units": {
     "kinds": [
@@ -11790,6 +12632,11 @@
       "object"
     ],
     "fields": {
+      "icon": {
+        "kinds": [
+          "string"
+        ]
+      },
       "id": {
         "kinds": [
           "string"
@@ -11820,7 +12667,10 @@
           "number"
         ]
       }
-    }
+    },
+    "optional": [
+      "icon"
+    ]
   },
   "zone/delete": {
     "null": true

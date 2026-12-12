@@ -13,7 +13,6 @@ import (
 
 // GetConfigAutomationConfigByConfigKey calls GET /api/config/automation/config/{config_key}. Declared by EditAutomationConfigView at homeassistant/components/config/automation.py:53.
 func (c Client) GetConfigAutomationConfigByConfigKey(ctx context.Context, configKey string) (result homeassistantweb.GetConfigAutomationConfigByConfigKeyResponse, err error) {
-	result.GetConfigAutomationConfigByConfigKeyAnswer = &homeassistantweb.GetConfigAutomationConfigByConfigKeyAnswer{}
 	opts := client.RequestOptions{
 		ExpectedStatusCodes: []int{
 			http.StatusOK,
@@ -37,12 +36,9 @@ func (c Client) GetConfigAutomationConfigByConfigKey(ctx context.Context, config
 		return result, err
 	}
 
-	var answer homeassistantweb.GetConfigAutomationConfigByConfigKeyAnswer
-	result.Answer = &answer
-	if err := resp.Unmarshal(result.Answer); err != nil {
+	if err := resp.Unmarshal(&result.Answer); err != nil {
 		return result, err
 	}
-	result.GetConfigAutomationConfigByConfigKeyAnswer = result.Answer
 
 	return result, nil
 }

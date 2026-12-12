@@ -59,6 +59,31 @@ func TestEveryToolIsInExactlyOneToolset(t *testing.T) {
 		t.Errorf("the essential preset on its own registers %v", got)
 	}
 
+	// running actions and restoring backups come only when asked for by name: the set, the family, or the tool itself
+	for tool, named := range askedByName {
+		for _, opts := range []Options{{}, {Toolsets: []string{mcpregistry.All}}, {Allow: []string{"service_list", "backup_list"}}} {
+			opts.EnableWrite, opts.EnableDelete = true, true
+			if got = register(t, opts); slices.Contains(got, tool) {
+				t.Errorf("%+v registers %s", opts, tool)
+			}
+		}
+		for _, opts := range []Options{{Toolsets: []string{"all," + named[0]}}, {Toolsets: []string{named[1]}}, {Allow: []string{tool}}, {Toolsets: []string{"core"}, Allow: []string{"*_" + strings.SplitN(tool, "_", 2)[1]}}} {
+			opts.EnableWrite, opts.EnableDelete = true, true
+			if got = register(t, opts); !slices.Contains(got, tool) {
+				t.Errorf("%+v leaves out %s", opts, tool)
+			}
+		}
+	}
+	if got = register(t, Options{Toolsets: []string{mcpregistry.All}}); !slices.Contains(got, "service_list") || !slices.Contains(got, "backup_list") {
+		t.Error("all leaves out service_list or backup_list, which only read")
+	}
+	if got = register(t, Options{Toolsets: []string{actionsSet}}); slices.Contains(got, "service_call") {
+		t.Error("the actions set registers service_call without writes")
+	}
+	if got = register(t, Options{Toolsets: []string{backupsSet}, EnableWrite: true}); slices.Contains(got, "backup_restore") || !slices.Contains(got, "backup_create") {
+		t.Errorf("the backups set with writes and no deletes registers %v", got)
+	}
+
 	if _, err := Describe(Options{Toolsets: []string{"nope"}}); err == nil || !strings.Contains(err.Error(), "nope") {
 		t.Errorf("a toolset that is not there: %v", err)
 	}
@@ -83,7 +108,7 @@ func TestASessionReadsUntilItIsToldItMayChange(t *testing.T) {
 	}
 
 	// every tool that changes something says how in its hints, and no hint is for a tool that is not there
-	all, err := Describe(Options{Toolsets: []string{mcpregistry.All}, EnableWrite: true, EnableDelete: true})
+	all, err := Describe(everything)
 	if err != nil {
 		t.Fatal(err)
 	}

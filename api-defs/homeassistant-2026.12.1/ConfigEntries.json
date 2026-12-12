@@ -10,7 +10,8 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "RawObject"
+          "Type": "Reference",
+          "ReferenceName": "ConfigEntriesDisableResult"
         }
       },
       "ExpectedStatusCodes": null,
@@ -165,7 +166,8 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "RawObject"
+          "Type": "Reference",
+          "ReferenceName": "ConfigEntriesUpdateResult"
         }
       },
       "ExpectedStatusCodes": null,
@@ -210,6 +212,20 @@
           "Type": {
             "Type": "ID",
             "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesDisableResult",
+      "SchemaName": "ConfigEntriesDisableResult",
+      "Fields": [
+        {
+          "Name": "RequireRestart",
+          "JsonName": "require_restart",
+          "Type": {
+            "Type": "Boolean"
           },
           "Required": true
         }
@@ -339,6 +355,29 @@
           "Type": {
             "Type": "String"
           }
+        }
+      ]
+    },
+    {
+      "Name": "ConfigEntriesUpdateResult",
+      "SchemaName": "ConfigEntriesUpdateResult",
+      "Fields": [
+        {
+          "Name": "ConfigEntry",
+          "JsonName": "config_entry",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ConfigEntry"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RequireRestart",
+          "JsonName": "require_restart",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
         }
       ]
     },

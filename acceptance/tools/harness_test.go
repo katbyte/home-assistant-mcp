@@ -11,6 +11,7 @@ import (
 
 	"github.com/katbyte/go-kt/mcp/acctest"
 	"github.com/katbyte/go-kt/mcp/registry"
+	ktenv "github.com/katbyte/go-kt/test/env"
 	"github.com/katbyte/home-assistant-mcp/lib/testenv"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant/homeassistantclient"
@@ -105,7 +106,13 @@ func start(ctx context.Context) (*homeassistantws.Conn, error) {
 		return nil, err
 	}
 
-	connected, err := served(ctx, conn, tools.Options{Toolsets: []string{registry.All}, EnableWrite: true, EnableDelete: true})
+	// all leaves out running actions and restoring backups, which are asked for by name. With no Supervisor the app tools only refuse, so
+	// they are left out here, where every tool must answer, and the apps journey asks for them on their own
+	everything := tools.Options{Toolsets: []string{registry.All, "actions", "backups"}, EnableWrite: true, EnableDelete: true}
+	if testenv.App() == "" {
+		everything.Deny = []string{"app_*"}
+	}
+	connected, err := served(ctx, conn, everything)
 	if err != nil {
 		return nil, err
 	}
@@ -120,7 +127,11 @@ func start(ctx context.Context) (*homeassistantws.Conn, error) {
 // served is a client session to an MCP server registering the tools the options ask for on a connection.
 func served(ctx context.Context, conn *homeassistantws.Conn, opts tools.Options) (*acctest.Suite, error) {
 	srv := mcp.NewServer(&mcp.Implementation{Name: "home-assistant-mcp-acceptance", Version: "test"}, nil)
-	if _, err := tools.RegisterAll(srv, conn, opts); err != nil {
+	web, err := env.Web()
+	if err != nil {
+		return nil, err
+	}
+	if _, err := tools.RegisterAll(srv, conn, web, opts); err != nil {
 		return nil, err
 	}
 
@@ -174,4 +185,24 @@ func everyRow(t *testing.T, tool, field string, args map[string]any) []map[strin
 		}
 		offset = next
 	}
+}
+
+// offline has the Supervisor of a Home Assistant OS test machine, which reaches no internet, do what it otherwise refuses without it, until
+// the test ends: internet_host to install an app, and internet_system as well to restore a backup. A Home Assistant with no Supervisor needs
+// nothing.
+func offline(t *testing.T, conditions ...string) {
+	t.Helper()
+
+	if testenv.App() == "" {
+		return
+	}
+	jobs := func(ignore []string) error {
+		_, err := ha.Supervisor.Api(ktenv.CleanupContext(t), homeassistant.SupervisorApiFields{Endpoint: "/jobs/options", Method: "post", Data: map[string]any{"ignore_conditions": ignore}})
+
+		return err
+	}
+	if err := jobs(conditions); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = jobs([]string{}) })
 }

@@ -9,9 +9,9 @@ type FlowResultDataSchema struct {
 	Expanded    bool                             `json:"expanded"`
 	Name        string                           `json:"name"`
 	Optional    bool                             `json:"optional"`
-	Options     [][]string                       `json:"options,omitzero"`
+	Options     any                              `json:"options,omitempty"`
 	Required    bool                             `json:"required"`
-	Schema      []map[string]any                 `json:"schema,omitzero"`
+	Schema      any                              `json:"schema,omitempty"`
 	Secret      bool                             `json:"secret"`
 	Selector    map[string]any                   `json:"selector,omitzero"`
 	Type        string                           `json:"type,omitempty"`

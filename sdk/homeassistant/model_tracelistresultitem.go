@@ -5,6 +5,7 @@ package homeassistant
 // TraceListResultItem is the "TraceListResultItem" schema.
 type TraceListResultItem struct {
 	Domain          string                   `json:"domain"`
+	Error           string                   `json:"error,omitempty"`
 	ItemId          string                   `json:"item_id"`
 	LastStep        string                   `json:"last_step"`
 	RunId           string                   `json:"run_id"`

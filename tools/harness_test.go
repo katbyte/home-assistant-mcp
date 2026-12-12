@@ -8,6 +8,7 @@ import (
 	"github.com/katbyte/go-kt/mcp/acctest"
 	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistanttest"
+	"github.com/katbyte/home-assistant-mcp/sdk/homeassistantweb/homeassistantwebclient"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistantws"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
@@ -15,8 +16,9 @@ import (
 // The tools end to end against the stand-in Home Assistant: the calls a handler makes and the answer it makes of them, with no real one. The
 // live suite under acceptance/tools holds the same tools to a real one.
 
-// everything is the options that register every tool: the ones that change something, and the ones that delete.
-var everything = Options{EnableWrite: true, EnableDelete: true}
+// everything is the options that register every tool: the ones that change something, the ones that delete, and service_call and
+// backup_restore, which all leaves out.
+var everything = Options{EnableWrite: true, EnableDelete: true, Toolsets: []string{mcpregistry.All, actionsSet, backupsSet}}
 
 // connected is a connection to the stand-in, closed when the test ends.
 func connected(t *testing.T, home *homeassistanttest.Home) *homeassistantws.Conn {
@@ -37,8 +39,11 @@ func session(t *testing.T, home *homeassistanttest.Home) *acctest.Suite {
 
 	srv := mcp.NewServer(&mcp.Implementation{Name: "t", Version: "0"}, nil)
 	opts := everything
-	opts.Toolsets = []string{mcpregistry.All}
-	if _, err := RegisterAll(srv, connected(t, home), opts); err != nil {
+	web, err := homeassistantwebclient.New(home.Address(), homeassistanttest.Token)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := RegisterAll(srv, connected(t, home), web, opts); err != nil {
 		t.Fatal(err)
 	}
 

@@ -11,7 +11,7 @@ type LoginFlowResult struct {
 	FlowId                  string                      `json:"flow_id"`
 	Handler                 []string                    `json:"handler"`
 	LastStep                *bool                       `json:"last_step,omitempty"`
-	Preview                 any                         `json:"preview,omitempty"`
+	Preview                 string                      `json:"preview,omitempty"`
 	Result                  string                      `json:"result,omitempty"`
 	StepId                  string                      `json:"step_id,omitempty"`
 	Type                    string                      `json:"type"`

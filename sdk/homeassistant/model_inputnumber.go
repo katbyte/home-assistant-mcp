@@ -4,14 +4,16 @@ package homeassistant
 
 // InputNumber is the "InputNumber" schema.
 type InputNumber struct {
-	Icon    string  `json:"icon,omitempty"`
-	Id      string  `json:"id"`
-	Initial float64 `json:"initial,omitempty"`
-	Max     float64 `json:"max"`
-	Min     float64 `json:"min"`
-	Mode    string  `json:"mode"`
-	Name    string  `json:"name"`
-	Step    float64 `json:"step"`
+	DeviceClass       string  `json:"device_class,omitempty"`
+	Icon              string  `json:"icon,omitempty"`
+	Id                string  `json:"id"`
+	Initial           float64 `json:"initial,omitempty"`
+	Max               float64 `json:"max"`
+	Min               float64 `json:"min"`
+	Mode              string  `json:"mode"`
+	Name              string  `json:"name"`
+	Step              float64 `json:"step"`
+	UnitOfMeasurement string  `json:"unit_of_measurement,omitempty"`
 }
 
 // GetName is the record's Name, for code that handles records of several types alike.

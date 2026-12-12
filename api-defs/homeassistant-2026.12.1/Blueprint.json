@@ -40,7 +40,8 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "RawObject"
+          "Type": "Reference",
+          "ReferenceName": "BlueprintImportResult"
         }
       },
       "ExpectedStatusCodes": null,
@@ -73,7 +74,7 @@
           "Type": "Dictionary",
           "NestedItem": {
             "Type": "Reference",
-            "ReferenceName": "BlueprintListResultValue"
+            "ReferenceName": "BlueprintImportResultBlueprint"
           }
         }
       },
@@ -105,7 +106,8 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "RawObject"
+          "Type": "Reference",
+          "ReferenceName": "BlueprintSaveResult"
         }
       },
       "ExpectedStatusCodes": null,
@@ -196,6 +198,68 @@
       ]
     },
     {
+      "Name": "BlueprintImportResult",
+      "SchemaName": "BlueprintImportResult",
+      "Fields": [
+        {
+          "Name": "Blueprint",
+          "JsonName": "blueprint",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BlueprintImportResultBlueprint"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Exists",
+          "JsonName": "exists",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RawData",
+          "JsonName": "raw_data",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SuggestedFilename",
+          "JsonName": "suggested_filename",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ValidationErrors",
+          "JsonName": "validation_errors",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BlueprintImportResultBlueprint",
+      "SchemaName": "BlueprintImportResultBlueprint",
+      "Fields": [
+        {
+          "Name": "Metadata",
+          "JsonName": "metadata",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "BlueprintMetadata"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
       "Name": "BlueprintListFields",
       "SchemaName": "BlueprintListFields",
       "Fields": [
@@ -210,23 +274,8 @@
       ]
     },
     {
-      "Name": "BlueprintListResultValue",
-      "SchemaName": "BlueprintListResultValue",
-      "Fields": [
-        {
-          "Name": "Metadata",
-          "JsonName": "metadata",
-          "Type": {
-            "Type": "Reference",
-            "ReferenceName": "BlueprintListResultValueMetadata"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "BlueprintListResultValueMetadata",
-      "SchemaName": "BlueprintListResultValueMetadata",
+      "Name": "BlueprintMetadata",
+      "SchemaName": "BlueprintMetadata",
       "Fields": [
         {
           "Name": "Author",
@@ -258,7 +307,7 @@
             "Type": "Dictionary",
             "NestedItem": {
               "Type": "Reference",
-              "ReferenceName": "BlueprintListResultValueMetadataInputValue"
+              "ReferenceName": "BlueprintMetadataInputValue"
             }
           },
           "Required": true
@@ -281,8 +330,8 @@
       ]
     },
     {
-      "Name": "BlueprintListResultValueMetadataInputValue",
-      "SchemaName": "BlueprintListResultValueMetadataInputValue",
+      "Name": "BlueprintMetadataInputValue",
+      "SchemaName": "BlueprintMetadataInputValue",
       "Fields": [
         {
           "Name": "Default",
@@ -310,253 +359,7 @@
           "Name": "Selector",
           "JsonName": "selector",
           "Type": {
-            "Type": "Reference",
-            "ReferenceName": "BlueprintListResultValueMetadataInputValueSelector"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "BlueprintListResultValueMetadataInputValueSelector",
-      "SchemaName": "BlueprintListResultValueMetadataInputValueSelector",
-      "Fields": [
-        {
-          "Name": "Device",
-          "JsonName": "device",
-          "Type": {
-            "Type": "Reference",
-            "ReferenceName": "BlueprintListResultValueMetadataInputValueSelectorDevice"
-          }
-        },
-        {
-          "Name": "Entity",
-          "JsonName": "entity",
-          "Type": {
-            "Type": "Reference",
-            "ReferenceName": "BlueprintListResultValueMetadataInputValueSelectorEntity"
-          }
-        },
-        {
-          "Name": "Number",
-          "JsonName": "number",
-          "Type": {
-            "Type": "Reference",
-            "ReferenceName": "BlueprintListResultValueMetadataInputValueSelectorNumber"
-          }
-        },
-        {
-          "Name": "Target",
-          "JsonName": "target",
-          "Type": {
-            "Type": "Reference",
-            "ReferenceName": "BlueprintListResultValueMetadataInputValueSelectorTarget"
-          }
-        }
-      ]
-    },
-    {
-      "Name": "BlueprintListResultValueMetadataInputValueSelectorDevice",
-      "SchemaName": "BlueprintListResultValueMetadataInputValueSelectorDevice",
-      "Fields": [
-        {
-          "Name": "Filter",
-          "JsonName": "filter",
-          "Type": {
-            "Type": "List",
-            "NestedItem": {
-              "Type": "Reference",
-              "ReferenceName": "BlueprintListResultValueMetadataInputValueSelectorDeviceFilterItem"
-            }
-          }
-        },
-        {
-          "Name": "Integration",
-          "JsonName": "integration",
-          "Type": {
-            "Type": "String"
-          }
-        },
-        {
-          "Name": "Multiple",
-          "JsonName": "multiple",
-          "Type": {
-            "Type": "Boolean"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "BlueprintListResultValueMetadataInputValueSelectorDeviceFilterItem",
-      "SchemaName": "BlueprintListResultValueMetadataInputValueSelectorDeviceFilterItem",
-      "Fields": [
-        {
-          "Name": "Integration",
-          "JsonName": "integration",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "BlueprintListResultValueMetadataInputValueSelectorEntity",
-      "SchemaName": "BlueprintListResultValueMetadataInputValueSelectorEntity",
-      "Fields": [
-        {
-          "Name": "DeviceClass",
-          "JsonName": "device_class",
-          "Type": {
-            "Type": "List",
-            "NestedItem": {
-              "Type": "String"
-            }
-          }
-        },
-        {
-          "Name": "Domain",
-          "JsonName": "domain",
-          "Type": {
-            "Type": "List",
-            "NestedItem": {
-              "Type": "String"
-            }
-          }
-        },
-        {
-          "Name": "Filter",
-          "JsonName": "filter",
-          "Type": {
-            "Type": "List",
-            "NestedItem": {
-              "Type": "Reference",
-              "ReferenceName": "BlueprintListResultValueMetadataInputValueSelectorEntityFilterItem"
-            }
-          }
-        },
-        {
-          "Name": "Multiple",
-          "JsonName": "multiple",
-          "Type": {
-            "Type": "Boolean"
-          },
-          "Required": true
-        },
-        {
-          "Name": "Reorder",
-          "JsonName": "reorder",
-          "Type": {
-            "Type": "Boolean"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "BlueprintListResultValueMetadataInputValueSelectorEntityFilterItem",
-      "SchemaName": "BlueprintListResultValueMetadataInputValueSelectorEntityFilterItem",
-      "Fields": [
-        {
-          "Name": "DeviceClass",
-          "JsonName": "device_class",
-          "Type": {
-            "Type": "List",
-            "NestedItem": {
-              "Type": "String"
-            }
-          }
-        },
-        {
-          "Name": "Domain",
-          "JsonName": "domain",
-          "Type": {
-            "Type": "List",
-            "NestedItem": {
-              "Type": "String"
-            }
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "BlueprintListResultValueMetadataInputValueSelectorNumber",
-      "SchemaName": "BlueprintListResultValueMetadataInputValueSelectorNumber",
-      "Fields": [
-        {
-          "Name": "Max",
-          "JsonName": "max",
-          "Type": {
-            "Type": "Double"
-          },
-          "Required": true
-        },
-        {
-          "Name": "Min",
-          "JsonName": "min",
-          "Type": {
-            "Type": "Double"
-          },
-          "Required": true
-        },
-        {
-          "Name": "Mode",
-          "JsonName": "mode",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        },
-        {
-          "Name": "Step",
-          "JsonName": "step",
-          "Type": {
-            "Type": "Double"
-          },
-          "Required": true
-        },
-        {
-          "Name": "UnitOfMeasurement",
-          "JsonName": "unit_of_measurement",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "BlueprintListResultValueMetadataInputValueSelectorTarget",
-      "SchemaName": "BlueprintListResultValueMetadataInputValueSelectorTarget",
-      "Fields": [
-        {
-          "Name": "Entity",
-          "JsonName": "entity",
-          "Type": {
-            "Type": "List",
-            "NestedItem": {
-              "Type": "Reference",
-              "ReferenceName": "BlueprintListResultValueMetadataInputValueSelectorTargetEntityItem"
-            }
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "BlueprintListResultValueMetadataInputValueSelectorTargetEntityItem",
-      "SchemaName": "BlueprintListResultValueMetadataInputValueSelectorTargetEntityItem",
-      "Fields": [
-        {
-          "Name": "Domain",
-          "JsonName": "domain",
-          "Type": {
-            "Type": "List",
-            "NestedItem": {
-              "Type": "String"
-            }
+            "Type": "Any"
           },
           "Required": true
         }
@@ -601,6 +404,20 @@
           "JsonName": "yaml",
           "Type": {
             "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "BlueprintSaveResult",
+      "SchemaName": "BlueprintSaveResult",
+      "Fields": [
+        {
+          "Name": "OverridesExisting",
+          "JsonName": "overrides_existing",
+          "Type": {
+            "Type": "Boolean"
           },
           "Required": true
         }

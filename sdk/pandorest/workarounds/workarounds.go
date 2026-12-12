@@ -7,6 +7,7 @@ import (
 
 	"github.com/katbyte/pandorest/config"
 	"github.com/katbyte/pandorest/importer/workarounds"
+	"github.com/katbyte/pandorest/openapi"
 )
 
 // Service is the name the documents and the generated package go by.
@@ -52,6 +53,8 @@ var Services = []config.Service{{
 		// an hour in which nothing was used is a sum that did not move, not an hour with no sum
 		"RecorderImportStatisticsFieldsStats.max", "RecorderImportStatisticsFieldsStats.mean", "RecorderImportStatisticsFieldsStats.min", "RecorderImportStatisticsFieldsStats.state", "RecorderImportStatisticsFieldsStats.sum",
 		"ZoneCreateFields.radius", "ZoneUpdateFields.latitude", "ZoneUpdateFields.longitude", "ZoneUpdateFields.radius",
+		// an entity's alias with no text is its own name, which a voice assistant knows it by whatever it is renamed to
+		"EntityEntry.aliases", "ConfigEntityRegistryUpdateFields.aliases",
 	},
 	// a date is sent and read as Home Assistant writes one, with or without parts of a second. One in no form known is kept as its text and read
 	// as no date, which the live sweep then fails on, so a new form is found there and not by a tool failing to read a list
@@ -122,6 +125,33 @@ var All = []workarounds.Workaround{
 	workarounds.UndeclaredUnixDates(workarounds.About{Name: Service + "-moments", Service: Service, Bug: "when a thing was made, changed, logged or happened is answered as a count of seconds, which nothing in the source says is a moment"}, "fractional seconds", "created_at", "modified_at", "when", "first_occurred", "timestamp"),
 	workarounds.UndeclaredEnums(workarounds.About{Name: Service + "-words", Service: Service, Bug: "a field that holds one of a few fixed words is answered as plain text, since the source says what a command takes and never what it answers"}, words),
 	workarounds.UndeclaredUnixDates(workarounds.About{Name: Service + "-statistics", Service: Service, Bug: "a statistic's hour is answered as a count of milliseconds, which nothing in the source says is a moment"}, "milliseconds", "start", "end"),
+	workarounds.UndeclaredProperties(workarounds.About{Name: Service + "-schedule-days", Service: Service, Bug: "a schedule's times are written in the source as a loop over the days of the week, which the scan cannot follow"}, map[string]map[string]*openapi.Schema{
+		"ScheduleCreateFields": scheduleDays(),
+		"ScheduleUpdateFields": scheduleDays(),
+	}),
+}
+
+// weekdays are the days of the week, as a schedule names them.
+var weekdays = []string{"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}
+
+// scheduleDays are the times a schedule is on each day of the week, as it is sent.
+func scheduleDays() map[string]*openapi.Schema {
+	days := map[string]*openapi.Schema{}
+	for _, day := range weekdays {
+		days[day] = &openapi.Schema{Type: "array", Items: &openapi.Schema{Ref: openapi.SchemaRefPrefix + "ScheduleTime"}}
+	}
+
+	return days
+}
+
+// scheduleTimes are the places a schedule's times are answered: each day of the week, in a schedule listed, made or changed.
+func scheduleTimes() []string {
+	places := make([]string, 0, 3*len(weekdays))
+	for _, day := range weekdays {
+		places = append(places, "schedule/list []."+day+"[]", "schedule/create ."+day+"[]", "schedule/update ."+day+"[]")
+	}
+
+	return places
 }
 
 // Records are the records several commands answer, each by the name the client gives it and the places it is answered: a command, then after a
@@ -130,17 +160,23 @@ var All = []workarounds.Workaround{
 var Records = map[string][]string{
 	"Area":        {"config/area_registry/create", "config/area_registry/list []", "config/area_registry/update"},
 	"Category":    {"config/category_registry/create", "config/category_registry/list []", "config/category_registry/update"},
-	"ConfigEntry": {"config_entries/get []", "config_entries/get_single .config_entry"},
+	"ConfigEntry": {"config_entries/get []", "config_entries/get_single .config_entry", "config_entries/update .config_entry"},
 	"Device":      {"config/device_registry/list []", "config/device_registry/update"},
 	"EntityEntry": {"config/entity_registry/get", "config/entity_registry/get_entries {}", "config/entity_registry/update .entity_entry"},
 	"Floor":       {"config/floor_registry/create", "config/floor_registry/list []", "config/floor_registry/update"},
 	"Label":       {"config/label_registry/create", "config/label_registry/list []", "config/label_registry/update"},
 
+	// what something was done as part of, and by whom: the same three fields on a state, a run and a call
+	"Context": {"get_states [].context", "trace/get .context", "call_service .context"},
+
 	// answered in one place, and named for what it is
 	"State": {"get_states []"},
-	"Issue": {"repairs/list_issues .issues[]"},
+	// one time a schedule is on: from when to when, and what its state carries meanwhile
+	"ScheduleTime": scheduleTimes(),
+	"Issue":        {"repairs/list_issues .issues[]"},
 
 	"BrowseMedia":       {"media_player/browse_media", "media_source/browse_media"},
+	"BlueprintMetadata": {"blueprint/list {}.metadata", "blueprint/import .blueprint.metadata"},
 	"Manifest":          {"manifest/get", "manifest/list []"},
 	"StatisticMetadata": {"recorder/get_statistics_metadata []", "recorder/list_statistic_ids []"},
 

@@ -250,8 +250,9 @@
           "Name": "TemperatureEntityId",
           "JsonName": "temperature_entity_id",
           "Type": {
-            "Type": "Any"
+            "Type": "String"
           },
+          "Nullable": true,
           "Required": true
         }
       ]

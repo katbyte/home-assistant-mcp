@@ -4,6 +4,13 @@ package homeassistant
 
 // ScheduleCreateFields is the "ScheduleCreateFields" schema.
 type ScheduleCreateFields struct {
-	Icon string `json:"icon,omitempty"`
-	Name string `json:"name"`
+	Friday    []ScheduleTime `json:"friday,omitzero"`
+	Icon      string         `json:"icon,omitempty"`
+	Monday    []ScheduleTime `json:"monday,omitzero"`
+	Name      string         `json:"name"`
+	Saturday  []ScheduleTime `json:"saturday,omitzero"`
+	Sunday    []ScheduleTime `json:"sunday,omitzero"`
+	Thursday  []ScheduleTime `json:"thursday,omitzero"`
+	Tuesday   []ScheduleTime `json:"tuesday,omitzero"`
+	Wednesday []ScheduleTime `json:"wednesday,omitzero"`
 }

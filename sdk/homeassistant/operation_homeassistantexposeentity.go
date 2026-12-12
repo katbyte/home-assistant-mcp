@@ -2,13 +2,30 @@
 
 package homeassistant
 
-import "encoding/json"
+import "errors"
 
 // HomeassistantExposeEntityResponse is the result of HomeassistantExposeEntity.
+//
+// Answer is the HomeassistantExposeEntityResult answered, nil when the server answered none (a 204), which
+// Answered tells. The same record is embedded, so res.Answer.Name may be read as
+// res.Name; when nothing was answered the embedded record is a zero one, so that
+// read is empty rather than a panic. Only the method sets the two; a response built
+// by hand sets both or neither.
 type HomeassistantExposeEntityResponse struct {
-	Answer json.RawMessage
+	Answer *HomeassistantExposeEntityResult
+	*HomeassistantExposeEntityResult
 }
 
 // Answered reports whether the server answered and the answer was decoded:
 // false for a call that failed.
 func (r HomeassistantExposeEntityResponse) Answered() bool { return r.Answer != nil }
+
+// Record is the HomeassistantExposeEntityResult answered, as a value to change and write back, or an
+// error when the server answered none.
+func (r HomeassistantExposeEntityResponse) Record() (HomeassistantExposeEntityResult, error) {
+	if r.Answer == nil {
+		return HomeassistantExposeEntityResult{}, errors.New("no HomeassistantExposeEntityResult answered by HomeassistantExposeEntity")
+	}
+
+	return *r.Answer, nil
+}

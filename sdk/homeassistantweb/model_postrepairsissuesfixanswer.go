@@ -10,7 +10,7 @@ type PostRepairsIssuesFixAnswer struct {
 	FlowId                  string `json:"flow_id"`
 	Handler                 string `json:"handler"`
 	LastStep                *bool  `json:"last_step"`
-	Preview                 any    `json:"preview"`
+	Preview                 string `json:"preview"`
 	StepId                  string `json:"step_id"`
 	Type                    string `json:"type"`
 }

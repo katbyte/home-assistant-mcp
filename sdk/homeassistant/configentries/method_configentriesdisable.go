@@ -11,8 +11,14 @@ import (
 
 // Disable calls config_entries/disable.
 func (c Client) Disable(ctx context.Context, fields homeassistant.ConfigEntriesDisableFields) (result homeassistant.ConfigEntriesDisableResponse, err error) {
+	result.ConfigEntriesDisableResult = &homeassistant.ConfigEntriesDisableResult{}
 	params := client.CallParams(1, fields)
-	err = c.Caller.Call(ctx, "config_entries/disable", params, &result.Answer)
+	var answer homeassistant.ConfigEntriesDisableResult
+	if err := c.Caller.Call(ctx, "config_entries/disable", params, &answer); err != nil {
+		return result, err
+	}
+	result.Answer = &answer
+	result.ConfigEntriesDisableResult = result.Answer
 
-	return result, err
+	return result, nil
 }

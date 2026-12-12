@@ -6,8 +6,9 @@ package homeassistant
 type TraceGetResult struct {
 	BlueprintInputs any                                       `json:"blueprint_inputs"`
 	Config          map[string]any                            `json:"config"`
-	Context         *TraceGetResultContext                    `json:"context"`
+	Context         *Context                                  `json:"context"`
 	Domain          string                                    `json:"domain"`
+	Error           string                                    `json:"error,omitempty"`
 	ItemId          string                                    `json:"item_id"`
 	LastStep        string                                    `json:"last_step"`
 	RunId           string                                    `json:"run_id"`
@@ -15,4 +16,5 @@ type TraceGetResult struct {
 	State           string                                    `json:"state"`
 	Timestamp       *TraceGetResultTimestamp                  `json:"timestamp"`
 	Trace           map[string][]TraceGetResultTraceValueItem `json:"trace"`
+	Trigger         string                                    `json:"trigger,omitempty"`
 }

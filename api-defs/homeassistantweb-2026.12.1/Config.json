@@ -219,8 +219,7 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "Reference",
-          "ReferenceName": "GetConfigAutomationConfigByConfigKeyAnswer"
+          "Type": "RawObject"
         }
       },
       "ExpectedStatusCodes": [
@@ -390,8 +389,7 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "Reference",
-          "ReferenceName": "GetConfigSceneConfigByConfigKeyAnswer"
+          "Type": "RawObject"
         }
       },
       "ExpectedStatusCodes": [
@@ -416,8 +414,7 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "Reference",
-          "ReferenceName": "GetConfigScriptConfigByConfigKeyAnswer"
+          "Type": "RawObject"
         }
       },
       "ExpectedStatusCodes": [
@@ -1299,127 +1296,6 @@
           "JsonName": "wind_speed",
           "Type": {
             "Type": "String"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "GetConfigAutomationConfigByConfigKeyAnswer",
-      "Fields": [
-        {
-          "Name": "Actions",
-          "JsonName": "actions",
-          "Type": {
-            "Type": "List",
-            "NestedItem": {
-              "Type": "Any"
-            }
-          },
-          "Required": true
-        },
-        {
-          "Name": "Alias",
-          "JsonName": "alias",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        },
-        {
-          "Name": "Id",
-          "JsonName": "id",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        },
-        {
-          "Name": "Triggers",
-          "JsonName": "triggers",
-          "Type": {
-            "Type": "List",
-            "NestedItem": {
-              "Type": "Reference",
-              "ReferenceName": "GetConfigAutomationConfigByConfigKeyAnswerTriggers"
-            }
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "GetConfigAutomationConfigByConfigKeyAnswerTriggers",
-      "Fields": [
-        {
-          "Name": "EventType",
-          "JsonName": "event_type",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        },
-        {
-          "Name": "Trigger",
-          "JsonName": "trigger",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "GetConfigSceneConfigByConfigKeyAnswer",
-      "Fields": [
-        {
-          "Name": "Entities",
-          "JsonName": "entities",
-          "Type": {
-            "Type": "Dictionary",
-            "NestedItem": {
-              "Type": "Any"
-            }
-          },
-          "Required": true
-        },
-        {
-          "Name": "Id",
-          "JsonName": "id",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        },
-        {
-          "Name": "Name",
-          "JsonName": "name",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
-      "Name": "GetConfigScriptConfigByConfigKeyAnswer",
-      "Fields": [
-        {
-          "Name": "Alias",
-          "JsonName": "alias",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        },
-        {
-          "Name": "Sequence",
-          "JsonName": "sequence",
-          "Type": {
-            "Type": "List",
-            "NestedItem": {
-              "Type": "Any"
-            }
           },
           "Required": true
         }

@@ -2,13 +2,30 @@
 
 package homeassistant
 
-import "encoding/json"
+import "errors"
 
 // ConfigEntriesUpdateResponse is the result of ConfigEntriesUpdate.
+//
+// Answer is the ConfigEntriesUpdateResult answered, nil when the server answered none (a 204), which
+// Answered tells. The same record is embedded, so res.Answer.Name may be read as
+// res.Name; when nothing was answered the embedded record is a zero one, so that
+// read is empty rather than a panic. Only the method sets the two; a response built
+// by hand sets both or neither.
 type ConfigEntriesUpdateResponse struct {
-	Answer json.RawMessage
+	Answer *ConfigEntriesUpdateResult
+	*ConfigEntriesUpdateResult
 }
 
 // Answered reports whether the server answered and the answer was decoded:
 // false for a call that failed.
 func (r ConfigEntriesUpdateResponse) Answered() bool { return r.Answer != nil }
+
+// Record is the ConfigEntriesUpdateResult answered, as a value to change and write back, or an
+// error when the server answered none.
+func (r ConfigEntriesUpdateResponse) Record() (ConfigEntriesUpdateResult, error) {
+	if r.Answer == nil {
+		return ConfigEntriesUpdateResult{}, errors.New("no ConfigEntriesUpdateResult answered by ConfigEntriesUpdate")
+	}
+
+	return *r.Answer, nil
+}

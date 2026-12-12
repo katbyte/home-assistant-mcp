@@ -1,6 +1,6 @@
 # home-assistant-mcp - a Home Assistant MCP server, CLI and Go SDK
 
-An MCP server for looking after a Home Assistant from an AI client such as Claude Code. It is for checking and administering a home first: what is set up, what is broken, what is unreachable, what is running low. Writing automations is not here yet.
+An MCP server for looking after a Home Assistant from an AI client such as Claude Code. It is for checking and administering a home first: what is set up, what is broken, what is unreachable, what is running low. With writes on, it also makes, fixes and runs automations, scripts and scenes, names, moves and tidies devices and entities, lays out areas, floors, labels and zones, adds and sets up integrations, makes helpers, builds dashboards, keeps to-do lists and calendars, installs and runs apps, installs updates, makes and restores backups, restarts Home Assistant, and runs any action it is asked to.
 
 It only reads unless told otherwise. Every tool is tested against a real Home Assistant.
 
@@ -36,8 +36,20 @@ Use an administrator's token. Home Assistant refuses other users most of what th
 |---|---|---|
 | `core` | 9 | which Home Assistant this is, its integrations, devices, entities and areas, the repairs it has raised and the errors it has logged |
 | `audit` | 10 | finding what is wrong; each only reports |
+| `automations` | 22 | automations, scripts, scenes and blueprints: read them, trace their runs, check them, and with writes on make, fix, run and remove them |
+| `devices` | 5 | with writes on, name, move, label, enable and disable devices and entities, give them icons, and remove what is left behind |
+| `areas` | 15 | areas, floors, labels and zones: list them, and with writes on make, change and remove them |
+| `integrations` | 8 | what was found to set up, and with writes on add integrations by answering their questions, change their options, and enable, reload, ignore and remove them |
+| `helpers` | 4 | the toggles, numbers, dropdowns, counters, timers, schedules and other helpers, and with writes on make, change and remove them |
+| `dashboards` | 10 | dashboards and their cards: read them, and with writes on make, change and remove them, a view or a card at a time |
+| `todos` | 6 | the to-do lists and their items, and with writes on add, change, tick off, move and remove items |
+| `calendars` | 5 | the calendars and their events, and with writes on make, change and remove events |
+| `apps` | 8 | the apps Home Assistant OS runs, once called add-ons: read them and their logs, and with writes on install, set up, start, stop and remove them |
+| `server` | 8 | check the configuration, and with writes on reload or restart, change the home's settings, turn on debug logging, install or skip updates and ignore repairs |
+| `backups` | 3 | the backups, and with writes on make one; restoring one needs deletes on, and `all` does not bring it |
+| `actions` | 2 | the actions there are, and with writes on run one, such as turning a light on; `all` does not bring that |
 
-`core` and `audit` load by default. [docs/tools.md](docs/tools.md) lists every tool, and `home-assistant-mcp tools` prints what the current settings would register.
+`core` and `audit` load by default; `--toolsets all` loads the rest but running actions and restoring backups, which `--toolsets all,actions,backups` adds. [docs/tools.md](docs/tools.md) lists every tool, and `home-assistant-mcp tools` prints what the current settings would register.
 
 ## Audits
 
@@ -67,13 +79,13 @@ Each is a flag, an environment variable, or a line in `~/.home-assistant-mcp` (o
 | `--token` | `HOME_ASSISTANT_TOKEN` | the long-lived access token |
 | `--enable-write` | `HOME_ASSISTANT_ENABLE_WRITE` | register tools that change something |
 | `--enable-delete` | `HOME_ASSISTANT_ENABLE_DELETE` | register tools that delete; needs `--enable-write` |
-| `--toolsets` | `HOME_ASSISTANT_TOOLSETS` | which groups to load: `all`, `core`, `audit`, or a family such as `device` |
+| `--toolsets` | `HOME_ASSISTANT_TOOLSETS` | which groups to load: `all`, `core`, `audit`, `automations`, `devices`, `areas`, `integrations`, `helpers`, `dashboards`, `todos`, `calendars`, `apps`, `server`, `backups`, `actions`, or a family such as `script` |
 | `--allow-tools` | `HOME_ASSISTANT_ALLOW_TOOLS` | tools to add by name or pattern |
 | `--deny-tools` | `HOME_ASSISTANT_DENY_TOOLS` | tools to leave out |
 | `--listen` | `HOME_ASSISTANT_LISTEN` | serve over HTTP at this address in place of stdio |
 | `--auth-token` | `HOME_ASSISTANT_AUTH_TOKEN` | the bearer token HTTP clients must send |
 
-No tool that changes anything exists yet, so `--enable-write` adds no tool today. Without it the connection itself also refuses every command that changes something, whatever tool asked.
+Without `--enable-write` the connections themselves also refuse every command that changes something, whatever tool asked. Every tool that changes something takes `dry_run`.
 
 ## Use it from Go
 

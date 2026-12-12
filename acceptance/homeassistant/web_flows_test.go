@@ -4,8 +4,10 @@ package homeassistant_test
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"slices"
+	"strings"
 	"testing"
 
 	ktenv "github.com/katbyte/go-kt/test/env"
@@ -226,5 +228,46 @@ func TestARepairIsWalkedThroughOverTheWebAPI(t *testing.T) {
 	// a repair nothing raised cannot be started
 	if _, err := api.Repairs.PostRepairsIssuesFix(ctx, raw(t, map[string]any{"handler": sweepIssues, "issue_id": "suite-none"})); !refusedWith(err, http.StatusNotFound) && !refusedWith(err, http.StatusBadRequest) {
 		t.Errorf("starting a repair nothing raised = %v, want it refused", err)
+	}
+}
+
+// A setup that starts with a menu goes on to the form picked, and is stopped; one of an integration set up once already stops at once and
+// says why.
+func TestASetupOffersAMenuOrStopsOverTheWebAPI(t *testing.T) {
+	api := web(t)
+	ctx := t.Context()
+	after := ktenv.CleanupContext(t)
+
+	asked, err := api.Config.PostConfigConfigEntriesFlow(ctx, raw(t, map[string]any{"handler": "template"}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	menu := said[map[string]any](t, asked.Answer)
+	flow := textOf(menu["flow_id"])
+	t.Cleanup(func() { _, _ = api.Config.DeleteConfigConfigEntriesFlowByFlowId(after, flow) })
+	if menu["type"] != "menu" || !strings.Contains(fmt.Sprint(menu["menu_options"]), "sensor") {
+		t.Fatalf("setting up a template starts with %v, want a menu with a sensor on it", menu)
+	}
+
+	picked, err := api.Config.PostConfigConfigEntriesFlowByFlowId(ctx, flow, raw(t, map[string]any{"next_step_id": "sensor"}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if form := said[map[string]any](t, picked.Answer); form["type"] != "form" || form["step_id"] != "sensor" || len(said[[]any](t, form["data_schema"])) == 0 {
+		t.Errorf("picking a sensor goes on to %v, want its form", form)
+	}
+	if _, err := api.Config.DeleteConfigConfigEntriesFlowByFlowId(ctx, flow); err != nil {
+		t.Errorf("stopping the setup: %v", err)
+	}
+	if _, err := api.Config.GetConfigConfigEntriesFlowByFlowId(ctx, flow); !refusedWith(err, http.StatusNotFound) {
+		t.Errorf("reading a stopped setup = %v, want a 404", err)
+	}
+
+	stopped, err := api.Config.PostConfigConfigEntriesFlow(ctx, raw(t, map[string]any{"handler": "mqtt"}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := said[map[string]any](t, stopped.Answer); got["type"] != "abort" || got["reason"] != "single_instance_allowed" {
+		t.Errorf("setting up the broker again ended in %v, want it stopped as one set up already", got)
 	}
 }

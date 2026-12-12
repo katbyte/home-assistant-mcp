@@ -4,16 +4,16 @@ package homeassistant
 
 // Schedule is the "Schedule" schema.
 type Schedule struct {
-	Friday    []any  `json:"friday"`
-	Icon      string `json:"icon,omitempty"`
-	Id        string `json:"id"`
-	Monday    []any  `json:"monday"`
-	Name      string `json:"name"`
-	Saturday  []any  `json:"saturday"`
-	Sunday    []any  `json:"sunday"`
-	Thursday  []any  `json:"thursday"`
-	Tuesday   []any  `json:"tuesday"`
-	Wednesday []any  `json:"wednesday"`
+	Friday    []ScheduleTime `json:"friday"`
+	Icon      string         `json:"icon,omitempty"`
+	Id        string         `json:"id"`
+	Monday    []ScheduleTime `json:"monday"`
+	Name      string         `json:"name"`
+	Saturday  []ScheduleTime `json:"saturday"`
+	Sunday    []ScheduleTime `json:"sunday"`
+	Thursday  []ScheduleTime `json:"thursday"`
+	Tuesday   []ScheduleTime `json:"tuesday"`
+	Wednesday []ScheduleTime `json:"wednesday"`
 }
 
 // GetName is the record's Name, for code that handles records of several types alike.

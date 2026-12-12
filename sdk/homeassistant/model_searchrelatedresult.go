@@ -6,8 +6,8 @@ package homeassistant
 type SearchRelatedResult struct {
 	Area        []AreaID        `json:"area,omitzero"`
 	Automation  []EntityID      `json:"automation,omitzero"`
-	ConfigEntry []ConfigEntryID `json:"config_entry"`
-	Device      []DeviceID      `json:"device"`
+	ConfigEntry []ConfigEntryID `json:"config_entry,omitzero"`
+	Device      []DeviceID      `json:"device,omitzero"`
 	Entity      []EntityID      `json:"entity,omitzero"`
 	Floor       []FloorID       `json:"floor,omitzero"`
 	Integration []string        `json:"integration,omitzero"`

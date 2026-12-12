@@ -10,6 +10,8 @@ import (
 	"github.com/katbyte/go-kt/clog"
 	"github.com/katbyte/go-kt/mcp/server"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
+	"github.com/katbyte/home-assistant-mcp/sdk/homeassistantweb"
+	"github.com/katbyte/home-assistant-mcp/sdk/homeassistantweb/homeassistantwebclient"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistantws"
 	"github.com/katbyte/home-assistant-mcp/tools"
 	"github.com/spf13/cobra"
@@ -58,7 +60,7 @@ func configureFlags(root *cobra.Command) error {
 	pflags.Bool("enable-write", false, "register the tools that change something; without it every tool only reads")
 	pflags.Bool("enable-delete", false, "register the tools that delete as well; needs --enable-write")
 	pflags.Bool("read-only", false, "register only tools that never change anything: the default, said out loud, and refused beside --enable-write")
-	pflags.StringSlice("toolsets", nil, "groups of tools to register: all, "+strings.Join(tools.ToolsetOrder, ", ")+" (core and audit by default; core is always included), or a resource family like device")
+	pflags.StringSlice("toolsets", nil, "groups of tools to register: all, "+strings.Join(tools.ToolsetOrder, ", ")+" (core and audit by default; core is always included; all leaves out service_call and backup_restore, which actions and backups add), or a resource family like device")
 	pflags.StringSlice("allow-tools", nil, "tools to register by name, prefix globs like device_*, or the essential preset: added to the --toolsets given, or with no --toolsets the only tools registered")
 	pflags.StringSlice("deny-tools", nil, "never register these tools: names or prefix globs like *_delete; it is how a toolset is narrowed")
 	pflags.String("listen", "", "serve MCP over HTTP on this address (e.g. :8080) instead of stdio")
@@ -145,6 +147,16 @@ func (f *FlagData) NewConn() (*homeassistantws.Conn, error) {
 	}
 
 	return homeassistantws.New(f.Server, f.Token)
+}
+
+// NewWeb is a client of the configured Home Assistant's web API, which the tools use for what the socket cannot do, such as saving an
+// automation. Like the connection, without --enable-write it refuses every request that changes something.
+func (f *FlagData) NewWeb() (*homeassistantwebclient.Client, error) {
+	if !f.EnableWrite {
+		return homeassistantwebclient.New(f.Server, f.Token, homeassistantweb.ReadsOnly(nil))
+	}
+
+	return homeassistantwebclient.New(f.Server, f.Token)
 }
 
 // DefaultToolsets is what the binary registers when neither --toolsets nor --allow-tools is given: enough to know which Home Assistant this

@@ -301,7 +301,7 @@ func registerEntityTools(r *registry) {
 			// an alias with no text is how Home Assistant says the entity's own name is one, whatever it is renamed to
 			if one.Answer != nil {
 				for _, alias := range one.Answer.Aliases {
-					out.Aliases = append(out.Aliases, cmp.Or(alias, out.Name))
+					out.Aliases = append(out.Aliases, aliasText(alias, out.Name))
 				}
 			}
 		}

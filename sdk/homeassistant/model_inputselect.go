@@ -6,6 +6,7 @@ package homeassistant
 type InputSelect struct {
 	Icon    string   `json:"icon,omitempty"`
 	Id      string   `json:"id"`
+	Initial string   `json:"initial,omitempty"`
 	Name    string   `json:"name"`
 	Options []string `json:"options"`
 }

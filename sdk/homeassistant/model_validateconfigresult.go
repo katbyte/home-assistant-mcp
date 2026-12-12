@@ -4,5 +4,7 @@ package homeassistant
 
 // ValidateConfigResult is the "ValidateConfigResult" schema.
 type ValidateConfigResult struct {
-	Conditions *ValidateConfigResultConditions `json:"conditions"`
+	Actions    *ValidateConfigResultActions    `json:"actions,omitempty"`
+	Conditions *ValidateConfigResultConditions `json:"conditions,omitempty"`
+	Triggers   *ValidateConfigResultTriggers   `json:"triggers,omitempty"`
 }

@@ -6,19 +6,22 @@ package homeassistantweb
 type FlowResult struct {
 	DataSchema              []FlowResultDataSchema `json:"data_schema,omitzero"`
 	Description             string                 `json:"description,omitempty"`
-	DescriptionPlaceholders map[string]string      `json:"description_placeholders"`
+	DescriptionPlaceholders map[string]string      `json:"description_placeholders,omitzero"`
 	Errors                  map[string]any         `json:"errors,omitzero"`
 	FlowId                  string                 `json:"flow_id"`
 	Handler                 any                    `json:"handler"`
 	LastStep                *bool                  `json:"last_step,omitempty"`
-	MenuOptions             []string               `json:"menu_options,omitzero"`
+	MenuOptions             any                    `json:"menu_options,omitempty"`
 	MinorVersion            int                    `json:"minor_version,omitempty"`
-	Options                 *FlowResultOptions     `json:"options,omitempty"`
-	Preview                 any                    `json:"preview,omitempty"`
+	Options                 any                    `json:"options,omitempty"`
+	Preview                 string                 `json:"preview,omitempty"`
+	Reason                  string                 `json:"reason,omitempty"`
 	Result                  *FlowResultResult      `json:"result,omitempty"`
+	Sort                    bool                   `json:"sort"`
 	StepId                  string                 `json:"step_id,omitempty"`
 	Subentries              []any                  `json:"subentries,omitzero"`
 	Title                   string                 `json:"title,omitempty"`
+	TranslationDomain       string                 `json:"translation_domain,omitempty"`
 	Type                    string                 `json:"type"`
 	UniqueId                any                    `json:"unique_id,omitempty"`
 	Version                 int                    `json:"version,omitempty"`
