@@ -84,12 +84,13 @@ home_exec() { vm "docker exec -i homeassistant $(printf '%q ' "$@")"; }
 home_logs() { vm "docker logs homeassistant" 2>&1; }
 ha() { vm "docker exec hassio_cli ha $(printf '%q ' "$@") --no-progress"; }
 
-# ha_free runs a Supervisor command, again while it is refused for another of the Supervisor's jobs, such as installing Home Assistant.
+# ha_free runs a Supervisor command, again while it is refused for another of the Supervisor's jobs, such as installing Home Assistant, or
+# because the Supervisor answers before it has finished starting.
 ha_free() {
   local out
   for _ in $(seq 150); do
     if out=$(ha "$@" 2>&1); then return 0; fi
-    case "$out" in *"Another job is running"*) sleep 2 ;; *) echo "$out" >&2; return 1 ;; esac
+    case "$out" in *"Another job is running"* | *"System is not ready"*) sleep 2 ;; *) echo "$out" >&2; return 1 ;; esac
   done
   echo "$out" >&2
   return 1

@@ -240,7 +240,7 @@ func sweepCases(t *testing.T, conn *homeassistantws.Conn, ha *homeassistantclien
 		"RepairsGetIssueData":                     {Arguments: map[string]any{"fields": homeassistant.RepairsGetIssueDataFields{Domain: sweepIssues, IssueId: sweepIssue}}, Empty: "the pretend repair carries nothing more than the list says of it"},
 		"TraceDebugBreakpointList":                {Empty: "no script is being stepped through"},
 		"TtsEngineVoices":                         {Arguments: map[string]any{"fields": homeassistant.TtsEngineVoicesFields{EngineId: sweepTTS, Language: sweepEnglish}}, Empty: "the pretend voice has one voice and does not name it"},
-		"UsbListSerialPorts":                      {Empty: "no serial ports: " + inAContainer},
+		"UsbListSerialPorts":                      {MayBeEmpty: "a container sees the serial ports of the machine it runs on, which a laptop has none of and GitHub's runners have"},
 		"WebhookList":                             {Empty: "no webhooks: " + newHome},
 
 		// asked, and refused, for a reason that is the home's and not the client's
