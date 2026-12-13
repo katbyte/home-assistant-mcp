@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **The licence is now AGPL-3.0.** Anyone who runs a changed copy for others over a network must share their changes.
 - **Changing a home, not only reading it.** Write tools load with `--enable-write`, removing ones with `--enable-delete` too; each takes `dry_run`.
 - **Automations, scripts, scenes and blueprints.** Read, debug, save, run and remove them with the `automations` toolset.
 - **Devices and entities.** Rename, move, label, hide, disable and remove them, and find icons, with the `devices` toolset.
