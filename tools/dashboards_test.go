@@ -344,3 +344,13 @@ func TestCardsAreAddedChangedMovedAndRemoved(t *testing.T) {
 		t.Errorf("after removing, the rooms read back as %v", cards)
 	}
 }
+
+func TestACardIsSaidWithAOrAn(t *testing.T) {
+	t.Parallel()
+
+	for card, want := range map[string]string{"tile": "a tile card", "entities": "an entities card", "": "an untyped card"} {
+		if got := aCard(map[string]any{"type": card}); got != want {
+			t.Errorf("a %q card is said %q, want %q", card, got, want)
+		}
+	}
+}

@@ -354,6 +354,16 @@ func typeOf(card any) string {
 	return cmp.Or(text(c["type"]), "untyped")
 }
 
+// aCard is a card's type as a card, with a or an before it: "a tile card", "an entities card".
+func aCard(card any) string {
+	kind := typeOf(card)
+	if strings.ContainsRune("aeiou", rune(kind[0])) {
+		return "an " + kind + " card"
+	}
+
+	return "a " + kind + " card"
+}
+
 // boardChanges says how one dashboard's config differs from another: views added, changed and removed, and its other parts changed.
 func boardChanges(b *board, before map[string]any, saved bool, after map[string]any) []string {
 	if !saved {
@@ -846,7 +856,7 @@ func registerCardTools(r *registry) {
 				return nil, fmt.Errorf("%s has %d cards, so a new one goes from 1 to %d", p.name, len(cards), len(cards)+1)
 			}
 
-			done.did("added a %s card to %s on %s, as card %d", typeOf(in.Card), p.name, b.Title, at)
+			done.did("added %s to %s on %s, as card %d", aCard(in.Card), p.name, b.Title, at)
 			p.set(slices.Insert(slices.Clone(cards), at-1, any(in.Card)))
 
 			return []int{p.view}, nil
@@ -880,7 +890,7 @@ func registerCardTools(r *registry) {
 
 			cards := slices.Clone(p.cards())
 			if !reflect.DeepEqual(normal(cards[in.Card-1]), normal(in.Config)) {
-				done.did("changed card %d of %s on %s, a %s card", in.Card, p.name, b.Title, typeOf(in.Config))
+				done.did("changed card %d of %s on %s, %s", in.Card, p.name, b.Title, aCard(in.Config))
 				cards[in.Card-1] = in.Config
 				p.set(cards)
 			}
@@ -933,7 +943,7 @@ func registerCardTools(r *registry) {
 				return []int{from.view}, nil
 			}
 
-			done.did("moved card %d of %s to place %d of %s on %s, a %s card", in.Card, from.name, at, to.name, b.Title, typeOf(card))
+			done.did("moved card %d of %s to place %d of %s on %s, %s", in.Card, from.name, at, to.name, b.Title, aCard(card))
 			to.set(slices.Insert(slices.Clone(to.cards()), at-1, card))
 
 			return slices.Compact([]int{from.view, to.view}), nil
@@ -972,7 +982,7 @@ func registerCardTools(r *registry) {
 			for _, n := range asked {
 				card := anyRecord(cards[n-1])
 				removed = append(removed, card)
-				done.did("removed card %d of %s on %s, a %s card", n, p.name, b.Title, typeOf(card))
+				done.did("removed card %d of %s on %s, %s", n, p.name, b.Title, aCard(card))
 			}
 			slices.Reverse(asked)
 			for _, n := range asked {
