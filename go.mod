@@ -3,14 +3,14 @@ module github.com/katbyte/home-assistant-mcp
 go 1.27.0
 
 require (
-	github.com/coder/websocket v1.8.15
-	github.com/gookit/color v1.6.1
+	github.com/coder/websocket v1.8.16
+	github.com/gookit/color v1.6.3
 	github.com/katbyte/go-kt v0.9.2
 	github.com/katbyte/pandorest v0.14.1
-	github.com/modelcontextprotocol/go-sdk v1.8.0
+	github.com/modelcontextprotocol/go-sdk v1.9.0
 	github.com/sirupsen/logrus v1.10.2
 	github.com/spf13/cobra v1.10.2
-	github.com/spf13/pflag v1.0.10
+	github.com/spf13/pflag v1.1.0
 	github.com/spf13/viper v1.21.0
 )
 
