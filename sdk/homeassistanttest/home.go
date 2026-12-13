@@ -1,5 +1,5 @@
 // Package homeassistanttest is a stand-in Home Assistant for unit tests: a socket that takes the login a real one takes, answers each
-// command with what a test told it to, and keeps what it was sent, and beside it the web addresses a test tells it to answer. It is for the tests that need no real Home Assistant, such as what a
+// command with what a test told it to, and keeps what it was sent, and beside it the web addresses and apps' pages a test tells it to answer. It is for the tests that need no real Home Assistant, such as what a
 // connection does when it is dropped; what a real one answers is the live suites' to prove.
 package homeassistanttest
 
@@ -61,6 +61,7 @@ type Home struct {
 	web      map[string]WebHandler
 	webUnder map[string]func(rest string, body json.RawMessage) (int, any)
 	webSent  map[string][]json.RawMessage
+	pages    map[string]appPage
 	sockets  []*websocket.Conn
 	logins   int
 	streams  map[string]bool
@@ -76,11 +77,23 @@ type subscription struct {
 	id      int
 }
 
+// appPage is an app's page the stand-in serves: the session it takes, and what answers it.
+type appPage struct {
+	session string
+	handler http.Handler
+}
+
+// pagesPath is where Home Assistant serves the apps' pages, and pageCookie the cookie a session for one is sent in.
+const (
+	pagesPath  = "/api/hassio_ingress/"
+	pageCookie = "ingress_session"
+)
+
 // New starts a stand-in, stopped when the test ends.
 func New(tb testing.TB) *Home {
 	tb.Helper()
 
-	h := &Home{Release: Release, handlers: map[string]Handler{}, sent: map[string][]map[string]json.RawMessage{}, streams: map[string]bool{}, web: map[string]WebHandler{}, webUnder: map[string]func(string, json.RawMessage) (int, any){}, webSent: map[string][]json.RawMessage{}}
+	h := &Home{Release: Release, handlers: map[string]Handler{}, sent: map[string][]map[string]json.RawMessage{}, streams: map[string]bool{}, web: map[string]WebHandler{}, webUnder: map[string]func(string, json.RawMessage) (int, any){}, webSent: map[string][]json.RawMessage{}, pages: map[string]appPage{}}
 	h.server = httptest.NewServer(http.HandlerFunc(h.serve))
 	tb.Cleanup(h.server.Close)
 
@@ -129,6 +142,15 @@ func (h *Home) WebHandleUnder(method, path string, handler func(rest string, bod
 	defer h.mu.Unlock()
 
 	h.webUnder[method+" "+path] = handler
+}
+
+// Page has an app's page served under /api/hassio_ingress/token/ as Home Assistant serves one: to a request with the session in its
+// ingress_session cookie, token or not, and to none without it. The handler sees the address below the token, as the app does.
+func (h *Home) Page(token, session string, handler http.Handler) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+
+	h.pages[token] = appPage{session: session, handler: http.StripPrefix(pagesPath+token, handler)}
 }
 
 // WebSent is the body of every request to a web address so far, in order.
@@ -299,6 +321,12 @@ func (h *Home) serve(w http.ResponseWriter, r *http.Request) {
 // serveWeb answers a request to a web address as a test told it to, once it carries the token. An address no test named is answered as a
 // real Home Assistant's web server answers one nothing has.
 func (h *Home) serveWeb(w http.ResponseWriter, r *http.Request) {
+	if rest, ok := strings.CutPrefix(r.URL.Path, pagesPath); ok {
+		h.servePage(w, r, rest)
+
+		return
+	}
+
 	if r.Header.Get("Authorization") != "Bearer "+Token {
 		http.Error(w, "401: Unauthorized", http.StatusUnauthorized)
 
@@ -342,6 +370,28 @@ func (h *Home) serveWeb(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(answer)
+}
+
+// servePage answers a request to an app's page with the session the page takes, and refuses one without it, as the Supervisor does.
+func (h *Home) servePage(w http.ResponseWriter, r *http.Request, rest string) {
+	token, _, _ := strings.Cut(rest, "/")
+	h.mu.Lock()
+	page, ok := h.pages[token]
+	h.mu.Unlock()
+
+	if !ok {
+		http.Error(w, "404: Not Found", http.StatusNotFound)
+
+		return
+	}
+
+	if cookie, err := r.Cookie(pageCookie); err != nil || cookie.Value != page.session {
+		http.Error(w, "401: Unauthorized", http.StatusUnauthorized)
+
+		return
+	}
+
+	page.handler.ServeHTTP(w, r)
 }
 
 // login asks for the token as a real Home Assistant does, and reports whether the right one was given.

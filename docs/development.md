@@ -18,7 +18,7 @@ The live suites need Docker, curl and python3, and QEMU for Home Assistant OS (`
 
 The machine reaches only the broker, so it never finds the devices on your network. Reads that fetch from the internet are skipped there; the container suites cover them.
 
-It also reaches a small registry beside it, over its SSH link, holding a pretend app the apps journey installs, runs and removes. The tests that install apps or restore backups tell the Supervisor not to mind the missing internet while they run.
+It also reaches a small registry beside it, over its SSH link, holding a pretend app the apps journey installs, runs and removes, and the File editor app the file journey uses, built from its source on the first run. The tests that install apps or restore backups tell the Supervisor not to mind the missing internet while they run.
 
 ```sh
 eval "$(make testenv-up)"

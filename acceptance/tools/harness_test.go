@@ -116,16 +116,16 @@ func start(ctx context.Context) (*homeassistantws.Conn, error) {
 		return nil, err
 	}
 
-	// all leaves out running actions and restoring backups, which are asked for by name. With no Supervisor the app and machine tools only
-	// refuse, and with no Zigbee radio the Zigbee tools do, so they are left out here, where every tool must answer, and their journeys ask
-	// for them on their own
+	// all leaves out running actions and restoring backups, which are asked for by name. With no Supervisor the app, machine and file tools
+	// only refuse, and with no Zigbee radio the Zigbee tools do, so they are left out here, where every tool must answer, and their journeys
+	// ask for them on their own
 	// every change keeps an undo file, so every journey also holds keeping them to never getting in a change's way
 	if undos, err = os.MkdirTemp("", "home-assistant-mcp-undos-"); err != nil {
 		return nil, err
 	}
 	everything := tools.Options{Toolsets: []string{registry.All, "actions", "backups"}, EnableWrite: true, EnableDelete: true, Undo: true, UndoDir: undos}
 	if testenv.App() == "" {
-		everything.Deny = []string{"app_*", "machine_*"}
+		everything.Deny = []string{"app_*", "machine_*", "file_*"}
 	}
 	if testenv.ZigbeeContainer() == "" {
 		everything.Deny = append(everything.Deny, "zigbee_*")

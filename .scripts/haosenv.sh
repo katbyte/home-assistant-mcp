@@ -55,6 +55,12 @@ REGISTRY_INSIDE=127.0.0.1:5000
 APPS=/mnt/data/supervisor/apps/local
 APP=tools_suite
 
+# the File editor the file tools reach the configuration folder through: Home Assistant's own app, built here from the source it is released
+# from, at a pinned commit, as the machine cannot fetch it, and offered beside the pretend app as configurator
+FILE_EDITOR_VERSION="${HOME_ASSISTANT_TEST_FILE_EDITOR_VERSION:-6.3.1}"
+FILE_EDITOR_COMMIT="${HOME_ASSISTANT_TEST_FILE_EDITOR_COMMIT:-c4e65fcb0b2c7e21dcd5c730092bdb6a50991b37}"
+FILE_EDITOR=configurator
+
 # machine picks the QEMU, download, firmware and acceleration for the host's kind.
 machine() {
   case "$(uname -m)" in
@@ -220,9 +226,9 @@ make_disk() {
   MAKING=""
 }
 
-# app starts the registry with the pretend app's image in it, links the machine to it, and offers the app in the Supervisor's local folder.
-# The app prints its options when it starts, so a test reads them back in its log, and serves a page of its own, which opens inside Home
-# Assistant: a line of text, and at cgi-bin/echo a line saying which way it was asked, whichever that is.
+# app starts the registry with the pretend app's image in it, links the machine to it, and offers the app in the Supervisor's local folder,
+# with the File editor beside it. The app prints its options when it starts, so a test reads them back in its log, and serves a page of its
+# own, which opens inside Home Assistant: a line of text, and at cgi-bin/echo a line saying which way it was asked, whichever that is.
 app() {
   local tag="127.0.0.1:${REGISTRY_PORT}/tools-suite/${APP_ARCH}-app:1.0.0" build="${DATA}/app"
   log "starting ${REGISTRY_IMAGE} as ${REGISTRY} on ${REGISTRY_PORT}, with the tools suite's app in it"
@@ -275,7 +281,32 @@ schema:
   loud: bool
   name: str?
 EOF
+  file_editor
   ha_free store reload
+}
+
+# file_editor builds the File editor app from its source at the pinned commit, both kept for later runs, puts the image in the registry and
+# offers the app in the Supervisor's local folder with its own settings, all but where its image is pulled from.
+file_editor() {
+  local source="${CACHE}/file-editor-${FILE_EDITOR_COMMIT}" kept="home-assistant-mcp-test/${FILE_EDITOR}:${FILE_EDITOR_VERSION}"
+  local tag="127.0.0.1:${REGISTRY_PORT}/tools-suite/${APP_ARCH}-${FILE_EDITOR}:${FILE_EDITOR_VERSION}"
+  if [ ! -d "$source" ]; then
+    log "fetching the File editor ${FILE_EDITOR_VERSION}"
+    rm -rf "${source}.part"
+    git -c advice.detachedHead=false clone -q --depth 1 --branch "$FILE_EDITOR_VERSION" https://github.com/home-assistant/app-configurator.git "${source}.part"
+    [ "$(git -C "${source}.part" rev-parse HEAD)" = "$FILE_EDITOR_COMMIT" ] || { echo "the File editor's ${FILE_EDITOR_VERSION} is not the commit pinned, ${FILE_EDITOR_COMMIT}" >&2; exit 1; }
+    mv "${source}.part" "$source"
+  fi
+  if ! docker image inspect "$kept" >/dev/null 2>&1; then
+    log "building the File editor ${FILE_EDITOR_VERSION}"
+    docker build -q -t "$kept" "${source}/configurator" >/dev/null
+  fi
+  docker tag "$kept" "$tag"
+  docker push -q "$tag" >/dev/null
+  docker rmi "$tag" >/dev/null
+
+  # its source says version dev, which its release stamps
+  sed -e "s#^image: .*#image: ${REGISTRY_INSIDE}/tools-suite/{arch}-${FILE_EDITOR}#" -e "s#^version: .*#version: \"${FILE_EDITOR_VERSION}\"#" "${source}/configurator/config.yaml" | vm "mkdir -p ${APPS}/${FILE_EDITOR} && cat > ${APPS}/${FILE_EDITOR}/config.yaml"
 }
 
 # cleanup stops a machine left making the kept disk, and lets go of the lock, however a run ends.
@@ -301,7 +332,7 @@ logs() {
 
 up() {
   local tool
-  for tool in qemu-img ssh ssh-keygen curl python3 docker; do
+  for tool in qemu-img ssh ssh-keygen curl python3 docker git; do
     command -v "$tool" >/dev/null || { echo "${tool} is required" >&2; exit 1; }
   done
 
@@ -352,6 +383,7 @@ up() {
   echo "export HOME_ASSISTANT_TEST_INSIDE='http://127.0.0.1:${INSIDE_PORT}'"
   echo "export HOME_ASSISTANT_TEST_OFFLINE='the machine Home Assistant OS runs in reaches only the broker and the registry'"
   echo "export HOME_ASSISTANT_TEST_APP='local_${APP}'"
+  echo "export HOME_ASSISTANT_TEST_FILE_EDITOR='local_${FILE_EDITOR}'"
 }
 
 down() {

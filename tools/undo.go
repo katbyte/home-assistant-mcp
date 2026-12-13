@@ -239,7 +239,7 @@ func registerUndoTools(r *registry) {
 	}
 	add(r, writeTool, &mcp.Tool{
 		Name:        "undo",
-		Description: "Put back what a change made with --undo changed, from the undo file the change answered: an automation, script, scene, dashboard, helper, area, floor, label, zone or category, the settings of a device, an entity, an app, the home or the energy dashboard, the items of a to-do list, or an event. Refused when the thing was changed again since, as that would be undone too, unless force is given. A thing removed comes back with a new id where Home Assistant gives it one.",
+		Description: "Put back what a change made with --undo changed, from the undo file the change answered: an automation, script, scene, dashboard, helper, area, floor, label, zone or category, the settings of a device, an entity, an app, the home or the energy dashboard, the items of a to-do list, an event, or a file in the configuration folder. Refused when the thing was changed again since, as that would be undone too, unless force is given. A thing removed comes back with a new id where Home Assistant gives it one.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in undoIn) (*mcp.CallToolResult, undoAnswer, error) {
 		path, err := r.opts.undoPath(in.File)
 		if err != nil {

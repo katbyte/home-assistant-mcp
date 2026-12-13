@@ -111,8 +111,9 @@ var Toolsets = map[string][]string{
 	// the Zigbee network ZHA runs: its radio and channel, and each device's signal and when it was last heard from
 	"zigbee": {"zigbee_get", "zigbee_list"},
 	// look after Home Assistant itself, as Settings > System and Developer tools > YAML do: check, reload and restart it, change its name,
-	// place and units, raise one integration's logging, install or skip updates and ignore repairs
-	"server": {"server_check", "server_reload", "server_restart", "server_update", "log_level", "update_install", "update_skip", "repair_ignore"},
+	// place and units, raise one integration's logging, install or skip updates and ignore repairs; and read and change the YAML files in
+	// the configuration folder, as configuration.yaml, through the File editor app, credentials hidden
+	"server": {"server_check", "server_reload", "server_restart", "server_update", "log_level", "update_install", "update_skip", "repair_ignore", "file_get", "file_update"},
 	// the backups, as Settings > System > Backups does: listed and made; all does not bring backup_restore, which is there only when this set
 	// is asked for by name
 	backupsSet: {"backup_list", "backup_create", "backup_restore"},
@@ -236,6 +237,8 @@ var toolHints = map[string]mcpregistry.Hints{
 	"backup_create":  {},
 	// an action does whatever it does, and many do more each time they are run
 	"service_call": {},
+	// replaces text that is there, which a second time is not; a whole file given again changes nothing more, but a part is not told apart
+	"file_update": {},
 }
 
 // queued is every tool queued so far, in go-kt's registry, which is made when the first tool is.
@@ -314,6 +317,7 @@ func queueTools(r *registry) {
 	registerAppTools(r)
 	registerMachineTools(r)
 	registerSystemTools(r)
+	registerFileTools(r)
 	registerUpkeepTools(r)
 	registerBackupTools(r)
 	registerActionTools(r)

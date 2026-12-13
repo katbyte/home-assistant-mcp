@@ -10,7 +10,7 @@ An entity is named by its `entity_id`, a device by its id or exact name (with it
 
 With `--undo`, each change keeps what it changes in a file first and answers the file's path. The files are in `~/.local/state/home-assistant-mcp/undos/`, named for the thing and the time, such as `automation.porch_lights-2026-12-12-101503.json`. `undo` takes one and puts the thing back. It refuses when the thing was changed again since, unless given `force`, which undoes the later changes too. An undo is kept as well, so it can be undone.
 
-It covers automations, scripts, scenes, dashboards, helpers, areas, floors, labels, zones, categories, to-do items and events, and the settings of devices, entities, apps, the home and the energy dashboard. Actions run, restarts, updates, restores, statistics and integrations cannot be undone, nor one time of a repeating event removed.
+It covers automations, scripts, scenes, dashboards, helpers, areas, floors, labels, zones, categories, to-do items and events, files in the configuration folder, and the settings of devices, entities, apps, the home and the energy dashboard. Actions run, restarts, updates, restores, statistics and integrations cannot be undone, nor one time of a repeating event removed.
 
 ## core
 
@@ -265,6 +265,10 @@ Look after Home Assistant itself, as Settings > System and Developer tools > YAM
 | `update_install` | Install an update. |
 | `update_skip` | Skip an update's newest version, or stop skipping it. |
 | `repair_ignore` | Ignore a repair, or stop ignoring it. |
+| `file_get` | Read a YAML file in the configuration folder, such as `configuration.yaml`, with passwords and keys shown as `<hidden>`. |
+| `file_update` | Change a YAML file, or make one, then check the configuration and put the file back if the change broke it. |
+
+The file tools go through the File editor app, which has to be installed and started; Home Assistant has no other way to its files. They never read or change `secrets.yaml` or hidden folders such as `.storage`. A hidden value keeps its value through a change.
 
 ## backups
 
@@ -290,5 +294,7 @@ Run any action, as Developer tools > Actions does. `--toolsets all` leaves out `
 `server_info` and `server_update` do not say where the home is on a map, and `zone_list` does not say where each zone is. No tool needs it. An undo file of the home's settings or a zone holds it, on this machine only.
 
 `integration_flow` never shows a password or a key a setup already has.
+
+An undo file of a changed file holds it whole, passwords too, on this machine only.
 
 A log line that quotes an address loses the sign-in and key on it.

@@ -26,10 +26,16 @@ const (
 	EnvInside = "HOME_ASSISTANT_TEST_INSIDE"
 	// EnvApp is the pretend app .scripts/haosenv.sh offers in its Supervisor's store, by slug, for a suite to install, run and remove.
 	EnvApp = "HOME_ASSISTANT_TEST_APP"
+	// EnvFileEditor is the File editor app .scripts/haosenv.sh offers beside it, built from Home Assistant's own, by slug.
+	EnvFileEditor = "HOME_ASSISTANT_TEST_FILE_EDITOR"
 )
 
 // App is the slug of the pretend app the Supervisor offers, or nothing for a Home Assistant with no Supervisor, as in a container.
 func App() string { return os.Getenv(EnvApp) }
+
+// FileEditor is the slug of the File editor app the Supervisor offers, which the file tools reach the configuration folder through, or nothing
+// for a Home Assistant with no Supervisor.
+func FileEditor() string { return os.Getenv(EnvFileEditor) }
 
 // Local is the address the Home Assistant serves a file of its config/www folder at, as it reaches itself: for it to fetch one as it would
 // from the web. A Home Assistant started by hand, which says nothing of it, is taken to listen on 8123.

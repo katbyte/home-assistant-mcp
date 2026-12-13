@@ -50,7 +50,7 @@ Use an administrator's token. Home Assistant refuses other users most of what th
 | `zigbee` | 2 | the Zigbee network ZHA runs: its radio and channel, and how well each device is heard and when it was last |
 | `machine` | 3 | the Home Assistant OS machine: its disk, network and storage, and with writes on rename it, set its addresses and restart it |
 | `apps` | 8 | the apps Home Assistant OS runs, once called add-ons: read them and their logs, and with writes on install, set up, start, stop and remove them |
-| `server` | 8 | check the configuration, and with writes on reload or restart, change the home's settings, turn on debug logging, install or skip updates and ignore repairs |
+| `server` | 10 | check the configuration and read its YAML files, and with writes on change those files, reload or restart, change the home's settings, turn on debug logging, install or skip updates and ignore repairs |
 | `backups` | 3 | the backups, and with writes on make one; restoring one needs deletes on, and `all` does not bring it |
 | `actions` | 2 | the actions there are, and with writes on run one, such as turning a light on; `all` does not bring that |
 
