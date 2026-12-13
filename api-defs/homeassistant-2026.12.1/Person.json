@@ -211,7 +211,8 @@
             "ReferenceName": "UserID"
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PersonCreateFields",
@@ -297,7 +298,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PersonUpdateFields",

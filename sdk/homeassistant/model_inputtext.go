@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// InputText is the "InputText" schema.
+// InputText is what a real server was seen to answer, which the document does not say.
 type InputText struct {
 	Icon              string `json:"icon,omitempty"`
 	Id                string `json:"id"`

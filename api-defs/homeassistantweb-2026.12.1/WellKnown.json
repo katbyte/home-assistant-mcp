@@ -171,7 +171,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetWellKnownOauthProtectedResourceAnswer",
@@ -203,7 +204,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetWellKnownOauthProtectedResourceByResourcePathAnswer",
@@ -235,7 +237,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

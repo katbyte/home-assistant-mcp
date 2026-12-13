@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// CameraGetPrefsResult is the "CameraGetPrefsResult" schema.
+// CameraGetPrefsResult is what a real server was seen to answer, which the document does not say.
 type CameraGetPrefsResult struct {
 	Orientation   int  `json:"orientation"`
 	PreloadStream bool `json:"preload_stream"`

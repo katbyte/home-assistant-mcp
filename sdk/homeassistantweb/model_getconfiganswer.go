@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetConfigAnswer is an object the document declares inline.
+// GetConfigAnswer is what a real server was seen to answer, which the document does not say.
 type GetConfigAnswer struct {
 	AllowlistExternalDirs []string                   `json:"allowlist_external_dirs"`
 	AllowlistExternalUrls []any                      `json:"allowlist_external_urls"`

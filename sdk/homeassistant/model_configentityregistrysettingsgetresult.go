@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ConfigEntityRegistrySettingsGetResult is the "ConfigEntityRegistrySettingsGetResult" schema.
+// ConfigEntityRegistrySettingsGetResult is what a real server was seen to answer, which the document does not say.
 type ConfigEntityRegistrySettingsGetResult struct {
 	EntityIdParts any `json:"entity_id_parts"`
 }

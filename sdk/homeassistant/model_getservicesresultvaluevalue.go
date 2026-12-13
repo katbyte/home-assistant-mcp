@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// GetServicesResultValueValue is the "GetServicesResultValueValue" schema.
+// GetServicesResultValueValue is what a real server was seen to answer, which the document does not say.
 type GetServicesResultValueValue struct {
 	Description             string                                                  `json:"description,omitempty"`
 	DescriptionPlaceholders map[string]string                                       `json:"description_placeholders,omitzero"`

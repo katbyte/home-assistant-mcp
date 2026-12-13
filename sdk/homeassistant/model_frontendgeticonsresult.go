@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// FrontendGetIconsResult is the "FrontendGetIconsResult" schema.
+// FrontendGetIconsResult is what a real server was seen to answer, which the document does not say.
 type FrontendGetIconsResult struct {
 	Resources map[string]map[string]FrontendGetIconsResultResourcesValueValue `json:"resources"`
 }

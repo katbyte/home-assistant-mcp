@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// EnergyInfoResult is the "EnergyInfoResult" schema.
+// EnergyInfoResult is what a real server was seen to answer, which the document does not say.
 type EnergyInfoResult struct {
 	CostSensors          map[string]any `json:"cost_sensors"`
 	SolarForecastDomains []any          `json:"solar_forecast_domains"`

@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// Counter is the "Counter" schema.
+// Counter is what a real server was seen to answer, which the document does not say.
 type Counter struct {
 	Icon    string `json:"icon,omitempty"`
 	Id      string `json:"id"`

@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// FrontendGetVersionResult is the "FrontendGetVersionResult" schema.
+// FrontendGetVersionResult is what a real server was seen to answer, which the document does not say.
 type FrontendGetVersionResult struct {
 	Version string `json:"version"`
 }

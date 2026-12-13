@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ZhaDevicesGroupableResultItemEntitiesItem is the "ZhaDevicesGroupableResultItemEntitiesItem" schema.
+// ZhaDevicesGroupableResultItemEntitiesItem is what a real server was seen to answer, which the document does not say.
 type ZhaDevicesGroupableResultItemEntitiesItem struct {
 	Name         string `json:"name"`
 	OriginalName string `json:"original_name"`

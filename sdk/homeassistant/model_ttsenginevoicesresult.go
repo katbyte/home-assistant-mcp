@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// TtsEngineVoicesResult is the "TtsEngineVoicesResult" schema.
+// TtsEngineVoicesResult is what a real server was seen to answer, which the document does not say.
 type TtsEngineVoicesResult struct {
 	Voices any `json:"voices"`
 }

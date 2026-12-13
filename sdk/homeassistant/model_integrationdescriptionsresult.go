@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// IntegrationDescriptionsResult is the "IntegrationDescriptionsResult" schema.
+// IntegrationDescriptionsResult is what a real server was seen to answer, which the document does not say.
 type IntegrationDescriptionsResult struct {
 	Core   *IntegrationDescriptionsResultCore   `json:"core"`
 	Custom *IntegrationDescriptionsResultCustom `json:"custom"`

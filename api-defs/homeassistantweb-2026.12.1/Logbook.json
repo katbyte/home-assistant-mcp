@@ -278,7 +278,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

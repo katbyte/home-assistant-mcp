@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ConfigEntriesGetSingleResult is the "ConfigEntriesGetSingleResult" schema.
+// ConfigEntriesGetSingleResult is what a real server was seen to answer, which the document does not say.
 type ConfigEntriesGetSingleResult struct {
 	ConfigEntry *ConfigEntry `json:"config_entry"`
 }

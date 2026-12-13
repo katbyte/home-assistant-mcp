@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// ConfigEntrySupportedSubentryTypes is an object the document declares inline.
+// ConfigEntrySupportedSubentryTypes is what a real server was seen to answer, which the document does not say.
 type ConfigEntrySupportedSubentryTypes struct {
 	SupportsReconfigure bool `json:"supports_reconfigure"`
 }

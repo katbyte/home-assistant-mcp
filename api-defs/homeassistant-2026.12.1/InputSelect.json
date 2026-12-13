@@ -184,7 +184,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "InputSelectCreateFields",

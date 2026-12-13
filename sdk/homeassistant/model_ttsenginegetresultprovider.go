@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// TtsEngineGetResultProvider is the "TtsEngineGetResultProvider" schema.
+// TtsEngineGetResultProvider is what a real server was seen to answer, which the document does not say.
 type TtsEngineGetResultProvider struct {
 	EngineId           string   `json:"engine_id"`
 	SupportedLanguages []string `json:"supported_languages"`

@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// InputBoolean is the "InputBoolean" schema.
+// InputBoolean is what a real server was seen to answer, which the document does not say.
 type InputBoolean struct {
 	Icon    string `json:"icon"`
 	Id      string `json:"id"`

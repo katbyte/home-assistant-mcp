@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// SupervisorIngressSessionResult is the "SupervisorIngressSessionResult" schema.
+// SupervisorIngressSessionResult is what a real server was seen to answer, which the document does not say.
 type SupervisorIngressSessionResult struct {
 	Session string `json:"session"`
 }

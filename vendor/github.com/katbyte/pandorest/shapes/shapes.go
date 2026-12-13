@@ -1,12 +1,16 @@
-// Package shapes works out what an answer looks like from answers a real Home Assistant gave, because its source says what a command takes
-// and never what it answers. The live suites note the shape of every answer they hear, and the list of commands is written with them.
+// Package shapes works out what a server answers from answers a real one gave, for a server whose document leaves its answers untyped. Live
+// tests or a sweep note the shape of every answer they hear, and the import types each untyped answer from it (config.Service's LearnAnswers).
 //
 // Only the shape is kept, never what was answered: which fields a record has, what kind of value each holds, and whether it was ever null or
 // left out. Shapes from many answers merge into one, in any order, so the file they are kept in only changes when an answer does.
+//
+// A place is where a value sits in an answer: the method answered, or its verb and path ("GET /api/states/{entity_id}"), then the way down,
+// with .name into a field, [] into a list's items and {} into the values of a record kept by key.
 package shapes
 
 import (
 	"bytes"
+	"cmp"
 	"encoding/json"
 	"fmt"
 	"maps"
@@ -28,132 +32,43 @@ const (
 	// Date is a text that was a date and a time with its zone every time it was seen, which the client then holds as a time. Seen once as
 	// any other text, the place is text.
 	Date = "date"
-	// NotJSON is an answer that is no JSON at all: a picture, a log, a download. Only a whole answer of the web API is one.
+	// NotJSON is an answer that is no JSON at all: a picture, a log, a download.
 	NotJSON = "file"
 )
 
-// keyedAfter is how many names a record has before it is taken for a list kept by name: no record Home Assistant answers with has this
-// many fields.
-const keyedAfter = 40
+// DefaultKeyedAfter is how many names a record has before it is taken for a list kept by name, where Rules does not say.
+const DefaultKeyedAfter = 40
 
-// keyedPlaces are the places in an answer that are kept by key whatever the keys look like, where a key reads like a field's name: the
-// services of a domain, the panels, an entity's attributes. A place is a method and the way down from its answer: .name into a field, []
-// into a list's items, {} into the values kept by key.
-var keyedPlaces = map[string]bool{
-	"application_credentials/config.integrations":                true,
-	"automation/config.config":                                   true,
-	"blueprint/list{}.metadata.input":                            true,
-	"blueprint/import.blueprint.metadata.input":                  true,
-	"frontend/get_icons.resources":                               true,
-	"frontend/get_icons.resources{}":                             true,
-	"frontend/get_icons.resources{}{}.state_attributes":          true,
-	"frontend/get_translations.resources":                        true,
-	"integration/descriptions.core.helper":                       true,
-	"integration/descriptions.core.integration":                  true,
-	"integration/descriptions.core.integration{}.integrations":   true,
-	"integration/descriptions.custom.helper":                     true,
-	"integration/descriptions.custom.integration":                true,
-	"script/config.config":                                       true,
-	"trace/get.config":                                           true,
-	"backup/info.agent_errors":                                   true,
-	"config_entries/get[].error_reason_translation_placeholders": true,
-	"get_panels":                true,
-	"get_panels{}.config":       true,
-	"get_services":              true,
-	"get_services{}":            true,
-	"get_services{}{}.fields":   true,
-	"get_services{}{}.fields{}": true,
-	"get_services{}{}.target":   true,
-	"get_services{}{}.response": true,
-	// text to put in a service's description, by the name the description uses for it
-	"get_services{}{}.description_placeholders":             true,
-	"get_states[].attributes":                               true,
-	"frontend/get_themes.themes":                            true,
-	"repairs/list_issues.issues[].translation_placeholders": true,
+// DefaultNotField matches a name no field has, where Rules does not say: one with a dot, a space, a colon, a slash or a dash in it, one that
+// starts with a digit, or a 32-character id. A record with such a name is kept by key. A server whose keys have capitals and whose fields do
+// not (Home Assistant's) adds A-Z; one whose fields have capitals (Emby's) must not.
+var DefaultNotField = regexp.MustCompile(`[. :/-]|^\d|^[0-9a-f]{32}$`)
 
-	// the web API's, by verb and address
-	"GET /api/services[].services":                                                 true,
-	"GET /api/services[].services{}.fields":                                        true,
-	"GET /api/services[].services{}.fields{}":                                      true,
-	"GET /api/services[].services{}.target":                                        true,
-	"GET /api/services[].services{}.response":                                      true,
-	"GET /api/config/config_entries/entry[].error_reason_translation_placeholders": true,
+// Rules say what a server's answers are made of where their shape alone cannot: which records are kept by key, which hold whatever they are
+// given, and which records several places answer. A place in them is written as the package says. Ends are by the start of the place (a group
+// of methods, such as "config/entity_registry/", or one method) and how it ends, such as ".options{}"; "" is the answer itself.
+type Rules struct {
+	// Keyed are places kept by key whatever their keys look like, where a key reads like a field's name: the services of a domain, an entity's
+	// attributes. KeyedEnds are the same, wherever they sit in the answers of a group of methods.
+	Keyed     []string
+	KeyedEnds map[string][]string
+	// FieldEnds are places that are records of fields, though a name in them reads like a key (a name with a dot in it).
+	FieldEnds map[string][]string
+	// AnythingEnds are places that hold whatever they are given, so no kind is noted for them however alike the ones seen were: what one
+	// light can do says nothing of what a thermostat can.
+	AnythingEnds map[string][]string
+	// Records are the records several places answer, by the name their type takes: an area made, listed or changed is one Area. The import
+	// gives each the one shape all its places were seen as.
+	Records map[string][]string
+	// KeyedAfter is how many names a record has before it is taken for one kept by key: DefaultKeyedAfter when zero. NotField matches a name
+	// no field has: DefaultNotField when nil.
+	KeyedAfter int
+	NotField   *regexp.Regexp
+	// Dates are the layouts a text is a date in, as time.Parse takes them: time.RFC3339Nano when empty.
+	Dates []string
 }
 
-// keyedEnds are the places kept by key wherever they sit in the answers of a group of commands, by the group's name and how the place ends.
-// An entity's capabilities, categories and options are each integration's own, and the options are kept by integration.
-var keyedEnds = map[string][]string{
-	"config/entity_registry/": {".capabilities", ".categories", ".options", ".options{}"},
-	// the kinds of part an integration takes are its own, and so are the names a flow fills into its title: a device's name, model, serial
-	"config_entries/": {".supported_subentry_types", ".context.title_placeholders"},
-	// what an integration matches over SSDP, and the features it lets people try early, are named by the integration
-	"manifest/": {".ssdp[]", ".preview_features"},
-	// a state's attributes as the history keeps them, under a
-	"history/": {".a"},
-
-	// the web API's: a state's attributes wherever a state is answered, and what a flow's question is made of
-	"GET /api/states":                  {".attributes"},
-	"POST /api/states":                 {".attributes"},
-	"POST /api/services/":              {".attributes"},
-	"GET /api/history/":                {".attributes"},
-	"GET /api/logbook":                 {".attributes"},
-	"GET /api/config/config_entries/":  {".description_placeholders", ".selector", ".errors", ".supported_subentry_types"},
-	"POST /api/config/config_entries/": {".description_placeholders", ".selector", ".errors", ".supported_subentry_types"},
-	"GET /api/repairs/":                {".description_placeholders", ".selector", ".errors"},
-	"POST /api/repairs/":               {".description_placeholders", ".selector", ".errors"},
-	"POST /auth/login_flow":            {".description_placeholders", ".selector", ".errors"},
-	"GET /api/diagnostics/":            {".setup_times", ".custom_components"},
-}
-
-// fieldEnds are the places that are records of fields wherever they sit in the answers of a group of commands, though a name reads like a key:
-// the Supervisor names what it adds to a backup with a dot.
-var fieldEnds = map[string][]string{
-	"backup/": {".extra_metadata"},
-}
-
-// whateverEnds are the places that hold whatever an integration put there, so no kind is noted for them however alike the ones seen were: what
-// one light can do says nothing of what a thermostat can.
-var whateverEnds = map[string][]string{
-	"config/entity_registry/": {".capabilities{}", ".options{}{}"},
-	// what a panel is set up with is its own, and the frontend keeps whatever it likes for everyone and for each person
-	"get_panels": {".config{}"},
-	// what one step of a run did and the variables it set are that step's own: a call's settings, a condition's verdict, a light's state
-	"trace/get": {".trace{}[].result", ".trace{}[].changed_variables", ".trace{}[].variables"},
-	// what a blueprint's input starts as is whatever its selector picks: a number of seconds, a text, a list of entities; and the selector is
-	// one of dozens of kinds, each with settings of its own
-	"blueprint/": {".input{}.default", ".input{}.selector"},
-	// what an action answers is its own: a script's response variable, a weather forecast, a calendar's events
-	"call_service": {".response"},
-	// an attribute is whatever the integration set it to: a light's brightness, a list of effects, a colour
-	"history/": {".a{}"},
-	// what a schedule's state carries while one of its times is on is whatever its owner gave it: a mode, a temperature, a flag
-	"schedule/": {".data"},
-	// what a repair puts in its text is usually text, but the statistics repair puts a number
-	"repairs/list_issues":      {".issues[].translation_placeholders{}"},
-	"frontend/get_system_data": {".value"},
-	"frontend/get_user_data":   {".value"},
-	// a way to find an integration's devices on the network is a name, or a record of what to match, and a LoRaWAN network's id is a number or
-	// text; typed once pandorest types a choice between text and something else
-	"manifest/": {".zeroconf[]", ".lorawan[][]"},
-	// what the Supervisor answers is whatever it was asked for: an app's details, the host's disks, nothing at all
-	"supervisor/api": {""},
-
-	// the web API's: what an integration says of itself for a bug report, and what each kind of question takes
-	"GET /api/diagnostics/": {".data"},
-	// a saved automation, script or scene is whatever its owner wrote, read whole so that it can be written back with nothing lost
-	"GET /api/config/automation/config/": {"{config_key}"},
-	"GET /api/config/script/config/":     {"{config_key}"},
-	"GET /api/config/scene/config/":      {"{config_key}"},
-	// what a setup asks is its integration's own: choices of numbers or of texts, a section of more questions, a menu named by a list or by
-	// labels; and the options one was set up with are whatever it keeps
-	"GET /api/config/config_entries/":  {".selector{}", ".data_schema[].options", ".data_schema[].schema", ".menu_options", ".options"},
-	"POST /api/config/config_entries/": {".selector{}", ".data_schema[].options", ".data_schema[].schema", ".menu_options", ".options"},
-	"GET /api/repairs/":                {".selector{}"},
-	"POST /api/repairs/":               {".selector{}"},
-	"POST /auth/login_flow":            {".selector{}"},
-}
-
-// endsIn reports whether a place is in one of the groups of commands named and ends one of the ways named for it.
+// endsIn reports whether a place is in one of the groups named and ends one of the ways named for it.
 func endsIn(ends map[string][]string, place string) bool {
 	for group, ends := range ends {
 		if !strings.HasPrefix(place, group) {
@@ -167,11 +82,6 @@ func endsIn(ends map[string][]string, place string) bool {
 	}
 
 	return false
-}
-
-// keptByKey reports whether a place is kept by key whatever its keys look like.
-func keptByKey(place string) bool {
-	return keyedPlaces[place] || endsIn(keyedEnds, place)
 }
 
 // Shape is what was seen at one place in an answer.
@@ -203,11 +113,8 @@ func (s *Shape) Kind() string {
 	return s.Kinds[0]
 }
 
-// notField matches a name no field has: one with a capital, a dot, a space or a colon in it, or a 32-character id.
-var notField = regexp.MustCompile(`[A-Z. :/-]|^\d|^[0-9a-f]{32}$`)
-
-// Of is the shape of one answer to a method as Home Assistant sent it.
-func Of(method string, answer []byte) (*Shape, error) {
+// Of is the shape of one answer, as the server sent it, at a place: the method answered, or its verb and path.
+func (r Rules) Of(place string, answer []byte) (*Shape, error) {
 	d := json.NewDecoder(bytes.NewReader(answer))
 	d.UseNumber()
 
@@ -216,12 +123,12 @@ func Of(method string, answer []byte) (*Shape, error) {
 		return nil, fmt.Errorf("reading an answer: %w", err)
 	}
 
-	return shapeAt(method, v), nil
+	return r.shapeAt(place, v), nil
 }
 
 // shapeAt is the shape of the value at one place in an answer.
-func shapeAt(place string, v any) *Shape {
-	if endsIn(whateverEnds, place) {
+func (r Rules) shapeAt(place string, v any) *Shape {
+	if endsIn(r.AnythingEnds, place) {
 		return &Shape{Any: true, Null: v == nil}
 	}
 
@@ -237,7 +144,7 @@ func shapeAt(place string, v any) *Shape {
 
 		return &Shape{Kinds: []string{Integer}}
 	case string:
-		if _, err := time.Parse(time.RFC3339Nano, v); err == nil {
+		if r.isDate(v) {
 			return &Shape{Kinds: []string{Date}}
 		}
 
@@ -245,17 +152,17 @@ func shapeAt(place string, v any) *Shape {
 	case []any:
 		s := &Shape{Kinds: []string{Array}}
 		for _, item := range v {
-			s.Items = Merge(s.Items, shapeAt(place+"[]", item))
+			s.Items = Merge(s.Items, r.shapeAt(place+"[]", item))
 		}
 
 		return s
 	case map[string]any:
 		s := &Shape{Kinds: []string{Object}}
-		if keptByKey(place) || (keyed(v) && !endsIn(fieldEnds, place)) {
+		if slices.Contains(r.Keyed, place) || endsIn(r.KeyedEnds, place) || (r.keyed(v) && !endsIn(r.FieldEnds, place)) {
 			// a record with nothing in it is still one kept by key, of values not seen yet
 			s.Keyed = &Shape{}
 			for _, value := range v {
-				s.Keyed = Merge(s.Keyed, shapeAt(place+"{}", value))
+				s.Keyed = Merge(s.Keyed, r.shapeAt(place+"{}", value))
 			}
 
 			return s
@@ -263,7 +170,7 @@ func shapeAt(place string, v any) *Shape {
 
 		s.Fields = map[string]*Shape{}
 		for name, value := range v {
-			s.Fields[name] = shapeAt(place+"."+name, value)
+			s.Fields[name] = r.shapeAt(place+"."+name, value)
 		}
 
 		return s
@@ -272,12 +179,28 @@ func shapeAt(place string, v any) *Shape {
 	}
 }
 
+// isDate reports whether a text is a date in one of the rules' layouts.
+func (r Rules) isDate(text string) bool {
+	layouts := r.Dates
+	if len(layouts) == 0 {
+		layouts = []string{time.RFC3339Nano}
+	}
+	for _, layout := range layouts {
+		if _, err := time.Parse(layout, text); err == nil {
+			return true
+		}
+	}
+
+	return false
+}
+
 // keyed reports whether a record's names are keys and not fields: any of them is a name no field has, or there are a great many of them.
-func keyed(record map[string]any) bool {
-	if len(record) > keyedAfter {
+func (r Rules) keyed(record map[string]any) bool {
+	if len(record) > cmp.Or(r.KeyedAfter, DefaultKeyedAfter) {
 		return true
 	}
 
+	notField := cmp.Or(r.NotField, DefaultNotField)
 	for name := range record {
 		if notField.MatchString(name) {
 			return true
@@ -366,17 +289,26 @@ func kinds(a, b []string) []string {
 	return slices.Sorted(maps.Keys(set))
 }
 
-// File is the shapes seen so far, by the method that was answered.
+// File is the shapes seen so far, by the method that was answered, or its verb and path.
 type File map[string]*Shape
 
 // Borrowed is the shapes with each field that was only ever null, and each list that was only ever empty, given the kind the field of the same
 // name has everywhere else it was seen: an entity's area_id is text wherever one has an area, so it is text where none had. Only a plain value or
-// a list of them is borrowed, and only when every sighting agrees. The shapes kept in the file are not changed.
+// a list of them is borrowed, and only when every sighting agrees. The shapes kept in the file are not changed. A record that holds itself, as
+// one joined with a place inside it does, holds its own copy.
 func (f File) Borrowed() File {
 	// what each field name was seen as: "" for no sighting yet, a kind, a kind of list ("[]string"), or "?" for more than one
 	seen := map[string]string{}
+	// the shapes on the way down, so a record that holds itself is gone into once
+	down := map[*Shape]bool{}
 	var note func(s *Shape)
 	note = func(s *Shape) {
+		if down[s] {
+			return
+		}
+		down[s] = true
+		defer delete(down, s)
+
 		for name, field := range s.Fields {
 			if kind := plainKind(field); kind != "" {
 				if was, ok := seen[name]; ok && was != kind {
@@ -396,13 +328,22 @@ func (f File) Borrowed() File {
 		note(s)
 	}
 
+	// the copy of each shape on the way down, which a record that holds itself holds
+	copies := map[*Shape]*Shape{}
 	var fill func(s *Shape) *Shape
 	fill = func(s *Shape) *Shape {
 		if s == nil {
 			return nil
 		}
+		if c, ok := copies[s]; ok {
+			return c
+		}
 
-		out := &Shape{Kinds: s.Kinds, Null: s.Null, Optional: s.Optional, Items: fill(s.Items), Keyed: fill(s.Keyed), Any: s.Any, Record: s.Record}
+		out := &Shape{Kinds: s.Kinds, Null: s.Null, Optional: s.Optional, Any: s.Any, Record: s.Record}
+		copies[s] = out
+		defer delete(copies, s)
+
+		out.Items, out.Keyed = fill(s.Items), fill(s.Keyed)
 		if s.Fields == nil {
 			return out
 		}
@@ -451,7 +392,7 @@ func plainKind(s *Shape) string {
 
 // Load reads the shapes kept in a file, none when there is no file yet.
 func Load(path string) (File, error) {
-	data, err := os.ReadFile(path) //nolint:gosec // G304: the file of answers, named by whoever runs the generator or the suites
+	data, err := os.ReadFile(path) //nolint:gosec // G304: the file of answers, named by whoever runs the import or the suites
 	if os.IsNotExist(err) {
 		return File{}, nil
 	}
@@ -477,8 +418,9 @@ func (f File) Save(path string) error {
 	return os.WriteFile(path, append(data, '\n'), 0o644) //nolint:gosec // G306: a file checked into the repository, read by anyone
 }
 
-// placeParts splits what follows a method's name in a place into its steps: "[]" into a list, "{}" into a record kept by key, ".name" into a field.
-var placeParts = regexp.MustCompile(`\[\]|\{\}|\.[a-z_0-9]+`)
+// placeParts splits what follows a method's name in a place into its steps: "[]" into a list, "{}" into a record kept by key, ".name" into a field,
+// whatever its spelling ("originalLanguage").
+var placeParts = regexp.MustCompile(`\[\]|\{\}|\.[^.\[{]+`)
 
 // placed is a place as the method answered and the steps into its answer, which follow it after a space: "config/area_registry/list []" is
 // an item of the list, "config_entries/get_single .config_entry" the field, and "GET /api/states" the whole answer.
@@ -561,7 +503,8 @@ func (f File) put(place string, s *Shape) {
 
 // Joined gives every record that several places answer, at each of them, the one shape all of them were seen as, under the record's name: an
 // area is the same record made, listed or changed, so a field seen empty in one answer and set in another may be empty in all three. Each
-// record is its places, as placed reads them. A place whose method was never answered is an error, so that a record is not half joined. The file's shapes are changed.
+// record is its places, as the package writes them, with a space before the steps into the answer ("config/area_registry/list []"). A place
+// whose method was never answered is an error, so that a record is not half joined. The file's shapes are changed.
 func (f File) Joined(records map[string][]string) error {
 	for _, name := range slices.Sorted(maps.Keys(records)) {
 		var one *Shape

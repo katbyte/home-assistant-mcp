@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetAuthProvidersAnswer is an object the document declares inline.
+// GetAuthProvidersAnswer is what a real server was seen to answer, which the document does not say.
 type GetAuthProvidersAnswer struct {
 	PreselectRememberMe bool                              `json:"preselect_remember_me"`
 	Providers           []GetAuthProvidersAnswerProviders `json:"providers"`

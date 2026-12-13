@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ManifestPreviewFeaturesValue is the "ManifestPreviewFeaturesValue" schema.
+// ManifestPreviewFeaturesValue is what a real server was seen to answer, which the document does not say.
 type ManifestPreviewFeaturesValue struct {
 	FeedbackUrl    string `json:"feedback_url,omitempty"`
 	LearnMoreUrl   string `json:"learn_more_url,omitempty"`

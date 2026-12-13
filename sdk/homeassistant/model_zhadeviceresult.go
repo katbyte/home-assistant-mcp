@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ZhaDeviceResult is the "ZhaDeviceResult" schema.
+// ZhaDeviceResult is what a real server was seen to answer, which the document does not say.
 type ZhaDeviceResult struct {
 	ActiveCoordinator bool                          `json:"active_coordinator"`
 	AreaId            AreaID                        `json:"area_id"`

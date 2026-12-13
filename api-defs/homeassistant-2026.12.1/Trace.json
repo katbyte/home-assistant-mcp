@@ -154,7 +154,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "TraceGetFields",
@@ -306,7 +307,8 @@
           },
           "Nullable": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "TraceGetResultTimestamp",
@@ -328,7 +330,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "TraceGetResultTraceValueItem",
@@ -379,7 +382,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "TraceGetResultTraceValueItemChildId",
@@ -409,7 +413,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "TraceListFields",
@@ -509,7 +514,8 @@
           },
           "Nullable": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

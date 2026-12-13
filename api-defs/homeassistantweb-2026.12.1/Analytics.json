@@ -51,7 +51,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

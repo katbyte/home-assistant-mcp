@@ -174,7 +174,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "InputBooleanCreateFields",

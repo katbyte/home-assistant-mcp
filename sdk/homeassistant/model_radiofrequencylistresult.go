@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// RadioFrequencyListResult is the "RadioFrequencyListResult" schema.
+// RadioFrequencyListResult is what a real server was seen to answer, which the document does not say.
 type RadioFrequencyListResult struct {
 	Receivers    []any                                      `json:"receivers"`
 	Transmitters []RadioFrequencyListResultTransmittersItem `json:"transmitters"`

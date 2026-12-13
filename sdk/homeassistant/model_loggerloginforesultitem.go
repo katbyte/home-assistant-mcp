@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// LoggerLogInfoResultItem is the "LoggerLogInfoResultItem" schema.
+// LoggerLogInfoResultItem is what a real server was seen to answer, which the document does not say.
 type LoggerLogInfoResultItem struct {
 	Domain string `json:"domain"`
 	Level  int    `json:"level"`

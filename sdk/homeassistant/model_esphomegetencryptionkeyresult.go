@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// EsphomeGetEncryptionKeyResult is the "EsphomeGetEncryptionKeyResult" schema.
+// EsphomeGetEncryptionKeyResult is what a real server was seen to answer, which the document does not say.
 type EsphomeGetEncryptionKeyResult struct {
 	EncryptionKey string `json:"encryption_key"`
 }

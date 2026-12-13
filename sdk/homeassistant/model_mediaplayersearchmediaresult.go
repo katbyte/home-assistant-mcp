@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// MediaPlayerSearchMediaResult is the "MediaPlayerSearchMediaResult" schema.
+// MediaPlayerSearchMediaResult is what a real server was seen to answer, which the document does not say.
 type MediaPlayerSearchMediaResult struct {
 	Result []MediaPlayerSearchMediaResultResultItem `json:"result"`
 }

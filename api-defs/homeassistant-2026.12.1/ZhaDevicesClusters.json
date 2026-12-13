@@ -132,7 +132,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDevicesClustersCommandsFields",
@@ -214,7 +215,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

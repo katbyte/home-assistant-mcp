@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostAuthTokenAnswer is an object the document declares inline.
+// PostAuthTokenAnswer is what a real server was seen to answer, which the document does not say.
 type PostAuthTokenAnswer struct {
 	AccessToken    string `json:"access_token"`
 	ExpiresIn      int    `json:"expires_in"`

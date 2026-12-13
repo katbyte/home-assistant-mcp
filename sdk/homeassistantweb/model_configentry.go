@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// ConfigEntry is the "ConfigEntry" schema.
+// ConfigEntry is what a real server was seen to answer, which the document does not say.
 type ConfigEntry struct {
 	CreatedAt                          float64                                      `json:"created_at"`
 	DisabledBy                         any                                          `json:"disabled_by"`

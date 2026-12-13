@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// DeleteConfigConfigEntriesOptionsFlowByFlowIdAnswer is an object the document declares inline.
+// DeleteConfigConfigEntriesOptionsFlowByFlowIdAnswer is what a real server was seen to answer, which the document does not say.
 type DeleteConfigConfigEntriesOptionsFlowByFlowIdAnswer struct {
 	Message string `json:"message"`
 }

@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ApplicationCredentialsConfigResultIntegrationsValueDescriptionPlaceholders is the "ApplicationCredentialsConfigResultIntegrationsValueDescriptionPlaceholders" schema.
+// ApplicationCredentialsConfigResultIntegrationsValueDescriptionPlaceholders is what a real server was seen to answer, which the document does not say.
 type ApplicationCredentialsConfigResultIntegrationsValueDescriptionPlaceholders struct {
 	ApplicationsUrl        string `json:"applications_url,omitempty"`
 	CallbackUrl            string `json:"callback_url,omitempty"`

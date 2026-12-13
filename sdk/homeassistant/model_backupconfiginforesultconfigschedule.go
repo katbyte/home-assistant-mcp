@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// BackupConfigInfoResultConfigSchedule is the "BackupConfigInfoResultConfigSchedule" schema.
+// BackupConfigInfoResultConfigSchedule is what a real server was seen to answer, which the document does not say.
 type BackupConfigInfoResultConfigSchedule struct {
 	Days       []any  `json:"days"`
 	Recurrence string `json:"recurrence"`

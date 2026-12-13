@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// MediaPlayerSearchMediaResultResultItem is the "MediaPlayerSearchMediaResultResultItem" schema.
+// MediaPlayerSearchMediaResultResultItem is what a real server was seen to answer, which the document does not say.
 type MediaPlayerSearchMediaResultResultItem struct {
 	CanExpand          bool   `json:"can_expand"`
 	CanPlay            bool   `json:"can_play"`

@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// Tag is the "Tag" schema.
+// Tag is what a real server was seen to answer, which the document does not say.
 type Tag struct {
 	Description string `json:"description,omitempty"`
 	Id          string `json:"id"`

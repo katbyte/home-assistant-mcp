@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// MarketplaceCriticalListResultItem is the "MarketplaceCriticalListResultItem" schema.
+// MarketplaceCriticalListResultItem is what a real server was seen to answer, which the document does not say.
 type MarketplaceCriticalListResultItem struct {
 	Acknowledged bool   `json:"acknowledged"`
 	Link         string `json:"link"`

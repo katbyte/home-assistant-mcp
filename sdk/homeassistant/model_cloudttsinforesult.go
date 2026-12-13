@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// CloudTtsInfoResult is the "CloudTtsInfoResult" schema.
+// CloudTtsInfoResult is what a real server was seen to answer, which the document does not say.
 type CloudTtsInfoResult struct {
 	Languages [][]string `json:"languages"`
 }

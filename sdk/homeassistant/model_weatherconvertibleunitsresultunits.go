@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// WeatherConvertibleUnitsResultUnits is the "WeatherConvertibleUnitsResultUnits" schema.
+// WeatherConvertibleUnitsResultUnits is what a real server was seen to answer, which the document does not say.
 type WeatherConvertibleUnitsResultUnits struct {
 	PrecipitationUnit []string `json:"precipitation_unit"`
 	PressureUnit      []string `json:"pressure_unit"`

@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostMobileAppRegistrationsAnswer is an object the document declares inline.
+// PostMobileAppRegistrationsAnswer is what a real server was seen to answer, which the document does not say.
 type PostMobileAppRegistrationsAnswer struct {
 	CloudhookUrl any    `json:"cloudhook_url"`
 	RemoteUiUrl  any    `json:"remote_ui_url"`

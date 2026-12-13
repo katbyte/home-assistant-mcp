@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// DeviceAutomationConditionListResultItemMetadata is the "DeviceAutomationConditionListResultItemMetadata" schema.
+// DeviceAutomationConditionListResultItemMetadata is what a real server was seen to answer, which the document does not say.
 type DeviceAutomationConditionListResultItemMetadata struct {
 	Secondary bool `json:"secondary"`
 }

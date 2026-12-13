@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ConfigDeviceRegistryListLinkedDevicesResult is the "ConfigDeviceRegistryListLinkedDevicesResult" schema.
+// ConfigDeviceRegistryListLinkedDevicesResult is what a real server was seen to answer, which the document does not say.
 type ConfigDeviceRegistryListLinkedDevicesResult struct {
 	LinkedDevices []any `json:"linked_devices"`
 }

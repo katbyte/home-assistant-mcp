@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ZhaNetworkSettingsResultSettingsNodeInfo is the "ZhaNetworkSettingsResultSettingsNodeInfo" schema.
+// ZhaNetworkSettingsResultSettingsNodeInfo is what a real server was seen to answer, which the document does not say.
 type ZhaNetworkSettingsResultSettingsNodeInfo struct {
 	Ieee         string `json:"ieee"`
 	LogicalType  string `json:"logical_type"`

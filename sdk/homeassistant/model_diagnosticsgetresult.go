@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// DiagnosticsGetResult is the "DiagnosticsGetResult" schema.
+// DiagnosticsGetResult is what a real server was seen to answer, which the document does not say.
 type DiagnosticsGetResult struct {
 	Domain   string                        `json:"domain"`
 	Handlers *DiagnosticsGetResultHandlers `json:"handlers"`

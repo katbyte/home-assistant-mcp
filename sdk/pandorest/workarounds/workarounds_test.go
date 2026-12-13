@@ -7,23 +7,22 @@ import (
 	"github.com/katbyte/pandorest/config"
 	"github.com/katbyte/pandorest/importer"
 	pandorest "github.com/katbyte/pandorest/importer/workarounds"
-	"github.com/katbyte/pandorest/jsonrpc"
 	"github.com/katbyte/pandorest/openapi"
 )
 
 // root is the repository root from this package, which is where the service's paths are relative to.
 const root = "../../.."
 
-// load reads a fresh copy of the list of commands, the highest release there is, as the document pandorest makes of it.
+// load reads a fresh copy of the list of commands, the highest release there is, as the document pandorest makes of it: each answer typed
+// from what a real Home Assistant was seen to answer, as the import does before the workarounds.
 func load(service string) (*openapi.Spec, error) {
 	svc, _ := config.Find(workarounds.Services, service)
 	svc, err := svc.In(root).Resolve()
 	if err != nil {
 		return nil, err
 	}
-	spec, _, err := jsonrpc.LoadWith(svc.Path(svc.Spec), svc.Name, svc.Version, jsonrpc.Options{Separator: svc.MethodSeparator, Ungrouped: svc.Ungrouped})
 
-	return spec, err
+	return importer.LoadDocument(svc, nil)
 }
 
 // Every workaround fixes something the list of commands gets wrong, and would notice it put right: one no longer needed fails the import and

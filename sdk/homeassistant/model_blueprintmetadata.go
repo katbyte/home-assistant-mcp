@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// BlueprintMetadata is the "BlueprintMetadata" schema.
+// BlueprintMetadata is what a real server was seen to answer, which the document does not say.
 type BlueprintMetadata struct {
 	Author      string                                 `json:"author,omitempty"`
 	Description string                                 `json:"description"`

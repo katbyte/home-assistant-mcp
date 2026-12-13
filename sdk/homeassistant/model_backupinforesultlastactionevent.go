@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// BackupInfoResultLastActionEvent is the "BackupInfoResultLastActionEvent" schema.
+// BackupInfoResultLastActionEvent is what a real server was seen to answer, which the document does not say.
 type BackupInfoResultLastActionEvent struct {
 	ManagerState string `json:"manager_state"`
 	Reason       string `json:"reason"`

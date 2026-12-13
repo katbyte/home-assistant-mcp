@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ZhaNetworkSettingsResultDevice is the "ZhaNetworkSettingsResultDevice" schema.
+// ZhaNetworkSettingsResultDevice is what a real server was seen to answer, which the document does not say.
 type ZhaNetworkSettingsResultDevice struct {
 	Baudrate    int    `json:"baudrate"`
 	FlowControl any    `json:"flow_control"`

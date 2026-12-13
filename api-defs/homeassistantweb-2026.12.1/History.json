@@ -205,7 +205,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetHistoryPeriodByDatetimeAnswer",
@@ -253,7 +254,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

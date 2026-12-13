@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ZhaConfigurationResult is the "ZhaConfigurationResult" schema.
+// ZhaConfigurationResult is what a real server was seen to answer, which the document does not say.
 type ZhaConfigurationResult struct {
 	Data    *ZhaConfigurationResultData    `json:"data"`
 	Schemas *ZhaConfigurationResultSchemas `json:"schemas"`

@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// FrontendGetTranslationsResult is the "FrontendGetTranslationsResult" schema.
+// FrontendGetTranslationsResult is what a real server was seen to answer, which the document does not say.
 type FrontendGetTranslationsResult struct {
 	Resources map[string]string `json:"resources"`
 }

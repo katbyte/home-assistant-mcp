@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// NetworkUrlResult is the "NetworkUrlResult" schema.
+// NetworkUrlResult is what a real server was seen to answer, which the document does not say.
 type NetworkUrlResult struct {
 	Cloud    any    `json:"cloud"`
 	External any    `json:"external"`

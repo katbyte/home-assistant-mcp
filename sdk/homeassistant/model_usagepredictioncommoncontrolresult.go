@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// UsagePredictionCommonControlResult is the "UsagePredictionCommonControlResult" schema.
+// UsagePredictionCommonControlResult is what a real server was seen to answer, which the document does not say.
 type UsagePredictionCommonControlResult struct {
 	Entities []string `json:"entities"`
 }

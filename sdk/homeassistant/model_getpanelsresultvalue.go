@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// GetPanelsResultValue is the "GetPanelsResultValue" schema.
+// GetPanelsResultValue is what a real server was seen to answer, which the document does not say.
 type GetPanelsResultValue struct {
 	ComponentName     string         `json:"component_name"`
 	Config            map[string]any `json:"config"`

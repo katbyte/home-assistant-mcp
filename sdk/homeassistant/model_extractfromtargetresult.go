@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ExtractFromTargetResult is the "ExtractFromTargetResult" schema.
+// ExtractFromTargetResult is what a real server was seen to answer, which the document does not say.
 type ExtractFromTargetResult struct {
 	MissingAreas       []any    `json:"missing_areas"`
 	MissingDevices     []any    `json:"missing_devices"`

@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetSttByProviderAnswer is an object the document declares inline.
+// GetSttByProviderAnswer is what a real server was seen to answer, which the document does not say.
 type GetSttByProviderAnswer struct {
 	BitRates    []int    `json:"bit_rates"`
 	Channels    []int    `json:"channels"`

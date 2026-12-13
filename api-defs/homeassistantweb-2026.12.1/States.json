@@ -120,7 +120,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "State",
@@ -186,7 +187,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "StateContext",
@@ -217,7 +219,8 @@
           "Nullable": true,
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

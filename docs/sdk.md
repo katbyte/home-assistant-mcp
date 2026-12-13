@@ -44,11 +44,11 @@ Left out on purpose: subscriptions, reads that make Home Assistant call outside 
 
 ## Answers
 
-The source says what a command takes and never what it answers. So the live suites note the shape of every answer they hear, and `make spec` types the answers from that:
+The source says what a command takes and never what it answers. So the live suites note the shape of every answer they hear, and `make generate` types the answers from that, with the rules in `sdk/pandorest/workarounds/answers.go`:
 
 ```sh
 make answers               # run all four live suites, noting shapes into api-defs/*-answers-<release>.json
-make spec SOURCE=../core && make generate
+make generate
 ```
 
 Only the shape is kept, never the data. 212 commands and 100 web addresses answer a typed record so far; the rest answer raw JSON. One gets typed by a live test calling it.

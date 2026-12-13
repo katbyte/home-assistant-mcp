@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ValidateConfigResultTriggers is the "ValidateConfigResultTriggers" schema.
+// ValidateConfigResultTriggers is what a real server was seen to answer, which the document does not say.
 type ValidateConfigResultTriggers struct {
 	Error  string                                   `json:"error"`
 	Errors []ValidateConfigResultTriggersErrorsItem `json:"errors"`

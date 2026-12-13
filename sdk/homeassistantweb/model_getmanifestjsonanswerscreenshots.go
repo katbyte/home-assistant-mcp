@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetManifestJsonAnswerScreenshots is an object the document declares inline.
+// GetManifestJsonAnswerScreenshots is what a real server was seen to answer, which the document does not say.
 type GetManifestJsonAnswerScreenshots struct {
 	Sizes string `json:"sizes"`
 	Src   string `json:"src"`

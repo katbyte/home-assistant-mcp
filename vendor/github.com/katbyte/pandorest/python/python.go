@@ -1,7 +1,7 @@
 // Package python reads Python source far enough to pull an API out of it, for a server that publishes no document of its own. Nothing is run.
 //
-// It reads classes with their bases, fields and decorators, the functions a module or class holds and what each is decorated with, and the
-// values given to names. Everything else is stepped over, read only far enough to know where it ends and which block it is in. Parse reads a
+// It reads classes with their bases, keyword arguments, fields and decorators, the functions a module or class holds with their parameters,
+// what they return and what each is decorated with, and the values given to names. Everything else is stepped over, read only far enough to know where it ends and which block it is in. Parse reads a
 // file into its statements, Classes and Walk go through what was read, and Tokenize is for a search of the words themselves.
 package python
 
@@ -394,9 +394,12 @@ const (
 type Stmt struct {
 	Kind       StmtKind
 	Line       int
-	Name       string  // a class's or function's name, the name annotated, or the first name assigned ("" when that is not a plain name)
-	Targets    int     // how many things a value is assigned to
-	Bases      []*Expr // a class's bases, without its keyword arguments
+	Name       string     // a class's or function's name, the name annotated, or the first name assigned ("" when that is not a plain name)
+	Targets    int        // how many things a value is assigned to
+	Bases      []*Expr    // a class's bases
+	Keywords   []Argument // a class's keyword arguments, as total=False or metaclass=Meta
+	Params     []Param    // a function's parameters
+	Returns    *Expr      // what a function is annotated to return, nil when it is not
 	Decorators []*Expr
 	Annotation *Expr
 	Value      *Expr // what is assigned, nil when nothing is
@@ -409,6 +412,26 @@ type Stmt struct {
 	Final    []*Stmt
 	chain    *Stmt // the last if of an if's elifs, which the next elif or else belongs to
 }
+
+// Param is one parameter of a function: its name, how it is given, and its annotation and default, nil where it has none.
+type Param struct {
+	Name       string
+	Kind       ParamKind
+	Annotation *Expr
+	Default    *Expr
+}
+
+// ParamKind is how a parameter is given its value.
+type ParamKind int
+
+// The kinds of parameter.
+const (
+	ParamPositional     ParamKind = iota // by position or by name
+	ParamPositionalOnly                  // by position alone: one before a /
+	ParamKeywordOnly                     // by name alone: one after a * or a *args
+	ParamArgs                            // *args, the positional arguments left over
+	ParamKwargs                          // **kwargs, the keyword arguments left over
+)
 
 // Children are the statements a statement holds, in the order Python's own walk over them visits them.
 func (s *Stmt) Children() []*Stmt {
@@ -621,28 +644,35 @@ func (p *statements) definition(l Line, lead string, decorators []*Expr) (*Stmt,
 	}
 	s := &Stmt{Kind: StmtDef, Line: l.Number, Name: words[1].Text, Decorators: decorators}
 
-	if lead == "class" {
-		s.Kind = StmtClass
+	// what follows the name: its type parameters, as Name[T], then what a class is made from or what a function takes
+	rest := words[2:]
+	if len(rest) > 0 && rest[0].Text == "[" {
+		rest = rest[Closing(rest)+1:]
+	}
 
-		// what follows the name: its type parameters, class Name[T], then what it is made from
-		rest := words[2:]
-		if len(rest) > 0 && rest[0].Text == "[" {
-			rest = rest[Closing(rest)+1:]
-		}
+	var err error
+	switch {
+	case lead == "class":
+		s.Kind = StmtClass
 		if len(rest) > 0 && rest[0].Text == "(" {
-			end := Closing(rest)
-			for _, argument := range splitTopLevel(rest[1:end], ",") {
-				// a keyword argument, as metaclass=, and an unpacked list of bases are not bases Python names
-				if len(argument) == 0 || argument[0].Text == "*" || argument[0].Text == "**" || len(argument) > 1 && argument[0].Kind == TokenName && argument[1].Text == "=" {
-					continue
-				}
-				base, err := ParseTokens(argument, l.Number)
-				if err != nil {
-					return nil, err
-				}
-				s.Bases = append(s.Bases, base)
-			}
+			s.Bases, s.Keywords, err = classArguments(rest[1:Closing(rest)], l.Number)
 		}
+	case len(rest) == 0 || rest[0].Text != "(":
+		err = fmt.Errorf("line %d: a function with no brackets for its parameters", l.Number)
+	default:
+		end := Closing(rest)
+		s.Params, err = parameters(rest[1:end], l.Number)
+		if after := rest[end+1:]; err == nil && len(after) > 0 && after[0].Text == "->" {
+			// to the colon its body follows, which body says is missing when it is
+			annotation := after[1:]
+			if colon := topLevel(annotation, ":"); colon >= 0 {
+				annotation = annotation[:colon]
+			}
+			s.Returns, err = ParseTokens(annotation, l.Number)
+		}
+	}
+	if err != nil {
+		return nil, err
 	}
 
 	body, err := p.body(l, lead == "class")
@@ -652,6 +682,91 @@ func (p *statements) definition(l Line, lead string, decorators []*Expr) (*Stmt,
 	s.Body = body
 
 	return s, nil
+}
+
+// classArguments reads what is between a class's brackets: its bases, and its keyword arguments, **value among them with no name. An unpacked
+// list of bases is neither.
+func classArguments(words []Token, line int) (bases []*Expr, keywords []Argument, err error) {
+	for _, argument := range splitTopLevel(words, ",") {
+		var value *Expr
+		switch {
+		case len(argument) == 0 || argument[0].Text == "*":
+			continue
+		case argument[0].Text == "**":
+			if value, err = ParseTokens(argument[1:], line); err == nil {
+				keywords = append(keywords, Argument{Value: value})
+			}
+		case len(argument) > 1 && argument[0].Kind == TokenName && argument[1].Text == "=":
+			if value, err = ParseTokens(argument[2:], line); err == nil {
+				keywords = append(keywords, Argument{Name: argument[0].Text, Value: value})
+			}
+		default:
+			if value, err = ParseTokens(argument, line); err == nil {
+				bases = append(bases, value)
+			}
+		}
+		if err != nil {
+			return nil, nil, err
+		}
+	}
+
+	return bases, keywords, nil
+}
+
+// parameters reads what is between a function's brackets.
+func parameters(words []Token, line int) ([]Param, error) {
+	var params []Param
+	kind := ParamPositional
+	for _, part := range splitTopLevel(words, ",") {
+		switch {
+		case len(part) == 0:
+			continue
+		case len(part) == 1 && part[0].Text == "/":
+			// the ones before it are given by position alone
+			for i := range params {
+				params[i].Kind = ParamPositionalOnly
+			}
+
+			continue
+		case len(part) == 1 && part[0].Text == "*":
+			kind = ParamKeywordOnly
+
+			continue
+		}
+
+		p := Param{Kind: kind}
+		switch part[0].Text {
+		case "*":
+			p.Kind, kind, part = ParamArgs, ParamKeywordOnly, part[1:]
+		case "**":
+			p.Kind, part = ParamKwargs, part[1:]
+		}
+		if len(part) == 0 || part[0].Kind != TokenName {
+			return nil, fmt.Errorf("line %d: a parameter with no name", line)
+		}
+		p.Name = part[0].Text
+
+		// name: annotation = default, either of them left out
+		rest := part[1:]
+		var err error
+		if equals := topLevel(rest, "="); equals >= 0 {
+			if p.Default, err = ParseTokens(rest[equals+1:], line); err != nil {
+				return nil, err
+			}
+			rest = rest[:equals]
+		}
+		switch {
+		case len(rest) > 0 && rest[0].Text == ":":
+			if p.Annotation, err = ParseTokens(rest[1:], line); err != nil {
+				return nil, err
+			}
+		case len(rest) > 0:
+			return nil, fmt.Errorf("line %d: %q after the parameter %s", rest[0].Line, rest[0].Text, p.Name)
+		}
+		params = append(params, p)
+	}
+
+	return params, nil
 }
 
 // Closing is where the bracket that the first token opens is closed, counted from that token.
@@ -789,7 +904,7 @@ type Expr struct {
 	Name     string     // a name, or the last part of an attribute
 	Text     string     // what a string that is text holds
 	Truthy   bool       // whether a constant counts as true
-	Written  string     // a constant as it is written: a number, None, True or False
+	Written  string     // a constant as it is written: a number, None, True or False, and "" for ... and bytes
 	Of       *Expr      // what an attribute, subscript or call is of
 	Parts    []*Expr    // a subscript's slice, a call's positional arguments, the two sides of a |, a tuple's elements
 	Keywords []Argument // a call's keyword arguments

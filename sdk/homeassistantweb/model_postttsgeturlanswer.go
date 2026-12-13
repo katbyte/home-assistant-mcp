@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostTtsGetUrlAnswer is an object the document declares inline.
+// PostTtsGetUrlAnswer is what a real server was seen to answer, which the document does not say.
 type PostTtsGetUrlAnswer struct {
 	Path string `json:"path"`
 	Url  string `json:"url"`

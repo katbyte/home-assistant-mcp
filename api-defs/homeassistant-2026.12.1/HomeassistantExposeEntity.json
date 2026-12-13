@@ -41,7 +41,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "HomeassistantExposeEntityListResultExposedEntitiesValue",
@@ -55,7 +56,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

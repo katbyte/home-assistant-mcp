@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ManifestDhcpItem is the "ManifestDhcpItem" schema.
+// ManifestDhcpItem is what a real server was seen to answer, which the document does not say.
 type ManifestDhcpItem struct {
 	Hostname          string `json:"hostname,omitempty"`
 	Macaddress        string `json:"macaddress,omitempty"`

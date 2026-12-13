@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// BackupConfigInfoResultConfigRetention is the "BackupConfigInfoResultConfigRetention" schema.
+// BackupConfigInfoResultConfigRetention is what a real server was seen to answer, which the document does not say.
 type BackupConfigInfoResultConfigRetention struct {
 	Copies any `json:"copies"`
 	Days   any `json:"days"`

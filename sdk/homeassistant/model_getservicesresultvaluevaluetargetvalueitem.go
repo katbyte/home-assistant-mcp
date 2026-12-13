@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// GetServicesResultValueValueTargetValueItem is the "GetServicesResultValueValueTargetValueItem" schema.
+// GetServicesResultValueValueTargetValueItem is what a real server was seen to answer, which the document does not say.
 type GetServicesResultValueValueTargetValueItem struct {
 	Domain            []string `json:"domain"`
 	Integration       string   `json:"integration,omitempty"`

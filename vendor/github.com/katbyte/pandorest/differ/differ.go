@@ -325,6 +325,14 @@ func diffModels(older, newer map[string]*definitions.Model) []Change {
 			if !slices.Equal(o.Union, n.Union) {
 				d.change(true, "union %v -> %v", o.Union, n.Union)
 			}
+			if o.ExtraKeys != n.ExtraKeys {
+				// breaking when taken away, since the Extra field goes with it
+				d.change(o.ExtraKeys, "extra keys %t -> %t", o.ExtraKeys, n.ExtraKeys)
+			}
+			if o.Tuple != n.Tuple {
+				// read from a list one way and a record the other, so what callers hold changes either way
+				d.change(true, "read from a list %t -> %t", o.Tuple, n.Tuple)
+			}
 			if o.WrittenWhole != n.WrittenWhole {
 				d.change(false, "written whole %t -> %t", o.WrittenWhole, n.WrittenWhole)
 			}

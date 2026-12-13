@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// LogbookGetEventsResultItem is the "LogbookGetEventsResultItem" schema.
+// LogbookGetEventsResultItem is what a real server was seen to answer, which the document does not say.
 type LogbookGetEventsResultItem struct {
 	Attributes       *SubscribeEventsFields `json:"attributes,omitempty"`
 	ContextDomain    string                 `json:"context_domain,omitempty"`

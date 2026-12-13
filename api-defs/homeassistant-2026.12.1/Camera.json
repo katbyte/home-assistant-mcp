@@ -166,7 +166,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "CameraGetPrefsFields",
@@ -203,7 +204,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "CameraStreamFields",

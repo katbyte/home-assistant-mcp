@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// EsphomeGetDeviceCapabilitiesResultBluetoothProxy is the "EsphomeGetDeviceCapabilitiesResultBluetoothProxy" schema.
+// EsphomeGetDeviceCapabilitiesResultBluetoothProxy is what a real server was seen to answer, which the document does not say.
 type EsphomeGetDeviceCapabilitiesResultBluetoothProxy struct {
 	Supported bool `json:"supported"`
 }

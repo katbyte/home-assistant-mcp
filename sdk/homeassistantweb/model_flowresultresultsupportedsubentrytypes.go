@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// FlowResultResultSupportedSubentryTypes is an object the document declares inline.
+// FlowResultResultSupportedSubentryTypes is what a real server was seen to answer, which the document does not say.
 type FlowResultResultSupportedSubentryTypes struct {
 	SupportsReconfigure bool `json:"supports_reconfigure"`
 }

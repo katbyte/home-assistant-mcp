@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// AuthCurrentUserResultMfaModulesItem is the "AuthCurrentUserResultMfaModulesItem" schema.
+// AuthCurrentUserResultMfaModulesItem is what a real server was seen to answer, which the document does not say.
 type AuthCurrentUserResultMfaModulesItem struct {
 	Enabled bool   `json:"enabled"`
 	Id      string `json:"id"`

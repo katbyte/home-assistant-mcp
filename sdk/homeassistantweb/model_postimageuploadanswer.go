@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostImageUploadAnswer is an object the document declares inline.
+// PostImageUploadAnswer is what a real server was seen to answer, which the document does not say.
 type PostImageUploadAnswer struct {
 	ContentType string `json:"content_type"`
 	Filesize    int    `json:"filesize"`

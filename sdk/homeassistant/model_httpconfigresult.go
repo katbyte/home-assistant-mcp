@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// HttpConfigResult is the "HttpConfigResult" schema.
+// HttpConfigResult is what a real server was seen to answer, which the document does not say.
 type HttpConfigResult struct {
 	ActiveConfigType string                   `json:"active_config_type"`
 	Default          *HttpConfigResultDefault `json:"default"`

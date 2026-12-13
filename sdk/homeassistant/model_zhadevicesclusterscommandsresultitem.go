@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ZhaDevicesClustersCommandsResultItem is the "ZhaDevicesClustersCommandsResultItem" schema.
+// ZhaDevicesClustersCommandsResultItem is what a real server was seen to answer, which the document does not say.
 type ZhaDevicesClustersCommandsResultItem struct {
 	Id     int              `json:"id"`
 	Name   string           `json:"name"`

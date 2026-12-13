@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostMediaSourceLocalSourceUploadAnswer is an object the document declares inline.
+// PostMediaSourceLocalSourceUploadAnswer is what a real server was seen to answer, which the document does not say.
 type PostMediaSourceLocalSourceUploadAnswer struct {
 	MediaContentId string `json:"media_content_id"`
 }

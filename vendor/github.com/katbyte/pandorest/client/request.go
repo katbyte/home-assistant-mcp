@@ -337,6 +337,15 @@ func (r *Response) Unmarshal(model any) error {
 	if len(bytes.TrimSpace(r.body)) == 0 {
 		return nil
 	}
+	if r.client != nil && r.client.misfits != nil {
+		misfits, err := ReadWhatFits(r.body, model)
+		if len(misfits) > 0 && err == nil {
+			r.client.misfits(r.Request.Method+" "+r.Request.URL.Path, misfits)
+		}
+		if err == nil {
+			return nil
+		}
+	}
 	if err := json.Unmarshal(r.body, model); err != nil {
 		return fmt.Errorf("%s %s: the answer is not what this client reads there (%w): %s", r.Request.Method, r.Request.URL.Path, err, r.client.redact(httpc.Preview(r.body)))
 	}

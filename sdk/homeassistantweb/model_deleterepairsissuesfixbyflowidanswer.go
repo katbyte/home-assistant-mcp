@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// DeleteRepairsIssuesFixByFlowIdAnswer is an object the document declares inline.
+// DeleteRepairsIssuesFixByFlowIdAnswer is what a real server was seen to answer, which the document does not say.
 type DeleteRepairsIssuesFixByFlowIdAnswer struct {
 	Message string `json:"message"`
 }

@@ -90,7 +90,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AiTaskPreferencesSetFields",

@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostConversationProcessAnswerResponseSpeechPlain is an object the document declares inline.
+// PostConversationProcessAnswerResponseSpeechPlain is what a real server was seen to answer, which the document does not say.
 type PostConversationProcessAnswerResponseSpeechPlain struct {
 	ExtraData any    `json:"extra_data"`
 	Speech    string `json:"speech"`

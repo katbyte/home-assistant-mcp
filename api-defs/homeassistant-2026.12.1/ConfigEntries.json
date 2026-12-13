@@ -229,7 +229,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ConfigEntriesGetFields",
@@ -282,7 +283,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ConfigEntriesIgnoreFlowFields",
@@ -379,7 +381,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ConfigEntry",
@@ -559,7 +562,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ConfigEntrySupportedSubentryTypesValue",
@@ -573,7 +577,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ],
   "Constants": [

@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// DeleteConfigConfigEntriesEntryByEntryIdAnswer is an object the document declares inline.
+// DeleteConfigConfigEntriesEntryByEntryIdAnswer is what a real server was seen to answer, which the document does not say.
 type DeleteConfigConfigEntriesEntryByEntryIdAnswer struct {
 	RequireRestart bool `json:"require_restart"`
 }

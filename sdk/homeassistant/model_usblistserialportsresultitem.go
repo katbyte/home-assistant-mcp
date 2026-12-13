@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// UsbListSerialPortsResultItem is the "UsbListSerialPortsResultItem" schema.
+// UsbListSerialPortsResultItem is what a real server was seen to answer, which the document does not say.
 type UsbListSerialPortsResultItem struct {
 	Description          string `json:"description"`
 	Device               string `json:"device"`

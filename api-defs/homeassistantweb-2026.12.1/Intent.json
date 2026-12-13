@@ -78,7 +78,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PostIntentHandleAnswerData",
@@ -106,7 +107,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PostIntentHandleAnswerDataSuccess",
@@ -135,7 +137,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PostIntentHandleRequest",

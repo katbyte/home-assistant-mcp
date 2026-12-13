@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// TraceGetResultTimestamp is the "TraceGetResultTimestamp" schema.
+// TraceGetResultTimestamp is what a real server was seen to answer, which the document does not say.
 type TraceGetResultTimestamp struct {
 	Finish Time `json:"finish"`
 	Start  Time `json:"start"`

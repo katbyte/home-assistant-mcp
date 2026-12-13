@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// TestConditionResult is the "TestConditionResult" schema.
+// TestConditionResult is what a real server was seen to answer, which the document does not say.
 type TestConditionResult struct {
 	Result bool `json:"result"`
 }

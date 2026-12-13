@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// DeviceAutomationTriggerListResultItem is the "DeviceAutomationTriggerListResultItem" schema.
+// DeviceAutomationTriggerListResultItem is what a real server was seen to answer, which the document does not say.
 type DeviceAutomationTriggerListResultItem struct {
 	DeviceId DeviceID                                       `json:"device_id"`
 	Domain   string                                         `json:"domain"`

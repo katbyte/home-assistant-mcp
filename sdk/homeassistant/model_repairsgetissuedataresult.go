@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// RepairsGetIssueDataResult is the "RepairsGetIssueDataResult" schema.
+// RepairsGetIssueDataResult is what a real server was seen to answer, which the document does not say.
 type RepairsGetIssueDataResult struct {
 	IssueData any `json:"issue_data"`
 }

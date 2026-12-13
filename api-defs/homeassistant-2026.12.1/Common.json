@@ -45,7 +45,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BrowseMedia",
@@ -152,7 +153,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BrowseMediaChildrenItem",
@@ -239,7 +241,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "Context",
@@ -272,7 +275,8 @@
           "Nullable": true,
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "LovelaceResource",
@@ -302,7 +306,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ShoppingListItemsAddFields",
@@ -330,7 +335,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "TtsEngineGetResultProvider",
@@ -355,7 +361,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaConfigurationResultDataZhaOptions",
@@ -425,7 +432,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDeviceResultSignatureNodeDescriptor",
@@ -535,7 +543,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaNetworkBackupsListResultItemNetworkInfoNetworkKey",
@@ -581,7 +590,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaNetworkBackupsListResultItemNetworkInfoTcLinkKey",
@@ -627,7 +637,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaNetworkSettingsResultSettings",
@@ -667,7 +678,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaNetworkSettingsResultSettingsNetworkInfo",
@@ -833,7 +845,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaNetworkSettingsResultSettingsNodeInfo",
@@ -887,7 +900,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ],
   "Constants": [

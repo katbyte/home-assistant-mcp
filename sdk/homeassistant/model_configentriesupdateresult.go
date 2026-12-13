@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ConfigEntriesUpdateResult is the "ConfigEntriesUpdateResult" schema.
+// ConfigEntriesUpdateResult is what a real server was seen to answer, which the document does not say.
 type ConfigEntriesUpdateResult struct {
 	ConfigEntry    *ConfigEntry `json:"config_entry"`
 	RequireRestart bool         `json:"require_restart"`

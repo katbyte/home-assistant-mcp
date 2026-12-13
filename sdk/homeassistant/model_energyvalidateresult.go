@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// EnergyValidateResult is the "EnergyValidateResult" schema.
+// EnergyValidateResult is what a real server was seen to answer, which the document does not say.
 type EnergyValidateResult struct {
 	DeviceConsumption      []any `json:"device_consumption"`
 	DeviceConsumptionGas   []any `json:"device_consumption_gas"`

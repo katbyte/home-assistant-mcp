@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// FrontendGetSystemDataResult is the "FrontendGetSystemDataResult" schema.
+// FrontendGetSystemDataResult is what a real server was seen to answer, which the document does not say.
 type FrontendGetSystemDataResult struct {
 	Value any `json:"value"`
 }

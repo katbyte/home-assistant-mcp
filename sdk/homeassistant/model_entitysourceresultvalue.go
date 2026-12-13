@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// EntitySourceResultValue is the "EntitySourceResultValue" schema.
+// EntitySourceResultValue is what a real server was seen to answer, which the document does not say.
 type EntitySourceResultValue struct {
 	Domain string `json:"domain"`
 }

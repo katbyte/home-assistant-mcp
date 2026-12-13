@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// WebRtcIceServersResultItem is the "WebRtcIceServersResultItem" schema.
+// WebRtcIceServersResultItem is what a real server was seen to answer, which the document does not say.
 type WebRtcIceServersResultItem struct {
 	Urls []string `json:"urls"`
 }

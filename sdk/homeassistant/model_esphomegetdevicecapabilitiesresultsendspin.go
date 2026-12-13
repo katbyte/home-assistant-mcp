@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// EsphomeGetDeviceCapabilitiesResultSendspin is the "EsphomeGetDeviceCapabilitiesResultSendspin" schema.
+// EsphomeGetDeviceCapabilitiesResultSendspin is what a real server was seen to answer, which the document does not say.
 type EsphomeGetDeviceCapabilitiesResultSendspin struct {
 	Supported bool `json:"supported"`
 }

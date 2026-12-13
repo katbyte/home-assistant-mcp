@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// DiagnosticsCustomComponents is an object the document declares inline.
+// DiagnosticsCustomComponents is what a real server was seen to answer, which the document does not say.
 type DiagnosticsCustomComponents struct {
 	Documentation string   `json:"documentation"`
 	Requirements  []string `json:"requirements"`

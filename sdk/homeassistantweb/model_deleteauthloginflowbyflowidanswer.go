@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// DeleteAuthLoginFlowByFlowIdAnswer is an object the document declares inline.
+// DeleteAuthLoginFlowByFlowIdAnswer is what a real server was seen to answer, which the document does not say.
 type DeleteAuthLoginFlowByFlowIdAnswer struct {
 	Message string `json:"message"`
 }

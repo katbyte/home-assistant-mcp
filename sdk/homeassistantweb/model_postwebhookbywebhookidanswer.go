@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostWebhookByWebhookIdAnswer is an object the document declares inline.
+// PostWebhookByWebhookIdAnswer is what a real server was seen to answer, which the document does not say.
 type PostWebhookByWebhookIdAnswer struct {
 	Components   []string                                        `json:"components"`
 	Elevation    int                                             `json:"elevation"`

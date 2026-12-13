@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// BackupConfigInfoResultConfigCreateBackup is the "BackupConfigInfoResultConfigCreateBackup" schema.
+// BackupConfigInfoResultConfigCreateBackup is what a real server was seen to answer, which the document does not say.
 type BackupConfigInfoResultConfigCreateBackup struct {
 	AgentIds         []any  `json:"agent_ids"`
 	IncludeAddons    any    `json:"include_addons"`

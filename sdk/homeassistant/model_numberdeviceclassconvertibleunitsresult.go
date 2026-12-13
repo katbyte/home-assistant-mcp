@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// NumberDeviceClassConvertibleUnitsResult is the "NumberDeviceClassConvertibleUnitsResult" schema.
+// NumberDeviceClassConvertibleUnitsResult is what a real server was seen to answer, which the document does not say.
 type NumberDeviceClassConvertibleUnitsResult struct {
 	Units []string `json:"units"`
 }

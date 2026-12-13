@@ -84,7 +84,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ConfigEntriesFlowProgressResultItemContext",
@@ -140,7 +141,8 @@
           "Nullable": true,
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ConfigEntriesFlowProgressResultItemContextDiscoveryKey",
@@ -170,7 +172,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

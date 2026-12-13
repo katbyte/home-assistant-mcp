@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ConfigEntriesFlowProgressResultItemContextDiscoveryKey is the "ConfigEntriesFlowProgressResultItemContextDiscoveryKey" schema.
+// ConfigEntriesFlowProgressResultItemContextDiscoveryKey is what a real server was seen to answer, which the document does not say.
 type ConfigEntriesFlowProgressResultItemContextDiscoveryKey struct {
 	Domain  string `json:"domain"`
 	Key     string `json:"key"`

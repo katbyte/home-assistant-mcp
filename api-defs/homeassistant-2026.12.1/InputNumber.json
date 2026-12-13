@@ -219,7 +219,8 @@
             "Type": "String"
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "InputNumberCreateFields",

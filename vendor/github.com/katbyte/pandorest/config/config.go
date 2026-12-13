@@ -13,6 +13,8 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/katbyte/pandorest/shapes"
 )
 
 // DefaultDir is the directory a service's documents and definitions live in
@@ -172,6 +174,9 @@ type Service struct {
 	// a group of its own.
 	MethodSeparator string
 	Ungrouped       string
+	// IgnoreSpacing, for a JSON-RPC service, folds two records that differ only in how the document spaces them into one: Home
+	// Assistant's list writes one record at two depths of indent. Without it they are two, the second numbered (Device2).
+	IgnoreSpacing bool
 	// ReadRole, for a JSON-RPC service, names the role a method must allow for it to count as a read, which the sweep's read-only
 	// run and a caller that changes nothing go by (TrueNAS's READONLY_ADMIN); Reads names the methods that are reads without the
 	// role, and NotReads those that carry it and are not, each by the method's name as the server takes it. A name in either
@@ -183,6 +188,14 @@ type Service struct {
 	// for one of (As<Member>) and tells apart by the field the records name themselves by where the document says which;
 	// without it such a value is raw JSON for the caller to decode.
 	TypedUnions bool
+	// MixedUnions does the same for a value that is one of several kinds where one or more is a plain value: text, a number, true
+	// or false, a list or a map, beside any records (a manifest's zeroconf entry is text or a record). Each kind is told apart by
+	// how the value is written, so two of one kind other than records keep it raw. Without it such a value is raw JSON, or any for
+	// a JSON-RPC service.
+	MixedUnions bool
+	// Tuples reads a list of set length whose items are each of their own type (prefixItems) into a record, one field per item,
+	// named by the item's title in a JSON-RPC list and Item1, Item2 otherwise. Without it such a list is a list of anything.
+	Tuples bool
 	// Naming picks how method names are built.
 	Naming Naming
 	// TagSuffix is trimmed from tag names to make group names ("Service"
@@ -323,6 +336,16 @@ type Service struct {
 	// client.Nullable, which tells left out, null and a value apart, so a server that clears a value on null (Home Assistant) can be
 	// sent one. It takes the place of KeepNull on those fields. Without it such a field is held as any other and null cannot be sent.
 	SendNull bool
+	// ExtraKeys keeps the keys a record has beyond its named fields, where the document says it takes others (both properties and
+	// additionalProperties): the record gets an Extra map, read and written with the rest (a Home Assistant device trigger's type and
+	// subtype, which each integration adds). Without it such a record holds its named fields alone and the rest are dropped.
+	ExtraKeys bool
+	// LearnAnswers types each answer the document leaves untyped from what a real server was seen to answer, kept beside the document as
+	// <name>-answers-<version>.json, which a sweep given shapes.Notes or a live suite writes. AnswerRules say what the answers' shapes alone
+	// cannot: which records are kept by key, which places hold anything, and which records several places answer. Without it such an answer
+	// stays anything.
+	LearnAnswers bool
+	AnswerRules  shapes.Rules
 	// Dates and Days say how the server writes a date-time and a date,
 	// which the document declares but never spells out. Set, every such
 	// field, option and path parameter is the package's Time or Day, a
@@ -526,6 +549,11 @@ func (s Service) documentWord() string {
 	}
 
 	return "openapi"
+}
+
+// AnswersPath is where what a real server of one version was seen to answer is kept, for LearnAnswers.
+func (s Service) AnswersPath(version string) string {
+	return filepath.Join(cmp.Or(s.Dir, DefaultDir), s.Name+"-answers-"+version+".json")
 }
 
 // DefinitionsPath is where one version's definitions are checked in.

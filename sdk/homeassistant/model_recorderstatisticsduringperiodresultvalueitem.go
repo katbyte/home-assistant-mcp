@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// RecorderStatisticsDuringPeriodResultValueItem is the "RecorderStatisticsDuringPeriodResultValueItem" schema.
+// RecorderStatisticsDuringPeriodResultValueItem is what a real server was seen to answer, which the document does not say.
 type RecorderStatisticsDuringPeriodResultValueItem struct {
 	Change    float64   `json:"change,omitempty"`
 	End       UnixMilli `json:"end"`

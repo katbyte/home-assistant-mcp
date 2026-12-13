@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostConversationProcessAnswer is an object the document declares inline.
+// PostConversationProcessAnswer is what a real server was seen to answer, which the document does not say.
 type PostConversationProcessAnswer struct {
 	ContinueConversation bool                                   `json:"continue_conversation"`
 	ConversationId       string                                 `json:"conversation_id"`

@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// SystemLogListResultItem is the "SystemLogListResultItem" schema.
+// SystemLogListResultItem is what a real server was seen to answer, which the document does not say.
 type SystemLogListResultItem struct {
 	Count         int       `json:"count"`
 	Exception     string    `json:"exception"`

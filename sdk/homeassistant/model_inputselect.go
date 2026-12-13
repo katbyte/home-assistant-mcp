@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// InputSelect is the "InputSelect" schema.
+// InputSelect is what a real server was seen to answer, which the document does not say.
 type InputSelect struct {
 	Icon    string   `json:"icon,omitempty"`
 	Id      string   `json:"id"`

@@ -8,13 +8,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/katbyte/home-assistant-mcp/sdk/pandorest/shapes"
+	"github.com/katbyte/pandorest/shapes"
 )
 
 func TestAPathIsFiledUnderTheAddressThatFitsItBest(t *testing.T) {
 	t.Parallel()
 
-	declared := []string{"/api/", "/api/states", "/api/states/{entity_id}", "/api/config/{domain}/config/{config_key}", "/api/config/config_entries/flow", "/api/config/config_entries/flow/{flow_id}", "/api/hassio/{path}", "/api/history/period", "/api/history/period/{datetime}", "/api/map_tiles/raster/{z}/{x}/{y}.png", "/api/hls/{token}/segment/{sequence}.m4s", "/api/hls/{token}/segment/{sequence}.{part_num}.m4s"}
+	declared := []string{"/api/", "/api/states", "/api/states/{entity_id}", "/api/config/{domain}/config/{config_key}", "/api/config/config_entries/flow", "/api/config/config_entries/flow/{flow_id}", "/api/hassio/{path}", "/api/history/period", "/api/history/period/{datetime}", "/api/map_tiles/raster/{z}/{x}/{y}.png", "/api/hls/{token}/segment/{sequence}.m4s", "/api/hls/{token}/segment/{sequence}.{part_num}.m4s", "/api/hassio_ingress/{token}/{path}"}
 
 	for path, want := range map[string]string{
 		"/api/":                     "/api/",
@@ -24,7 +24,11 @@ func TestAPathIsFiledUnderTheAddressThatFitsItBest(t *testing.T) {
 		"/api/config/config_entries/flow":          "/api/config/config_entries/flow",
 		"/api/config/config_entries/flow/abc":      "/api/config/config_entries/flow/{flow_id}",
 		// the last part of an address takes the rest of a path
-		"/api/hassio/addons/core_ssh/info":     "/api/hassio/{path}",
+		"/api/hassio/addons/core_ssh/info": "/api/hassio/{path}",
+		"/api/hassio_ingress/abc/a/b.js":   "/api/hassio_ingress/{token}/{path}",
+		// or none of it, after a slash
+		"/api/hassio_ingress/abc/":             "/api/hassio_ingress/{token}/{path}",
+		"/api/hassio_ingress/abc":              "",
 		"/api/history/period":                  "/api/history/period",
 		"/api/history/period/2026-12-01T00:00": "/api/history/period/{datetime}",
 		// a part that is a name and more

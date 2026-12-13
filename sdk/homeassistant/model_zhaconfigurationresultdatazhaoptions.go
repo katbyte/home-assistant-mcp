@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ZhaConfigurationResultDataZhaOptions is the "ZhaConfigurationResultDataZhaOptions" schema.
+// ZhaConfigurationResultDataZhaOptions is what a real server was seen to answer, which the document does not say.
 type ZhaConfigurationResultDataZhaOptions struct {
 	ConsiderUnavailableBattery int     `json:"consider_unavailable_battery"`
 	ConsiderUnavailableMains   int     `json:"consider_unavailable_mains"`

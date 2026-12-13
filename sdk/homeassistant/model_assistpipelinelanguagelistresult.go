@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// AssistPipelineLanguageListResult is the "AssistPipelineLanguageListResult" schema.
+// AssistPipelineLanguageListResult is what a real server was seen to answer, which the document does not say.
 type AssistPipelineLanguageListResult struct {
 	Languages []string `json:"languages"`
 }

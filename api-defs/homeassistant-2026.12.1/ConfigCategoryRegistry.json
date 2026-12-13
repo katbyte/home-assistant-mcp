@@ -176,7 +176,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ConfigCategoryRegistryCreateFields",

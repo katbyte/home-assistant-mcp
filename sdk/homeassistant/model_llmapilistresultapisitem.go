@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// LlmApiListResultApisItem is the "LlmApiListResultApisItem" schema.
+// LlmApiListResultApisItem is what a real server was seen to answer, which the document does not say.
 type LlmApiListResultApisItem struct {
 	Id            string `json:"id"`
 	Name          string `json:"name"`

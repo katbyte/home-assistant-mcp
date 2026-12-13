@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// IntegrationSetupInfoResultItem is the "IntegrationSetupInfoResultItem" schema.
+// IntegrationSetupInfoResultItem is what a real server was seen to answer, which the document does not say.
 type IntegrationSetupInfoResultItem struct {
 	Domain  string  `json:"domain"`
 	Seconds float64 `json:"seconds"`

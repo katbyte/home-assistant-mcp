@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostConversationProcessAnswerResponse is an object the document declares inline.
+// PostConversationProcessAnswerResponse is what a real server was seen to answer, which the document does not say.
 type PostConversationProcessAnswerResponse struct {
 	Card         map[string]any                               `json:"card"`
 	Data         *PostConversationProcessAnswerResponseData   `json:"data"`

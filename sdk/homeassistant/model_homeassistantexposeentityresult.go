@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// HomeassistantExposeEntityResult is the "HomeassistantExposeEntityResult" schema.
+// HomeassistantExposeEntityResult is what a real server was seen to answer, which the document does not say.
 type HomeassistantExposeEntityResult struct {
 	ChangedEntityIds []string `json:"changed_entity_ids"`
 }

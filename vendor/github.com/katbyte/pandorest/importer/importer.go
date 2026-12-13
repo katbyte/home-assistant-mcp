@@ -20,13 +20,18 @@ import (
 	"github.com/katbyte/pandorest/importer/workarounds"
 	"github.com/katbyte/pandorest/jsonrpc"
 	"github.com/katbyte/pandorest/openapi"
+	"github.com/katbyte/pandorest/shapes"
 )
 
 // Import loads a service's document, applies the workarounds among all that
 // are for it and returns the definitions. log receives one line per
 // workaround applied and per warning.
 func Import(cfg config.Service, all []workarounds.Workaround, log func(string)) (*definitions.Service, error) {
-	spec, err := LoadDocument(cfg, log)
+	answers, err := seenAnswers(cfg, log)
+	if err != nil {
+		return nil, err
+	}
+	spec, err := readDocument(cfg, answers, log)
 	if err != nil {
 		return nil, err
 	}
@@ -35,16 +40,32 @@ func Import(cfg config.Service, all []workarounds.Workaround, log func(string)) 
 		return nil, err
 	}
 
+	// after the workarounds, since one may say an answer is JSON without saying what it holds
+	if cfg.Document != config.JSONRPCDocument {
+		learnAnswers(spec, answers)
+	}
+
 	return FromSpec(cfg, spec, applied, log)
 }
 
 // LoadDocument reads the service's vendored document as the kind its config says: an OpenAPI document, or a JSON-RPC method
-// description read into one, whose notes on what it folded are logged.
+// description read into one, whose notes on what it folded are logged. With LearnAnswers, a JSON-RPC method's untyped answer is what a
+// real server was seen to answer; an OpenAPI document's are typed by Import, after the workarounds.
 func LoadDocument(cfg config.Service, log func(string)) (*openapi.Spec, error) {
+	answers, err := seenAnswers(cfg, log)
+	if err != nil {
+		return nil, err
+	}
+
+	return readDocument(cfg, answers, log)
+}
+
+// readDocument is LoadDocument with the answers seen already read.
+func readDocument(cfg config.Service, answers shapes.File, log func(string)) (*openapi.Spec, error) {
 	if cfg.Document != config.JSONRPCDocument {
 		return openapi.Load(cfg.Path(cfg.Spec))
 	}
-	spec, notes, err := jsonrpc.LoadWith(cfg.Path(cfg.Spec), cfg.Name, cfg.Version, jsonrpc.Options{Separator: cfg.MethodSeparator, Ungrouped: cfg.Ungrouped})
+	spec, notes, err := jsonrpc.LoadWith(cfg.Path(cfg.Spec), cfg.Name, cfg.Version, jsonrpc.Options{Separator: cfg.MethodSeparator, Ungrouped: cfg.Ungrouped, MixedUnions: cfg.MixedUnions, Tuples: cfg.Tuples, IgnoreSpacing: cfg.IgnoreSpacing, Answers: answers})
 	if err != nil {
 		return nil, err
 	}

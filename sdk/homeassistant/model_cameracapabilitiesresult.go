@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// CameraCapabilitiesResult is the "CameraCapabilitiesResult" schema.
+// CameraCapabilitiesResult is what a real server was seen to answer, which the document does not say.
 type CameraCapabilitiesResult struct {
 	FrontendStreamTypes []string `json:"frontend_stream_types"`
 	TwoWayAudio         bool     `json:"two_way_audio"`

@@ -174,7 +174,8 @@
             "Type": "Integer"
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "FlowResultDataSchema",
@@ -262,7 +263,8 @@
             "Type": "String"
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "FlowResultDataSchemaDescription",
@@ -275,7 +277,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "FlowResultResult",
@@ -447,7 +450,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "FlowResultResultSupportedSubentryTypes",
@@ -460,7 +464,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

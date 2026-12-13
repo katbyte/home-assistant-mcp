@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// AuthCurrentUserResult is the "AuthCurrentUserResult" schema.
+// AuthCurrentUserResult is what a real server was seen to answer, which the document does not say.
 type AuthCurrentUserResult struct {
 	Credentials []AuthCurrentUserResultCredentialsItem `json:"credentials"`
 	Id          UserID                                 `json:"id"`

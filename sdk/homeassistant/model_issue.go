@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// Issue is the "Issue" schema.
+// Issue is what a real server was seen to answer, which the document does not say.
 type Issue struct {
 	BreaksInHaVersion       string         `json:"breaks_in_ha_version"`
 	Created                 Time           `json:"created"`

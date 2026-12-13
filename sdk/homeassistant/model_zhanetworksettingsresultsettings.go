@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ZhaNetworkSettingsResultSettings is the "ZhaNetworkSettingsResultSettings" schema.
+// ZhaNetworkSettingsResultSettings is what a real server was seen to answer, which the document does not say.
 type ZhaNetworkSettingsResultSettings struct {
 	BackupTime  Time                                         `json:"backup_time"`
 	NetworkInfo *ZhaNetworkSettingsResultSettingsNetworkInfo `json:"network_info"`

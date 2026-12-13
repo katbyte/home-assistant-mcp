@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// EntityEntry is the "EntityEntry" schema.
+// EntityEntry is what a real server was seen to answer, which the document does not say.
 type EntityEntry struct {
 	Aliases             []*string                 `json:"aliases"`
 	AreaId              AreaID                    `json:"area_id"`

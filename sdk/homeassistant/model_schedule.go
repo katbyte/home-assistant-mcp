@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// Schedule is the "Schedule" schema.
+// Schedule is what a real server was seen to answer, which the document does not say.
 type Schedule struct {
 	Friday    []ScheduleTime `json:"friday"`
 	Icon      string         `json:"icon,omitempty"`

@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// TraceGetResult is the "TraceGetResult" schema.
+// TraceGetResult is what a real server was seen to answer, which the document does not say.
 type TraceGetResult struct {
 	BlueprintInputs any                                       `json:"blueprint_inputs"`
 	Config          map[string]any                            `json:"config"`

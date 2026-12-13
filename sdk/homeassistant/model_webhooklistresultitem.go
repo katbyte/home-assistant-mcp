@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// WebhookListResultItem is the "WebhookListResultItem" schema.
+// WebhookListResultItem is what a real server was seen to answer, which the document does not say.
 type WebhookListResultItem struct {
 	AllowedMethods []string `json:"allowed_methods"`
 	Domain         string   `json:"domain"`

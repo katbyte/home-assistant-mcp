@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostConfigSceneConfigByConfigKeyAnswer is an object the document declares inline.
+// PostConfigSceneConfigByConfigKeyAnswer is what a real server was seen to answer, which the document does not say.
 type PostConfigSceneConfigByConfigKeyAnswer struct {
 	Result string `json:"result"`
 }

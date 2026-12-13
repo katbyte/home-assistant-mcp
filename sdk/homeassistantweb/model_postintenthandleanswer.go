@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostIntentHandleAnswer is an object the document declares inline.
+// PostIntentHandleAnswer is what a real server was seen to answer, which the document does not say.
 type PostIntentHandleAnswer struct {
 	Card         map[string]any              `json:"card"`
 	Data         *PostIntentHandleAnswerData `json:"data"`

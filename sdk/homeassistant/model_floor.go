@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// Floor is the "Floor" schema.
+// Floor is what a real server was seen to answer, which the document does not say.
 type Floor struct {
 	Aliases    []string  `json:"aliases"`
 	CreatedAt  UnixFloat `json:"created_at"`

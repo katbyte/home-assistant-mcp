@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ZhaDevicesResultItemSignatureEndpointsValue is the "ZhaDevicesResultItemSignatureEndpointsValue" schema.
+// ZhaDevicesResultItemSignatureEndpointsValue is what a real server was seen to answer, which the document does not say.
 type ZhaDevicesResultItemSignatureEndpointsValue struct {
 	DeviceType     string   `json:"device_type"`
 	InputClusters  []string `json:"input_clusters"`

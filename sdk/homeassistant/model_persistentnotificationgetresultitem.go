@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// PersistentNotificationGetResultItem is the "PersistentNotificationGetResultItem" schema.
+// PersistentNotificationGetResultItem is what a real server was seen to answer, which the document does not say.
 type PersistentNotificationGetResultItem struct {
 	CreatedAt      Time   `json:"created_at"`
 	Message        string `json:"message"`

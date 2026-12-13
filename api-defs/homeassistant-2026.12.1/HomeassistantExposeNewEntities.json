@@ -93,7 +93,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "HomeassistantExposeNewEntitiesSetFields",

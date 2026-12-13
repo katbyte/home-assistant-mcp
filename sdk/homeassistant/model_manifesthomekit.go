@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ManifestHomekit is the "ManifestHomekit" schema.
+// ManifestHomekit is what a real server was seen to answer, which the document does not say.
 type ManifestHomekit struct {
 	Models []string `json:"models"`
 }

@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// Label is the "Label" schema.
+// Label is what a real server was seen to answer, which the document does not say.
 type Label struct {
 	Color       string    `json:"color"`
 	CreatedAt   UnixFloat `json:"created_at"`

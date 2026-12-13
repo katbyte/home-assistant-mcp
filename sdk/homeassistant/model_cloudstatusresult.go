@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// CloudStatusResult is the "CloudStatusResult" schema.
+// CloudStatusResult is what a real server was seen to answer, which the document does not say.
 type CloudStatusResult struct {
 	AutoLogin  any    `json:"auto_login"`
 	Cloud      string `json:"cloud"`

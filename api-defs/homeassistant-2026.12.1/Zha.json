@@ -159,7 +159,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaConfigurationResultData",
@@ -174,7 +175,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaConfigurationResultSchemas",
@@ -194,7 +196,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDeviceFields",
@@ -427,7 +430,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDeviceResultEntitiesItem",
@@ -450,7 +454,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDeviceResultSignature",
@@ -493,7 +498,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDeviceResultSignatureEndpointsValue",
@@ -537,7 +543,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDevicesResultItem",
@@ -760,7 +767,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDevicesResultItemEntitiesItem",
@@ -783,7 +791,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDevicesResultItemSignature",
@@ -826,7 +835,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDevicesResultItemSignatureEndpointsValue",
@@ -870,7 +880,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaGroupFields",
@@ -918,7 +929,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaGroupResultMembersItem",
@@ -952,7 +964,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaGroupResultMembersItemDevice",
@@ -1171,7 +1184,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaGroupResultMembersItemDeviceEntitiesItem",
@@ -1194,7 +1208,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaGroupResultMembersItemDeviceSignature",
@@ -1237,7 +1252,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaGroupResultMembersItemDeviceSignatureEndpointsValue",
@@ -1281,7 +1297,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaGroupsResultItem",
@@ -1315,7 +1332,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaGroupsResultItemMembersItem",
@@ -1349,7 +1367,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaGroupsResultItemMembersItemDevice",
@@ -1568,7 +1587,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaGroupsResultItemMembersItemDeviceEntitiesItem",
@@ -1591,7 +1611,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaGroupsResultItemMembersItemDeviceSignature",
@@ -1634,7 +1655,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaGroupsResultItemMembersItemDeviceSignatureEndpointsValue",
@@ -1678,7 +1700,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostIntentHandleAnswerDataSuccess is an object the document declares inline.
+// PostIntentHandleAnswerDataSuccess is what a real server was seen to answer, which the document does not say.
 type PostIntentHandleAnswerDataSuccess struct {
 	Id   string `json:"id"`
 	Name string `json:"name"`

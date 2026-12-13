@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ZhaGroupAddResultMembersItem is the "ZhaGroupAddResultMembersItem" schema.
+// ZhaGroupAddResultMembersItem is what a real server was seen to answer, which the document does not say.
 type ZhaGroupAddResultMembersItem struct {
 	Device     *ZhaGroupAddResultMembersItemDevice `json:"device"`
 	EndpointId int                                 `json:"endpoint_id"`

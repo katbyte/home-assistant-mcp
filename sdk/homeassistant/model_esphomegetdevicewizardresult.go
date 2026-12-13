@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// EsphomeGetDeviceWizardResult is the "EsphomeGetDeviceWizardResult" schema.
+// EsphomeGetDeviceWizardResult is what a real server was seen to answer, which the document does not say.
 type EsphomeGetDeviceWizardResult struct {
 	Pages []any `json:"pages"`
 }

@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// ShoppingListItem is the "ShoppingListItem" schema.
+// ShoppingListItem is what a real server was seen to answer, which the document does not say.
 type ShoppingListItem struct {
 	Complete bool   `json:"complete"`
 	Id       string `json:"id"`

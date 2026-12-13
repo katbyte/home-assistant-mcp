@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// MarketplaceRepositoriesRemovedResultItem is the "MarketplaceRepositoriesRemovedResultItem" schema.
+// MarketplaceRepositoriesRemovedResultItem is what a real server was seen to answer, which the document does not say.
 type MarketplaceRepositoriesRemovedResultItem struct {
 	Acknowledged bool   `json:"acknowledged"`
 	Link         string `json:"link"`

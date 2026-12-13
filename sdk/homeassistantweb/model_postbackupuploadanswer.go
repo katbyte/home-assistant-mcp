@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostBackupUploadAnswer is an object the document declares inline.
+// PostBackupUploadAnswer is what a real server was seen to answer, which the document does not say.
 type PostBackupUploadAnswer struct {
 	BackupId string `json:"backup_id"`
 }

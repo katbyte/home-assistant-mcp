@@ -97,6 +97,23 @@ func Validate(svc *Service) error {
 		for _, f := range m.Fields {
 			check(name+"."+f.Name, f.Type)
 		}
+		if m.ExtraKeys && slices.ContainsFunc(m.Fields, func(f Field) bool { return f.Name == "Extra" }) && slices.ContainsFunc(m.Fields, func(f Field) bool { return f.Name == "OtherKeys" }) {
+			problems = append(problems, name+": keeps extra keys and has fields called both Extra and OtherKeys, so they have nowhere to go")
+		}
+		if m.ExtraKeys && len(m.Fields) == 0 {
+			problems = append(problems, name+": keeps extra keys and has no fields, which is a map")
+		}
+		if m.Tuple && (len(m.Fields) == 0 || m.ExtraKeys) {
+			problems = append(problems, name+": is read from a list and has no fields, or keeps extra keys a list has no place for")
+		}
+		for _, member := range m.Members {
+			if (member.Model == "") == (member.Value == nil) {
+				problems = append(problems, name+": has a member that is neither a model nor a plain value, or both")
+			}
+			if member.Value != nil {
+				check(name+" member", *member.Value)
+			}
+		}
 	}
 	if len(problems) > 0 {
 		slices.Sort(problems)

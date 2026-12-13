@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// HttpConfigResultStable is the "HttpConfigResultStable" schema.
+// HttpConfigResultStable is what a real server was seen to answer, which the document does not say.
 type HttpConfigResultStable struct {
 	CorsAllowedOrigins       []string `json:"cors_allowed_origins"`
 	CreatedAt                Time     `json:"created_at"`

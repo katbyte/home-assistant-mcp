@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// TraceGetResultTraceValueItemChildId is the "TraceGetResultTraceValueItemChildId" schema.
+// TraceGetResultTraceValueItemChildId is what a real server was seen to answer, which the document does not say.
 type TraceGetResultTraceValueItemChildId struct {
 	Domain string `json:"domain"`
 	ItemId string `json:"item_id"`

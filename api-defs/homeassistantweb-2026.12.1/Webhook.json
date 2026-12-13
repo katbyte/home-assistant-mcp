@@ -200,7 +200,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PostWebhookByWebhookIdAnswerEntities",
@@ -213,7 +214,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PostWebhookByWebhookIdAnswerUnitSystem",
@@ -282,7 +284,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PutWebhookByWebhookIdAnswer",
@@ -391,7 +394,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PutWebhookByWebhookIdAnswerEntities",
@@ -404,7 +408,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PutWebhookByWebhookIdAnswerUnitSystem",
@@ -473,7 +478,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

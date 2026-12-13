@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// SearchRelatedResult is the "SearchRelatedResult" schema.
+// SearchRelatedResult is what a real server was seen to answer, which the document does not say.
 type SearchRelatedResult struct {
 	Area        []AreaID        `json:"area,omitzero"`
 	Automation  []EntityID      `json:"automation,omitzero"`

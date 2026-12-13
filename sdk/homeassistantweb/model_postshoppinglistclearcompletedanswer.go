@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostShoppingListClearCompletedAnswer is an object the document declares inline.
+// PostShoppingListClearCompletedAnswer is what a real server was seen to answer, which the document does not say.
 type PostShoppingListClearCompletedAnswer struct {
 	Message string `json:"message"`
 }

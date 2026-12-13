@@ -471,7 +471,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDevicesBindableResultItemSignature",
@@ -514,7 +515,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDevicesBindableResultItemSignatureEndpointsValue",
@@ -558,7 +560,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDevicesClustersFields",
@@ -610,7 +613,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDevicesGroupableResultItem",
@@ -645,7 +649,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDevicesGroupableResultItemDevice",
@@ -864,7 +869,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDevicesGroupableResultItemDeviceEntitiesItem",
@@ -887,7 +893,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDevicesGroupableResultItemDeviceSignature",
@@ -930,7 +937,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDevicesGroupableResultItemDeviceSignatureEndpointsValue",
@@ -974,7 +982,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDevicesGroupableResultItemEntitiesItem",
@@ -998,7 +1007,8 @@
           "Nullable": true,
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaDevicesPermitFields",

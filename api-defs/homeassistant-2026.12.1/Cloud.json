@@ -204,7 +204,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "CloudUpdatePrefsFields",

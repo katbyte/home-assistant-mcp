@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// RecorderDatabaseUsageResultStatisticsItem is the "RecorderDatabaseUsageResultStatisticsItem" schema.
+// RecorderDatabaseUsageResultStatisticsItem is what a real server was seen to answer, which the document does not say.
 type RecorderDatabaseUsageResultStatisticsItem struct {
 	Source                   string `json:"source"`
 	StatisticId              string `json:"statistic_id"`

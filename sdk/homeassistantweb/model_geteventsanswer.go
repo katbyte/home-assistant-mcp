@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetEventsAnswer is an object the document declares inline.
+// GetEventsAnswer is what a real server was seen to answer, which the document does not say.
 type GetEventsAnswer struct {
 	Event         string `json:"event"`
 	ListenerCount int    `json:"listener_count"`

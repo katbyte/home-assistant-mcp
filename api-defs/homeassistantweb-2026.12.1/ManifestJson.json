@@ -148,7 +148,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetManifestJsonAnswerIcons",
@@ -185,7 +186,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetManifestJsonAnswerRelatedApplications",
@@ -206,7 +208,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetManifestJsonAnswerScreenshots",
@@ -235,7 +238,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// SubscribeEventsFields is the "SubscribeEventsFields" schema.
+// SubscribeEventsFields is what a real server was seen to answer, which the document does not say.
 type SubscribeEventsFields struct {
 	EventType string `json:"event_type"`
 }

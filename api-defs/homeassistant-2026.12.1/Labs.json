@@ -101,7 +101,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "LabsListResultFeaturesItem",
@@ -163,7 +164,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "LabsSubscribeFields",

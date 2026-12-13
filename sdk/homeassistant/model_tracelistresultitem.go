@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// TraceListResultItem is the "TraceListResultItem" schema.
+// TraceListResultItem is what a real server was seen to answer, which the document does not say.
 type TraceListResultItem struct {
 	Domain          string                   `json:"domain"`
 	Error           string                   `json:"error,omitempty"`

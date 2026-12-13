@@ -218,7 +218,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "DeviceAutomationConditionListResultItemMetadata",
@@ -232,7 +233,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ],
   "Constants": [

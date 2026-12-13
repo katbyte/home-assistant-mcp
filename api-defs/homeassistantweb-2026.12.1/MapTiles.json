@@ -343,7 +343,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetMapTilesTilejsonJsonAnswerVectorLayers",
@@ -388,7 +389,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetMapTilesTilejsonJsonAnswerVectorLayersFields",
@@ -582,7 +584,8 @@
             "Type": "String"
           }
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

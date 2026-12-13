@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ConfigEntityRegistryListResultItem is the "ConfigEntityRegistryListResultItem" schema.
+// ConfigEntityRegistryListResultItem is what a real server was seen to answer, which the document does not say.
 type ConfigEntityRegistryListResultItem struct {
 	AreaId           AreaID                    `json:"area_id"`
 	Categories       map[string]any            `json:"categories"`

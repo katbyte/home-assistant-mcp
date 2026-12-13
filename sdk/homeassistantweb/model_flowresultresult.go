@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// FlowResultResult is an object the document declares inline.
+// FlowResultResult is what a real server was seen to answer, which the document does not say.
 type FlowResultResult struct {
 	CreatedAt                          float64                                           `json:"created_at"`
 	DisabledBy                         any                                               `json:"disabled_by"`

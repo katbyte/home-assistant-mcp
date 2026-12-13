@@ -454,7 +454,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AssistPipelinePipelineListResult",
@@ -480,7 +481,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "AssistPipelinePipelineSetPreferredFields",

@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// LoginFlowResult is the "LoginFlowResult" schema.
+// LoginFlowResult is what a real server was seen to answer, which the document does not say.
 type LoginFlowResult struct {
 	DataSchema              []LoginFlowResultDataSchema `json:"data_schema,omitzero"`
 	Description             string                      `json:"description,omitempty"`

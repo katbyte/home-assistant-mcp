@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// VacuumGetSegmentsResult is the "VacuumGetSegmentsResult" schema.
+// VacuumGetSegmentsResult is what a real server was seen to answer, which the document does not say.
 type VacuumGetSegmentsResult struct {
 	Segments []VacuumGetSegmentsResultSegmentsItem `json:"segments"`
 }

@@ -6,10 +6,10 @@ import (
 	"encoding/json"
 	"errors"
 	"os"
-	"sync"
 
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistantws"
-	"github.com/katbyte/home-assistant-mcp/sdk/pandorest/shapes"
+	"github.com/katbyte/home-assistant-mcp/sdk/pandorest/workarounds"
+	"github.com/katbyte/pandorest/shapes"
 )
 
 // The settings .scripts/testenv.sh prints, and the one that asks for answers to be noted.
@@ -57,15 +57,13 @@ type Env struct {
 	broker     string
 	answers    string
 	webAnswers string
-	mu         sync.Mutex
-	seen       shapes.File
-	webSeen    shapes.File
-	failed     error
+	seen       *shapes.Notes
+	webSeen    *shapes.Notes
 }
 
 // FromEnv reads the throwaway Home Assistant from the environment, ErrNotStarted when there is none.
 func FromEnv() (*Env, error) {
-	e := &Env{Server: os.Getenv(EnvServer), Token: os.Getenv(EnvToken), broker: os.Getenv(EnvBroker), answers: os.Getenv(EnvAnswers), webAnswers: os.Getenv(EnvWebAnswers), seen: shapes.File{}, webSeen: shapes.File{}}
+	e := &Env{Server: os.Getenv(EnvServer), Token: os.Getenv(EnvToken), broker: os.Getenv(EnvBroker), answers: os.Getenv(EnvAnswers), webAnswers: os.Getenv(EnvWebAnswers), seen: &shapes.Notes{Rules: workarounds.Answers}, webSeen: &shapes.Notes{Rules: workarounds.WebAnswers}}
 	if e.Server == "" || e.Token == "" {
 		return nil, ErrNotStarted
 	}
@@ -84,45 +82,18 @@ func (e *Env) Connect(opts ...homeassistantws.Option) (*homeassistantws.Conn, er
 }
 
 // note merges the shape of one answer into what has been seen.
-func (e *Env) note(method string, answer json.RawMessage) {
-	seen, err := shapes.Of(method, answer)
+func (e *Env) note(method string, answer json.RawMessage) { e.seen.Note(method, answer) }
 
-	e.mu.Lock()
-	defer e.mu.Unlock()
-
-	if err != nil {
-		e.failed = errors.Join(e.failed, err)
-
-		return
-	}
-	e.seen[method] = shapes.Merge(e.seen[method], seen)
-}
-
-// Save merges what was seen this run into the files of answers, where one was named. A suite calls it once, after its tests.
+// Save merges what was seen this run into the files of answers, where one was named. A suite calls it once, after its tests. After an
+// answer that could not be read, or one of the web API's at an address its document does not declare, nothing is saved to that file.
 func (e *Env) Save() error {
-	e.mu.Lock()
-	defer e.mu.Unlock()
-
-	if e.failed != nil {
-		return e.failed
+	var errs []error
+	if e.answers != "" {
+		errs = append(errs, e.seen.Save(e.answers))
+	}
+	if e.webAnswers != "" {
+		errs = append(errs, e.webSeen.Save(e.webAnswers))
 	}
 
-	return errors.Join(merge(e.answers, e.seen), merge(e.webAnswers, e.webSeen))
-}
-
-// merge merges what was seen into a file of answers, when one was named.
-func merge(file string, seen shapes.File) error {
-	if file == "" {
-		return nil
-	}
-
-	kept, err := shapes.Load(file)
-	if err != nil {
-		return err
-	}
-	for key, shape := range seen {
-		kept[key] = shapes.Merge(kept[key], shape)
-	}
-
-	return kept.Save(file)
+	return errors.Join(errs...)
 }

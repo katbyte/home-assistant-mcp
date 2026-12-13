@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// GetConfigResultUnitSystem is the "GetConfigResultUnitSystem" schema.
+// GetConfigResultUnitSystem is what a real server was seen to answer, which the document does not say.
 type GetConfigResultUnitSystem struct {
 	AccumulatedPrecipitation string `json:"accumulated_precipitation"`
 	Area                     string `json:"area"`

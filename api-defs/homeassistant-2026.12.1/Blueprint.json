@@ -242,7 +242,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BlueprintImportResultBlueprint",
@@ -257,7 +258,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BlueprintListFields",
@@ -327,7 +329,8 @@
             "Type": "String"
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BlueprintMetadataInputValue",
@@ -363,7 +366,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BlueprintSaveFields",
@@ -421,7 +425,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BlueprintSubstituteFields",

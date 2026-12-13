@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// BackupConfigInfoResult is the "BackupConfigInfoResult" schema.
+// BackupConfigInfoResult is what a real server was seen to answer, which the document does not say.
 type BackupConfigInfoResult struct {
 	Config *BackupConfigInfoResultConfig `json:"config"`
 }

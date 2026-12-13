@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// TtsEngineGetResult is the "TtsEngineGetResult" schema.
+// TtsEngineGetResult is what a real server was seen to answer, which the document does not say.
 type TtsEngineGetResult struct {
 	Provider *TtsEngineGetResultProvider `json:"provider"`
 }

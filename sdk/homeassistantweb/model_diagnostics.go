@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// Diagnostics is the "Diagnostics" schema.
+// Diagnostics is what a real server was seen to answer, which the document does not say.
 type Diagnostics struct {
 	CustomComponents    map[string]DiagnosticsCustomComponents `json:"custom_components"`
 	Data                any                                    `json:"data"`

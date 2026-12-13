@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostWebhookByWebhookIdAnswerEntities is an object the document declares inline.
+// PostWebhookByWebhookIdAnswerEntities is what a real server was seen to answer, which the document does not say.
 type PostWebhookByWebhookIdAnswerEntities struct {
 	Disabled bool `json:"disabled"`
 }

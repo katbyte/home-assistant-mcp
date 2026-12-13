@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ConfigEntityRegistryUpdateResult is the "ConfigEntityRegistryUpdateResult" schema.
+// ConfigEntityRegistryUpdateResult is what a real server was seen to answer, which the document does not say.
 type ConfigEntityRegistryUpdateResult struct {
 	EntityEntry *EntityEntry `json:"entity_entry"`
 }

@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetConfigAnswerLogging is an object the document declares inline.
+// GetConfigAnswerLogging is what a real server was seen to answer, which the document does not say.
 type GetConfigAnswerLogging struct {
 	LogFileDisabledReason any `json:"log_file_disabled_reason"`
 }

@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// AutomationConfigResult is the "AutomationConfigResult" schema.
+// AutomationConfigResult is what a real server was seen to answer, which the document does not say.
 type AutomationConfigResult struct {
 	Config map[string]any `json:"config"`
 }

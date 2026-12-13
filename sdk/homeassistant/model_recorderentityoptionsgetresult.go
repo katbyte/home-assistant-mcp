@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// RecorderEntityOptionsGetResult is the "RecorderEntityOptionsGetResult" schema.
+// RecorderEntityOptionsGetResult is what a real server was seen to answer, which the document does not say.
 type RecorderEntityOptionsGetResult struct {
 	RecordingDisabledBy any `json:"recording_disabled_by"`
 }

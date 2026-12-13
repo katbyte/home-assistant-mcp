@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// GetConfigResult is the "GetConfigResult" schema.
+// GetConfigResult is what a real server was seen to answer, which the document does not say.
 type GetConfigResult struct {
 	AllowlistExternalDirs []string                   `json:"allowlist_external_dirs"`
 	AllowlistExternalUrls []any                      `json:"allowlist_external_urls"`

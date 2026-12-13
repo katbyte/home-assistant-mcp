@@ -56,7 +56,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PostConversationProcessAnswerResponse",
@@ -106,7 +107,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PostConversationProcessAnswerResponseData",
@@ -134,7 +136,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PostConversationProcessAnswerResponseDataSuccess",
@@ -163,7 +166,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PostConversationProcessAnswerResponseSpeech",
@@ -177,7 +181,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PostConversationProcessAnswerResponseSpeechPlain",
@@ -198,7 +203,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PostConversationProcessRequest",

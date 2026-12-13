@@ -189,7 +189,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "InputDatetimeCreateFields",

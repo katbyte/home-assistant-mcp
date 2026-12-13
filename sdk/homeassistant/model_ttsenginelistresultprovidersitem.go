@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// TtsEngineListResultProvidersItem is the "TtsEngineListResultProvidersItem" schema.
+// TtsEngineListResultProvidersItem is what a real server was seen to answer, which the document does not say.
 type TtsEngineListResultProvidersItem struct {
 	EngineId           string   `json:"engine_id"`
 	Name               string   `json:"name,omitempty"`

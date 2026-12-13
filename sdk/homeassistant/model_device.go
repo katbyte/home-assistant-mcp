@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// Device is the "Device" schema.
+// Device is what a real server was seen to answer, which the document does not say.
 type Device struct {
 	AreaId                  AreaID           `json:"area_id"`
 	ConfigEntries           []ConfigEntryID  `json:"config_entries,omitzero"`

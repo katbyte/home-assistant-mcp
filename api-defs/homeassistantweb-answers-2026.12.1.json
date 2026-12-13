@@ -95,6 +95,11 @@
       }
     }
   },
+  "DELETE /api/hassio_ingress/{token}/{path}": {
+    "kinds": [
+      "file"
+    ]
+  },
   "DELETE /api/repairs/issues/fix/{flow_id}": {
     "kinds": [
       "object"
@@ -1576,6 +1581,11 @@
     }
   },
   "GET /api/hassio/{path}": {
+    "kinds": [
+      "file"
+    ]
+  },
+  "GET /api/hassio_ingress/{token}/{path}": {
     "kinds": [
       "file"
     ]
@@ -4553,6 +4563,11 @@
       }
     }
   },
+  "PATCH /api/hassio_ingress/{token}/{path}": {
+    "kinds": [
+      "file"
+    ]
+  },
   "POST /api/backup/upload": {
     "kinds": [
       "object"
@@ -5443,6 +5458,11 @@
       }
     }
   },
+  "POST /api/hassio_ingress/{token}/{path}": {
+    "kinds": [
+      "file"
+    ]
+  },
   "POST /api/image/upload": {
     "kinds": [
       "object"
@@ -6284,6 +6304,11 @@
     "optional": [
       "ha_auth_provider",
       "refresh_token"
+    ]
+  },
+  "PUT /api/hassio_ingress/{token}/{path}": {
+    "kinds": [
+      "file"
     ]
   },
   "PUT /api/webhook/{webhook_id}": {

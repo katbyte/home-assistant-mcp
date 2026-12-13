@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// BlueprintImportResultBlueprint is the "BlueprintImportResultBlueprint" schema.
+// BlueprintImportResultBlueprint is what a real server was seen to answer, which the document does not say.
 type BlueprintImportResultBlueprint struct {
 	Metadata *BlueprintMetadata `json:"metadata"`
 }

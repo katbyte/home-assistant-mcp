@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// RecorderDatabaseUsageResult is the "RecorderDatabaseUsageResult" schema.
+// RecorderDatabaseUsageResult is what a real server was seen to answer, which the document does not say.
 type RecorderDatabaseUsageResult struct {
 	Duration    float64                                     `json:"duration"`
 	Entities    []RecorderDatabaseUsageResultEntitiesItem   `json:"entities"`

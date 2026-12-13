@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// BackupInfoResultBackupsItem is the "BackupInfoResultBackupsItem" schema.
+// BackupInfoResultBackupsItem is what a real server was seen to answer, which the document does not say.
 type BackupInfoResultBackupsItem struct {
 	Addons                []BackupInfoResultBackupsItemAddonsItem           `json:"addons"`
 	Agents                map[string]BackupInfoResultBackupsItemAgentsValue `json:"agents"`

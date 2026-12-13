@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostEventsByEventTypeAnswer is an object the document declares inline.
+// PostEventsByEventTypeAnswer is what a real server was seen to answer, which the document does not say.
 type PostEventsByEventTypeAnswer struct {
 	Message string `json:"message"`
 }

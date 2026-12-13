@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// FlowResultDataSchema is an object the document declares inline.
+// FlowResultDataSchema is what a real server was seen to answer, which the document does not say.
 type FlowResultDataSchema struct {
 	Default     any                              `json:"default,omitempty"`
 	Description *FlowResultDataSchemaDescription `json:"description,omitempty"`

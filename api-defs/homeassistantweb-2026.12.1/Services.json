@@ -95,7 +95,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetServicesAnswerServices",
@@ -160,7 +161,8 @@
             }
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetServicesAnswerServicesDescriptionPlaceholders",
@@ -205,7 +207,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetServicesAnswerServicesTarget",
@@ -238,7 +241,8 @@
             }
           }
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

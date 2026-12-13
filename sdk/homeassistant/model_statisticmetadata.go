@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// StatisticMetadata is the "StatisticMetadata" schema.
+// StatisticMetadata is what a real server was seen to answer, which the document does not say.
 type StatisticMetadata struct {
 	DisplayUnitOfMeasurement    string `json:"display_unit_of_measurement"`
 	HasMean                     bool   `json:"has_mean"`

@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ManifestUsbItem is the "ManifestUsbItem" schema.
+// ManifestUsbItem is what a real server was seen to answer, which the document does not say.
 type ManifestUsbItem struct {
 	Description  string   `json:"description,omitempty"`
 	KnownDevices []string `json:"known_devices"`

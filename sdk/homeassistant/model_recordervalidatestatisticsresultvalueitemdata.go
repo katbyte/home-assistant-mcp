@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// RecorderValidateStatisticsResultValueItemData is the "RecorderValidateStatisticsResultValueItemData" schema.
+// RecorderValidateStatisticsResultValueItemData is what a real server was seen to answer, which the document does not say.
 type RecorderValidateStatisticsResultValueItemData struct {
 	MetadataMeanType  int    `json:"metadata_mean_type,omitempty"`
 	MetadataUnit      string `json:"metadata_unit,omitempty"`

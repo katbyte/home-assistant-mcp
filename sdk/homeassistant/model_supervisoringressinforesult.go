@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// SupervisorIngressInfoResult is the "SupervisorIngressInfoResult" schema.
+// SupervisorIngressInfoResult is what a real server was seen to answer, which the document does not say.
 type SupervisorIngressInfoResult struct {
 	IngressUrl string `json:"ingress_url"`
 	Name       string `json:"name"`

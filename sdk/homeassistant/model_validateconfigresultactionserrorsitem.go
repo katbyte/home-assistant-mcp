@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ValidateConfigResultActionsErrorsItem is the "ValidateConfigResultActionsErrorsItem" schema.
+// ValidateConfigResultActionsErrorsItem is what a real server was seen to answer, which the document does not say.
 type ValidateConfigResultActionsErrorsItem struct {
 	Code                    string         `json:"code"`
 	Message                 string         `json:"message"`

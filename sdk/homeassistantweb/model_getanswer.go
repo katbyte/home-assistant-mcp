@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetAnswer is an object the document declares inline.
+// GetAnswer is what a real server was seen to answer, which the document does not say.
 type GetAnswer struct {
 	Message string `json:"message"`
 }

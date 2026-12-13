@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// CallServiceResult is the "CallServiceResult" schema.
+// CallServiceResult is what a real server was seen to answer, which the document does not say.
 type CallServiceResult struct {
 	Context  *Context `json:"context"`
 	Response any      `json:"response,omitempty"`

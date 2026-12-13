@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ExplainTargetResult is the "ExplainTargetResult" schema.
+// ExplainTargetResult is what a real server was seen to answer, which the document does not say.
 type ExplainTargetResult struct {
 	Excludes []any                             `json:"excludes"`
 	Includes []ExplainTargetResultIncludesItem `json:"includes"`

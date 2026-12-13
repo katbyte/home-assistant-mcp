@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetHistoryPeriodAnswer is an object the document declares inline.
+// GetHistoryPeriodAnswer is what a real server was seen to answer, which the document does not say.
 type GetHistoryPeriodAnswer struct {
 	Attributes  map[string]string `json:"attributes"`
 	EntityId    string            `json:"entity_id"`

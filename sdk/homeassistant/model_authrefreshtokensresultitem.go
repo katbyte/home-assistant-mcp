@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// AuthRefreshTokensResultItem is the "AuthRefreshTokensResultItem" schema.
+// AuthRefreshTokensResultItem is what a real server was seen to answer, which the document does not say.
 type AuthRefreshTokensResultItem struct {
 	AuthProviderType string `json:"auth_provider_type"`
 	ClientIcon       any    `json:"client_icon"`

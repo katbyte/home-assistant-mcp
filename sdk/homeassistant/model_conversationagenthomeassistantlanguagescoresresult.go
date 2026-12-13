@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ConversationAgentHomeassistantLanguageScoresResult is the "ConversationAgentHomeassistantLanguageScoresResult" schema.
+// ConversationAgentHomeassistantLanguageScoresResult is what a real server was seen to answer, which the document does not say.
 type ConversationAgentHomeassistantLanguageScoresResult struct {
 	Languages         map[string]ConversationAgentHomeassistantLanguageScoresResultLanguagesValue `json:"languages"`
 	PreferredLanguage string                                                                      `json:"preferred_language"`

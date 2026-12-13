@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// TraceContextsResultValue is the "TraceContextsResultValue" schema.
+// TraceContextsResultValue is what a real server was seen to answer, which the document does not say.
 type TraceContextsResultValue struct {
 	Domain string `json:"domain"`
 	ItemId string `json:"item_id"`

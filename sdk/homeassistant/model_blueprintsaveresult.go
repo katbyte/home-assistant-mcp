@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// BlueprintSaveResult is the "BlueprintSaveResult" schema.
+// BlueprintSaveResult is what a real server was seen to answer, which the document does not say.
 type BlueprintSaveResult struct {
 	OverridesExisting bool `json:"overrides_existing"`
 }

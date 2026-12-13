@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// Area is the "Area" schema.
+// Area is what a real server was seen to answer, which the document does not say.
 type Area struct {
 	Aliases             []string  `json:"aliases"`
 	AreaId              AreaID    `json:"area_id"`

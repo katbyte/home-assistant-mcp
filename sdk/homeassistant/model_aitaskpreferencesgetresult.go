@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// AiTaskPreferencesGetResult is the "AiTaskPreferencesGetResult" schema.
+// AiTaskPreferencesGetResult is what a real server was seen to answer, which the document does not say.
 type AiTaskPreferencesGetResult struct {
 	AllowAutomaticEvaluation bool `json:"allow_automatic_evaluation"`
 	EvaluateEntityId         any  `json:"evaluate_entity_id"`

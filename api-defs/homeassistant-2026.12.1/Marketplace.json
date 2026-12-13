@@ -134,7 +134,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "MarketplaceSubscribeFields",

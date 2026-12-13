@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetManifestJsonAnswerIcons is an object the document declares inline.
+// GetManifestJsonAnswerIcons is what a real server was seen to answer, which the document does not say.
 type GetManifestJsonAnswerIcons struct {
 	Purpose string `json:"purpose"`
 	Sizes   string `json:"sizes"`

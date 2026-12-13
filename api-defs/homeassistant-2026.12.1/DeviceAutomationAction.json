@@ -149,7 +149,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "DeviceAutomationActionListResultItemMetadata",
@@ -163,7 +164,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

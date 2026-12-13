@@ -12,10 +12,9 @@ import (
 	"slices"
 	"strconv"
 	"strings"
-	"unicode"
 
-	"github.com/katbyte/home-assistant-mcp/sdk/pandorest/shapes"
 	"github.com/katbyte/home-assistant-mcp/sdk/pandorest/workarounds"
+	"github.com/katbyte/pandorest/shapes"
 )
 
 // webService is the name the web API's documents and generated package go by.
@@ -53,16 +52,6 @@ func webGroup(path string) string {
 	return name
 }
 
-// webTitle is what the records of an answer are named after: GetStatesEntityIdAnswer for GET /api/states/{entity_id}.
-func webTitle(verb, path string) string {
-	var out strings.Builder
-	for _, word := range strings.FieldsFunc(verb+"_"+strings.TrimPrefix(path, "/api"), func(r rune) bool { return r != '_' && !unicode.IsLetter(r) && !unicode.IsDigit(r) || r == '_' }) {
-		out.WriteString(strings.ToUpper(word[:1]) + word[1:])
-	}
-
-	return out.String() + "Answer"
-}
-
 // webKey is what a verb at an address is known by in the file of answers: GET /api/states/{entity_id}.
 func webKey(verb, path string) string {
 	return strings.ToUpper(verb) + " " + webPath(path)
@@ -73,29 +62,11 @@ func webAnswersFile(dir, release string) string {
 	return filepath.Join(dir, webService+"-answers-"+release+".json")
 }
 
-// schema is a described value as an OpenAPI document writes it, with every record in it written where it sits.
+// schema is a described value as an OpenAPI document writes it.
 func schema(d *described) map[string]any {
-	return schemaIn(d, nil)
-}
-
-// schemaIn is a described value as an OpenAPI document writes it. A record several places answer is written once into shared, under its
-// title, and referred to from each place; with no shared it is written where it sits like any other.
-func schemaIn(d *described, shared map[string]any) map[string]any {
 	out := map[string]any{}
 	if d == nil {
 		return out
-	}
-
-	if d.shared && shared != nil && len(d.Properties) > 0 {
-		if _, written := shared[d.Title]; !written {
-			// held before it is written, so a record that holds itself ends
-			shared[d.Title] = map[string]any{}
-			whole := *d
-			whole.shared = false
-			shared[d.Title] = schemaIn(&whole, shared)
-		}
-
-		return map[string]any{"$ref": "#/components/schemas/" + d.Title}
 	}
 
 	// a value or null is that value, marked as one that may be null
@@ -111,11 +82,11 @@ func schemaIn(d *described, shared map[string]any) map[string]any {
 	}
 	switch {
 	case len(choices) == 1:
-		out = schemaIn(choices[0], shared)
+		out = schema(choices[0])
 	case len(choices) > 1:
 		anyOf := make([]any, 0, len(choices))
 		for _, choice := range choices {
-			anyOf = append(anyOf, schemaIn(choice, shared))
+			anyOf = append(anyOf, schema(choice))
 		}
 		out["anyOf"] = anyOf
 	}
@@ -136,17 +107,17 @@ func schemaIn(d *described, shared map[string]any) map[string]any {
 		out["enum"] = d.Enum
 	}
 	if d.Items != nil {
-		out["items"] = schemaIn(d.Items, shared)
+		out["items"] = schema(d.Items)
 	}
 	if d.AdditionalProperties != nil {
-		out["additionalProperties"] = schemaIn(d.AdditionalProperties, shared)
+		out["additionalProperties"] = schema(d.AdditionalProperties)
 	}
 
 	if len(d.Properties) > 0 {
 		properties := map[string]any{}
 		var required []string
 		for name, property := range d.Properties {
-			properties[name] = schemaIn(property, shared)
+			properties[name] = schema(property)
 			if property.Required != nil && *property.Required {
 				required = append(required, name)
 			}
@@ -161,11 +132,10 @@ func schemaIn(d *described, shared map[string]any) map[string]any {
 	return out
 }
 
-// webDocument is the views as an OpenAPI document. answers is what a real Home Assistant was seen to answer, by webKey.
+// webDocument is the views as an OpenAPI document. answers is what a real Home Assistant was seen to answer, by webKey, which says whether an
+// address answers JSON; what the JSON holds is left to the import, which types it from the same answers (workarounds/answers.go).
 func webDocument(views []view, release string, answers shapes.File) (map[string]any, error) {
 	paths := map[string]any{}
-	// the records several addresses answer, each written once
-	shared := map[string]any{}
 	groups := map[string]bool{}
 	var clashes []string
 
@@ -252,15 +222,14 @@ func webDocument(views []view, release string, answers shapes.File) (map[string]
 			}
 
 			answer := map[string]any{"description": "What Home Assistant answers."}
-			// what a real Home Assistant was seen to answer settles it, and the source is gone by only for an address none was asked at
+			// whether a real Home Assistant was seen to answer JSON settles it, and the source is gone by only for an address none was asked at
 			file := map[string]any{"application/octet-stream": map[string]any{"schema": map[string]any{"type": "string", "format": "binary"}}}
+			anything := map[string]any{"application/json": map[string]any{"schema": map[string]any{}}}
 			switch seen := answers[webKey(verb.Verb, v.Path)]; {
 			case seen != nil && slices.Contains(seen.Kinds, shapes.NotJSON):
 				answer["content"] = file
-			case seen != nil:
-				answer["content"] = map[string]any{"application/json": map[string]any{"schema": schemaIn(answered(seen, webTitle(verb.Verb, path)), shared)}}
-			case verb.JSON:
-				answer["content"] = map[string]any{"application/json": map[string]any{"schema": map[string]any{}}}
+			case seen != nil, verb.JSON:
+				answer["content"] = anything
 			default:
 				answer["content"] = file
 			}
@@ -306,7 +275,7 @@ func webDocument(views []view, release string, answers shapes.File) (map[string]
 		"tags":     tags,
 		"paths":    paths,
 		"security": []any{map[string]any{"bearerAuth": []any{}}},
-		"components": map[string]any{"schemas": shared, "securitySchemes": map[string]any{"bearerAuth": map[string]any{
+		"components": map[string]any{"securitySchemes": map[string]any{"bearerAuth": map[string]any{
 			"type": "http", "scheme": "bearer", "description": "A long-lived access token, made on the profile page of whoever it is to act as.",
 		}}},
 	}, nil
@@ -320,11 +289,7 @@ func writeWeb(views []view, release, dir string) (file string, typed int, err er
 		return "", 0, err
 	}
 
-	if err := answers.Joined(workarounds.WebRecords); err != nil {
-		return "", 0, err
-	}
-
-	doc, err := webDocument(views, release, answers.Borrowed())
+	doc, err := webDocument(views, release, answers)
 	if err != nil {
 		return "", 0, err
 	}

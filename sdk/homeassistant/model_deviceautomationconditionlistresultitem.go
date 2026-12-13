@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// DeviceAutomationConditionListResultItem is the "DeviceAutomationConditionListResultItem" schema.
+// DeviceAutomationConditionListResultItem is what a real server was seen to answer, which the document does not say.
 type DeviceAutomationConditionListResultItem struct {
 	Condition string                                           `json:"condition"`
 	DeviceId  DeviceID                                         `json:"device_id"`

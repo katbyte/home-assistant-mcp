@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetWellKnownOauthAuthorizationServerAnswer is an object the document declares inline.
+// GetWellKnownOauthAuthorizationServerAnswer is what a real server was seen to answer, which the document does not say.
 type GetWellKnownOauthAuthorizationServerAnswer struct {
 	AuthorizationEndpoint                  string   `json:"authorization_endpoint"`
 	ClientIdMetadataDocumentSupported      bool     `json:"client_id_metadata_document_supported"`

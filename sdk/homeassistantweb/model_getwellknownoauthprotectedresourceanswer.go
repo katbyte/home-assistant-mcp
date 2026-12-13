@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetWellKnownOauthProtectedResourceAnswer is an object the document declares inline.
+// GetWellKnownOauthProtectedResourceAnswer is what a real server was seen to answer, which the document does not say.
 type GetWellKnownOauthProtectedResourceAnswer struct {
 	AuthorizationServers  []string `json:"authorization_servers"`
 	Resource              string   `json:"resource"`

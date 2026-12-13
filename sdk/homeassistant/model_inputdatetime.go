@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// InputDatetime is the "InputDatetime" schema.
+// InputDatetime is what a real server was seen to answer, which the document does not say.
 type InputDatetime struct {
 	HasDate bool   `json:"has_date"`
 	HasTime bool   `json:"has_time"`

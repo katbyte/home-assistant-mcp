@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ApplicationCredentialsConfigResult is the "ApplicationCredentialsConfigResult" schema.
+// ApplicationCredentialsConfigResult is what a real server was seen to answer, which the document does not say.
 type ApplicationCredentialsConfigResult struct {
 	Domains      []string                                                       `json:"domains"`
 	Integrations map[string]ApplicationCredentialsConfigResultIntegrationsValue `json:"integrations"`

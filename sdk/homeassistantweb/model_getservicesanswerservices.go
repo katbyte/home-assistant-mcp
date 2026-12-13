@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetServicesAnswerServices is an object the document declares inline.
+// GetServicesAnswerServices is what a real server was seen to answer, which the document does not say.
 type GetServicesAnswerServices struct {
 	Description             string                                            `json:"description,omitempty"`
 	DescriptionPlaceholders *GetServicesAnswerServicesDescriptionPlaceholders `json:"description_placeholders,omitempty"`

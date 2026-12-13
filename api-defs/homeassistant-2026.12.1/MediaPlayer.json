@@ -160,7 +160,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "MediaPlayerSearchMediaResultResultItem",
@@ -267,7 +268,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

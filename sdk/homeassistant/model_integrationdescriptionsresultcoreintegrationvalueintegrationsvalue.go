@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// IntegrationDescriptionsResultCoreIntegrationValueIntegrationsValue is the "IntegrationDescriptionsResultCoreIntegrationValueIntegrationsValue" schema.
+// IntegrationDescriptionsResultCoreIntegrationValueIntegrationsValue is what a real server was seen to answer, which the document does not say.
 type IntegrationDescriptionsResultCoreIntegrationValueIntegrationsValue struct {
 	Categories      []string `json:"categories,omitzero"`
 	ConfigFlow      bool     `json:"config_flow"`

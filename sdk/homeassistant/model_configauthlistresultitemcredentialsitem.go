@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ConfigAuthListResultItemCredentialsItem is the "ConfigAuthListResultItemCredentialsItem" schema.
+// ConfigAuthListResultItemCredentialsItem is what a real server was seen to answer, which the document does not say.
 type ConfigAuthListResultItemCredentialsItem struct {
 	Type string `json:"type"`
 }

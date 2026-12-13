@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// HardwareInfoResult is the "HardwareInfoResult" schema.
+// HardwareInfoResult is what a real server was seen to answer, which the document does not say.
 type HardwareInfoResult struct {
 	Hardware []any `json:"hardware"`
 }

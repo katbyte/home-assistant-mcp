@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// SensorNumericDeviceClassesResult is the "SensorNumericDeviceClassesResult" schema.
+// SensorNumericDeviceClassesResult is what a real server was seen to answer, which the document does not say.
 type SensorNumericDeviceClassesResult struct {
 	NumericDeviceClasses []string `json:"numeric_device_classes"`
 }

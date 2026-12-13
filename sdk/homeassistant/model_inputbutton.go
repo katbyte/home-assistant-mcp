@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// InputButton is the "InputButton" schema.
+// InputButton is what a real server was seen to answer, which the document does not say.
 type InputButton struct {
 	Icon string `json:"icon,omitempty"`
 	Id   string `json:"id"`

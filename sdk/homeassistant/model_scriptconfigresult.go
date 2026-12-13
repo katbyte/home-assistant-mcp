@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ScriptConfigResult is the "ScriptConfigResult" schema.
+// ScriptConfigResult is what a real server was seen to answer, which the document does not say.
 type ScriptConfigResult struct {
 	Config map[string]any `json:"config"`
 }

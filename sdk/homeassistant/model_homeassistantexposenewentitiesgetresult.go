@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// HomeassistantExposeNewEntitiesGetResult is the "HomeassistantExposeNewEntitiesGetResult" schema.
+// HomeassistantExposeNewEntitiesGetResult is what a real server was seen to answer, which the document does not say.
 type HomeassistantExposeNewEntitiesGetResult struct {
 	ExposeNew bool `json:"expose_new"`
 }

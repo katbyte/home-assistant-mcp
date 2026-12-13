@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// Person is the "Person" schema.
+// Person is what a real server was seen to answer, which the document does not say.
 type Person struct {
 	DeviceTrackers []any  `json:"device_trackers"`
 	Id             string `json:"id"`

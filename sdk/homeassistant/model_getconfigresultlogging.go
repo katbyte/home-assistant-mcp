@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// GetConfigResultLogging is the "GetConfigResultLogging" schema.
+// GetConfigResultLogging is what a real server was seen to answer, which the document does not say.
 type GetConfigResultLogging struct {
 	LogFileDisabledReason any `json:"log_file_disabled_reason"`
 }

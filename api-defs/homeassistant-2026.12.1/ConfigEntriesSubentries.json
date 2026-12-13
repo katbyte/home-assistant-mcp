@@ -174,7 +174,8 @@
           "Nullable": true,
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ConfigEntriesSubentriesUpdateFields",

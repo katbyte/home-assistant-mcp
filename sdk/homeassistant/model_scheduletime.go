@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ScheduleTime is the "ScheduleTime" schema.
+// ScheduleTime is what a real server was seen to answer, which the document does not say.
 type ScheduleTime struct {
 	Data any    `json:"data,omitempty"`
 	From string `json:"from"`

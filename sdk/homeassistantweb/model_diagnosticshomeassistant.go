@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// DiagnosticsHomeAssistant is an object the document declares inline.
+// DiagnosticsHomeAssistant is what a real server was seen to answer, which the document does not say.
 type DiagnosticsHomeAssistant struct {
 	Arch             string `json:"arch"`
 	Chassis          string `json:"chassis,omitempty"`

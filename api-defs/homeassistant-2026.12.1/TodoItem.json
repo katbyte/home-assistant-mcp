@@ -127,7 +127,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "TodoItemListResultItemsItem",
@@ -157,7 +158,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "TodoItemMoveFields",

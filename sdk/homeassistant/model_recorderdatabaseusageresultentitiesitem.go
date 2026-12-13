@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// RecorderDatabaseUsageResultEntitiesItem is the "RecorderDatabaseUsageResultEntitiesItem" schema.
+// RecorderDatabaseUsageResultEntitiesItem is what a real server was seen to answer, which the document does not say.
 type RecorderDatabaseUsageResultEntitiesItem struct {
 	AttributesBytes int      `json:"attributes_bytes"`
 	EntityId        EntityID `json:"entity_id"`

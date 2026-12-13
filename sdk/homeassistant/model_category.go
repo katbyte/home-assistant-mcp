@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// Category is the "Category" schema.
+// Category is what a real server was seen to answer, which the document does not say.
 type Category struct {
 	CategoryId string    `json:"category_id"`
 	CreatedAt  UnixFloat `json:"created_at"`

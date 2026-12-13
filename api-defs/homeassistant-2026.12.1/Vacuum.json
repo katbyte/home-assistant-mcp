@@ -67,7 +67,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "VacuumGetSegmentsResultSegmentsItem",
@@ -98,7 +99,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

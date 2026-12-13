@@ -132,7 +132,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "SystemLogSubscribeRawFields",

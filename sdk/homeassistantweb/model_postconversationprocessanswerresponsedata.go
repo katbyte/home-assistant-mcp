@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostConversationProcessAnswerResponseData is an object the document declares inline.
+// PostConversationProcessAnswerResponseData is what a real server was seen to answer, which the document does not say.
 type PostConversationProcessAnswerResponseData struct {
 	Failed  []any                                              `json:"failed"`
 	Success []PostConversationProcessAnswerResponseDataSuccess `json:"success"`

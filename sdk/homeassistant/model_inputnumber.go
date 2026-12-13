@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// InputNumber is the "InputNumber" schema.
+// InputNumber is what a real server was seen to answer, which the document does not say.
 type InputNumber struct {
 	DeviceClass       string  `json:"device_class,omitempty"`
 	Icon              string  `json:"icon,omitempty"`

@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostConfigConfigEntriesEntryByEntryIdReloadAnswer is an object the document declares inline.
+// PostConfigConfigEntriesEntryByEntryIdReloadAnswer is what a real server was seen to answer, which the document does not say.
 type PostConfigConfigEntriesEntryByEntryIdReloadAnswer struct {
 	RequireRestart bool `json:"require_restart"`
 }

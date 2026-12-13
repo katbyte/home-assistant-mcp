@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// RecorderInfoResult is the "RecorderInfoResult" schema.
+// RecorderInfoResult is what a real server was seen to answer, which the document does not say.
 type RecorderInfoResult struct {
 	Backlog             int  `json:"backlog"`
 	DbInDefaultLocation bool `json:"db_in_default_location"`

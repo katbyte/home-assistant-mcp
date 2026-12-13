@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// PersonListResult is the "PersonListResult" schema.
+// PersonListResult is what a real server was seen to answer, which the document does not say.
 type PersonListResult struct {
 	Config  []any    `json:"config"`
 	Storage []Person `json:"storage"`

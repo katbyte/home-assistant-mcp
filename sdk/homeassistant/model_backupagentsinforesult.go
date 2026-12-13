@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// BackupAgentsInfoResult is the "BackupAgentsInfoResult" schema.
+// BackupAgentsInfoResult is what a real server was seen to answer, which the document does not say.
 type BackupAgentsInfoResult struct {
 	Agents []BackupAgentsInfoResultAgentsItem `json:"agents"`
 }

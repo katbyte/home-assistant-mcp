@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/katbyte/home-assistant-mcp/sdk/pandorest/shapes"
+	"github.com/katbyte/pandorest/shapes"
 )
 
 // as is a value as the kind asked for, or that kind's zero value when it is another.
@@ -99,12 +99,10 @@ func TestTheDocumentSaysWhatEachVerbTakesAndAnswers(t *testing.T) {
 		t.Fatalf("the document has paths %v, want the thing's without what its id may hold", at(doc, "paths"))
 	}
 
-	// a seen answer is described, and a name read from the query is a parameter beside the one in the address
-	if got := at(thing, "get", "responses", "200", "content", "application/json", "schema", "title"); got != "GetThingsThingIdAnswer" {
-		t.Errorf("the answer's record is named %v", got)
-	}
-	if got := at(thing, "get", "responses", "200", "content", "application/json", "schema", "properties", "name", "type"); got != "string" {
-		t.Errorf("the answer seen from a real server is described as %v", at(thing, "get", "responses", "200"))
+	// a seen answer is JSON, which the import types from what was seen, and a name read from the query is a parameter beside the one in the
+	// address
+	if got := at(thing, "get", "responses", "200", "content", "application/json", "schema"); got == nil || len(as[map[string]any](got)) != 0 {
+		t.Errorf("the answer seen from a real server is written as %v, want JSON of anything", at(thing, "get", "responses", "200"))
 	}
 	parameters := as[[]any](at(thing, "get", "parameters"))
 	if len(parameters) != 2 || at(parameters[0], "in") != "path" || at(parameters[0], "name") != "thing_id" || at(parameters[1], "in") != "query" || at(parameters[1], "name") != "since" {

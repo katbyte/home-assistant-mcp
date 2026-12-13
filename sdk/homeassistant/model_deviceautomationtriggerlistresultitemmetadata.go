@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// DeviceAutomationTriggerListResultItemMetadata is the "DeviceAutomationTriggerListResultItemMetadata" schema.
+// DeviceAutomationTriggerListResultItemMetadata is what a real server was seen to answer, which the document does not say.
 type DeviceAutomationTriggerListResultItemMetadata struct {
 	Secondary bool `json:"secondary"`
 }

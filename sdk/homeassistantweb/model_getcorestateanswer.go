@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetCoreStateAnswer is an object the document declares inline.
+// GetCoreStateAnswer is what a real server was seen to answer, which the document does not say.
 type GetCoreStateAnswer struct {
 	RecorderState *GetCoreStateAnswerRecorderState `json:"recorder_state"`
 	State         string                           `json:"state"`

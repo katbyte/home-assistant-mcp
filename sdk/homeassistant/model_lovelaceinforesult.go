@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// LovelaceInfoResult is the "LovelaceInfoResult" schema.
+// LovelaceInfoResult is what a real server was seen to answer, which the document does not say.
 type LovelaceInfoResult struct {
 	ResourceMode string `json:"resource_mode"`
 }

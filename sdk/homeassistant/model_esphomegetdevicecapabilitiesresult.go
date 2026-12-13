@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// EsphomeGetDeviceCapabilitiesResult is the "EsphomeGetDeviceCapabilitiesResult" schema.
+// EsphomeGetDeviceCapabilitiesResult is what a real server was seen to answer, which the document does not say.
 type EsphomeGetDeviceCapabilitiesResult struct {
 	BluetoothProxy *EsphomeGetDeviceCapabilitiesResultBluetoothProxy `json:"bluetooth_proxy"`
 	Sendspin       *EsphomeGetDeviceCapabilitiesResultSendspin       `json:"sendspin"`

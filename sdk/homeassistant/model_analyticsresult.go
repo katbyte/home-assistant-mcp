@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// AnalyticsResult is the "AnalyticsResult" schema.
+// AnalyticsResult is what a real server was seen to answer, which the document does not say.
 type AnalyticsResult struct {
 	Onboarded   bool                        `json:"onboarded"`
 	Preferences *AnalyticsResultPreferences `json:"preferences"`

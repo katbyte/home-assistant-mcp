@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// AnalyticsResultPreferences is the "AnalyticsResultPreferences" schema.
+// AnalyticsResultPreferences is what a real server was seen to answer, which the document does not say.
 type AnalyticsResultPreferences struct {
 	Base        bool `json:"base"`
 	Diagnostics bool `json:"diagnostics"`

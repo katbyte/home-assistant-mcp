@@ -1,769 +1,5 @@
 {
   "components": {
-    "schemas": {
-      "ConfigEntry": {
-        "properties": {
-          "created_at": {
-            "type": "number"
-          },
-          "disabled_by": {},
-          "domain": {
-            "type": "string"
-          },
-          "entry_id": {
-            "type": "string"
-          },
-          "error_reason_translation_domain": {
-            "nullable": true,
-            "type": "string"
-          },
-          "error_reason_translation_key": {
-            "nullable": true,
-            "type": "string"
-          },
-          "error_reason_translation_placeholders": {
-            "additionalProperties": {
-              "type": "string"
-            },
-            "nullable": true,
-            "type": "object"
-          },
-          "modified_at": {
-            "type": "number"
-          },
-          "num_subentries": {
-            "type": "integer"
-          },
-          "pref_disable_new_entities": {
-            "type": "boolean"
-          },
-          "pref_disable_polling": {
-            "type": "boolean"
-          },
-          "reason": {
-            "nullable": true,
-            "type": "string"
-          },
-          "source": {
-            "type": "string"
-          },
-          "state": {
-            "type": "string"
-          },
-          "supported_subentry_types": {
-            "additionalProperties": {
-              "properties": {
-                "supports_reconfigure": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "supports_reconfigure"
-              ],
-              "title": "ConfigEntrySupportedSubentryTypesValue",
-              "type": "object"
-            },
-            "type": "object"
-          },
-          "supports_options": {
-            "type": "boolean"
-          },
-          "supports_reconfigure": {
-            "type": "boolean"
-          },
-          "supports_remove_device": {
-            "type": "boolean"
-          },
-          "supports_unload": {
-            "type": "boolean"
-          },
-          "title": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "created_at",
-          "disabled_by",
-          "domain",
-          "entry_id",
-          "error_reason_translation_domain",
-          "error_reason_translation_key",
-          "error_reason_translation_placeholders",
-          "modified_at",
-          "num_subentries",
-          "pref_disable_new_entities",
-          "pref_disable_polling",
-          "reason",
-          "source",
-          "state",
-          "supported_subentry_types",
-          "supports_options",
-          "supports_reconfigure",
-          "supports_remove_device",
-          "supports_unload",
-          "title"
-        ],
-        "title": "ConfigEntry",
-        "type": "object"
-      },
-      "Diagnostics": {
-        "properties": {
-          "custom_components": {
-            "additionalProperties": {
-              "properties": {
-                "documentation": {
-                  "type": "string"
-                },
-                "requirements": {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                "version": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "documentation",
-                "requirements",
-                "version"
-              ],
-              "title": "DiagnosticsCustomComponentsValue",
-              "type": "object"
-            },
-            "type": "object"
-          },
-          "data": {},
-          "home_assistant": {
-            "properties": {
-              "arch": {
-                "type": "string"
-              },
-              "chassis": {
-                "type": "string"
-              },
-              "container_arch": {
-                "type": "string"
-              },
-              "dev": {
-                "type": "boolean"
-              },
-              "docker": {
-                "type": "boolean"
-              },
-              "docker_version": {
-                "type": "string"
-              },
-              "hassio": {
-                "type": "boolean"
-              },
-              "host_os": {
-                "type": "string"
-              },
-              "installation_type": {
-                "type": "string"
-              },
-              "os_name": {
-                "type": "string"
-              },
-              "os_version": {
-                "type": "string"
-              },
-              "python_version": {
-                "type": "string"
-              },
-              "run_as_root": {
-                "type": "boolean"
-              },
-              "supervisor": {
-                "type": "string"
-              },
-              "timezone": {
-                "type": "string"
-              },
-              "version": {
-                "type": "string"
-              },
-              "virtualenv": {
-                "type": "boolean"
-              }
-            },
-            "required": [
-              "arch",
-              "container_arch",
-              "dev",
-              "docker",
-              "hassio",
-              "installation_type",
-              "os_name",
-              "os_version",
-              "python_version",
-              "run_as_root",
-              "timezone",
-              "version",
-              "virtualenv"
-            ],
-            "title": "DiagnosticsHomeAssistant",
-            "type": "object"
-          },
-          "integration_manifest": {
-            "properties": {
-              "after_dependencies": {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              "categories": {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              "codeowners": {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              "config_flow": {
-                "type": "boolean"
-              },
-              "connectivity": {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              "dependencies": {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              "documentation": {
-                "type": "string"
-              },
-              "domain": {
-                "type": "string"
-              },
-              "integration_type": {
-                "type": "string"
-              },
-              "iot_class": {
-                "type": "string"
-              },
-              "is_built_in": {
-                "type": "boolean"
-              },
-              "name": {
-                "type": "string"
-              },
-              "overwrites_built_in": {
-                "type": "boolean"
-              },
-              "quality_scale": {
-                "type": "string"
-              },
-              "requirements": {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              "single_config_entry": {
-                "type": "boolean"
-              }
-            },
-            "required": [
-              "after_dependencies",
-              "categories",
-              "codeowners",
-              "config_flow",
-              "connectivity",
-              "dependencies",
-              "documentation",
-              "domain",
-              "integration_type",
-              "iot_class",
-              "is_built_in",
-              "name",
-              "overwrites_built_in",
-              "quality_scale",
-              "requirements",
-              "single_config_entry"
-            ],
-            "title": "DiagnosticsIntegrationManifest",
-            "type": "object"
-          },
-          "issues": {
-            "type": "array"
-          },
-          "setup_times": {
-            "additionalProperties": {},
-            "type": "object"
-          }
-        },
-        "required": [
-          "custom_components",
-          "data",
-          "home_assistant",
-          "integration_manifest",
-          "issues",
-          "setup_times"
-        ],
-        "title": "Diagnostics",
-        "type": "object"
-      },
-      "FlowResult": {
-        "properties": {
-          "data_schema": {
-            "items": {
-              "properties": {
-                "default": {},
-                "description": {
-                  "properties": {
-                    "suggested_value": {}
-                  },
-                  "required": [
-                    "suggested_value"
-                  ],
-                  "title": "FlowResultDataSchemaItemDescription",
-                  "type": "object"
-                },
-                "expanded": {
-                  "type": "boolean"
-                },
-                "name": {
-                  "type": "string"
-                },
-                "optional": {
-                  "type": "boolean"
-                },
-                "options": {},
-                "required": {
-                  "type": "boolean"
-                },
-                "schema": {},
-                "secret": {
-                  "type": "boolean"
-                },
-                "selector": {
-                  "additionalProperties": {},
-                  "type": "object"
-                },
-                "type": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "name",
-                "required"
-              ],
-              "title": "FlowResultDataSchemaItem",
-              "type": "object"
-            },
-            "type": "array"
-          },
-          "description": {
-            "nullable": true,
-            "type": "string"
-          },
-          "description_placeholders": {
-            "additionalProperties": {
-              "type": "string"
-            },
-            "nullable": true,
-            "type": "object"
-          },
-          "errors": {
-            "additionalProperties": {},
-            "nullable": true,
-            "type": "object"
-          },
-          "flow_id": {
-            "type": "string"
-          },
-          "handler": {},
-          "last_step": {
-            "nullable": true,
-            "type": "boolean"
-          },
-          "menu_options": {},
-          "minor_version": {
-            "type": "integer"
-          },
-          "options": {},
-          "preview": {
-            "nullable": true,
-            "type": "string"
-          },
-          "reason": {
-            "type": "string"
-          },
-          "result": {
-            "properties": {
-              "created_at": {
-                "type": "number"
-              },
-              "disabled_by": {},
-              "domain": {
-                "type": "string"
-              },
-              "entry_id": {
-                "type": "string"
-              },
-              "error_reason_translation_domain": {
-                "nullable": true,
-                "type": "string"
-              },
-              "error_reason_translation_key": {
-                "nullable": true,
-                "type": "string"
-              },
-              "error_reason_translation_placeholders": {},
-              "modified_at": {
-                "type": "number"
-              },
-              "num_subentries": {
-                "type": "integer"
-              },
-              "pref_disable_new_entities": {
-                "type": "boolean"
-              },
-              "pref_disable_polling": {
-                "type": "boolean"
-              },
-              "reason": {
-                "nullable": true,
-                "type": "string"
-              },
-              "source": {
-                "type": "string"
-              },
-              "state": {
-                "type": "string"
-              },
-              "supported_subentry_types": {
-                "additionalProperties": {
-                  "properties": {
-                    "supports_reconfigure": {
-                      "type": "boolean"
-                    }
-                  },
-                  "required": [
-                    "supports_reconfigure"
-                  ],
-                  "title": "FlowResultResultSupportedSubentryTypesValue",
-                  "type": "object"
-                },
-                "type": "object"
-              },
-              "supports_options": {
-                "type": "boolean"
-              },
-              "supports_reconfigure": {
-                "type": "boolean"
-              },
-              "supports_remove_device": {
-                "type": "boolean"
-              },
-              "supports_unload": {
-                "type": "boolean"
-              },
-              "title": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "created_at",
-              "disabled_by",
-              "domain",
-              "entry_id",
-              "error_reason_translation_domain",
-              "error_reason_translation_key",
-              "error_reason_translation_placeholders",
-              "modified_at",
-              "num_subentries",
-              "pref_disable_new_entities",
-              "pref_disable_polling",
-              "reason",
-              "source",
-              "state",
-              "supported_subentry_types",
-              "supports_options",
-              "supports_reconfigure",
-              "supports_remove_device",
-              "supports_unload",
-              "title"
-            ],
-            "title": "FlowResultResult",
-            "type": "object"
-          },
-          "sort": {
-            "type": "boolean"
-          },
-          "step_id": {
-            "type": "string"
-          },
-          "subentries": {
-            "type": "array"
-          },
-          "title": {
-            "type": "string"
-          },
-          "translation_domain": {
-            "type": "string"
-          },
-          "type": {
-            "type": "string"
-          },
-          "unique_id": {},
-          "version": {
-            "type": "integer"
-          }
-        },
-        "required": [
-          "flow_id",
-          "handler",
-          "type"
-        ],
-        "title": "FlowResult",
-        "type": "object"
-      },
-      "LogbookEntry": {
-        "properties": {
-          "attributes": {
-            "additionalProperties": {
-              "type": "string"
-            },
-            "type": "object"
-          },
-          "context_domain": {
-            "type": "string"
-          },
-          "context_entity_id": {
-            "type": "string"
-          },
-          "context_entity_id_name": {
-            "type": "string"
-          },
-          "context_event_type": {
-            "type": "string"
-          },
-          "context_id": {
-            "type": "string"
-          },
-          "context_message": {
-            "type": "string"
-          },
-          "context_name": {
-            "type": "string"
-          },
-          "context_service": {
-            "type": "string"
-          },
-          "context_state": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "context_user_id": {
-            "type": "string"
-          },
-          "domain": {
-            "type": "string"
-          },
-          "entity_id": {
-            "type": "string"
-          },
-          "icon": {
-            "type": "string"
-          },
-          "item_id": {
-            "type": "string"
-          },
-          "message": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "run_id": {
-            "type": "string"
-          },
-          "source": {
-            "nullable": true,
-            "type": "string"
-          },
-          "state": {
-            "type": "string"
-          },
-          "when": {
-            "format": "date-time",
-            "type": "string"
-          }
-        },
-        "required": [
-          "name",
-          "when"
-        ],
-        "title": "LogbookEntry",
-        "type": "object"
-      },
-      "LoginFlowResult": {
-        "properties": {
-          "data_schema": {
-            "items": {
-              "properties": {
-                "name": {
-                  "type": "string"
-                },
-                "required": {
-                  "type": "boolean"
-                },
-                "type": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "name",
-                "required",
-                "type"
-              ],
-              "title": "LoginFlowResultDataSchemaItem",
-              "type": "object"
-            },
-            "type": "array"
-          },
-          "description": {
-            "nullable": true,
-            "type": "string"
-          },
-          "description_placeholders": {},
-          "errors": {
-            "additionalProperties": {
-              "type": "string"
-            },
-            "type": "object"
-          },
-          "flow_id": {
-            "type": "string"
-          },
-          "handler": {
-            "items": {
-              "nullable": true,
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "last_step": {
-            "nullable": true,
-            "type": "boolean"
-          },
-          "preview": {
-            "nullable": true,
-            "type": "string"
-          },
-          "result": {
-            "type": "string"
-          },
-          "step_id": {
-            "type": "string"
-          },
-          "type": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "description_placeholders",
-          "flow_id",
-          "handler",
-          "type"
-        ],
-        "title": "LoginFlowResult",
-        "type": "object"
-      },
-      "ShoppingListItem": {
-        "properties": {
-          "complete": {
-            "type": "boolean"
-          },
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "complete",
-          "id",
-          "name"
-        ],
-        "title": "ShoppingListItem",
-        "type": "object"
-      },
-      "State": {
-        "properties": {
-          "attributes": {
-            "additionalProperties": {},
-            "type": "object"
-          },
-          "context": {
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "parent_id": {
-                "nullable": true,
-                "type": "string"
-              },
-              "user_id": {
-                "nullable": true,
-                "type": "string"
-              }
-            },
-            "required": [
-              "id",
-              "parent_id",
-              "user_id"
-            ],
-            "title": "StateContext",
-            "type": "object"
-          },
-          "entity_id": {
-            "type": "string"
-          },
-          "last_changed": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "last_reported": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "last_updated": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "state": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "attributes",
-          "context",
-          "entity_id",
-          "last_changed",
-          "last_reported",
-          "last_updated",
-          "state"
-        ],
-        "title": "State",
-        "type": "object"
-      }
-    },
     "securitySchemes": {
       "bearerAuth": {
         "description": "A long-lived access token, made on the profile page of whoever it is to act as.",
@@ -787,73 +23,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "authorization_endpoint": {
-                      "type": "string"
-                    },
-                    "client_id_metadata_document_supported": {
-                      "type": "boolean"
-                    },
-                    "code_challenge_methods_supported": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "type": "array"
-                    },
-                    "grant_types_supported": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "type": "array"
-                    },
-                    "issuer": {
-                      "type": "string"
-                    },
-                    "response_types_supported": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "type": "array"
-                    },
-                    "revocation_endpoint": {
-                      "type": "string"
-                    },
-                    "revocation_endpoint_auth_methods_supported": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "type": "array"
-                    },
-                    "service_documentation": {
-                      "type": "string"
-                    },
-                    "token_endpoint": {
-                      "type": "string"
-                    },
-                    "token_endpoint_auth_methods_supported": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "type": "array"
-                    }
-                  },
-                  "required": [
-                    "authorization_endpoint",
-                    "client_id_metadata_document_supported",
-                    "code_challenge_methods_supported",
-                    "grant_types_supported",
-                    "issuer",
-                    "response_types_supported",
-                    "revocation_endpoint",
-                    "revocation_endpoint_auth_methods_supported",
-                    "service_documentation",
-                    "token_endpoint",
-                    "token_endpoint_auth_methods_supported"
-                  ],
-                  "title": "GetWellKnownOauthAuthorizationServerAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -874,29 +44,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "authorization_servers": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "type": "array"
-                    },
-                    "resource": {
-                      "type": "string"
-                    },
-                    "resource_documentation": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "authorization_servers",
-                    "resource",
-                    "resource_documentation"
-                  ],
-                  "title": "GetWellKnownOauthProtectedResourceAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -929,29 +77,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "authorization_servers": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "type": "array"
-                    },
-                    "resource": {
-                      "type": "string"
-                    },
-                    "resource_documentation": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "authorization_servers",
-                    "resource",
-                    "resource_documentation"
-                  ],
-                  "title": "GetWellKnownOauthProtectedResourceResourcePathAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -972,18 +98,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "message"
-                  ],
-                  "title": "GetAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -1094,26 +209,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "home_assistant": {
-                      "type": "string"
-                    },
-                    "integrations": {
-                      "type": "object"
-                    },
-                    "version": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "home_assistant",
-                    "integrations",
-                    "version"
-                  ],
-                  "title": "GetAnalyticsDevicesAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -1242,18 +338,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "backup_id": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "backup_id"
-                  ],
-                  "title": "PostBackupUploadAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -1261,18 +346,7 @@
           "201": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "backup_id": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "backup_id"
-                  ],
-                  "title": "PostBackupUploadAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -1460,25 +534,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "items": {
-                    "properties": {
-                      "entity_id": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "entity_id",
-                      "name"
-                    ],
-                    "title": "GetCalendarsAnswerItem",
-                    "type": "object"
-                  },
-                  "type": "array"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -1524,53 +580,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "items": {
-                    "properties": {
-                      "description": {
-                        "type": "string"
-                      },
-                      "end": {
-                        "additionalProperties": {
-                          "format": "date-time",
-                          "type": "string"
-                        },
-                        "type": "object"
-                      },
-                      "location": {
-                        "type": "string"
-                      },
-                      "recurrence_id": {},
-                      "rrule": {},
-                      "start": {
-                        "additionalProperties": {
-                          "format": "date-time",
-                          "type": "string"
-                        },
-                        "type": "object"
-                      },
-                      "status": {},
-                      "summary": {
-                        "type": "string"
-                      },
-                      "uid": {}
-                    },
-                    "required": [
-                      "description",
-                      "end",
-                      "location",
-                      "recurrence_id",
-                      "rrule",
-                      "start",
-                      "status",
-                      "summary",
-                      "uid"
-                    ],
-                    "title": "GetCalendarsEntityIdAnswerItem",
-                    "type": "object"
-                  },
-                  "type": "array"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -1978,12 +988,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2003,159 +1008,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "allowlist_external_dirs": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "type": "array"
-                    },
-                    "allowlist_external_urls": {
-                      "type": "array"
-                    },
-                    "components": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "type": "array"
-                    },
-                    "config_dir": {
-                      "type": "string"
-                    },
-                    "config_source": {
-                      "type": "string"
-                    },
-                    "country": {
-                      "type": "string"
-                    },
-                    "currency": {
-                      "type": "string"
-                    },
-                    "debug": {
-                      "type": "boolean"
-                    },
-                    "elevation": {
-                      "type": "integer"
-                    },
-                    "external_url": {},
-                    "internal_url": {},
-                    "language": {
-                      "type": "string"
-                    },
-                    "latitude": {
-                      "type": "number"
-                    },
-                    "location_name": {
-                      "type": "string"
-                    },
-                    "logging": {
-                      "properties": {
-                        "log_file_disabled_reason": {}
-                      },
-                      "required": [
-                        "log_file_disabled_reason"
-                      ],
-                      "title": "GetConfigAnswerLogging",
-                      "type": "object"
-                    },
-                    "longitude": {
-                      "type": "number"
-                    },
-                    "radius": {
-                      "type": "integer"
-                    },
-                    "recovery_mode": {
-                      "type": "boolean"
-                    },
-                    "safe_mode": {
-                      "type": "boolean"
-                    },
-                    "state": {
-                      "type": "string"
-                    },
-                    "time_zone": {
-                      "type": "string"
-                    },
-                    "unit_system": {
-                      "properties": {
-                        "accumulated_precipitation": {
-                          "type": "string"
-                        },
-                        "area": {
-                          "type": "string"
-                        },
-                        "length": {
-                          "type": "string"
-                        },
-                        "mass": {
-                          "type": "string"
-                        },
-                        "pressure": {
-                          "type": "string"
-                        },
-                        "temperature": {
-                          "type": "string"
-                        },
-                        "volume": {
-                          "type": "string"
-                        },
-                        "wind_speed": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "accumulated_precipitation",
-                        "area",
-                        "length",
-                        "mass",
-                        "pressure",
-                        "temperature",
-                        "volume",
-                        "wind_speed"
-                      ],
-                      "title": "GetConfigAnswerUnitSystem",
-                      "type": "object"
-                    },
-                    "version": {
-                      "type": "string"
-                    },
-                    "whitelist_external_dirs": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "type": "array"
-                    }
-                  },
-                  "required": [
-                    "allowlist_external_dirs",
-                    "allowlist_external_urls",
-                    "components",
-                    "config_dir",
-                    "config_source",
-                    "country",
-                    "currency",
-                    "debug",
-                    "elevation",
-                    "external_url",
-                    "internal_url",
-                    "language",
-                    "latitude",
-                    "location_name",
-                    "logging",
-                    "longitude",
-                    "radius",
-                    "recovery_mode",
-                    "safe_mode",
-                    "state",
-                    "time_zone",
-                    "unit_system",
-                    "version",
-                    "whitelist_external_dirs"
-                  ],
-                  "title": "GetConfigAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2185,18 +1038,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "result": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "result"
-                  ],
-                  "title": "DeleteConfigAutomationConfigConfigKeyAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2262,18 +1104,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "result": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "result"
-                  ],
-                  "title": "PostConfigAutomationConfigConfigKeyAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2311,12 +1142,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/ConfigEntry"
-                  },
-                  "type": "array"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2346,18 +1172,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "require_restart": {
-                      "type": "boolean"
-                    }
-                  },
-                  "required": [
-                    "require_restart"
-                  ],
-                  "title": "DeleteConfigConfigEntriesEntryEntryIdAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2387,18 +1202,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "require_restart": {
-                      "type": "boolean"
-                    }
-                  },
-                  "required": [
-                    "require_restart"
-                  ],
-                  "title": "PostConfigConfigEntriesEntryEntryIdReloadAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2429,9 +1233,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FlowResult"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2461,18 +1263,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "message"
-                  ],
-                  "title": "DeleteConfigConfigEntriesFlowFlowIdAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2500,9 +1291,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FlowResult"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2540,9 +1329,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FlowResult"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2572,12 +1359,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2608,9 +1390,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FlowResult"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2640,18 +1420,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "message"
-                  ],
-                  "title": "DeleteConfigConfigEntriesOptionsFlowFlowIdAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2679,9 +1448,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FlowResult"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2719,9 +1486,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FlowResult"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2752,9 +1517,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FlowResult"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2784,18 +1547,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "message"
-                  ],
-                  "title": "DeleteConfigConfigEntriesSubentriesFlowFlowIdAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2823,9 +1575,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FlowResult"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2863,9 +1613,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FlowResult"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2885,22 +1633,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "errors": {},
-                    "result": {
-                      "type": "string"
-                    },
-                    "warnings": {}
-                  },
-                  "required": [
-                    "errors",
-                    "result",
-                    "warnings"
-                  ],
-                  "title": "PostConfigCoreCheckConfigAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -2930,18 +1663,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "result": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "result"
-                  ],
-                  "title": "DeleteConfigSceneConfigConfigKeyAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -3007,18 +1729,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "result": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "result"
-                  ],
-                  "title": "PostConfigSceneConfigConfigKeyAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -3048,18 +1759,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "result": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "result"
-                  ],
-                  "title": "DeleteConfigScriptConfigConfigKeyAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -3125,18 +1825,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "result": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "result"
-                  ],
-                  "title": "PostConfigScriptConfigConfigKeyAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -3196,104 +1885,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "continue_conversation": {
-                      "type": "boolean"
-                    },
-                    "conversation_id": {
-                      "type": "string"
-                    },
-                    "response": {
-                      "properties": {
-                        "card": {
-                          "type": "object"
-                        },
-                        "data": {
-                          "properties": {
-                            "failed": {
-                              "type": "array"
-                            },
-                            "success": {
-                              "items": {
-                                "properties": {
-                                  "id": {
-                                    "type": "string"
-                                  },
-                                  "name": {
-                                    "type": "string"
-                                  },
-                                  "type": {
-                                    "type": "string"
-                                  }
-                                },
-                                "required": [
-                                  "id",
-                                  "name",
-                                  "type"
-                                ],
-                                "title": "PostConversationProcessAnswerResponseDataSuccessItem",
-                                "type": "object"
-                              },
-                              "type": "array"
-                            }
-                          },
-                          "required": [
-                            "failed",
-                            "success"
-                          ],
-                          "title": "PostConversationProcessAnswerResponseData",
-                          "type": "object"
-                        },
-                        "language": {
-                          "type": "string"
-                        },
-                        "response_type": {
-                          "type": "string"
-                        },
-                        "speech": {
-                          "properties": {
-                            "plain": {
-                              "properties": {
-                                "extra_data": {},
-                                "speech": {
-                                  "type": "string"
-                                }
-                              },
-                              "required": [
-                                "extra_data",
-                                "speech"
-                              ],
-                              "title": "PostConversationProcessAnswerResponseSpeechPlain",
-                              "type": "object"
-                            }
-                          },
-                          "required": [
-                            "plain"
-                          ],
-                          "title": "PostConversationProcessAnswerResponseSpeech",
-                          "type": "object"
-                        }
-                      },
-                      "required": [
-                        "card",
-                        "data",
-                        "language",
-                        "response_type",
-                        "speech"
-                      ],
-                      "title": "PostConversationProcessAnswerResponse",
-                      "type": "object"
-                    }
-                  },
-                  "required": [
-                    "continue_conversation",
-                    "conversation_id",
-                    "response"
-                  ],
-                  "title": "PostConversationProcessAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -3333,35 +1925,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "recorder_state": {
-                      "properties": {
-                        "migration_in_progress": {
-                          "type": "boolean"
-                        },
-                        "migration_is_live": {
-                          "type": "boolean"
-                        }
-                      },
-                      "required": [
-                        "migration_in_progress",
-                        "migration_is_live"
-                      ],
-                      "title": "GetCoreStateAnswerRecorderState",
-                      "type": "object"
-                    },
-                    "state": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "recorder_state",
-                    "state"
-                  ],
-                  "title": "GetCoreStateAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -3399,9 +1963,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Diagnostics"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -3455,9 +2017,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Diagnostics"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -3618,25 +2178,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "items": {
-                    "properties": {
-                      "event": {
-                        "type": "string"
-                      },
-                      "listener_count": {
-                        "type": "integer"
-                      }
-                    },
-                    "required": [
-                      "event",
-                      "listener_count"
-                    ],
-                    "title": "GetEventsAnswerItem",
-                    "type": "object"
-                  },
-                  "type": "array"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -3676,18 +2218,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "message"
-                  ],
-                  "title": "PostEventsEventTypeAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -3726,18 +2257,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "message"
-                  ],
-                  "title": "DeleteFileUploadAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -3771,18 +2291,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "file_id": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "file_id"
-                  ],
-                  "title": "PostFileUploadAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -4515,45 +3024,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "items": {
-                    "items": {
-                      "properties": {
-                        "attributes": {
-                          "additionalProperties": {
-                            "type": "string"
-                          },
-                          "type": "object"
-                        },
-                        "entity_id": {
-                          "type": "string"
-                        },
-                        "last_changed": {
-                          "format": "date-time",
-                          "type": "string"
-                        },
-                        "last_updated": {
-                          "format": "date-time",
-                          "type": "string"
-                        },
-                        "state": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "attributes",
-                        "entity_id",
-                        "last_changed",
-                        "last_updated",
-                        "state"
-                      ],
-                      "title": "GetHistoryPeriodAnswerItemItem",
-                      "type": "object"
-                    },
-                    "type": "array"
-                  },
-                  "type": "array"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -4631,45 +3102,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "items": {
-                    "items": {
-                      "properties": {
-                        "attributes": {
-                          "additionalProperties": {
-                            "type": "string"
-                          },
-                          "type": "object"
-                        },
-                        "entity_id": {
-                          "type": "string"
-                        },
-                        "last_changed": {
-                          "format": "date-time",
-                          "type": "string"
-                        },
-                        "last_updated": {
-                          "format": "date-time",
-                          "type": "string"
-                        },
-                        "state": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "attributes",
-                        "entity_id",
-                        "last_changed",
-                        "last_updated",
-                        "state"
-                      ],
-                      "title": "GetHistoryPeriodDatetimeAnswerItemItem",
-                      "type": "object"
-                    },
-                    "type": "array"
-                  },
-                  "type": "array"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -5019,35 +3452,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "content_type": {
-                      "type": "string"
-                    },
-                    "filesize": {
-                      "type": "integer"
-                    },
-                    "id": {
-                      "type": "string"
-                    },
-                    "name": {
-                      "type": "string"
-                    },
-                    "uploaded_at": {
-                      "format": "date-time",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "content_type",
-                    "filesize",
-                    "id",
-                    "name",
-                    "uploaded_at"
-                  ],
-                  "title": "PostImageUploadAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -5235,67 +3640,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "card": {
-                      "type": "object"
-                    },
-                    "data": {
-                      "properties": {
-                        "failed": {
-                          "type": "array"
-                        },
-                        "success": {
-                          "items": {
-                            "properties": {
-                              "id": {
-                                "type": "string"
-                              },
-                              "name": {
-                                "type": "string"
-                              },
-                              "type": {
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "id",
-                              "name",
-                              "type"
-                            ],
-                            "title": "PostIntentHandleAnswerDataSuccessItem",
-                            "type": "object"
-                          },
-                          "type": "array"
-                        }
-                      },
-                      "required": [
-                        "failed",
-                        "success"
-                      ],
-                      "title": "PostIntentHandleAnswerData",
-                      "type": "object"
-                    },
-                    "language": {
-                      "type": "string"
-                    },
-                    "response_type": {
-                      "type": "string"
-                    },
-                    "speech": {
-                      "type": "object"
-                    }
-                  },
-                  "required": [
-                    "card",
-                    "data",
-                    "language",
-                    "response_type",
-                    "speech"
-                  ],
-                  "title": "PostIntentHandleAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -5419,12 +3764,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/LogbookEntry"
-                  },
-                  "type": "array"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -5486,12 +3826,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/LogbookEntry"
-                  },
-                  "type": "array"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -5645,13 +3980,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "additionalProperties": {
-                    "additionalProperties": {},
-                    "type": "object"
-                  },
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -5732,164 +4061,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "attribution": {
-                      "type": "string"
-                    },
-                    "description": {
-                      "type": "string"
-                    },
-                    "maxzoom": {
-                      "type": "integer"
-                    },
-                    "minzoom": {
-                      "type": "integer"
-                    },
-                    "name": {
-                      "type": "string"
-                    },
-                    "scheme": {
-                      "type": "string"
-                    },
-                    "tilejson": {
-                      "type": "string"
-                    },
-                    "tiles": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "type": "array"
-                    },
-                    "vector_layers": {
-                      "items": {
-                        "properties": {
-                          "description": {
-                            "type": "string"
-                          },
-                          "fields": {
-                            "properties": {
-                              "admin_level": {
-                                "type": "string"
-                              },
-                              "bicycle": {
-                                "type": "string"
-                              },
-                              "bridge": {
-                                "type": "string"
-                              },
-                              "disputed": {
-                                "type": "string"
-                              },
-                              "foot": {
-                                "type": "string"
-                              },
-                              "horse": {
-                                "type": "string"
-                              },
-                              "housename": {
-                                "type": "string"
-                              },
-                              "housenumber": {
-                                "type": "string"
-                              },
-                              "kind": {
-                                "type": "string"
-                              },
-                              "link": {
-                                "type": "string"
-                              },
-                              "maritime": {
-                                "type": "string"
-                              },
-                              "motorcar": {
-                                "type": "string"
-                              },
-                              "name": {
-                                "type": "string"
-                              },
-                              "name_de": {
-                                "type": "string"
-                              },
-                              "name_en": {
-                                "type": "string"
-                              },
-                              "oneway": {
-                                "type": "string"
-                              },
-                              "oneway_reverse": {
-                                "type": "string"
-                              },
-                              "population": {
-                                "type": "string"
-                              },
-                              "rail": {
-                                "type": "string"
-                              },
-                              "ref": {
-                                "type": "string"
-                              },
-                              "ref_cols": {
-                                "type": "string"
-                              },
-                              "ref_rows": {
-                                "type": "string"
-                              },
-                              "service": {
-                                "type": "string"
-                              },
-                              "surface": {
-                                "type": "string"
-                              },
-                              "tracktype": {
-                                "type": "string"
-                              },
-                              "tunnel": {
-                                "type": "string"
-                              },
-                              "way_area": {
-                                "type": "string"
-                              }
-                            },
-                            "title": "GetMapTilesTilejsonJsonAnswerVectorLayersItemFields",
-                            "type": "object"
-                          },
-                          "id": {
-                            "type": "string"
-                          },
-                          "maxzoom": {
-                            "type": "integer"
-                          },
-                          "minzoom": {
-                            "type": "integer"
-                          }
-                        },
-                        "required": [
-                          "description",
-                          "id",
-                          "maxzoom",
-                          "minzoom"
-                        ],
-                        "title": "GetMapTilesTilejsonJsonAnswerVectorLayersItem",
-                        "type": "object"
-                      },
-                      "type": "array"
-                    }
-                  },
-                  "required": [
-                    "attribution",
-                    "description",
-                    "maxzoom",
-                    "minzoom",
-                    "name",
-                    "scheme",
-                    "tilejson",
-                    "tiles",
-                    "vector_layers"
-                  ],
-                  "title": "GetMapTilesTilejsonJsonAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -6185,18 +4357,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "media_content_id": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "media_content_id"
-                  ],
-                  "title": "PostMediaSourceLocalSourceUploadAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -6353,27 +4514,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "cloudhook_url": {},
-                    "remote_ui_url": {},
-                    "secret": {
-                      "nullable": true,
-                      "type": "boolean"
-                    },
-                    "webhook_id": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "cloudhook_url",
-                    "remote_ui_url",
-                    "secret",
-                    "webhook_id"
-                  ],
-                  "title": "PostMobileAppRegistrationsAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -6381,27 +4522,7 @@
           "201": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "cloudhook_url": {},
-                    "remote_ui_url": {},
-                    "secret": {
-                      "nullable": true,
-                      "type": "boolean"
-                    },
-                    "webhook_id": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "cloudhook_url",
-                    "remote_ui_url",
-                    "secret",
-                    "webhook_id"
-                  ],
-                  "title": "PostMobileAppRegistrationsAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -6743,25 +4864,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "items": {
-                    "properties": {
-                      "done": {
-                        "type": "boolean"
-                      },
-                      "step": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "done",
-                      "step"
-                    ],
-                    "title": "GetOnboardingAnswerItem",
-                    "type": "object"
-                  },
-                  "type": "array"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -7192,18 +5295,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "integration_loaded": {
-                      "type": "boolean"
-                    }
-                  },
-                  "required": [
-                    "integration_loaded"
-                  ],
-                  "title": "PostOnboardingIntegrationWaitAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -7466,48 +5558,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "data_schema": {
-                      "type": "array"
-                    },
-                    "description_placeholders": {},
-                    "errors": {},
-                    "flow_id": {
-                      "type": "string"
-                    },
-                    "handler": {
-                      "type": "string"
-                    },
-                    "last_step": {
-                      "nullable": true,
-                      "type": "boolean"
-                    },
-                    "preview": {
-                      "nullable": true,
-                      "type": "string"
-                    },
-                    "step_id": {
-                      "type": "string"
-                    },
-                    "type": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "data_schema",
-                    "description_placeholders",
-                    "errors",
-                    "flow_id",
-                    "handler",
-                    "last_step",
-                    "preview",
-                    "step_id",
-                    "type"
-                  ],
-                  "title": "PostRepairsIssuesFixAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -7537,18 +5588,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "message"
-                  ],
-                  "title": "DeleteRepairsIssuesFixFlowIdAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -7576,9 +5616,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FlowResult"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -7616,9 +5654,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FlowResult"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -7638,111 +5674,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "items": {
-                    "properties": {
-                      "domain": {
-                        "type": "string"
-                      },
-                      "services": {
-                        "additionalProperties": {
-                          "properties": {
-                            "description": {
-                              "type": "string"
-                            },
-                            "description_placeholders": {
-                              "properties": {
-                                "meep_1": {
-                                  "type": "string"
-                                },
-                                "meep_2": {
-                                  "type": "string"
-                                },
-                                "meep_3": {
-                                  "type": "string"
-                                },
-                                "meep_4": {
-                                  "type": "string"
-                                },
-                                "meep_5": {
-                                  "type": "string"
-                                }
-                              },
-                              "required": [
-                                "meep_1",
-                                "meep_2",
-                                "meep_3",
-                                "meep_4",
-                                "meep_5"
-                              ],
-                              "title": "GetServicesAnswerItemServicesValueDescriptionPlaceholders",
-                              "type": "object"
-                            },
-                            "fields": {
-                              "additionalProperties": {
-                                "additionalProperties": {},
-                                "type": "object"
-                              },
-                              "type": "object"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "response": {
-                              "additionalProperties": {
-                                "type": "boolean"
-                              },
-                              "type": "object"
-                            },
-                            "target": {
-                              "additionalProperties": {
-                                "items": {
-                                  "properties": {
-                                    "domain": {
-                                      "items": {
-                                        "type": "string"
-                                      },
-                                      "type": "array"
-                                    },
-                                    "integration": {
-                                      "type": "string"
-                                    },
-                                    "supported_features": {
-                                      "items": {
-                                        "type": "integer"
-                                      },
-                                      "type": "array"
-                                    }
-                                  },
-                                  "required": [
-                                    "domain"
-                                  ],
-                                  "title": "GetServicesAnswerItemServicesValueTargetValueItem",
-                                  "type": "object"
-                                },
-                                "type": "array"
-                              },
-                              "type": "object"
-                            }
-                          },
-                          "required": [
-                            "fields"
-                          ],
-                          "title": "GetServicesAnswerItemServicesValue",
-                          "type": "object"
-                        },
-                        "type": "object"
-                      }
-                    },
-                    "required": [
-                      "domain",
-                      "services"
-                    ],
-                    "title": "GetServicesAnswerItem",
-                    "type": "object"
-                  },
-                  "type": "array"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -7885,12 +5817,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/ShoppingListItem"
-                  },
-                  "type": "array"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -7910,18 +5837,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "message"
-                  ],
-                  "title": "PostShoppingListClearCompletedAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -7960,9 +5876,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ShoppingListItem"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -8002,9 +5916,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ShoppingListItem"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -8044,12 +5956,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/State"
-                  },
-                  "type": "array"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -8079,18 +5986,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "message"
-                  ],
-                  "title": "DeleteStatesEntityIdAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -8118,9 +6014,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/State"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -8158,9 +6052,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/State"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -8168,9 +6060,7 @@
           "201": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/State"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -8233,56 +6123,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "bit_rates": {
-                      "items": {
-                        "type": "integer"
-                      },
-                      "type": "array"
-                    },
-                    "channels": {
-                      "items": {
-                        "type": "integer"
-                      },
-                      "type": "array"
-                    },
-                    "codecs": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "type": "array"
-                    },
-                    "formats": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "type": "array"
-                    },
-                    "languages": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "type": "array"
-                    },
-                    "sample_rates": {
-                      "items": {
-                        "type": "integer"
-                      },
-                      "type": "array"
-                    }
-                  },
-                  "required": [
-                    "bit_rates",
-                    "channels",
-                    "codecs",
-                    "formats",
-                    "languages",
-                    "sample_rates"
-                  ],
-                  "title": "GetSttProviderAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -8328,22 +6169,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "result": {
-                      "type": "string"
-                    },
-                    "text": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "result",
-                    "text"
-                  ],
-                  "title": "PostSttProviderAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -8429,22 +6255,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "path": {
-                      "type": "string"
-                    },
-                    "url": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "path",
-                    "url"
-                  ],
-                  "title": "PostTtsGetUrlAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -8770,114 +6581,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "components": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "type": "array"
-                    },
-                    "elevation": {
-                      "type": "integer"
-                    },
-                    "entities": {
-                      "additionalProperties": {
-                        "properties": {
-                          "disabled": {
-                            "type": "boolean"
-                          }
-                        },
-                        "required": [
-                          "disabled"
-                        ],
-                        "title": "PostWebhookWebhookIdAnswerEntitiesValue",
-                        "type": "object"
-                      },
-                      "type": "object"
-                    },
-                    "hass_device_id": {
-                      "type": "string"
-                    },
-                    "instance_id": {
-                      "type": "string"
-                    },
-                    "latitude": {
-                      "type": "number"
-                    },
-                    "location_name": {
-                      "type": "string"
-                    },
-                    "longitude": {
-                      "type": "number"
-                    },
-                    "theme_color": {
-                      "type": "string"
-                    },
-                    "time_zone": {
-                      "type": "string"
-                    },
-                    "unit_system": {
-                      "properties": {
-                        "accumulated_precipitation": {
-                          "type": "string"
-                        },
-                        "area": {
-                          "type": "string"
-                        },
-                        "length": {
-                          "type": "string"
-                        },
-                        "mass": {
-                          "type": "string"
-                        },
-                        "pressure": {
-                          "type": "string"
-                        },
-                        "temperature": {
-                          "type": "string"
-                        },
-                        "volume": {
-                          "type": "string"
-                        },
-                        "wind_speed": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "accumulated_precipitation",
-                        "area",
-                        "length",
-                        "mass",
-                        "pressure",
-                        "temperature",
-                        "volume",
-                        "wind_speed"
-                      ],
-                      "title": "PostWebhookWebhookIdAnswerUnitSystem",
-                      "type": "object"
-                    },
-                    "version": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "components",
-                    "elevation",
-                    "entities",
-                    "hass_device_id",
-                    "instance_id",
-                    "latitude",
-                    "location_name",
-                    "longitude",
-                    "theme_color",
-                    "time_zone",
-                    "unit_system",
-                    "version"
-                  ],
-                  "title": "PostWebhookWebhookIdAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -8916,114 +6620,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "components": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "type": "array"
-                    },
-                    "elevation": {
-                      "type": "integer"
-                    },
-                    "entities": {
-                      "additionalProperties": {
-                        "properties": {
-                          "disabled": {
-                            "type": "boolean"
-                          }
-                        },
-                        "required": [
-                          "disabled"
-                        ],
-                        "title": "PutWebhookWebhookIdAnswerEntitiesValue",
-                        "type": "object"
-                      },
-                      "type": "object"
-                    },
-                    "hass_device_id": {
-                      "type": "string"
-                    },
-                    "instance_id": {
-                      "type": "string"
-                    },
-                    "latitude": {
-                      "type": "number"
-                    },
-                    "location_name": {
-                      "type": "string"
-                    },
-                    "longitude": {
-                      "type": "number"
-                    },
-                    "theme_color": {
-                      "type": "string"
-                    },
-                    "time_zone": {
-                      "type": "string"
-                    },
-                    "unit_system": {
-                      "properties": {
-                        "accumulated_precipitation": {
-                          "type": "string"
-                        },
-                        "area": {
-                          "type": "string"
-                        },
-                        "length": {
-                          "type": "string"
-                        },
-                        "mass": {
-                          "type": "string"
-                        },
-                        "pressure": {
-                          "type": "string"
-                        },
-                        "temperature": {
-                          "type": "string"
-                        },
-                        "volume": {
-                          "type": "string"
-                        },
-                        "wind_speed": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "accumulated_precipitation",
-                        "area",
-                        "length",
-                        "mass",
-                        "pressure",
-                        "temperature",
-                        "volume",
-                        "wind_speed"
-                      ],
-                      "title": "PutWebhookWebhookIdAnswerUnitSystem",
-                      "type": "object"
-                    },
-                    "version": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "components",
-                    "elevation",
-                    "entities",
-                    "hass_device_id",
-                    "instance_id",
-                    "latitude",
-                    "location_name",
-                    "longitude",
-                    "theme_color",
-                    "time_zone",
-                    "unit_system",
-                    "version"
-                  ],
-                  "title": "PutWebhookWebhookIdAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -9250,9 +6847,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LoginFlowResult"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -9283,18 +6878,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "message"
-                  ],
-                  "title": "DeleteAuthLoginFlowFlowIdAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -9363,9 +6947,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LoginFlowResult"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -9420,43 +7002,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "preselect_remember_me": {
-                      "type": "boolean"
-                    },
-                    "providers": {
-                      "items": {
-                        "properties": {
-                          "id": {
-                            "nullable": true,
-                            "type": "string"
-                          },
-                          "name": {
-                            "type": "string"
-                          },
-                          "type": {
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "name",
-                          "type"
-                        ],
-                        "title": "GetAuthProvidersAnswerProvidersItem",
-                        "type": "object"
-                      },
-                      "type": "array"
-                    }
-                  },
-                  "required": [
-                    "preselect_remember_me",
-                    "providers"
-                  ],
-                  "title": "GetAuthProvidersAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -9527,32 +7073,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "access_token": {
-                      "type": "string"
-                    },
-                    "expires_in": {
-                      "type": "integer"
-                    },
-                    "ha_auth_provider": {
-                      "type": "string"
-                    },
-                    "refresh_token": {
-                      "type": "string"
-                    },
-                    "token_type": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "access_token",
-                    "expires_in",
-                    "token_type"
-                  ],
-                  "title": "PostAuthTokenAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."
@@ -9652,130 +7173,7 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {
-                  "properties": {
-                    "background_color": {
-                      "type": "string"
-                    },
-                    "description": {
-                      "type": "string"
-                    },
-                    "dir": {
-                      "type": "string"
-                    },
-                    "display": {
-                      "type": "string"
-                    },
-                    "icons": {
-                      "items": {
-                        "properties": {
-                          "purpose": {
-                            "type": "string"
-                          },
-                          "sizes": {
-                            "type": "string"
-                          },
-                          "src": {
-                            "type": "string"
-                          },
-                          "type": {
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "purpose",
-                          "sizes",
-                          "src",
-                          "type"
-                        ],
-                        "title": "GetManifestJsonAnswerIconsItem",
-                        "type": "object"
-                      },
-                      "type": "array"
-                    },
-                    "id": {
-                      "type": "string"
-                    },
-                    "lang": {
-                      "type": "string"
-                    },
-                    "name": {
-                      "type": "string"
-                    },
-                    "prefer_related_applications": {
-                      "type": "boolean"
-                    },
-                    "related_applications": {
-                      "items": {
-                        "properties": {
-                          "id": {
-                            "type": "string"
-                          },
-                          "platform": {
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "platform"
-                        ],
-                        "title": "GetManifestJsonAnswerRelatedApplicationsItem",
-                        "type": "object"
-                      },
-                      "type": "array"
-                    },
-                    "screenshots": {
-                      "items": {
-                        "properties": {
-                          "sizes": {
-                            "type": "string"
-                          },
-                          "src": {
-                            "type": "string"
-                          },
-                          "type": {
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "sizes",
-                          "src",
-                          "type"
-                        ],
-                        "title": "GetManifestJsonAnswerScreenshotsItem",
-                        "type": "object"
-                      },
-                      "type": "array"
-                    },
-                    "short_name": {
-                      "type": "string"
-                    },
-                    "start_url": {
-                      "type": "string"
-                    },
-                    "theme_color": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "background_color",
-                    "description",
-                    "dir",
-                    "display",
-                    "icons",
-                    "id",
-                    "lang",
-                    "name",
-                    "prefer_related_applications",
-                    "related_applications",
-                    "screenshots",
-                    "short_name",
-                    "start_url",
-                    "theme_color"
-                  ],
-                  "title": "GetManifestJsonAnswer",
-                  "type": "object"
-                }
+                "schema": {}
               }
             },
             "description": "What Home Assistant answers."

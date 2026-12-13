@@ -661,6 +661,14 @@ func (g *gen) sampleJSON(t definitions.TypeRef) string {
 			b, _ := json.Marshal(c.Values[0].Value)
 			return string(b)
 		}
+		if m := g.models[t.ReferenceName]; m != nil && m.Tuple {
+			items := make([]string, 0, len(m.Fields))
+			for _, f := range m.Fields {
+				items = append(items, g.sampleJSON(f.Type))
+			}
+
+			return "[" + strings.Join(items, ",") + "]"
+		}
 		return "{}"
 	default:
 		return "{}"
@@ -776,7 +784,7 @@ func (g *gen) completeTest(o *definitions.Operation, call testCallInfo) string {
 	b.WriteString("\tif n != 2 || len(*starts) != 3 {\n\t\tt.Errorf(\"Each handed out %d results over %d pages, want 2 over 3\", n, len(*starts))\n\t}\n\n")
 	b.WriteString("\t// stopping after the first result asks for no page more\n")
 	fmt.Fprintf(&b, "\tc, starts = pagedServer(t, %q, %q, %q, %q, 0, 2)\n", startName, items, total, g.sampleJSON(p.ItemType))
-	fmt.Fprintf(&b, "\tfor range c.%sEach(%s%s) {\n\t\tbreak\n\t}\n", o.Name, args, options(1))
+	fmt.Fprintf(&b, "\tfor _, err := range c.%sEach(%s%s) {\n\t\tif err != nil {\n\t\t\tt.Fatal(err)\n\t\t}\n\n\t\tbreak\n\t}\n", o.Name, args, options(1))
 	b.WriteString("\tif len(*starts) != 1 {\n\t\tt.Errorf(\"a stopped Each asked for %d pages, want 1\", len(*starts))\n\t}\n}\n")
 
 	return b.String()

@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetCalendarsByEntityIdAnswer is an object the document declares inline.
+// GetCalendarsByEntityIdAnswer is what a real server was seen to answer, which the document does not say.
 type GetCalendarsByEntityIdAnswer struct {
 	Description  string          `json:"description"`
 	End          map[string]Time `json:"end"`

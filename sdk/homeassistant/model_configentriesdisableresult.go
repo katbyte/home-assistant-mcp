@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ConfigEntriesDisableResult is the "ConfigEntriesDisableResult" schema.
+// ConfigEntriesDisableResult is what a real server was seen to answer, which the document does not say.
 type ConfigEntriesDisableResult struct {
 	RequireRestart bool `json:"require_restart"`
 }

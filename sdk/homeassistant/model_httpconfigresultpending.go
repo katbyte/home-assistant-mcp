@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// HttpConfigResultPending is the "HttpConfigResultPending" schema.
+// HttpConfigResultPending is what a real server was seen to answer, which the document does not say.
 type HttpConfigResultPending struct {
 	CorsAllowedOrigins       []string `json:"cors_allowed_origins"`
 	CreatedAt                Time     `json:"created_at"`

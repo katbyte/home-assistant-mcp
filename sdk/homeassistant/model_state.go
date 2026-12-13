@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// State is the "State" schema.
+// State is what a real server was seen to answer, which the document does not say.
 type State struct {
 	Attributes   map[string]any `json:"attributes"`
 	Context      *Context       `json:"context"`

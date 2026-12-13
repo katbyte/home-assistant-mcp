@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// Zone is the "Zone" schema.
+// Zone is what a real server was seen to answer, which the document does not say.
 type Zone struct {
 	Icon      string  `json:"icon,omitempty"`
 	Id        string  `json:"id"`

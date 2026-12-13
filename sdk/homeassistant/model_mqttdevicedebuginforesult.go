@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// MqttDeviceDebugInfoResult is the "MqttDeviceDebugInfoResult" schema.
+// MqttDeviceDebugInfoResult is what a real server was seen to answer, which the document does not say.
 type MqttDeviceDebugInfoResult struct {
 	Entities []MqttDeviceDebugInfoResultEntitiesItem `json:"entities"`
 	Triggers []any                                   `json:"triggers"`

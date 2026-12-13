@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// AssistPipelinePipelineListResult is the "AssistPipelinePipelineListResult" schema.
+// AssistPipelinePipelineListResult is what a real server was seen to answer, which the document does not say.
 type AssistPipelinePipelineListResult struct {
 	Pipelines         []AssistPipelinePipelineGetResult `json:"pipelines"`
 	PreferredPipeline string                            `json:"preferred_pipeline"`

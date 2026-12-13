@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// MarketplaceRepositoriesListResultItem is the "MarketplaceRepositoriesListResultItem" schema.
+// MarketplaceRepositoriesListResultItem is what a real server was seen to answer, which the document does not say.
 type MarketplaceRepositoriesListResultItem struct {
 	Authors               []any    `json:"authors"`
 	AvailableVersion      string   `json:"available_version"`

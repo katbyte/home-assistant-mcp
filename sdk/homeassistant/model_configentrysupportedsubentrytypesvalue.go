@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ConfigEntrySupportedSubentryTypesValue is the "ConfigEntrySupportedSubentryTypesValue" schema.
+// ConfigEntrySupportedSubentryTypesValue is what a real server was seen to answer, which the document does not say.
 type ConfigEntrySupportedSubentryTypesValue struct {
 	SupportsReconfigure bool `json:"supports_reconfigure"`
 }

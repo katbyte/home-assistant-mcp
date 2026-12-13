@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// FrontendGetIconsResultResourcesValueValueStateAttributesValueState is the "FrontendGetIconsResultResourcesValueValueStateAttributesValueState" schema.
+// FrontendGetIconsResultResourcesValueValueStateAttributesValueState is what a real server was seen to answer, which the document does not say.
 type FrontendGetIconsResultResourcesValueValueStateAttributesValueState struct {
 	Activity    string `json:"activity,omitempty"`
 	Auto        string `json:"auto,omitempty"`

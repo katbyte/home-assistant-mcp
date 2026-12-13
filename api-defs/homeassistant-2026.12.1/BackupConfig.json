@@ -67,7 +67,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BackupConfigInfoResultConfig",
@@ -159,7 +160,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BackupConfigInfoResultConfigCreateBackup",
@@ -225,7 +227,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BackupConfigInfoResultConfigRetention",
@@ -247,7 +250,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BackupConfigInfoResultConfigSchedule",
@@ -281,7 +285,8 @@
           "Nullable": true,
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BackupConfigUpdateFields",

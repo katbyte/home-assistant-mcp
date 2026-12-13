@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// MqttDeviceDebugInfoResultEntitiesItemDiscoveryDataPayload is the "MqttDeviceDebugInfoResultEntitiesItemDiscoveryDataPayload" schema.
+// MqttDeviceDebugInfoResultEntitiesItemDiscoveryDataPayload is what a real server was seen to answer, which the document does not say.
 type MqttDeviceDebugInfoResultEntitiesItemDiscoveryDataPayload struct {
 	AvailabilityTopic string                                                           `json:"availability_topic"`
 	DefaultEntityId   EntityID                                                         `json:"default_entity_id"`

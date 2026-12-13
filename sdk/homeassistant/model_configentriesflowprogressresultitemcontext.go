@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ConfigEntriesFlowProgressResultItemContext is the "ConfigEntriesFlowProgressResultItemContext" schema.
+// ConfigEntriesFlowProgressResultItemContext is what a real server was seen to answer, which the document does not say.
 type ConfigEntriesFlowProgressResultItemContext struct {
 	DiscoveryKey      *ConfigEntriesFlowProgressResultItemContextDiscoveryKey `json:"discovery_key,omitempty"`
 	DismissProtected  bool                                                    `json:"dismiss_protected"`

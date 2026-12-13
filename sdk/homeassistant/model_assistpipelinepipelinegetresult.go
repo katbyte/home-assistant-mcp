@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// AssistPipelinePipelineGetResult is the "AssistPipelinePipelineGetResult" schema.
+// AssistPipelinePipelineGetResult is what a real server was seen to answer, which the document does not say.
 type AssistPipelinePipelineGetResult struct {
 	ConversationEngine   string `json:"conversation_engine"`
 	ConversationLanguage string `json:"conversation_language"`

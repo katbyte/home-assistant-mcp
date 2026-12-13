@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// TraceGetResultTraceValueItem is the "TraceGetResultTraceValueItem" schema.
+// TraceGetResultTraceValueItem is what a real server was seen to answer, which the document does not say.
 type TraceGetResultTraceValueItem struct {
 	ChangedVariables any                                  `json:"changed_variables,omitempty"`
 	ChildId          *TraceGetResultTraceValueItemChildId `json:"child_id,omitempty"`

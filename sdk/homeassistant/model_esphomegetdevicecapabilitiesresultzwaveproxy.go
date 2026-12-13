@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// EsphomeGetDeviceCapabilitiesResultZwaveProxy is the "EsphomeGetDeviceCapabilitiesResultZwaveProxy" schema.
+// EsphomeGetDeviceCapabilitiesResultZwaveProxy is what a real server was seen to answer, which the document does not say.
 type EsphomeGetDeviceCapabilitiesResultZwaveProxy struct {
 	ConfigEntryId ConfigEntryID `json:"config_entry_id"`
 	HomeId        int           `json:"home_id"`

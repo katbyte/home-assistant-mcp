@@ -198,7 +198,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "LovelaceDashboardsCreateFields",

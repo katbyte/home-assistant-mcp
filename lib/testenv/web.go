@@ -3,7 +3,6 @@ package testenv
 import (
 	"bytes"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -13,7 +12,6 @@ import (
 	"strings"
 
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistantweb/homeassistantwebclient"
-	"github.com/katbyte/home-assistant-mcp/sdk/pandorest/shapes"
 	"github.com/katbyte/pandorest/client"
 )
 
@@ -57,13 +55,18 @@ func addresses(document string) ([]string, error) {
 }
 
 // Address is the declared address a path was asked at, the one with the most parts written out when several fit, and "" when none does.
-// The last part of an address stands for the rest of a path when it is a name in braces, as a file's path under a folder is.
+// The last part of an address stands for the rest of a path when it is a name in braces, as a file's path under a folder is, and a path
+// that ends in a slash may leave that rest empty, as an app's page at its root does.
 func Address(addresses []string, path string) string {
 	asked := strings.Split(strings.Trim(path, "/"), "/")
 
 	best, written := "", -1
 	for _, address := range addresses {
 		parts := strings.Split(strings.Trim(address, "/"), "/")
+		empty := len(parts) == len(asked)+1 && strings.HasSuffix(path, "/") && inBraces.MatchString(parts[len(parts)-1])
+		if empty {
+			parts = parts[:len(asked)]
+		}
 		if len(parts) > len(asked) || len(parts) < len(asked) && !inBraces.MatchString(parts[len(parts)-1]) {
 			continue
 		}
@@ -77,8 +80,8 @@ func Address(addresses []string, path string) string {
 				fits = false
 			}
 		}
-		// one that fits part for part beats one whose last part took the rest
-		if len(parts) == len(asked) {
+		// one that fits part for part beats one whose last part took the rest, or took nothing
+		if len(parts) == len(asked) && !empty {
 			literal += len(parts)
 		}
 		if fits && literal > written {
@@ -129,7 +132,7 @@ func (n noting) RoundTrip(req *http.Request) (*http.Response, error) {
 
 	address := Address(n.addresses, req.URL.Path)
 	if address == "" {
-		n.env.fail(fmt.Errorf("%s %s was answered, and is no address the web API's document declares", req.Method, req.URL.Path))
+		n.env.webSeen.Fail(fmt.Errorf("%s %s was answered, and is no address the web API's document declares", req.Method, req.URL.Path))
 
 		return resp, nil
 	}
@@ -157,32 +160,7 @@ func (n noting) RoundTrip(req *http.Request) (*http.Response, error) {
 }
 
 // noteFile notes that an address of the web API answered something that is not JSON.
-func (e *Env) noteFile(key string) {
-	e.mu.Lock()
-	defer e.mu.Unlock()
-
-	e.webSeen[key] = shapes.Merge(e.webSeen[key], &shapes.Shape{Kinds: []string{shapes.NotJSON}})
-}
-
-// fail keeps a reason what was seen this run is not to be saved.
-func (e *Env) fail(err error) {
-	e.mu.Lock()
-	defer e.mu.Unlock()
-
-	e.failed = errors.Join(e.failed, err)
-}
+func (e *Env) noteFile(key string) { e.webSeen.NoteFile(key) }
 
 // noteWeb merges the shape of one answer of the web API into what has been seen.
-func (e *Env) noteWeb(key string, answer json.RawMessage) {
-	seen, err := shapes.Of(key, answer)
-	if err != nil {
-		e.fail(err)
-
-		return
-	}
-
-	e.mu.Lock()
-	defer e.mu.Unlock()
-
-	e.webSeen[key] = shapes.Merge(e.webSeen[key], seen)
-}
+func (e *Env) noteWeb(key string, answer json.RawMessage) { e.webSeen.Note(key, answer) }

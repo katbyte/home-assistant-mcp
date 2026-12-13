@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ValidateConfigResultConditions is the "ValidateConfigResultConditions" schema.
+// ValidateConfigResultConditions is what a real server was seen to answer, which the document does not say.
 type ValidateConfigResultConditions struct {
 	Error  string `json:"error"`
 	Errors []any  `json:"errors"`

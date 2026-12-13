@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// FlowResultDataSchemaDescription is an object the document declares inline.
+// FlowResultDataSchemaDescription is what a real server was seen to answer, which the document does not say.
 type FlowResultDataSchemaDescription struct {
 	SuggestedValue any `json:"suggested_value"`
 }

@@ -347,7 +347,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BackupGenerateFields",
@@ -437,7 +438,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BackupInfoResult",
@@ -527,7 +529,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BackupInfoResultBackupsItem",
@@ -667,7 +670,8 @@
           "Nullable": true,
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BackupInfoResultBackupsItemAddonsItem",
@@ -697,7 +701,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BackupInfoResultBackupsItemAgentsValue",
@@ -719,7 +724,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BackupInfoResultBackupsItemExtraMetadata",
@@ -746,7 +752,8 @@
             "Type": "Boolean"
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BackupInfoResultLastActionEvent",
@@ -786,7 +793,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "BackupRestoreFields",

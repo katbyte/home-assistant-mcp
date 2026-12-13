@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// BackupInfoResultBackupsItemExtraMetadata is the "BackupInfoResultBackupsItemExtraMetadata" schema.
+// BackupInfoResultBackupsItemExtraMetadata is what a real server was seen to answer, which the document does not say.
 type BackupInfoResultBackupsItemExtraMetadata struct {
 	InstanceId                  string `json:"instance_id,omitempty"`
 	SupervisorBackupRequestDate Time   `json:"supervisor.backup_request_date,omitzero"`

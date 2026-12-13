@@ -819,7 +819,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "CallServiceFields",
@@ -888,7 +889,8 @@
             "Type": "Any"
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ExecuteScriptFields",
@@ -970,7 +972,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ExplainTargetResultIncludesItem",
@@ -1025,7 +1028,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ExtractFromTargetFields",
@@ -1137,7 +1141,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "FieldsTarget",
@@ -1505,7 +1510,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetConfigResultLogging",
@@ -1519,7 +1525,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetConfigResultUnitSystem",
@@ -1589,7 +1596,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetPanelsResultValue",
@@ -1673,7 +1681,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetServicesForTargetFields",
@@ -1763,7 +1772,8 @@
             }
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetServicesResultValueValueTargetValueItem",
@@ -1797,7 +1807,8 @@
             }
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetTriggersForTargetFields",
@@ -1848,7 +1859,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "NetworkResultAdaptersItem",
@@ -1918,7 +1930,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "NetworkResultAdaptersItemIpv4Item",
@@ -1940,7 +1953,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "NetworkResultAdaptersItemIpv6Item",
@@ -1978,7 +1992,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "RenderTemplateFields",
@@ -2062,7 +2077,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "State",
@@ -2129,7 +2145,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "SubscribeConditionFields",
@@ -2396,7 +2413,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "UnsubscribeEventsFields",
@@ -2467,7 +2485,8 @@
             "ReferenceName": "ValidateConfigResultTriggers"
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ValidateConfigResultActions",
@@ -2502,7 +2521,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ValidateConfigResultActionsErrorsItem",
@@ -2562,7 +2582,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ValidateConfigResultConditions",
@@ -2596,7 +2617,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ValidateConfigResultTriggers",
@@ -2631,7 +2653,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ValidateConfigResultTriggersErrorsItem",
@@ -2693,7 +2716,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

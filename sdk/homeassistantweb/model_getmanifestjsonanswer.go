@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetManifestJsonAnswer is an object the document declares inline.
+// GetManifestJsonAnswer is what a real server was seen to answer, which the document does not say.
 type GetManifestJsonAnswer struct {
 	BackgroundColor           string                                     `json:"background_color"`
 	Description               string                                     `json:"description"`

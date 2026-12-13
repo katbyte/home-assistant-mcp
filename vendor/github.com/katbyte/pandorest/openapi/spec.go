@@ -205,8 +205,12 @@ type Schema struct {
 	Enum        []json.RawMessage  `json:"enum,omitempty"`
 	Properties  map[string]*Schema `json:"properties,omitempty"`
 	// Required names the properties an object must carry.
-	Required             []string        `json:"required,omitempty"`
-	Items                *Schema         `json:"items,omitempty"`
+	Required []string `json:"required,omitempty"`
+	Items    *Schema  `json:"items,omitempty"`
+	// PrefixItems are the items of a list of set length, in order, each of its own type: ["chirpstack", 744].
+	PrefixItems []*Schema `json:"prefixItems,omitempty"`
+	// Name is what an item of PrefixItems is called, as a field of the record the list is read into.
+	Name                 string          `json:"x-name,omitempty"`
 	AdditionalProperties json.RawMessage `json:"additionalProperties,omitempty"`
 	AllOf                []*Schema       `json:"allOf,omitempty"`
 	OneOf                []*Schema       `json:"oneOf,omitempty"`
@@ -214,6 +218,8 @@ type Schema struct {
 	// GoType is a Go type a workaround holds the value as in place of what the schema describes, for a value the server writes
 	// in a form of its own: a secret hidden behind a placeholder, a list written two ways.
 	GoType *GoType `json:"x-go-type,omitempty"`
+	// Learned marks a record typed from what a real server was seen to answer, where the document does not say.
+	Learned bool `json:"x-learned,omitempty"`
 	// Discriminator says, for a choice of records (oneOf, anyOf), which field the records name themselves by and which value
 	// of it names each member schema.
 	Discriminator *Discriminator `json:"discriminator,omitempty"`
@@ -455,7 +461,7 @@ func eachSchema(where, path string, schema *Schema, fn func(where, path string, 
 		eachSchema(where, PathJoin(path, name), schema.Properties[name], fn)
 	}
 	eachSchema(where, path, schema.Items, fn)
-	for _, list := range [][]*Schema{schema.AllOf, schema.OneOf, schema.AnyOf} {
+	for _, list := range [][]*Schema{schema.PrefixItems, schema.AllOf, schema.OneOf, schema.AnyOf} {
 		for _, nested := range list {
 			eachSchema(where, path, nested, fn)
 		}

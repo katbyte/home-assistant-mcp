@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// LabsListResult is the "LabsListResult" schema.
+// LabsListResult is what a real server was seen to answer, which the document does not say.
 type LabsListResult struct {
 	Features []LabsListResultFeaturesItem `json:"features"`
 }

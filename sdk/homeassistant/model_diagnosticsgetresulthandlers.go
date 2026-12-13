@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// DiagnosticsGetResultHandlers is the "DiagnosticsGetResultHandlers" schema.
+// DiagnosticsGetResultHandlers is what a real server was seen to answer, which the document does not say.
 type DiagnosticsGetResultHandlers struct {
 	ConfigEntry bool `json:"config_entry"`
 	Device      bool `json:"device"`

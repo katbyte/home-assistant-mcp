@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ZhaNetworkSettingsResult is the "ZhaNetworkSettingsResult" schema.
+// ZhaNetworkSettingsResult is what a real server was seen to answer, which the document does not say.
 type ZhaNetworkSettingsResult struct {
 	Device    *ZhaNetworkSettingsResultDevice   `json:"device"`
 	RadioType string                            `json:"radio_type"`

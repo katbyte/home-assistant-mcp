@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostSttByProviderAnswer is an object the document declares inline.
+// PostSttByProviderAnswer is what a real server was seen to answer, which the document does not say.
 type PostSttByProviderAnswer struct {
 	Result string `json:"result"`
 	Text   string `json:"text"`

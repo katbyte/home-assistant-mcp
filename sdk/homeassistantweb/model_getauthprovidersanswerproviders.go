@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetAuthProvidersAnswerProviders is an object the document declares inline.
+// GetAuthProvidersAnswerProviders is what a real server was seen to answer, which the document does not say.
 type GetAuthProvidersAnswerProviders struct {
 	Id   string `json:"id"`
 	Name string `json:"name"`

@@ -101,6 +101,8 @@ Each lives in the repository that vendors its document, beside the MCP server bu
 
 **A JSON-RPC server** with no OpenAPI document, such as TrueNAS, gives its own list of methods instead. Each becomes a call with its arguments in order, and the generated `New` takes a connection the repository writes. The package never sees a socket.
 
+**A server that never says what it answers** can be learned from: the sweep or a live suite notes the shape of each answer, and the import types the answers the document leaves untyped from them. It is in [docs/learning-answers.md](docs/learning-answers.md).
+
 **A server with no document at all** has its Python source. Package `python` reads that far enough for a repository to write the document itself, without running any of it. It is in [docs/reading-python.md](docs/reading-python.md).
 
 ## Pieces

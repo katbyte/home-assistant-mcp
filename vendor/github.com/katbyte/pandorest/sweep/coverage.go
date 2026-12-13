@@ -82,7 +82,8 @@ func (c *coverage) walkType(t reflect.Type, visited map[reflect.Type]bool) {
 	case reflect.Pointer, reflect.Slice, reflect.Array, reflect.Map:
 		c.walkType(t.Elem(), visited)
 	case reflect.Struct:
-		if visited[t] || isDate(t) {
+		// a type that reads its JSON itself, a union or a list read into a record, has no places an answer's keys fill
+		if visited[t] || isDate(t) || heldWhole(t) {
 			return
 		}
 		visited[t] = true

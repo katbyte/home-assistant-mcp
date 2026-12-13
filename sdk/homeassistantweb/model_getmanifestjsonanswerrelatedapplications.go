@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetManifestJsonAnswerRelatedApplications is an object the document declares inline.
+// GetManifestJsonAnswerRelatedApplications is what a real server was seen to answer, which the document does not say.
 type GetManifestJsonAnswerRelatedApplications struct {
 	Id       string `json:"id"`
 	Platform string `json:"platform"`

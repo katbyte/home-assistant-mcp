@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/katbyte/home-assistant-mcp/sdk/pandorest/shapes"
+	"github.com/katbyte/pandorest/shapes"
 )
 
 func TestASuiteWithNoHomeAssistantStartedIsToldHowToStartOne(t *testing.T) {

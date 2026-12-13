@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetConfigAnswerUnitSystem is an object the document declares inline.
+// GetConfigAnswerUnitSystem is what a real server was seen to answer, which the document does not say.
 type GetConfigAnswerUnitSystem struct {
 	AccumulatedPrecipitation string `json:"accumulated_precipitation"`
 	Area                     string `json:"area"`

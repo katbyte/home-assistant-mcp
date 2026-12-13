@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostConfigCoreCheckConfigAnswer is an object the document declares inline.
+// PostConfigCoreCheckConfigAnswer is what a real server was seen to answer, which the document does not say.
 type PostConfigCoreCheckConfigAnswer struct {
 	Errors   any    `json:"errors"`
 	Result   string `json:"result"`

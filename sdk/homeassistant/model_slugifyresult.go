@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// SlugifyResult is the "SlugifyResult" schema.
+// SlugifyResult is what a real server was seen to answer, which the document does not say.
 type SlugifyResult struct {
 	Slug string `json:"slug"`
 }

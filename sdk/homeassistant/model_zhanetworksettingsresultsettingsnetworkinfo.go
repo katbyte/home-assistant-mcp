@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ZhaNetworkSettingsResultSettingsNetworkInfo is the "ZhaNetworkSettingsResultSettingsNetworkInfo" schema.
+// ZhaNetworkSettingsResultSettingsNetworkInfo is what a real server was seen to answer, which the document does not say.
 type ZhaNetworkSettingsResultSettingsNetworkInfo struct {
 	Channel       int                                                   `json:"channel"`
 	ChannelMask   []int                                                 `json:"channel_mask"`

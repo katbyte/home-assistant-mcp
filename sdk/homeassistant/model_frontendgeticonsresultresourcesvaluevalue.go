@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// FrontendGetIconsResultResourcesValueValue is the "FrontendGetIconsResultResourcesValueValue" schema.
+// FrontendGetIconsResultResourcesValueValue is what a real server was seen to answer, which the document does not say.
 type FrontendGetIconsResultResourcesValueValue struct {
 	Default         string                                                                   `json:"default"`
 	Range           map[string]string                                                        `json:"range,omitzero"`

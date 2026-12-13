@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// MqttDeviceDebugInfoResultEntitiesItemSubscriptionsItem is the "MqttDeviceDebugInfoResultEntitiesItemSubscriptionsItem" schema.
+// MqttDeviceDebugInfoResultEntitiesItemSubscriptionsItem is what a real server was seen to answer, which the document does not say.
 type MqttDeviceDebugInfoResultEntitiesItemSubscriptionsItem struct {
 	Messages []MqttDeviceDebugInfoResultEntitiesItemSubscriptionsItemMessagesItem `json:"messages"`
 	Topic    string                                                               `json:"topic"`

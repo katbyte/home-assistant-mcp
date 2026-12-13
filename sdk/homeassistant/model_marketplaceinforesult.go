@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// MarketplaceInfoResult is the "MarketplaceInfoResult" schema.
+// MarketplaceInfoResult is what a real server was seen to answer, which the document does not say.
 type MarketplaceInfoResult struct {
 	Categories      []string `json:"categories"`
 	DisabledReason  any      `json:"disabled_reason"`

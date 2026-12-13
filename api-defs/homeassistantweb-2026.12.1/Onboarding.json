@@ -311,7 +311,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PostOnboardingBackupRestoreRequest",
@@ -447,7 +448,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PostOnboardingIntegrationWaitRequest",

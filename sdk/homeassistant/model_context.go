@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// Context is the "Context" schema.
+// Context is what a real server was seen to answer, which the document does not say.
 type Context struct {
 	Id       string `json:"id"`
 	ParentId string `json:"parent_id"`

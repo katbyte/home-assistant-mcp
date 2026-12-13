@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ManifestBluetoothItem is the "ManifestBluetoothItem" schema.
+// ManifestBluetoothItem is what a real server was seen to answer, which the document does not say.
 type ManifestBluetoothItem struct {
 	Connectable           bool   `json:"connectable"`
 	LocalName             string `json:"local_name,omitempty"`

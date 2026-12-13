@@ -1,10 +1,6 @@
 # Changelog
 
-## Unreleased
-
-- **Built with Go 1.27.5, which closes a hole that let a forged certificate pass as real.**
-
-## 0.2.0 (2026-12-12)
+## 0.2.0 (2026-12-13)
 
 - **The licence is now AGPL-3.0.** Anyone who runs a changed copy for others over a network must share their changes.
 - **Changing a home, not only reading it.** Write tools load with `--enable-write`, removing ones with `--enable-delete` too; each takes `dry_run`.
@@ -41,6 +37,7 @@
 - **SDK: a connection that only reads can read the Supervisor.** A `supervisor/api` get is let through.
 - **SDK: statistics and webhooks read whole.** Statistics answer `Change`, `State` and `Sum` as numbers; webhooks answer `WebhookListResultItem`.
 - **SDK: more answers typed.** ESPHome's and ZHA's reads and an app page's address and session answer records; `Device.Connections` is `[][]string`.
+- **Built with Go 1.27.5, which closes a hole that let a forged certificate pass as real.**
 
 ## 0.1.1 (2026-12-11)
 

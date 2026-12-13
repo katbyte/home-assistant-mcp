@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// HistoryHistoryDuringPeriodResultValueItem is the "HistoryHistoryDuringPeriodResultValueItem" schema.
+// HistoryHistoryDuringPeriodResultValueItem is what a real server was seen to answer, which the document does not say.
 type HistoryHistoryDuringPeriodResultValueItem struct {
 	A  map[string]any `json:"a"`
 	Lu float64        `json:"lu"`

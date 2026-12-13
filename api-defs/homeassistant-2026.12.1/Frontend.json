@@ -385,7 +385,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "FrontendGetIconsResultResourcesValueValue",
@@ -430,7 +431,8 @@
             }
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "FrontendGetIconsResultResourcesValueValueStateAttributesValue",
@@ -453,7 +455,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "FrontendGetIconsResultResourcesValueValueStateAttributesValueState",
@@ -704,7 +707,8 @@
             "Type": "String"
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "FrontendGetSystemDataFields",
@@ -732,7 +736,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "FrontendGetThemesResult",
@@ -765,7 +770,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "FrontendGetTranslationsFields",
@@ -821,7 +827,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "FrontendGetUserDataFields",
@@ -848,7 +855,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "FrontendGetVersionResult",
@@ -862,7 +870,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "FrontendSetSystemDataFields",

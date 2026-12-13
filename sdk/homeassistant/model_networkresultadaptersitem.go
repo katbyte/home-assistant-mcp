@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// NetworkResultAdaptersItem is the "NetworkResultAdaptersItem" schema.
+// NetworkResultAdaptersItem is what a real server was seen to answer, which the document does not say.
 type NetworkResultAdaptersItem struct {
 	Auto    bool                                `json:"auto"`
 	Default bool                                `json:"default"`

@@ -222,7 +222,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "EnergySavePrefsFields",
@@ -423,7 +424,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ],
   "Constants": [

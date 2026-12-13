@@ -201,7 +201,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ConfigDeviceRegistryRemoveConfigEntryFields",
@@ -540,7 +541,8 @@
           },
           "Nullable": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ],
   "Constants": [

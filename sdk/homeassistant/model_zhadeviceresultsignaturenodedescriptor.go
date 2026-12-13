@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ZhaDeviceResultSignatureNodeDescriptor is the "ZhaDeviceResultSignatureNodeDescriptor" schema.
+// ZhaDeviceResultSignatureNodeDescriptor is what a real server was seen to answer, which the document does not say.
 type ZhaDeviceResultSignatureNodeDescriptor struct {
 	ApsFlags                    int `json:"aps_flags"`
 	ComplexDescriptorAvailable  int `json:"complex_descriptor_available"`

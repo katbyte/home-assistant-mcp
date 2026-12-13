@@ -250,7 +250,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ScheduleCreateFields",
@@ -391,7 +392,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ScheduleUpdateFields",

@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// StateContext is an object the document declares inline.
+// StateContext is what a real server was seen to answer, which the document does not say.
 type StateContext struct {
 	Id       string `json:"id"`
 	ParentId string `json:"parent_id"`

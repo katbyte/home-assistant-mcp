@@ -148,7 +148,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "DiagnosticsCustomComponents",
@@ -180,7 +181,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "DiagnosticsHomeAssistant",
@@ -317,7 +319,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "DiagnosticsIntegrationManifest",
@@ -468,7 +471,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

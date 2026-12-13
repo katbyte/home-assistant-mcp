@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ConversationSentencesListResult is the "ConversationSentencesListResult" schema.
+// ConversationSentencesListResult is what a real server was seen to answer, which the document does not say.
 type ConversationSentencesListResult struct {
 	TriggerSentences []any `json:"trigger_sentences"`
 }

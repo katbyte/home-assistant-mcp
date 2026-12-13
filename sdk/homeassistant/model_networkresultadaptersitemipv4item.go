@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// NetworkResultAdaptersItemIpv4Item is the "NetworkResultAdaptersItemIpv4Item" schema.
+// NetworkResultAdaptersItemIpv4Item is what a real server was seen to answer, which the document does not say.
 type NetworkResultAdaptersItemIpv4Item struct {
 	Address       string `json:"address"`
 	NetworkPrefix int    `json:"network_prefix"`

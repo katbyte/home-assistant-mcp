@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetAnalyticsDevicesAnswer is an object the document declares inline.
+// GetAnalyticsDevicesAnswer is what a real server was seen to answer, which the document does not say.
 type GetAnalyticsDevicesAnswer struct {
 	HomeAssistant string         `json:"home_assistant"`
 	Integrations  map[string]any `json:"integrations"`

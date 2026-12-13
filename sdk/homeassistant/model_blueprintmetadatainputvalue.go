@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// BlueprintMetadataInputValue is the "BlueprintMetadataInputValue" schema.
+// BlueprintMetadataInputValue is what a real server was seen to answer, which the document does not say.
 type BlueprintMetadataInputValue struct {
 	Default     any    `json:"default,omitempty"`
 	Description string `json:"description,omitempty"`

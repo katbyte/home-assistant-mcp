@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// BackupGenerateResult is the "BackupGenerateResult" schema.
+// BackupGenerateResult is what a real server was seen to answer, which the document does not say.
 type BackupGenerateResult struct {
 	BackupJobId string `json:"backup_job_id"`
 }

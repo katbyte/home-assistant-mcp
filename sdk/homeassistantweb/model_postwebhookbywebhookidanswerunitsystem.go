@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostWebhookByWebhookIdAnswerUnitSystem is an object the document declares inline.
+// PostWebhookByWebhookIdAnswerUnitSystem is what a real server was seen to answer, which the document does not say.
 type PostWebhookByWebhookIdAnswerUnitSystem struct {
 	AccumulatedPrecipitation string `json:"accumulated_precipitation"`
 	Area                     string `json:"area"`

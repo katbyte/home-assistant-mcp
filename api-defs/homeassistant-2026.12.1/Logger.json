@@ -139,7 +139,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "LoggerLogLevelFields",

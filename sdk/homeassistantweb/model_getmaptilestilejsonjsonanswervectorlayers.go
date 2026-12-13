@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetMapTilesTilejsonJsonAnswerVectorLayers is an object the document declares inline.
+// GetMapTilesTilejsonJsonAnswerVectorLayers is what a real server was seen to answer, which the document does not say.
 type GetMapTilesTilejsonJsonAnswerVectorLayers struct {
 	Description string                                           `json:"description"`
 	Fields      *GetMapTilesTilejsonJsonAnswerVectorLayersFields `json:"fields,omitempty"`

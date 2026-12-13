@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// RadioFrequencyListResultTransmittersItem is the "RadioFrequencyListResultTransmittersItem" schema.
+// RadioFrequencyListResultTransmittersItem is what a real server was seen to answer, which the document does not say.
 type RadioFrequencyListResultTransmittersItem struct {
 	ConfigEntryId            ConfigEntryID `json:"config_entry_id"`
 	DeviceId                 DeviceID      `json:"device_id"`

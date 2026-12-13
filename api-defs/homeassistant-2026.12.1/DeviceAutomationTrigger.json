@@ -235,7 +235,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "DeviceAutomationTriggerListResultItemMetadata",
@@ -249,7 +250,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ],
   "Constants": [

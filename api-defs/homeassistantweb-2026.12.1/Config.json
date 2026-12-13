@@ -902,7 +902,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ConfigEntrySupportedSubentryTypes",
@@ -915,7 +916,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "DeleteConfigAutomationConfigByConfigKeyAnswer",
@@ -928,7 +930,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "DeleteConfigConfigEntriesEntryByEntryIdAnswer",
@@ -941,7 +944,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "DeleteConfigConfigEntriesFlowByFlowIdAnswer",
@@ -954,7 +958,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "DeleteConfigConfigEntriesOptionsFlowByFlowIdAnswer",
@@ -967,7 +972,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "DeleteConfigConfigEntriesSubentriesFlowByFlowIdAnswer",
@@ -980,7 +986,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "DeleteConfigSceneConfigByConfigKeyAnswer",
@@ -993,7 +1000,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "DeleteConfigScriptConfigByConfigKeyAnswer",
@@ -1006,7 +1014,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetConfigAnswer",
@@ -1217,7 +1226,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetConfigAnswerLogging",
@@ -1230,7 +1240,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "GetConfigAnswerUnitSystem",
@@ -1299,7 +1310,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PostConfigAutomationConfigByConfigKeyAnswer",
@@ -1312,7 +1324,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PostConfigConfigEntriesEntryByEntryIdReloadAnswer",
@@ -1325,7 +1338,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PostConfigCoreCheckConfigAnswer",
@@ -1354,7 +1368,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PostConfigSceneConfigByConfigKeyAnswer",
@@ -1367,7 +1382,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "PostConfigScriptConfigByConfigKeyAnswer",
@@ -1380,7 +1396,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

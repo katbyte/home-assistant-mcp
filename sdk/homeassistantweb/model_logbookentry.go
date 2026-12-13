@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// LogbookEntry is the "LogbookEntry" schema.
+// LogbookEntry is what a real server was seen to answer, which the document does not say.
 type LogbookEntry struct {
 	Attributes          map[string]string `json:"attributes,omitzero"`
 	ContextDomain       string            `json:"context_domain,omitempty"`

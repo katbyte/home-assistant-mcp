@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetMapTilesTilejsonJsonAnswer is an object the document declares inline.
+// GetMapTilesTilejsonJsonAnswer is what a real server was seen to answer, which the document does not say.
 type GetMapTilesTilejsonJsonAnswer struct {
 	Attribution  string                                      `json:"attribution"`
 	Description  string                                      `json:"description"`

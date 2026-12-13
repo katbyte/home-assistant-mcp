@@ -6,16 +6,13 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"maps"
 	"os"
 	"path/filepath"
-	"slices"
 	"strings"
 
-	"github.com/katbyte/pandorest/python"
-
-	"github.com/katbyte/home-assistant-mcp/sdk/pandorest/shapes"
 	"github.com/katbyte/home-assistant-mcp/sdk/pandorest/workarounds"
+	"github.com/katbyte/pandorest/python"
+	"github.com/katbyte/pandorest/shapes"
 )
 
 // service is the name the documents and the generated package go by.
@@ -38,8 +35,6 @@ type described struct {
 	AnyOf                []*described          `json:"anyOf,omitempty"`
 	Name                 string                `json:"_name_,omitempty"`
 	Required             *bool                 `json:"_required_,omitempty"`
-	// shared marks a record several places answer, which the web API's document writes once under its title and refers to
-	shared bool
 }
 
 // method is one command in the list of methods.
@@ -63,19 +58,9 @@ func className(command string) string {
 	return out.String()
 }
 
-// fieldName is a field's name as part of a type's: area_id is AreaId.
-func fieldName(field string) string {
-	var out strings.Builder
-	for word := range strings.FieldsFuncSeq(field, func(r rune) bool { return r == '/' || r == '_' || r == '-' || r == '.' }) {
-		out.WriteString(strings.ToUpper(word[:1]) + word[1:])
-	}
-
-	return out.String()
-}
-
-// methods is every command the scan found as the list of methods, each answering what a real Home Assistant was seen to answer it with,
-// where one was.
-func (s *scan) methods(answers shapes.File) (map[string]*method, error) {
+// methods is every command the scan found as the list of methods. What each answers is left to the import, which types it from what a real
+// Home Assistant was seen to answer (workarounds/answers.go).
+func (s *scan) methods() (map[string]*method, error) {
 	out := map[string]*method{}
 	for _, c := range s.commands {
 		if strings.HasPrefix(c.Name, ungrouped+"/") {
@@ -99,67 +84,10 @@ func (s *scan) methods(answers shapes.File) (map[string]*method, error) {
 			m.Accepts = append(m.Accepts, fields)
 		}
 
-		if seen := answers[c.Name]; seen != nil {
-			m.Returns = []*described{answered(seen, className(c.Name)+"Result")}
-		}
-
 		out[c.Name] = m
 	}
 
 	return out, nil
-}
-
-// answered is a shape seen in answers as the list of methods describes it. A record is titled for where it sits, so each has a type of its
-// own name, unless it is a record several places answer, which is titled the same at each so that they share one type. A place seen as
-// nothing, or as more than one kind of value, is left untyped.
-func answered(seen *shapes.Shape, title string) *described {
-	out := &described{}
-	if seen.Any {
-		return out
-	}
-	if seen.Record != "" {
-		title, out.shared = seen.Record, true
-	}
-
-	switch seen.Kind() {
-	case shapes.Array:
-		out.Type = "array"
-		if seen.Items != nil {
-			out.Items = answered(seen.Items, title+"Item")
-		}
-
-	case shapes.Object:
-		out.Type = "object"
-		switch {
-		case seen.Keyed != nil:
-			out.AdditionalProperties = answered(seen.Keyed, title+"Value")
-		case len(seen.Fields) > 0:
-			out.Title, out.Properties = title, map[string]*described{}
-			for _, name := range slices.Sorted(maps.Keys(seen.Fields)) {
-				needed := !slices.Contains(seen.Optional, name)
-				property := answered(seen.Fields[name], title+fieldName(name))
-				property.Name, property.Required = name, &needed
-				out.Properties[name] = property
-			}
-		}
-
-	case shapes.Date:
-		out.Type, out.Format = shapes.String, "date-time"
-
-	default:
-		out.Type = seen.Kind()
-	}
-
-	if !seen.Null {
-		return out
-	}
-
-	// a value that was null at least once is that value or null
-	if out.Type == "" {
-		return out
-	}
-
-	return &described{AnyOf: []*described{out, {Type: "null"}}}
 }
 
 // answersFile is where the shapes of a release's answers are kept under dir.
@@ -230,11 +158,7 @@ func (s *scan) write(dir string) (string, error) {
 	}
 	s.answered = len(answers)
 
-	if err := answers.Joined(workarounds.Records); err != nil {
-		return "", err
-	}
-
-	methods, err := s.methods(answers.Borrowed())
+	methods, err := s.methods()
 	if err != nil {
 		return "", err
 	}

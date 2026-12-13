@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// RecorderStatisticDuringPeriodResult is the "RecorderStatisticDuringPeriodResult" schema.
+// RecorderStatisticDuringPeriodResult is what a real server was seen to answer, which the document does not say.
 type RecorderStatisticDuringPeriodResult struct {
 	Change float64 `json:"change"`
 	Max    float64 `json:"max"`

@@ -153,7 +153,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaGroupAddResultMembersItem",
@@ -187,7 +188,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaGroupAddResultMembersItemDevice",
@@ -406,7 +408,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaGroupAddResultMembersItemDeviceEntitiesItem",
@@ -429,7 +432,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaGroupAddResultMembersItemDeviceSignature",
@@ -472,7 +476,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaGroupAddResultMembersItemDeviceSignatureEndpointsValue",
@@ -516,7 +521,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "ZhaGroupRemoveFields",

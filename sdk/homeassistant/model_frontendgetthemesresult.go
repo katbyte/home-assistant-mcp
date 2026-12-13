@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// FrontendGetThemesResult is the "FrontendGetThemesResult" schema.
+// FrontendGetThemesResult is what a real server was seen to answer, which the document does not say.
 type FrontendGetThemesResult struct {
 	DefaultDarkTheme any            `json:"default_dark_theme"`
 	DefaultTheme     string         `json:"default_theme"`

@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// BackupInfoResultBackupsItemAgentsValue is the "BackupInfoResultBackupsItemAgentsValue" schema.
+// BackupInfoResultBackupsItemAgentsValue is what a real server was seen to answer, which the document does not say.
 type BackupInfoResultBackupsItemAgentsValue struct {
 	Protected bool `json:"protected"`
 	Size      int  `json:"size"`

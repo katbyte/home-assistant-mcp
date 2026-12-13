@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// RecorderValidateStatisticsResultValueItem is the "RecorderValidateStatisticsResultValueItem" schema.
+// RecorderValidateStatisticsResultValueItem is what a real server was seen to answer, which the document does not say.
 type RecorderValidateStatisticsResultValueItem struct {
 	Data *RecorderValidateStatisticsResultValueItemData `json:"data"`
 	Type string                                         `json:"type"`

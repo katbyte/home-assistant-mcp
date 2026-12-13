@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostOnboardingIntegrationWaitAnswer is an object the document declares inline.
+// PostOnboardingIntegrationWaitAnswer is what a real server was seen to answer, which the document does not say.
 type PostOnboardingIntegrationWaitAnswer struct {
 	IntegrationLoaded bool `json:"integration_loaded"`
 }

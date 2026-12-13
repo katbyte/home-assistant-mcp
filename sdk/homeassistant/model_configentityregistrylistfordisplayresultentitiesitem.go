@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ConfigEntityRegistryListForDisplayResultEntitiesItem is the "ConfigEntityRegistryListForDisplayResultEntitiesItem" schema.
+// ConfigEntityRegistryListForDisplayResultEntitiesItem is what a real server was seen to answer, which the document does not say.
 type ConfigEntityRegistryListForDisplayResultEntitiesItem struct {
 	Ai AreaID    `json:"ai,omitempty"`
 	Di DeviceID  `json:"di,omitempty"`

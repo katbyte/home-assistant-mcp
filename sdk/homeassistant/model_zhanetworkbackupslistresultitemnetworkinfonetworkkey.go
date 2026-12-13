@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ZhaNetworkBackupsListResultItemNetworkInfoNetworkKey is the "ZhaNetworkBackupsListResultItemNetworkInfoNetworkKey" schema.
+// ZhaNetworkBackupsListResultItemNetworkInfoNetworkKey is what a real server was seen to answer, which the document does not say.
 type ZhaNetworkBackupsListResultItemNetworkInfoNetworkKey struct {
 	Key         string `json:"key"`
 	PartnerIeee string `json:"partner_ieee"`

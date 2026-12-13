@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// NetworkResultAdaptersItemIpv6Item is the "NetworkResultAdaptersItemIpv6Item" schema.
+// NetworkResultAdaptersItemIpv6Item is what a real server was seen to answer, which the document does not say.
 type NetworkResultAdaptersItemIpv6Item struct {
 	Address       string `json:"address"`
 	Flowinfo      int    `json:"flowinfo"`

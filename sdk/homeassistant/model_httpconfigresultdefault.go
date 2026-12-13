@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// HttpConfigResultDefault is the "HttpConfigResultDefault" schema.
+// HttpConfigResultDefault is what a real server was seen to answer, which the document does not say.
 type HttpConfigResultDefault struct {
 	CorsAllowedOrigins       []string `json:"cors_allowed_origins"`
 	CreatedAt                Time     `json:"created_at"`

@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// HassioUpdateConfigInfoResult is the "HassioUpdateConfigInfoResult" schema.
+// HassioUpdateConfigInfoResult is what a real server was seen to answer, which the document does not say.
 type HassioUpdateConfigInfoResult struct {
 	AddOnBackupBeforeUpdate bool `json:"add_on_backup_before_update"`
 	AddOnBackupRetainCopies int  `json:"add_on_backup_retain_copies"`

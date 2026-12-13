@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// BackupDetailsResult is the "BackupDetailsResult" schema.
+// BackupDetailsResult is what a real server was seen to answer, which the document does not say.
 type BackupDetailsResult struct {
 	AgentErrorTranslations map[string]any `json:"agent_error_translations"`
 	AgentErrors            map[string]any `json:"agent_errors"`

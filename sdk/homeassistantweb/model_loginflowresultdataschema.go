@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// LoginFlowResultDataSchema is an object the document declares inline.
+// LoginFlowResultDataSchema is what a real server was seen to answer, which the document does not say.
 type LoginFlowResultDataSchema struct {
 	Name     string `json:"name"`
 	Required bool   `json:"required"`

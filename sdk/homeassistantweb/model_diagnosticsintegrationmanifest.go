@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// DiagnosticsIntegrationManifest is an object the document declares inline.
+// DiagnosticsIntegrationManifest is what a real server was seen to answer, which the document does not say.
 type DiagnosticsIntegrationManifest struct {
 	AfterDependencies []string `json:"after_dependencies"`
 	Categories        []string `json:"categories"`

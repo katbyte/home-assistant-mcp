@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// NetworkResult is the "NetworkResult" schema.
+// NetworkResult is what a real server was seen to answer, which the document does not say.
 type NetworkResult struct {
 	Adapters           []NetworkResultAdaptersItem `json:"adapters"`
 	ConfiguredAdapters []any                       `json:"configured_adapters"`

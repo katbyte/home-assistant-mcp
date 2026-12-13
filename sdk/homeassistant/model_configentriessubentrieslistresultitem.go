@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ConfigEntriesSubentriesListResultItem is the "ConfigEntriesSubentriesListResultItem" schema.
+// ConfigEntriesSubentriesListResultItem is what a real server was seen to answer, which the document does not say.
 type ConfigEntriesSubentriesListResultItem struct {
 	SubentryId   string `json:"subentry_id"`
 	SubentryType string `json:"subentry_type"`

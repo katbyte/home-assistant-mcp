@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ConfigEntriesFlowProgressResultItem is the "ConfigEntriesFlowProgressResultItem" schema.
+// ConfigEntriesFlowProgressResultItem is what a real server was seen to answer, which the document does not say.
 type ConfigEntriesFlowProgressResultItem struct {
 	Context *ConfigEntriesFlowProgressResultItemContext `json:"context"`
 	FlowId  string                                      `json:"flow_id"`

@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostRepairsIssuesFixAnswer is an object the document declares inline.
+// PostRepairsIssuesFixAnswer is what a real server was seen to answer, which the document does not say.
 type PostRepairsIssuesFixAnswer struct {
 	DataSchema              []any  `json:"data_schema"`
 	DescriptionPlaceholders any    `json:"description_placeholders"`

@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// Timer is the "Timer" schema.
+// Timer is what a real server was seen to answer, which the document does not say.
 type Timer struct {
 	Duration string `json:"duration"`
 	Icon     string `json:"icon,omitempty"`

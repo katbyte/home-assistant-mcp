@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// Manifest is the "Manifest" schema.
+// Manifest is what a real server was seen to answer, which the document does not say.
 type Manifest struct {
 	AfterDependencies []string                                `json:"after_dependencies,omitzero"`
 	Bluetooth         []ManifestBluetoothItem                 `json:"bluetooth,omitzero"`

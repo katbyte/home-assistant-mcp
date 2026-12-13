@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// SttEngineListResult is the "SttEngineListResult" schema.
+// SttEngineListResult is what a real server was seen to answer, which the document does not say.
 type SttEngineListResult struct {
 	Providers []TtsEngineGetResultProvider `json:"providers"`
 }

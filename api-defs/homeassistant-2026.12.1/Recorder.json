@@ -811,7 +811,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "RecorderDatabaseUsageResultEntitiesItem",
@@ -850,7 +851,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "RecorderDatabaseUsageResultStatisticsItem",
@@ -904,7 +906,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "RecorderDatabaseUsageResultTablesItem",
@@ -926,7 +929,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "RecorderGetStatisticsMetadataFields",
@@ -1166,7 +1170,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "RecorderListStatisticIdsFields",
@@ -1429,7 +1434,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "RecorderStatisticsDuringPeriodFields",
@@ -1569,7 +1575,8 @@
           },
           "Nullable": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "RecorderUpdateStatisticsMetadataFields",
@@ -1625,7 +1632,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "RecorderValidateStatisticsResultValueItemData",
@@ -1690,7 +1698,8 @@
             "Type": "String"
           }
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "StatisticMetadata",
@@ -1770,7 +1779,8 @@
           "Nullable": true,
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ],
   "Constants": [

@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// TodoItemListResultItemsItem is the "TodoItemListResultItemsItem" schema.
+// TodoItemListResultItemsItem is what a real server was seen to answer, which the document does not say.
 type TodoItemListResultItemsItem struct {
 	Status  string `json:"status"`
 	Summary string `json:"summary"`

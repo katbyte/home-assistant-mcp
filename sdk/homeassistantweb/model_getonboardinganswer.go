@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetOnboardingAnswer is an object the document declares inline.
+// GetOnboardingAnswer is what a real server was seen to answer, which the document does not say.
 type GetOnboardingAnswer struct {
 	Done bool   `json:"done"`
 	Step string `json:"step"`

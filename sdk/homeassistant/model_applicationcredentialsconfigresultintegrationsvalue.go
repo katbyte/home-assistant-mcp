@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ApplicationCredentialsConfigResultIntegrationsValue is the "ApplicationCredentialsConfigResultIntegrationsValue" schema.
+// ApplicationCredentialsConfigResultIntegrationsValue is what a real server was seen to answer, which the document does not say.
 type ApplicationCredentialsConfigResultIntegrationsValue struct {
 	DescriptionPlaceholders *ApplicationCredentialsConfigResultIntegrationsValueDescriptionPlaceholders `json:"description_placeholders,omitempty"`
 }

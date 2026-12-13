@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// DeleteFileUploadAnswer is an object the document declares inline.
+// DeleteFileUploadAnswer is what a real server was seen to answer, which the document does not say.
 type DeleteFileUploadAnswer struct {
 	Message string `json:"message"`
 }

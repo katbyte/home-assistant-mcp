@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// GetServicesAnswerServicesTarget is an object the document declares inline.
+// GetServicesAnswerServicesTarget is what a real server was seen to answer, which the document does not say.
 type GetServicesAnswerServicesTarget struct {
 	Domain            []string `json:"domain"`
 	Integration       string   `json:"integration,omitempty"`

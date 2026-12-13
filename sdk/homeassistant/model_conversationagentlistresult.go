@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ConversationAgentListResult is the "ConversationAgentListResult" schema.
+// ConversationAgentListResult is what a real server was seen to answer, which the document does not say.
 type ConversationAgentListResult struct {
 	Agents []ConversationAgentListResultAgentsItem `json:"agents"`
 }

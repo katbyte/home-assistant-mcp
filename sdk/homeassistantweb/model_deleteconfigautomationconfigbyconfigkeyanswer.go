@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// DeleteConfigAutomationConfigByConfigKeyAnswer is an object the document declares inline.
+// DeleteConfigAutomationConfigByConfigKeyAnswer is what a real server was seen to answer, which the document does not say.
 type DeleteConfigAutomationConfigByConfigKeyAnswer struct {
 	Result string `json:"result"`
 }

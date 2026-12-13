@@ -2,7 +2,7 @@
 
 package homeassistantweb
 
-// PostFileUploadAnswer is an object the document declares inline.
+// PostFileUploadAnswer is what a real server was seen to answer, which the document does not say.
 type PostFileUploadAnswer struct {
 	FileId string `json:"file_id"`
 }

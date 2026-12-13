@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// ValidateConfigResult is the "ValidateConfigResult" schema.
+// ValidateConfigResult is what a real server was seen to answer, which the document does not say.
 type ValidateConfigResult struct {
 	Actions    *ValidateConfigResultActions    `json:"actions,omitempty"`
 	Conditions *ValidateConfigResultConditions `json:"conditions,omitempty"`

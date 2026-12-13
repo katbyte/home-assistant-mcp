@@ -157,7 +157,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "EsphomeGetDeviceCapabilitiesResultBluetoothProxy",
@@ -171,7 +172,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "EsphomeGetDeviceCapabilitiesResultSendspin",
@@ -185,7 +187,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "EsphomeGetDeviceCapabilitiesResultZwaveProxy",
@@ -217,7 +220,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "EsphomeGetDeviceWizardFields",
@@ -249,7 +253,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     },
     {
       "Name": "EsphomeGetEncryptionKeyFields",
@@ -278,7 +283,8 @@
           },
           "Required": true
         }
-      ]
+      ],
+      "Learned": true
     }
   ]
 }

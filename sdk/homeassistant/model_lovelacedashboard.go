@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// LovelaceDashboard is the "LovelaceDashboard" schema.
+// LovelaceDashboard is what a real server was seen to answer, which the document does not say.
 type LovelaceDashboard struct {
 	Icon          string `json:"icon,omitempty"`
 	Id            string `json:"id"`

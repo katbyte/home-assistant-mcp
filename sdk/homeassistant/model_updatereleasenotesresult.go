@@ -2,7 +2,7 @@
 
 package homeassistant
 
-// UpdateReleaseNotesResult is the "UpdateReleaseNotesResult" schema.
+// UpdateReleaseNotesResult is what a real server was seen to answer, which the document does not say.
 type UpdateReleaseNotesResult struct {
 	Messages     []any  `json:"messages"`
 	ReleaseNotes string `json:"release_notes"`

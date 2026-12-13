@@ -29,6 +29,8 @@ var Services = []config.Service{{
 	// a command is named as Home Assistant names it, config/entity_registry/list, and sent as it is named
 	MethodSeparator: "/",
 	Ungrouped:       Ungrouped,
+	// a record the list writes at two depths of indent is one record
+	IgnoreSpacing: true,
 	// a package per group of commands, so config/entity_registry/list is c.ConfigEntityRegistry.List
 	Grouped:     true,
 	TypedUnions: true,
@@ -64,6 +66,9 @@ var Services = []config.Service{{
 	Notes: "Every command goes over one socket. A field left empty is left out, which Home Assistant reads as no change. Changing a helper (an input_boolean, a counter, a timer) replaces it, so send every field it was made with. An id is a type of its own for an entity, a device, an area, a floor, a label, an integration's entry and a user.",
 	// Home Assistant has no role that may only read, so the commands that change nothing are named (reads.go)
 	Reads: reads,
+	// the source never says what a command answers, so each answer is typed from what a real Home Assistant was seen to answer (answers.go)
+	LearnAnswers: true,
+	AnswerRules:  Answers,
 }, {
 	// every address of the web API, which is what sets an integration up, keeps the automations' file and hands out downloads
 	Name:          WebService,
@@ -88,6 +93,9 @@ var Services = []config.Service{{
 	// a login names who checks the password as a pair, the second of which is null for the only one a home has
 	KeepNull: []string{"PostAuthLoginFlowRequest.handler"},
 	Dates:    config.Dates{Send: time.RFC3339Nano, KeepUnread: true},
+	// an answer the source says is JSON, and no more, is typed from what a real Home Assistant was seen to answer (answers.go)
+	LearnAnswers: true,
+	AnswerRules:  WebAnswers,
 }}
 
 // ids are the kinds of id the client tells apart, each by the names it goes under, and where one goes under another name: the short names of
