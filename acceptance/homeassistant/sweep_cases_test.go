@@ -50,6 +50,12 @@ type planted struct {
 	// the pretend door sensor, which is announced over MQTT
 	announced homeassistant.DeviceID
 	entry     homeassistant.ConfigEntryID
+	// the pretend ESPHome plug and its setup, which only a Home Assistant in a container has beside it
+	esphome      homeassistant.DeviceID
+	esphomeEntry homeassistant.ConfigEntryID
+	// the pretend Zigbee plug, by its Zigbee address, and a Zigbee group it is in, which only a Home Assistant in a container has
+	zigbee      string
+	zigbeeGroup int
 	// an hour either side of now, and a month ago, which is as far back as the pretend statistics go
 	since, until, longAgo homeassistant.Time
 	pipeline, run         string
@@ -72,6 +78,16 @@ func plant(t *testing.T, conn *homeassistantws.Conn, ha *homeassistantclient.Cli
 		if d.Name == testenv.Door.Name {
 			p.announced = d.Id
 		}
+		if d.Name == testenv.ESPHomePlug && len(d.ConfigEntries) > 0 {
+			p.esphome, p.esphomeEntry = d.Id, d.ConfigEntries[0]
+		}
+		if d.Name == testenv.ZigbeePlug {
+			for _, id := range d.Identifiers {
+				if len(id) == 2 && id[0] == "zha" {
+					p.zigbee = id[1]
+				}
+			}
+		}
 		if d.Name == sweepDevice {
 			p.device = d.Id
 			if len(d.ConfigEntries) > 0 {
@@ -87,6 +103,19 @@ func plant(t *testing.T, conn *homeassistantws.Conn, ha *homeassistantclient.Cli
 	}
 
 	leftovers(t, conn)
+
+	if p.zigbee != "" {
+		group, e := ha.ZhaGroup.Add(ctx, homeassistant.ZhaGroupAddFields{GroupName: "Suite Sweep Group", Members: []homeassistant.ZhaGroupAddFieldsMembers{{Ieee: p.zigbee, EndpointId: 1}}})
+		if e != nil {
+			t.Fatal(e)
+		}
+		p.zigbeeGroup = said[struct {
+			GroupID int `json:"group_id"`
+		}](t, group.Answer).GroupID
+		t.Cleanup(func() {
+			_, _ = ha.ZhaGroup.Remove(after, homeassistant.ZhaGroupRemoveFields{GroupIds: []int{p.zigbeeGroup}})
+		})
+	}
 
 	floor, err := ha.ConfigFloorRegistry.Create(ctx, homeassistant.ConfigFloorRegistryCreateFields{Name: "Suite Sweep Floor"})
 	if err != nil {
@@ -170,7 +199,7 @@ func sweepCases(t *testing.T, conn *homeassistantws.Conn, ha *homeassistantclien
 	p := plant(t, conn, ha)
 	lit := homeassistant.TargetFieldsTarget{EntityId: []homeassistant.EntityID{sweepLight}}
 
-	return map[string]sweep.Case{
+	cases := map[string]sweep.Case{
 		"AutomationConfig":                          with(homeassistant.AutomationConfigFields{EntityId: sweepAutomation}),
 		"BlueprintList":                             with(homeassistant.BlueprintListFields{Domain: "automation"}),
 		"CameraCapabilities":                        with(homeassistant.CameraCapabilitiesFields{EntityId: sweepCamera}),
@@ -269,4 +298,21 @@ func sweepCases(t *testing.T, conn *homeassistantws.Conn, ha *homeassistantclien
 		"DeviceAutomationConditionCapabilities": {Skip: keysOfItsOwn},
 		"DeviceAutomationTriggerCapabilities":   {Skip: keysOfItsOwn},
 	}
+
+	if p.esphome != "" {
+		cases["EsphomeGetEncryptionKey"] = with(homeassistant.EsphomeGetEncryptionKeyFields{EntryId: p.esphomeEntry})
+		cases["EsphomeGetDeviceCapabilities"] = sweep.Case{Arguments: map[string]any{"fields": homeassistant.EsphomeGetDeviceCapabilitiesFields{DeviceId: p.esphome}}, Empty: "the pretend ESPHome plug is no proxy of any kind"}
+		cases["EsphomeGetDeviceWizard"] = sweep.Case{Arguments: map[string]any{"fields": homeassistant.EsphomeGetDeviceWizardFields{DeviceId: p.esphome}}, Empty: "the pretend ESPHome plug has no setup pages"}
+	}
+	if p.zigbee != "" {
+		onOff := homeassistant.ZhaDevicesClustersAttributesFields{Ieee: p.zigbee, EndpointId: 1, ClusterId: 6, ClusterType: "in"}
+		cases["ZhaDevice"] = with(homeassistant.ZhaDeviceFields{Ieee: p.zigbee})
+		cases["ZhaDevicesBindable"] = with(homeassistant.ZhaDevicesBindableFields{Ieee: p.zigbee})
+		cases["ZhaDevicesClusters"] = with(homeassistant.ZhaDevicesClustersFields{Ieee: p.zigbee})
+		cases["ZhaDevicesClustersAttributes"] = with(onOff)
+		cases["ZhaDevicesClustersCommands"] = with(homeassistant.ZhaDevicesClustersCommandsFields(onOff))
+		cases["ZhaGroup"] = with(homeassistant.ZhaGroupFields{GroupId: p.zigbeeGroup})
+	}
+
+	return cases
 }

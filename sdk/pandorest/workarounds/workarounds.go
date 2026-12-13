@@ -55,6 +55,8 @@ var Services = []config.Service{{
 		"ZoneCreateFields.radius", "ZoneUpdateFields.latitude", "ZoneUpdateFields.longitude", "ZoneUpdateFields.radius",
 		// an entity's alias with no text is its own name, which a voice assistant knows it by whatever it is renamed to
 		"EntityEntry.aliases", "ConfigEntityRegistryUpdateFields.aliases",
+		// a Zigbee device not heard from since Home Assistant started has no signal to tell, which is not the worst signal there is
+		"ZhaDevicesResultItem.lqi", "ZhaDevicesResultItem.rssi",
 	},
 	// a date is sent and read as Home Assistant writes one, with or without parts of a second. One in no form known is kept as its text and read
 	// as no date, which the live sweep then fails on, so a new form is found there and not by a tool failing to read a list
@@ -93,7 +95,7 @@ var Services = []config.Service{{
 // list of them under the same name.
 var ids = []config.ID{
 	{Name: "EntityID", Base: "string", Names: []string{"entity_id", "entity_ids", "new_entity_id", "default_entity_id"}, In: []string{display + " .ei", found + " .entity", found + " .automation", found + " .script", found + " .scene"}, Except: []string{"FieldsTarget .entity_id"}},
-	{Name: "DeviceID", Base: "string", Names: []string{"device_id", "device_ids", "via_device_id", "parent_device_id"}, In: []string{"Device .id", display + " .di", found + " .device"}, Except: []string{"FieldsTarget .device_id"}},
+	{Name: "DeviceID", Base: "string", Names: []string{"device_id", "device_ids", "via_device_id", "parent_device_id", "device_reg_id"}, In: []string{"Device .id", display + " .di", found + " .device"}, Except: []string{"FieldsTarget .device_id"}},
 	{Name: "AreaID", Base: "string", Names: []string{"area_id", "area_ids"}, In: []string{display + " .ai", found + " .area"}, Except: []string{"FieldsTarget .area_id"}},
 	{Name: "FloorID", Base: "string", Names: []string{"floor_id", "floor_ids"}, In: []string{found + " .floor"}, Except: []string{"FieldsTarget .floor_id"}},
 	{Name: "LabelID", Base: "string", Names: []string{"label_id", "label_ids", "labels"}, In: []string{display + " .lb", found + " .label"}, Except: []string{"FieldsTarget .label_id"}},
@@ -111,10 +113,10 @@ const (
 // own, an id from outside Home Assistant such as a USB or Bluetooth maker's, and id, which is a different thing's in every record.
 var plain = []string{
 	"acknowledge_media_id", "agent_id", "agent_ids", "application_credentials_id", "backup_id", "backup_job_id", "border_agent_id", "category_id", "client_id", "cluster_id", "co2_statistic_id",
-	"command_class_id", "confirm_id", "context_id", "conversation_id", "counter_id", "dashboard_id", "dataset_id", "endpoint_id", "energy_statistic_ids", "engine_id", "evaluate_entity_id",
-	"file_id", "flow_id", "gen_data_entity_id", "gen_image_entity_id", "group_id", "group_ids", "humidity_entity_id", "id", "image_id", "input_boolean_id", "input_button_id", "input_datetime_id", "input_number_id",
+	"command_class_id", "confirm_id", "context_id", "conversation_id", "counter_id", "dashboard_id", "dataset_id", "endpoint_id", "energy_statistic_ids", "engine_id", "evaluate_entity_id", "extended_pan_id",
+	"file_id", "flow_id", "gen_data_entity_id", "gen_image_entity_id", "group_id", "group_ids", "home_id", "humidity_entity_id", "id", "image_id", "input_boolean_id", "input_button_id", "input_datetime_id", "input_number_id",
 	"input_select_id", "input_text_id", "instance_id", "issue_id", "item_id", "item_ids", "manufacturerId", "manufacturer_id", "media_content_id", "mfa_module_id", "node_id", "notification_id",
-	"object_id", "parent_id", "person_id", "pid", "pipeline_id", "pipeline_run_id", "previous_uid", "productId", "recurrence_id", "refresh_token_id", "repository_id",
+	"nwk_manager_id", "nwk_update_id", "object_id", "pan_id", "parent_id", "person_id", "pid", "pipeline_id", "pipeline_run_id", "previous_uid", "productId", "profile_id", "recurrence_id", "refresh_token_id", "repository_id",
 	"resource_id", "run_id", "satellite_id", "scene_id", "schedule_id", "scope_id", "service_data_uuid", "service_uuid", "session_id", "statistic_id", "statistic_ids", "step_id",
 	"subentry_id", "tag_id", "temperature_entity_id", "timer_id", "uid", "unique_id", "uuid", "vid", "wake_word_id", "wake_word_ids", "webhook_id", "zone_id",
 }

@@ -135,6 +135,8 @@ var whateverEnds = map[string][]string{
 	// a way to find an integration's devices on the network is a name, or a record of what to match, and a LoRaWAN network's id is a number or
 	// text; typed once pandorest types a choice between text and something else
 	"manifest/": {".zeroconf[]", ".lorawan[][]"},
+	// what the Supervisor answers is whatever it was asked for: an app's details, the host's disks, nothing at all
+	"supervisor/api": {""},
 
 	// the web API's: what an integration says of itself for a bug report, and what each kind of question takes
 	"GET /api/diagnostics/": {".data"},

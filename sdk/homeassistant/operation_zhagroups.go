@@ -2,11 +2,9 @@
 
 package homeassistant
 
-import "encoding/json"
-
 // ZhaGroupsResponse is the result of ZhaGroups.
 type ZhaGroupsResponse struct {
-	Answer json.RawMessage
+	Answer []ZhaGroupsResultItem
 }
 
 // Answered reports whether the server answered and the answer was decoded:

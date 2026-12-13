@@ -6349,6 +6349,12 @@
             },
             "connections": {
               "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
               "_name_": "connections",
               "_required_": false
             },
@@ -6760,6 +6766,12 @@
           },
           "connections": {
             "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
             "_name_": "connections",
             "_required_": false
           },
@@ -12307,7 +12319,71 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "object",
+        "title": "EsphomeGetDeviceCapabilitiesResult",
+        "properties": {
+          "bluetooth_proxy": {
+            "type": "object",
+            "title": "EsphomeGetDeviceCapabilitiesResultBluetoothProxy",
+            "properties": {
+              "supported": {
+                "type": "boolean",
+                "_name_": "supported",
+                "_required_": true
+              }
+            },
+            "_name_": "bluetooth_proxy",
+            "_required_": true
+          },
+          "sendspin": {
+            "type": "object",
+            "title": "EsphomeGetDeviceCapabilitiesResultSendspin",
+            "properties": {
+              "supported": {
+                "type": "boolean",
+                "_name_": "supported",
+                "_required_": true
+              }
+            },
+            "_name_": "sendspin",
+            "_required_": true
+          },
+          "serial_proxies": {
+            "type": "array",
+            "_name_": "serial_proxies",
+            "_required_": true
+          },
+          "zwave_proxy": {
+            "type": "object",
+            "title": "EsphomeGetDeviceCapabilitiesResultZwaveProxy",
+            "properties": {
+              "config_entry_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "_name_": "config_entry_id",
+                "_required_": true
+              },
+              "home_id": {
+                "type": "integer",
+                "_name_": "home_id",
+                "_required_": true
+              },
+              "supported": {
+                "type": "boolean",
+                "_name_": "supported",
+                "_required_": true
+              }
+            },
+            "_name_": "zwave_proxy",
+            "_required_": true
+          }
+        }
       }
     ],
     "source": "homeassistant/components/esphome/websocket_api.py:86"
@@ -12335,7 +12411,15 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "object",
+        "title": "EsphomeGetDeviceWizardResult",
+        "properties": {
+          "pages": {
+            "type": "array",
+            "_name_": "pages",
+            "_required_": true
+          }
+        }
       }
     ],
     "source": "homeassistant/components/esphome/websocket_api.py:144"
@@ -12363,7 +12447,15 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "object",
+        "title": "EsphomeGetEncryptionKeyResult",
+        "properties": {
+          "encryption_key": {
+            "type": "string",
+            "_name_": "encryption_key",
+            "_required_": true
+          }
+        }
       }
     ],
     "source": "homeassistant/components/esphome/websocket_api.py:57"
@@ -28308,9 +28400,7 @@
       }
     ],
     "returns": [
-      {
-        "title": "result"
-      }
+      {}
     ],
     "source": "homeassistant/components/hassio/websocket_api.py:123"
   },
@@ -28373,7 +28463,35 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "object",
+        "title": "SupervisorIngressInfoResult",
+        "properties": {
+          "ingress_url": {
+            "type": "string",
+            "_name_": "ingress_url",
+            "_required_": true
+          },
+          "name": {
+            "type": "string",
+            "_name_": "name",
+            "_required_": true
+          },
+          "slug": {
+            "type": "string",
+            "_name_": "slug",
+            "_required_": true
+          },
+          "state": {
+            "type": "string",
+            "_name_": "state",
+            "_required_": true
+          },
+          "version": {
+            "type": "string",
+            "_name_": "version",
+            "_required_": true
+          }
+        }
       }
     ],
     "source": "homeassistant/components/hassio/websocket_api.py:176"
@@ -28401,7 +28519,15 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "object",
+        "title": "SupervisorIngressSessionResult",
+        "properties": {
+          "session": {
+            "type": "string",
+            "_name_": "session",
+            "_required_": true
+          }
+        }
       }
     ],
     "source": "homeassistant/components/hassio/websocket_api.py:208"
@@ -28428,9 +28554,7 @@
       }
     ],
     "returns": [
-      {
-        "title": "result"
-      }
+      {}
     ],
     "source": "homeassistant/components/hassio/websocket_api.py:235"
   },
@@ -31199,7 +31323,83 @@
     "accepts": [],
     "returns": [
       {
-        "title": "result"
+        "type": "object",
+        "title": "ZhaConfigurationResult",
+        "properties": {
+          "data": {
+            "type": "object",
+            "title": "ZhaConfigurationResultData",
+            "properties": {
+              "zha_options": {
+                "type": "object",
+                "title": "ZhaConfigurationResultDataZhaOptions",
+                "properties": {
+                  "consider_unavailable_battery": {
+                    "type": "integer",
+                    "_name_": "consider_unavailable_battery",
+                    "_required_": true
+                  },
+                  "consider_unavailable_mains": {
+                    "type": "integer",
+                    "_name_": "consider_unavailable_mains",
+                    "_required_": true
+                  },
+                  "default_light_transition": {
+                    "type": "number",
+                    "_name_": "default_light_transition",
+                    "_required_": true
+                  },
+                  "enable_identify_on_join": {
+                    "type": "boolean",
+                    "_name_": "enable_identify_on_join",
+                    "_required_": true
+                  },
+                  "enable_mains_startup_polling": {
+                    "type": "boolean",
+                    "_name_": "enable_mains_startup_polling",
+                    "_required_": true
+                  },
+                  "enhanced_light_transition": {
+                    "type": "boolean",
+                    "_name_": "enhanced_light_transition",
+                    "_required_": true
+                  },
+                  "group_members_assume_state": {
+                    "type": "boolean",
+                    "_name_": "group_members_assume_state",
+                    "_required_": true
+                  },
+                  "light_transitioning_flag": {
+                    "type": "boolean",
+                    "_name_": "light_transitioning_flag",
+                    "_required_": true
+                  }
+                },
+                "_name_": "zha_options",
+                "_required_": true
+              }
+            },
+            "_name_": "data",
+            "_required_": true
+          },
+          "schemas": {
+            "type": "object",
+            "title": "ZhaConfigurationResultSchemas",
+            "properties": {
+              "zha_options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": {}
+                },
+                "_name_": "zha_options",
+                "_required_": true
+              }
+            },
+            "_name_": "schemas",
+            "_required_": true
+          }
+        }
       }
     ],
     "source": "homeassistant/components/zha/websocket_api.py:1037"
@@ -31311,7 +31511,7 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "boolean"
       }
     ],
     "source": "homeassistant/components/zha/websocket_api.py:1082"
@@ -31339,7 +31539,286 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "object",
+        "title": "ZhaDeviceResult",
+        "properties": {
+          "active_coordinator": {
+            "type": "boolean",
+            "_name_": "active_coordinator",
+            "_required_": true
+          },
+          "area_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "_name_": "area_id",
+            "_required_": true
+          },
+          "available": {
+            "type": "boolean",
+            "_name_": "available",
+            "_required_": true
+          },
+          "device_reg_id": {
+            "type": "string",
+            "_name_": "device_reg_id",
+            "_required_": true
+          },
+          "device_type": {
+            "type": "string",
+            "_name_": "device_type",
+            "_required_": true
+          },
+          "endpoint_names": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "ZhaDeviceResultEndpointNamesItem",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "_name_": "name",
+                  "_required_": true
+                }
+              }
+            },
+            "_name_": "endpoint_names",
+            "_required_": true
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "ZhaDeviceResultEntitiesItem",
+              "properties": {
+                "entity_id": {
+                  "type": "string",
+                  "_name_": "entity_id",
+                  "_required_": true
+                },
+                "name": {
+                  "type": "string",
+                  "_name_": "name",
+                  "_required_": true
+                }
+              }
+            },
+            "_name_": "entities",
+            "_required_": true
+          },
+          "exposes_features": {
+            "type": "array",
+            "_name_": "exposes_features",
+            "_required_": true
+          },
+          "ieee": {
+            "type": "string",
+            "_name_": "ieee",
+            "_required_": true
+          },
+          "last_seen": {
+            "type": "string",
+            "_name_": "last_seen",
+            "_required_": true
+          },
+          "lqi": {
+            "type": "integer",
+            "_name_": "lqi",
+            "_required_": true
+          },
+          "manufacturer": {
+            "type": "string",
+            "_name_": "manufacturer",
+            "_required_": true
+          },
+          "manufacturer_code": {
+            "type": "integer",
+            "_name_": "manufacturer_code",
+            "_required_": true
+          },
+          "model": {
+            "type": "string",
+            "_name_": "model",
+            "_required_": true
+          },
+          "name": {
+            "type": "string",
+            "_name_": "name",
+            "_required_": true
+          },
+          "neighbors": {
+            "type": "array",
+            "_name_": "neighbors",
+            "_required_": true
+          },
+          "nwk": {
+            "type": "integer",
+            "_name_": "nwk",
+            "_required_": true
+          },
+          "power_source": {
+            "type": "string",
+            "_name_": "power_source",
+            "_required_": true
+          },
+          "quirk_applied": {
+            "type": "boolean",
+            "_name_": "quirk_applied",
+            "_required_": true
+          },
+          "quirk_class": {
+            "type": "string",
+            "_name_": "quirk_class",
+            "_required_": true
+          },
+          "routes": {
+            "type": "array",
+            "_name_": "routes",
+            "_required_": true
+          },
+          "rssi": {
+            "type": "integer",
+            "_name_": "rssi",
+            "_required_": true
+          },
+          "signature": {
+            "type": "object",
+            "title": "ZhaDeviceResultSignature",
+            "properties": {
+              "endpoints": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "title": "ZhaDeviceResultSignatureEndpointsValue",
+                  "properties": {
+                    "device_type": {
+                      "type": "string",
+                      "_name_": "device_type",
+                      "_required_": true
+                    },
+                    "input_clusters": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "_name_": "input_clusters",
+                      "_required_": true
+                    },
+                    "output_clusters": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "_name_": "output_clusters",
+                      "_required_": true
+                    },
+                    "profile_id": {
+                      "type": "string",
+                      "_name_": "profile_id",
+                      "_required_": true
+                    }
+                  }
+                },
+                "_name_": "endpoints",
+                "_required_": true
+              },
+              "manufacturer": {
+                "type": "string",
+                "_name_": "manufacturer",
+                "_required_": true
+              },
+              "model": {
+                "type": "string",
+                "_name_": "model",
+                "_required_": true
+              },
+              "node_descriptor": {
+                "type": "object",
+                "title": "ZhaDeviceResultSignatureNodeDescriptor",
+                "properties": {
+                  "aps_flags": {
+                    "type": "integer",
+                    "_name_": "aps_flags",
+                    "_required_": true
+                  },
+                  "complex_descriptor_available": {
+                    "type": "integer",
+                    "_name_": "complex_descriptor_available",
+                    "_required_": true
+                  },
+                  "descriptor_capability_field": {
+                    "type": "integer",
+                    "_name_": "descriptor_capability_field",
+                    "_required_": true
+                  },
+                  "frequency_band": {
+                    "type": "integer",
+                    "_name_": "frequency_band",
+                    "_required_": true
+                  },
+                  "logical_type": {
+                    "type": "integer",
+                    "_name_": "logical_type",
+                    "_required_": true
+                  },
+                  "mac_capability_flags": {
+                    "type": "integer",
+                    "_name_": "mac_capability_flags",
+                    "_required_": true
+                  },
+                  "manufacturer_code": {
+                    "type": "integer",
+                    "_name_": "manufacturer_code",
+                    "_required_": true
+                  },
+                  "maximum_buffer_size": {
+                    "type": "integer",
+                    "_name_": "maximum_buffer_size",
+                    "_required_": true
+                  },
+                  "maximum_incoming_transfer_size": {
+                    "type": "integer",
+                    "_name_": "maximum_incoming_transfer_size",
+                    "_required_": true
+                  },
+                  "maximum_outgoing_transfer_size": {
+                    "type": "integer",
+                    "_name_": "maximum_outgoing_transfer_size",
+                    "_required_": true
+                  },
+                  "reserved": {
+                    "type": "integer",
+                    "_name_": "reserved",
+                    "_required_": true
+                  },
+                  "server_mask": {
+                    "type": "integer",
+                    "_name_": "server_mask",
+                    "_required_": true
+                  },
+                  "user_descriptor_available": {
+                    "type": "integer",
+                    "_name_": "user_descriptor_available",
+                    "_required_": true
+                  }
+                },
+                "_name_": "node_descriptor",
+                "_required_": true
+              }
+            },
+            "_name_": "signature",
+            "_required_": true
+          },
+          "user_given_name": {
+            "_name_": "user_given_name",
+            "_required_": true
+          }
+        }
       }
     ],
     "source": "homeassistant/components/zha/websocket_api.py:317"
@@ -31352,7 +31831,303 @@
     "accepts": [],
     "returns": [
       {
-        "title": "result"
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "ZhaDevicesResultItem",
+          "properties": {
+            "active_coordinator": {
+              "type": "boolean",
+              "_name_": "active_coordinator",
+              "_required_": true
+            },
+            "area_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "_name_": "area_id",
+              "_required_": true
+            },
+            "available": {
+              "type": "boolean",
+              "_name_": "available",
+              "_required_": true
+            },
+            "device_reg_id": {
+              "type": "string",
+              "_name_": "device_reg_id",
+              "_required_": true
+            },
+            "device_type": {
+              "type": "string",
+              "_name_": "device_type",
+              "_required_": true
+            },
+            "endpoint_names": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "title": "ZhaDevicesResultItemEndpointNamesItem",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "_name_": "name",
+                    "_required_": true
+                  }
+                }
+              },
+              "_name_": "endpoint_names",
+              "_required_": true
+            },
+            "entities": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "title": "ZhaDevicesResultItemEntitiesItem",
+                "properties": {
+                  "entity_id": {
+                    "type": "string",
+                    "_name_": "entity_id",
+                    "_required_": true
+                  },
+                  "name": {
+                    "type": "string",
+                    "_name_": "name",
+                    "_required_": true
+                  }
+                }
+              },
+              "_name_": "entities",
+              "_required_": true
+            },
+            "exposes_features": {
+              "type": "array",
+              "_name_": "exposes_features",
+              "_required_": true
+            },
+            "ieee": {
+              "type": "string",
+              "_name_": "ieee",
+              "_required_": true
+            },
+            "last_seen": {
+              "type": "string",
+              "_name_": "last_seen",
+              "_required_": true
+            },
+            "lqi": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "_name_": "lqi",
+              "_required_": true
+            },
+            "manufacturer": {
+              "type": "string",
+              "_name_": "manufacturer",
+              "_required_": true
+            },
+            "manufacturer_code": {
+              "type": "integer",
+              "_name_": "manufacturer_code",
+              "_required_": true
+            },
+            "model": {
+              "type": "string",
+              "_name_": "model",
+              "_required_": true
+            },
+            "name": {
+              "type": "string",
+              "_name_": "name",
+              "_required_": true
+            },
+            "neighbors": {
+              "type": "array",
+              "_name_": "neighbors",
+              "_required_": true
+            },
+            "nwk": {
+              "type": "integer",
+              "_name_": "nwk",
+              "_required_": true
+            },
+            "power_source": {
+              "type": "string",
+              "_name_": "power_source",
+              "_required_": true
+            },
+            "quirk_applied": {
+              "type": "boolean",
+              "_name_": "quirk_applied",
+              "_required_": true
+            },
+            "quirk_class": {
+              "type": "string",
+              "_name_": "quirk_class",
+              "_required_": true
+            },
+            "routes": {
+              "type": "array",
+              "_name_": "routes",
+              "_required_": true
+            },
+            "rssi": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "_name_": "rssi",
+              "_required_": true
+            },
+            "signature": {
+              "type": "object",
+              "title": "ZhaDevicesResultItemSignature",
+              "properties": {
+                "endpoints": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "title": "ZhaDevicesResultItemSignatureEndpointsValue",
+                    "properties": {
+                      "device_type": {
+                        "type": "string",
+                        "_name_": "device_type",
+                        "_required_": true
+                      },
+                      "input_clusters": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "_name_": "input_clusters",
+                        "_required_": true
+                      },
+                      "output_clusters": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "_name_": "output_clusters",
+                        "_required_": true
+                      },
+                      "profile_id": {
+                        "type": "string",
+                        "_name_": "profile_id",
+                        "_required_": true
+                      }
+                    }
+                  },
+                  "_name_": "endpoints",
+                  "_required_": true
+                },
+                "manufacturer": {
+                  "type": "string",
+                  "_name_": "manufacturer",
+                  "_required_": true
+                },
+                "model": {
+                  "type": "string",
+                  "_name_": "model",
+                  "_required_": true
+                },
+                "node_descriptor": {
+                  "type": "object",
+                  "title": "ZhaDevicesResultItemSignatureNodeDescriptor",
+                  "properties": {
+                    "aps_flags": {
+                      "type": "integer",
+                      "_name_": "aps_flags",
+                      "_required_": true
+                    },
+                    "complex_descriptor_available": {
+                      "type": "integer",
+                      "_name_": "complex_descriptor_available",
+                      "_required_": true
+                    },
+                    "descriptor_capability_field": {
+                      "type": "integer",
+                      "_name_": "descriptor_capability_field",
+                      "_required_": true
+                    },
+                    "frequency_band": {
+                      "type": "integer",
+                      "_name_": "frequency_band",
+                      "_required_": true
+                    },
+                    "logical_type": {
+                      "type": "integer",
+                      "_name_": "logical_type",
+                      "_required_": true
+                    },
+                    "mac_capability_flags": {
+                      "type": "integer",
+                      "_name_": "mac_capability_flags",
+                      "_required_": true
+                    },
+                    "manufacturer_code": {
+                      "type": "integer",
+                      "_name_": "manufacturer_code",
+                      "_required_": true
+                    },
+                    "maximum_buffer_size": {
+                      "type": "integer",
+                      "_name_": "maximum_buffer_size",
+                      "_required_": true
+                    },
+                    "maximum_incoming_transfer_size": {
+                      "type": "integer",
+                      "_name_": "maximum_incoming_transfer_size",
+                      "_required_": true
+                    },
+                    "maximum_outgoing_transfer_size": {
+                      "type": "integer",
+                      "_name_": "maximum_outgoing_transfer_size",
+                      "_required_": true
+                    },
+                    "reserved": {
+                      "type": "integer",
+                      "_name_": "reserved",
+                      "_required_": true
+                    },
+                    "server_mask": {
+                      "type": "integer",
+                      "_name_": "server_mask",
+                      "_required_": true
+                    },
+                    "user_descriptor_available": {
+                      "type": "integer",
+                      "_name_": "user_descriptor_available",
+                      "_required_": true
+                    }
+                  },
+                  "_name_": "node_descriptor",
+                  "_required_": true
+                }
+              },
+              "_name_": "signature",
+              "_required_": true
+            },
+            "user_given_name": {
+              "_name_": "user_given_name",
+              "_required_": true
+            }
+          }
+        }
       }
     ],
     "source": "homeassistant/components/zha/websocket_api.py:228"
@@ -31414,7 +32189,290 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "ZhaDevicesBindableResultItem",
+          "properties": {
+            "active_coordinator": {
+              "type": "boolean",
+              "_name_": "active_coordinator",
+              "_required_": true
+            },
+            "area_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "_name_": "area_id",
+              "_required_": true
+            },
+            "available": {
+              "type": "boolean",
+              "_name_": "available",
+              "_required_": true
+            },
+            "device_reg_id": {
+              "type": "string",
+              "_name_": "device_reg_id",
+              "_required_": true
+            },
+            "device_type": {
+              "type": "string",
+              "_name_": "device_type",
+              "_required_": true
+            },
+            "endpoint_names": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "title": "ZhaDevicesBindableResultItemEndpointNamesItem",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "_name_": "name",
+                    "_required_": true
+                  }
+                }
+              },
+              "_name_": "endpoint_names",
+              "_required_": true
+            },
+            "entities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "_name_": "entities",
+              "_required_": true
+            },
+            "exposes_features": {
+              "type": "array",
+              "_name_": "exposes_features",
+              "_required_": true
+            },
+            "ieee": {
+              "type": "string",
+              "_name_": "ieee",
+              "_required_": true
+            },
+            "last_seen": {
+              "type": "string",
+              "_name_": "last_seen",
+              "_required_": true
+            },
+            "lqi": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "_name_": "lqi",
+              "_required_": true
+            },
+            "manufacturer": {
+              "type": "string",
+              "_name_": "manufacturer",
+              "_required_": true
+            },
+            "manufacturer_code": {
+              "type": "integer",
+              "_name_": "manufacturer_code",
+              "_required_": true
+            },
+            "model": {
+              "type": "string",
+              "_name_": "model",
+              "_required_": true
+            },
+            "name": {
+              "type": "string",
+              "_name_": "name",
+              "_required_": true
+            },
+            "neighbors": {
+              "type": "array",
+              "_name_": "neighbors",
+              "_required_": true
+            },
+            "nwk": {
+              "type": "integer",
+              "_name_": "nwk",
+              "_required_": true
+            },
+            "power_source": {
+              "type": "string",
+              "_name_": "power_source",
+              "_required_": true
+            },
+            "quirk_applied": {
+              "type": "boolean",
+              "_name_": "quirk_applied",
+              "_required_": true
+            },
+            "quirk_class": {
+              "type": "string",
+              "_name_": "quirk_class",
+              "_required_": true
+            },
+            "routes": {
+              "type": "array",
+              "_name_": "routes",
+              "_required_": true
+            },
+            "rssi": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "_name_": "rssi",
+              "_required_": true
+            },
+            "signature": {
+              "type": "object",
+              "title": "ZhaDevicesBindableResultItemSignature",
+              "properties": {
+                "endpoints": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "title": "ZhaDevicesBindableResultItemSignatureEndpointsValue",
+                    "properties": {
+                      "device_type": {
+                        "type": "string",
+                        "_name_": "device_type",
+                        "_required_": true
+                      },
+                      "input_clusters": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "_name_": "input_clusters",
+                        "_required_": true
+                      },
+                      "output_clusters": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "_name_": "output_clusters",
+                        "_required_": true
+                      },
+                      "profile_id": {
+                        "type": "string",
+                        "_name_": "profile_id",
+                        "_required_": true
+                      }
+                    }
+                  },
+                  "_name_": "endpoints",
+                  "_required_": true
+                },
+                "manufacturer": {
+                  "type": "string",
+                  "_name_": "manufacturer",
+                  "_required_": true
+                },
+                "model": {
+                  "type": "string",
+                  "_name_": "model",
+                  "_required_": true
+                },
+                "node_descriptor": {
+                  "type": "object",
+                  "title": "ZhaDevicesBindableResultItemSignatureNodeDescriptor",
+                  "properties": {
+                    "aps_flags": {
+                      "type": "integer",
+                      "_name_": "aps_flags",
+                      "_required_": true
+                    },
+                    "complex_descriptor_available": {
+                      "type": "integer",
+                      "_name_": "complex_descriptor_available",
+                      "_required_": true
+                    },
+                    "descriptor_capability_field": {
+                      "type": "integer",
+                      "_name_": "descriptor_capability_field",
+                      "_required_": true
+                    },
+                    "frequency_band": {
+                      "type": "integer",
+                      "_name_": "frequency_band",
+                      "_required_": true
+                    },
+                    "logical_type": {
+                      "type": "integer",
+                      "_name_": "logical_type",
+                      "_required_": true
+                    },
+                    "mac_capability_flags": {
+                      "type": "integer",
+                      "_name_": "mac_capability_flags",
+                      "_required_": true
+                    },
+                    "manufacturer_code": {
+                      "type": "integer",
+                      "_name_": "manufacturer_code",
+                      "_required_": true
+                    },
+                    "maximum_buffer_size": {
+                      "type": "integer",
+                      "_name_": "maximum_buffer_size",
+                      "_required_": true
+                    },
+                    "maximum_incoming_transfer_size": {
+                      "type": "integer",
+                      "_name_": "maximum_incoming_transfer_size",
+                      "_required_": true
+                    },
+                    "maximum_outgoing_transfer_size": {
+                      "type": "integer",
+                      "_name_": "maximum_outgoing_transfer_size",
+                      "_required_": true
+                    },
+                    "reserved": {
+                      "type": "integer",
+                      "_name_": "reserved",
+                      "_required_": true
+                    },
+                    "server_mask": {
+                      "type": "integer",
+                      "_name_": "server_mask",
+                      "_required_": true
+                    },
+                    "user_descriptor_available": {
+                      "type": "integer",
+                      "_name_": "user_descriptor_available",
+                      "_required_": true
+                    }
+                  },
+                  "_name_": "node_descriptor",
+                  "_required_": true
+                }
+              },
+              "_name_": "signature",
+              "_required_": true
+            },
+            "user_given_name": {
+              "_name_": "user_given_name",
+              "_required_": true
+            }
+          }
+        }
       }
     ],
     "source": "homeassistant/components/zha/websocket_api.py:784"
@@ -31442,7 +32500,33 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "ZhaDevicesClustersResultItem",
+          "properties": {
+            "endpoint_id": {
+              "type": "integer",
+              "_name_": "endpoint_id",
+              "_required_": true
+            },
+            "id": {
+              "type": "integer",
+              "_name_": "id",
+              "_required_": true
+            },
+            "name": {
+              "type": "string",
+              "_name_": "name",
+              "_required_": true
+            },
+            "type": {
+              "type": "string",
+              "_name_": "type",
+              "_required_": true
+            }
+          }
+        }
       }
     ],
     "source": "homeassistant/components/zha/websocket_api.py:559"
@@ -31488,7 +32572,23 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "ZhaDevicesClustersAttributesResultItem",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "_name_": "id",
+              "_required_": true
+            },
+            "name": {
+              "type": "string",
+              "_name_": "name",
+              "_required_": true
+            }
+          }
+        }
       }
     ],
     "source": "homeassistant/components/zha/websocket_api.py:604"
@@ -31592,7 +32692,37 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "ZhaDevicesClustersCommandsResultItem",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "_name_": "id",
+              "_required_": true
+            },
+            "name": {
+              "type": "string",
+              "_name_": "name",
+              "_required_": true
+            },
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": {}
+              },
+              "_name_": "schema",
+              "_required_": true
+            },
+            "type": {
+              "type": "string",
+              "_name_": "type",
+              "_required_": true
+            }
+          }
+        }
       }
     ],
     "source": "homeassistant/components/zha/websocket_api.py:650"
@@ -31605,7 +32735,337 @@
     "accepts": [],
     "returns": [
       {
-        "title": "result"
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "ZhaDevicesGroupableResultItem",
+          "properties": {
+            "device": {
+              "type": "object",
+              "title": "ZhaDevicesGroupableResultItemDevice",
+              "properties": {
+                "active_coordinator": {
+                  "type": "boolean",
+                  "_name_": "active_coordinator",
+                  "_required_": true
+                },
+                "area_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "_name_": "area_id",
+                  "_required_": true
+                },
+                "available": {
+                  "type": "boolean",
+                  "_name_": "available",
+                  "_required_": true
+                },
+                "device_reg_id": {
+                  "type": "string",
+                  "_name_": "device_reg_id",
+                  "_required_": true
+                },
+                "device_type": {
+                  "type": "string",
+                  "_name_": "device_type",
+                  "_required_": true
+                },
+                "endpoint_names": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "title": "ZhaDevicesGroupableResultItemDeviceEndpointNamesItem",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "_name_": "name",
+                        "_required_": true
+                      }
+                    }
+                  },
+                  "_name_": "endpoint_names",
+                  "_required_": true
+                },
+                "entities": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "title": "ZhaDevicesGroupableResultItemDeviceEntitiesItem",
+                    "properties": {
+                      "entity_id": {
+                        "type": "string",
+                        "_name_": "entity_id",
+                        "_required_": true
+                      },
+                      "name": {
+                        "type": "string",
+                        "_name_": "name",
+                        "_required_": true
+                      }
+                    }
+                  },
+                  "_name_": "entities",
+                  "_required_": true
+                },
+                "exposes_features": {
+                  "type": "array",
+                  "_name_": "exposes_features",
+                  "_required_": true
+                },
+                "ieee": {
+                  "type": "string",
+                  "_name_": "ieee",
+                  "_required_": true
+                },
+                "last_seen": {
+                  "type": "string",
+                  "_name_": "last_seen",
+                  "_required_": true
+                },
+                "lqi": {
+                  "type": "integer",
+                  "_name_": "lqi",
+                  "_required_": true
+                },
+                "manufacturer": {
+                  "type": "string",
+                  "_name_": "manufacturer",
+                  "_required_": true
+                },
+                "manufacturer_code": {
+                  "type": "integer",
+                  "_name_": "manufacturer_code",
+                  "_required_": true
+                },
+                "model": {
+                  "type": "string",
+                  "_name_": "model",
+                  "_required_": true
+                },
+                "name": {
+                  "type": "string",
+                  "_name_": "name",
+                  "_required_": true
+                },
+                "neighbors": {
+                  "type": "array",
+                  "_name_": "neighbors",
+                  "_required_": true
+                },
+                "nwk": {
+                  "type": "integer",
+                  "_name_": "nwk",
+                  "_required_": true
+                },
+                "power_source": {
+                  "type": "string",
+                  "_name_": "power_source",
+                  "_required_": true
+                },
+                "quirk_applied": {
+                  "type": "boolean",
+                  "_name_": "quirk_applied",
+                  "_required_": true
+                },
+                "quirk_class": {
+                  "type": "string",
+                  "_name_": "quirk_class",
+                  "_required_": true
+                },
+                "routes": {
+                  "type": "array",
+                  "_name_": "routes",
+                  "_required_": true
+                },
+                "rssi": {
+                  "type": "integer",
+                  "_name_": "rssi",
+                  "_required_": true
+                },
+                "signature": {
+                  "type": "object",
+                  "title": "ZhaDevicesGroupableResultItemDeviceSignature",
+                  "properties": {
+                    "endpoints": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "title": "ZhaDevicesGroupableResultItemDeviceSignatureEndpointsValue",
+                        "properties": {
+                          "device_type": {
+                            "type": "string",
+                            "_name_": "device_type",
+                            "_required_": true
+                          },
+                          "input_clusters": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "_name_": "input_clusters",
+                            "_required_": true
+                          },
+                          "output_clusters": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "_name_": "output_clusters",
+                            "_required_": true
+                          },
+                          "profile_id": {
+                            "type": "string",
+                            "_name_": "profile_id",
+                            "_required_": true
+                          }
+                        }
+                      },
+                      "_name_": "endpoints",
+                      "_required_": true
+                    },
+                    "manufacturer": {
+                      "type": "string",
+                      "_name_": "manufacturer",
+                      "_required_": true
+                    },
+                    "model": {
+                      "type": "string",
+                      "_name_": "model",
+                      "_required_": true
+                    },
+                    "node_descriptor": {
+                      "type": "object",
+                      "title": "ZhaDevicesGroupableResultItemDeviceSignatureNodeDescriptor",
+                      "properties": {
+                        "aps_flags": {
+                          "type": "integer",
+                          "_name_": "aps_flags",
+                          "_required_": true
+                        },
+                        "complex_descriptor_available": {
+                          "type": "integer",
+                          "_name_": "complex_descriptor_available",
+                          "_required_": true
+                        },
+                        "descriptor_capability_field": {
+                          "type": "integer",
+                          "_name_": "descriptor_capability_field",
+                          "_required_": true
+                        },
+                        "frequency_band": {
+                          "type": "integer",
+                          "_name_": "frequency_band",
+                          "_required_": true
+                        },
+                        "logical_type": {
+                          "type": "integer",
+                          "_name_": "logical_type",
+                          "_required_": true
+                        },
+                        "mac_capability_flags": {
+                          "type": "integer",
+                          "_name_": "mac_capability_flags",
+                          "_required_": true
+                        },
+                        "manufacturer_code": {
+                          "type": "integer",
+                          "_name_": "manufacturer_code",
+                          "_required_": true
+                        },
+                        "maximum_buffer_size": {
+                          "type": "integer",
+                          "_name_": "maximum_buffer_size",
+                          "_required_": true
+                        },
+                        "maximum_incoming_transfer_size": {
+                          "type": "integer",
+                          "_name_": "maximum_incoming_transfer_size",
+                          "_required_": true
+                        },
+                        "maximum_outgoing_transfer_size": {
+                          "type": "integer",
+                          "_name_": "maximum_outgoing_transfer_size",
+                          "_required_": true
+                        },
+                        "reserved": {
+                          "type": "integer",
+                          "_name_": "reserved",
+                          "_required_": true
+                        },
+                        "server_mask": {
+                          "type": "integer",
+                          "_name_": "server_mask",
+                          "_required_": true
+                        },
+                        "user_descriptor_available": {
+                          "type": "integer",
+                          "_name_": "user_descriptor_available",
+                          "_required_": true
+                        }
+                      },
+                      "_name_": "node_descriptor",
+                      "_required_": true
+                    }
+                  },
+                  "_name_": "signature",
+                  "_required_": true
+                },
+                "user_given_name": {
+                  "_name_": "user_given_name",
+                  "_required_": true
+                }
+              },
+              "_name_": "device",
+              "_required_": true
+            },
+            "endpoint_id": {
+              "type": "integer",
+              "_name_": "endpoint_id",
+              "_required_": true
+            },
+            "entities": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "title": "ZhaDevicesGroupableResultItemEntitiesItem",
+                "properties": {
+                  "name": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "_name_": "name",
+                    "_required_": true
+                  },
+                  "original_name": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "_name_": "original_name",
+                    "_required_": true
+                  }
+                }
+              },
+              "_name_": "entities",
+              "_required_": true
+            }
+          }
+        }
       }
     ],
     "source": "homeassistant/components/zha/websocket_api.py:258"
@@ -31747,7 +33207,328 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "object",
+        "title": "ZhaGroupResult",
+        "properties": {
+          "group_id": {
+            "type": "integer",
+            "_name_": "group_id",
+            "_required_": true
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "ZhaGroupResultMembersItem",
+              "properties": {
+                "device": {
+                  "type": "object",
+                  "title": "ZhaGroupResultMembersItemDevice",
+                  "properties": {
+                    "active_coordinator": {
+                      "type": "boolean",
+                      "_name_": "active_coordinator",
+                      "_required_": true
+                    },
+                    "area_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "_name_": "area_id",
+                      "_required_": true
+                    },
+                    "available": {
+                      "type": "boolean",
+                      "_name_": "available",
+                      "_required_": true
+                    },
+                    "device_reg_id": {
+                      "type": "string",
+                      "_name_": "device_reg_id",
+                      "_required_": true
+                    },
+                    "device_type": {
+                      "type": "string",
+                      "_name_": "device_type",
+                      "_required_": true
+                    },
+                    "endpoint_names": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "title": "ZhaGroupResultMembersItemDeviceEndpointNamesItem",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "_name_": "name",
+                            "_required_": true
+                          }
+                        }
+                      },
+                      "_name_": "endpoint_names",
+                      "_required_": true
+                    },
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "title": "ZhaGroupResultMembersItemDeviceEntitiesItem",
+                        "properties": {
+                          "entity_id": {
+                            "type": "string",
+                            "_name_": "entity_id",
+                            "_required_": true
+                          },
+                          "name": {
+                            "type": "string",
+                            "_name_": "name",
+                            "_required_": true
+                          }
+                        }
+                      },
+                      "_name_": "entities",
+                      "_required_": true
+                    },
+                    "exposes_features": {
+                      "type": "array",
+                      "_name_": "exposes_features",
+                      "_required_": true
+                    },
+                    "ieee": {
+                      "type": "string",
+                      "_name_": "ieee",
+                      "_required_": true
+                    },
+                    "last_seen": {
+                      "type": "string",
+                      "_name_": "last_seen",
+                      "_required_": true
+                    },
+                    "lqi": {
+                      "type": "integer",
+                      "_name_": "lqi",
+                      "_required_": true
+                    },
+                    "manufacturer": {
+                      "type": "string",
+                      "_name_": "manufacturer",
+                      "_required_": true
+                    },
+                    "manufacturer_code": {
+                      "type": "integer",
+                      "_name_": "manufacturer_code",
+                      "_required_": true
+                    },
+                    "model": {
+                      "type": "string",
+                      "_name_": "model",
+                      "_required_": true
+                    },
+                    "name": {
+                      "type": "string",
+                      "_name_": "name",
+                      "_required_": true
+                    },
+                    "neighbors": {
+                      "type": "array",
+                      "_name_": "neighbors",
+                      "_required_": true
+                    },
+                    "nwk": {
+                      "type": "integer",
+                      "_name_": "nwk",
+                      "_required_": true
+                    },
+                    "power_source": {
+                      "type": "string",
+                      "_name_": "power_source",
+                      "_required_": true
+                    },
+                    "quirk_applied": {
+                      "type": "boolean",
+                      "_name_": "quirk_applied",
+                      "_required_": true
+                    },
+                    "quirk_class": {
+                      "type": "string",
+                      "_name_": "quirk_class",
+                      "_required_": true
+                    },
+                    "routes": {
+                      "type": "array",
+                      "_name_": "routes",
+                      "_required_": true
+                    },
+                    "rssi": {
+                      "type": "integer",
+                      "_name_": "rssi",
+                      "_required_": true
+                    },
+                    "signature": {
+                      "type": "object",
+                      "title": "ZhaGroupResultMembersItemDeviceSignature",
+                      "properties": {
+                        "endpoints": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "object",
+                            "title": "ZhaGroupResultMembersItemDeviceSignatureEndpointsValue",
+                            "properties": {
+                              "device_type": {
+                                "type": "string",
+                                "_name_": "device_type",
+                                "_required_": true
+                              },
+                              "input_clusters": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "_name_": "input_clusters",
+                                "_required_": true
+                              },
+                              "output_clusters": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "_name_": "output_clusters",
+                                "_required_": true
+                              },
+                              "profile_id": {
+                                "type": "string",
+                                "_name_": "profile_id",
+                                "_required_": true
+                              }
+                            }
+                          },
+                          "_name_": "endpoints",
+                          "_required_": true
+                        },
+                        "manufacturer": {
+                          "type": "string",
+                          "_name_": "manufacturer",
+                          "_required_": true
+                        },
+                        "model": {
+                          "type": "string",
+                          "_name_": "model",
+                          "_required_": true
+                        },
+                        "node_descriptor": {
+                          "type": "object",
+                          "title": "ZhaGroupResultMembersItemDeviceSignatureNodeDescriptor",
+                          "properties": {
+                            "aps_flags": {
+                              "type": "integer",
+                              "_name_": "aps_flags",
+                              "_required_": true
+                            },
+                            "complex_descriptor_available": {
+                              "type": "integer",
+                              "_name_": "complex_descriptor_available",
+                              "_required_": true
+                            },
+                            "descriptor_capability_field": {
+                              "type": "integer",
+                              "_name_": "descriptor_capability_field",
+                              "_required_": true
+                            },
+                            "frequency_band": {
+                              "type": "integer",
+                              "_name_": "frequency_band",
+                              "_required_": true
+                            },
+                            "logical_type": {
+                              "type": "integer",
+                              "_name_": "logical_type",
+                              "_required_": true
+                            },
+                            "mac_capability_flags": {
+                              "type": "integer",
+                              "_name_": "mac_capability_flags",
+                              "_required_": true
+                            },
+                            "manufacturer_code": {
+                              "type": "integer",
+                              "_name_": "manufacturer_code",
+                              "_required_": true
+                            },
+                            "maximum_buffer_size": {
+                              "type": "integer",
+                              "_name_": "maximum_buffer_size",
+                              "_required_": true
+                            },
+                            "maximum_incoming_transfer_size": {
+                              "type": "integer",
+                              "_name_": "maximum_incoming_transfer_size",
+                              "_required_": true
+                            },
+                            "maximum_outgoing_transfer_size": {
+                              "type": "integer",
+                              "_name_": "maximum_outgoing_transfer_size",
+                              "_required_": true
+                            },
+                            "reserved": {
+                              "type": "integer",
+                              "_name_": "reserved",
+                              "_required_": true
+                            },
+                            "server_mask": {
+                              "type": "integer",
+                              "_name_": "server_mask",
+                              "_required_": true
+                            },
+                            "user_descriptor_available": {
+                              "type": "integer",
+                              "_name_": "user_descriptor_available",
+                              "_required_": true
+                            }
+                          },
+                          "_name_": "node_descriptor",
+                          "_required_": true
+                        }
+                      },
+                      "_name_": "signature",
+                      "_required_": true
+                    },
+                    "user_given_name": {
+                      "_name_": "user_given_name",
+                      "_required_": true
+                    }
+                  },
+                  "_name_": "device",
+                  "_required_": true
+                },
+                "endpoint_id": {
+                  "type": "integer",
+                  "_name_": "endpoint_id",
+                  "_required_": true
+                },
+                "entities": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "_name_": "entities",
+                  "_required_": true
+                }
+              }
+            },
+            "_name_": "members",
+            "_required_": true
+          },
+          "name": {
+            "type": "string",
+            "_name_": "name",
+            "_required_": true
+          }
+        }
       }
     ],
     "source": "homeassistant/components/zha/websocket_api.py:344"
@@ -31804,7 +33585,328 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "object",
+        "title": "ZhaGroupAddResult",
+        "properties": {
+          "group_id": {
+            "type": "integer",
+            "_name_": "group_id",
+            "_required_": true
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "ZhaGroupAddResultMembersItem",
+              "properties": {
+                "device": {
+                  "type": "object",
+                  "title": "ZhaGroupAddResultMembersItemDevice",
+                  "properties": {
+                    "active_coordinator": {
+                      "type": "boolean",
+                      "_name_": "active_coordinator",
+                      "_required_": true
+                    },
+                    "area_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "_name_": "area_id",
+                      "_required_": true
+                    },
+                    "available": {
+                      "type": "boolean",
+                      "_name_": "available",
+                      "_required_": true
+                    },
+                    "device_reg_id": {
+                      "type": "string",
+                      "_name_": "device_reg_id",
+                      "_required_": true
+                    },
+                    "device_type": {
+                      "type": "string",
+                      "_name_": "device_type",
+                      "_required_": true
+                    },
+                    "endpoint_names": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "title": "ZhaGroupAddResultMembersItemDeviceEndpointNamesItem",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "_name_": "name",
+                            "_required_": true
+                          }
+                        }
+                      },
+                      "_name_": "endpoint_names",
+                      "_required_": true
+                    },
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "title": "ZhaGroupAddResultMembersItemDeviceEntitiesItem",
+                        "properties": {
+                          "entity_id": {
+                            "type": "string",
+                            "_name_": "entity_id",
+                            "_required_": true
+                          },
+                          "name": {
+                            "type": "string",
+                            "_name_": "name",
+                            "_required_": true
+                          }
+                        }
+                      },
+                      "_name_": "entities",
+                      "_required_": true
+                    },
+                    "exposes_features": {
+                      "type": "array",
+                      "_name_": "exposes_features",
+                      "_required_": true
+                    },
+                    "ieee": {
+                      "type": "string",
+                      "_name_": "ieee",
+                      "_required_": true
+                    },
+                    "last_seen": {
+                      "type": "string",
+                      "_name_": "last_seen",
+                      "_required_": true
+                    },
+                    "lqi": {
+                      "type": "integer",
+                      "_name_": "lqi",
+                      "_required_": true
+                    },
+                    "manufacturer": {
+                      "type": "string",
+                      "_name_": "manufacturer",
+                      "_required_": true
+                    },
+                    "manufacturer_code": {
+                      "type": "integer",
+                      "_name_": "manufacturer_code",
+                      "_required_": true
+                    },
+                    "model": {
+                      "type": "string",
+                      "_name_": "model",
+                      "_required_": true
+                    },
+                    "name": {
+                      "type": "string",
+                      "_name_": "name",
+                      "_required_": true
+                    },
+                    "neighbors": {
+                      "type": "array",
+                      "_name_": "neighbors",
+                      "_required_": true
+                    },
+                    "nwk": {
+                      "type": "integer",
+                      "_name_": "nwk",
+                      "_required_": true
+                    },
+                    "power_source": {
+                      "type": "string",
+                      "_name_": "power_source",
+                      "_required_": true
+                    },
+                    "quirk_applied": {
+                      "type": "boolean",
+                      "_name_": "quirk_applied",
+                      "_required_": true
+                    },
+                    "quirk_class": {
+                      "type": "string",
+                      "_name_": "quirk_class",
+                      "_required_": true
+                    },
+                    "routes": {
+                      "type": "array",
+                      "_name_": "routes",
+                      "_required_": true
+                    },
+                    "rssi": {
+                      "type": "integer",
+                      "_name_": "rssi",
+                      "_required_": true
+                    },
+                    "signature": {
+                      "type": "object",
+                      "title": "ZhaGroupAddResultMembersItemDeviceSignature",
+                      "properties": {
+                        "endpoints": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "object",
+                            "title": "ZhaGroupAddResultMembersItemDeviceSignatureEndpointsValue",
+                            "properties": {
+                              "device_type": {
+                                "type": "string",
+                                "_name_": "device_type",
+                                "_required_": true
+                              },
+                              "input_clusters": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "_name_": "input_clusters",
+                                "_required_": true
+                              },
+                              "output_clusters": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "_name_": "output_clusters",
+                                "_required_": true
+                              },
+                              "profile_id": {
+                                "type": "string",
+                                "_name_": "profile_id",
+                                "_required_": true
+                              }
+                            }
+                          },
+                          "_name_": "endpoints",
+                          "_required_": true
+                        },
+                        "manufacturer": {
+                          "type": "string",
+                          "_name_": "manufacturer",
+                          "_required_": true
+                        },
+                        "model": {
+                          "type": "string",
+                          "_name_": "model",
+                          "_required_": true
+                        },
+                        "node_descriptor": {
+                          "type": "object",
+                          "title": "ZhaGroupAddResultMembersItemDeviceSignatureNodeDescriptor",
+                          "properties": {
+                            "aps_flags": {
+                              "type": "integer",
+                              "_name_": "aps_flags",
+                              "_required_": true
+                            },
+                            "complex_descriptor_available": {
+                              "type": "integer",
+                              "_name_": "complex_descriptor_available",
+                              "_required_": true
+                            },
+                            "descriptor_capability_field": {
+                              "type": "integer",
+                              "_name_": "descriptor_capability_field",
+                              "_required_": true
+                            },
+                            "frequency_band": {
+                              "type": "integer",
+                              "_name_": "frequency_band",
+                              "_required_": true
+                            },
+                            "logical_type": {
+                              "type": "integer",
+                              "_name_": "logical_type",
+                              "_required_": true
+                            },
+                            "mac_capability_flags": {
+                              "type": "integer",
+                              "_name_": "mac_capability_flags",
+                              "_required_": true
+                            },
+                            "manufacturer_code": {
+                              "type": "integer",
+                              "_name_": "manufacturer_code",
+                              "_required_": true
+                            },
+                            "maximum_buffer_size": {
+                              "type": "integer",
+                              "_name_": "maximum_buffer_size",
+                              "_required_": true
+                            },
+                            "maximum_incoming_transfer_size": {
+                              "type": "integer",
+                              "_name_": "maximum_incoming_transfer_size",
+                              "_required_": true
+                            },
+                            "maximum_outgoing_transfer_size": {
+                              "type": "integer",
+                              "_name_": "maximum_outgoing_transfer_size",
+                              "_required_": true
+                            },
+                            "reserved": {
+                              "type": "integer",
+                              "_name_": "reserved",
+                              "_required_": true
+                            },
+                            "server_mask": {
+                              "type": "integer",
+                              "_name_": "server_mask",
+                              "_required_": true
+                            },
+                            "user_descriptor_available": {
+                              "type": "integer",
+                              "_name_": "user_descriptor_available",
+                              "_required_": true
+                            }
+                          },
+                          "_name_": "node_descriptor",
+                          "_required_": true
+                        }
+                      },
+                      "_name_": "signature",
+                      "_required_": true
+                    },
+                    "user_given_name": {
+                      "_name_": "user_given_name",
+                      "_required_": true
+                    }
+                  },
+                  "_name_": "device",
+                  "_required_": true
+                },
+                "endpoint_id": {
+                  "type": "integer",
+                  "_name_": "endpoint_id",
+                  "_required_": true
+                },
+                "entities": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "_name_": "entities",
+                  "_required_": true
+                }
+              }
+            },
+            "_name_": "members",
+            "_required_": true
+          },
+          "name": {
+            "type": "string",
+            "_name_": "name",
+            "_required_": true
+          }
+        }
       }
     ],
     "source": "homeassistant/components/zha/websocket_api.py:375"
@@ -31937,7 +34039,7 @@
     ],
     "returns": [
       {
-        "title": "result"
+        "type": "array"
       }
     ],
     "source": "homeassistant/components/zha/websocket_api.py:406"
@@ -31950,7 +34052,331 @@
     "accepts": [],
     "returns": [
       {
-        "title": "result"
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "ZhaGroupsResultItem",
+          "properties": {
+            "group_id": {
+              "type": "integer",
+              "_name_": "group_id",
+              "_required_": true
+            },
+            "members": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "title": "ZhaGroupsResultItemMembersItem",
+                "properties": {
+                  "device": {
+                    "type": "object",
+                    "title": "ZhaGroupsResultItemMembersItemDevice",
+                    "properties": {
+                      "active_coordinator": {
+                        "type": "boolean",
+                        "_name_": "active_coordinator",
+                        "_required_": true
+                      },
+                      "area_id": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "_name_": "area_id",
+                        "_required_": true
+                      },
+                      "available": {
+                        "type": "boolean",
+                        "_name_": "available",
+                        "_required_": true
+                      },
+                      "device_reg_id": {
+                        "type": "string",
+                        "_name_": "device_reg_id",
+                        "_required_": true
+                      },
+                      "device_type": {
+                        "type": "string",
+                        "_name_": "device_type",
+                        "_required_": true
+                      },
+                      "endpoint_names": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "title": "ZhaGroupsResultItemMembersItemDeviceEndpointNamesItem",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "_name_": "name",
+                              "_required_": true
+                            }
+                          }
+                        },
+                        "_name_": "endpoint_names",
+                        "_required_": true
+                      },
+                      "entities": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "title": "ZhaGroupsResultItemMembersItemDeviceEntitiesItem",
+                          "properties": {
+                            "entity_id": {
+                              "type": "string",
+                              "_name_": "entity_id",
+                              "_required_": true
+                            },
+                            "name": {
+                              "type": "string",
+                              "_name_": "name",
+                              "_required_": true
+                            }
+                          }
+                        },
+                        "_name_": "entities",
+                        "_required_": true
+                      },
+                      "exposes_features": {
+                        "type": "array",
+                        "_name_": "exposes_features",
+                        "_required_": true
+                      },
+                      "ieee": {
+                        "type": "string",
+                        "_name_": "ieee",
+                        "_required_": true
+                      },
+                      "last_seen": {
+                        "type": "string",
+                        "_name_": "last_seen",
+                        "_required_": true
+                      },
+                      "lqi": {
+                        "type": "integer",
+                        "_name_": "lqi",
+                        "_required_": true
+                      },
+                      "manufacturer": {
+                        "type": "string",
+                        "_name_": "manufacturer",
+                        "_required_": true
+                      },
+                      "manufacturer_code": {
+                        "type": "integer",
+                        "_name_": "manufacturer_code",
+                        "_required_": true
+                      },
+                      "model": {
+                        "type": "string",
+                        "_name_": "model",
+                        "_required_": true
+                      },
+                      "name": {
+                        "type": "string",
+                        "_name_": "name",
+                        "_required_": true
+                      },
+                      "neighbors": {
+                        "type": "array",
+                        "_name_": "neighbors",
+                        "_required_": true
+                      },
+                      "nwk": {
+                        "type": "integer",
+                        "_name_": "nwk",
+                        "_required_": true
+                      },
+                      "power_source": {
+                        "type": "string",
+                        "_name_": "power_source",
+                        "_required_": true
+                      },
+                      "quirk_applied": {
+                        "type": "boolean",
+                        "_name_": "quirk_applied",
+                        "_required_": true
+                      },
+                      "quirk_class": {
+                        "type": "string",
+                        "_name_": "quirk_class",
+                        "_required_": true
+                      },
+                      "routes": {
+                        "type": "array",
+                        "_name_": "routes",
+                        "_required_": true
+                      },
+                      "rssi": {
+                        "type": "integer",
+                        "_name_": "rssi",
+                        "_required_": true
+                      },
+                      "signature": {
+                        "type": "object",
+                        "title": "ZhaGroupsResultItemMembersItemDeviceSignature",
+                        "properties": {
+                          "endpoints": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "object",
+                              "title": "ZhaGroupsResultItemMembersItemDeviceSignatureEndpointsValue",
+                              "properties": {
+                                "device_type": {
+                                  "type": "string",
+                                  "_name_": "device_type",
+                                  "_required_": true
+                                },
+                                "input_clusters": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "_name_": "input_clusters",
+                                  "_required_": true
+                                },
+                                "output_clusters": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "_name_": "output_clusters",
+                                  "_required_": true
+                                },
+                                "profile_id": {
+                                  "type": "string",
+                                  "_name_": "profile_id",
+                                  "_required_": true
+                                }
+                              }
+                            },
+                            "_name_": "endpoints",
+                            "_required_": true
+                          },
+                          "manufacturer": {
+                            "type": "string",
+                            "_name_": "manufacturer",
+                            "_required_": true
+                          },
+                          "model": {
+                            "type": "string",
+                            "_name_": "model",
+                            "_required_": true
+                          },
+                          "node_descriptor": {
+                            "type": "object",
+                            "title": "ZhaGroupsResultItemMembersItemDeviceSignatureNodeDescriptor",
+                            "properties": {
+                              "aps_flags": {
+                                "type": "integer",
+                                "_name_": "aps_flags",
+                                "_required_": true
+                              },
+                              "complex_descriptor_available": {
+                                "type": "integer",
+                                "_name_": "complex_descriptor_available",
+                                "_required_": true
+                              },
+                              "descriptor_capability_field": {
+                                "type": "integer",
+                                "_name_": "descriptor_capability_field",
+                                "_required_": true
+                              },
+                              "frequency_band": {
+                                "type": "integer",
+                                "_name_": "frequency_band",
+                                "_required_": true
+                              },
+                              "logical_type": {
+                                "type": "integer",
+                                "_name_": "logical_type",
+                                "_required_": true
+                              },
+                              "mac_capability_flags": {
+                                "type": "integer",
+                                "_name_": "mac_capability_flags",
+                                "_required_": true
+                              },
+                              "manufacturer_code": {
+                                "type": "integer",
+                                "_name_": "manufacturer_code",
+                                "_required_": true
+                              },
+                              "maximum_buffer_size": {
+                                "type": "integer",
+                                "_name_": "maximum_buffer_size",
+                                "_required_": true
+                              },
+                              "maximum_incoming_transfer_size": {
+                                "type": "integer",
+                                "_name_": "maximum_incoming_transfer_size",
+                                "_required_": true
+                              },
+                              "maximum_outgoing_transfer_size": {
+                                "type": "integer",
+                                "_name_": "maximum_outgoing_transfer_size",
+                                "_required_": true
+                              },
+                              "reserved": {
+                                "type": "integer",
+                                "_name_": "reserved",
+                                "_required_": true
+                              },
+                              "server_mask": {
+                                "type": "integer",
+                                "_name_": "server_mask",
+                                "_required_": true
+                              },
+                              "user_descriptor_available": {
+                                "type": "integer",
+                                "_name_": "user_descriptor_available",
+                                "_required_": true
+                              }
+                            },
+                            "_name_": "node_descriptor",
+                            "_required_": true
+                          }
+                        },
+                        "_name_": "signature",
+                        "_required_": true
+                      },
+                      "user_given_name": {
+                        "_name_": "user_given_name",
+                        "_required_": true
+                      }
+                    },
+                    "_name_": "device",
+                    "_required_": true
+                  },
+                  "endpoint_id": {
+                    "type": "integer",
+                    "_name_": "endpoint_id",
+                    "_required_": true
+                  },
+                  "entities": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "_name_": "entities",
+                    "_required_": true
+                  }
+                }
+              },
+              "_name_": "members",
+              "_required_": true
+            },
+            "name": {
+              "type": "string",
+              "_name_": "name",
+              "_required_": true
+            }
+          }
+        }
       }
     ],
     "source": "homeassistant/components/zha/websocket_api.py:300"
@@ -32114,7 +34540,221 @@
     "accepts": [],
     "returns": [
       {
-        "title": "result"
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "ZhaNetworkBackupsListResultItem",
+          "properties": {
+            "backup_time": {
+              "type": "string",
+              "format": "date-time",
+              "_name_": "backup_time",
+              "_required_": true
+            },
+            "network_info": {
+              "type": "object",
+              "title": "ZhaNetworkBackupsListResultItemNetworkInfo",
+              "properties": {
+                "channel": {
+                  "type": "integer",
+                  "_name_": "channel",
+                  "_required_": true
+                },
+                "channel_mask": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "_name_": "channel_mask",
+                  "_required_": true
+                },
+                "children": {
+                  "type": "array",
+                  "_name_": "children",
+                  "_required_": true
+                },
+                "extended_pan_id": {
+                  "type": "string",
+                  "_name_": "extended_pan_id",
+                  "_required_": true
+                },
+                "key_table": {
+                  "type": "array",
+                  "_name_": "key_table",
+                  "_required_": true
+                },
+                "metadata": {
+                  "type": "object",
+                  "_name_": "metadata",
+                  "_required_": true
+                },
+                "network_key": {
+                  "type": "object",
+                  "title": "ZhaNetworkBackupsListResultItemNetworkInfoNetworkKey",
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "_name_": "key",
+                      "_required_": true
+                    },
+                    "partner_ieee": {
+                      "type": "string",
+                      "_name_": "partner_ieee",
+                      "_required_": true
+                    },
+                    "rx_counter": {
+                      "type": "integer",
+                      "_name_": "rx_counter",
+                      "_required_": true
+                    },
+                    "seq": {
+                      "type": "integer",
+                      "_name_": "seq",
+                      "_required_": true
+                    },
+                    "tx_counter": {
+                      "type": "integer",
+                      "_name_": "tx_counter",
+                      "_required_": true
+                    }
+                  },
+                  "_name_": "network_key",
+                  "_required_": true
+                },
+                "nwk_addresses": {
+                  "type": "object",
+                  "_name_": "nwk_addresses",
+                  "_required_": true
+                },
+                "nwk_manager_id": {
+                  "type": "string",
+                  "_name_": "nwk_manager_id",
+                  "_required_": true
+                },
+                "nwk_update_id": {
+                  "type": "integer",
+                  "_name_": "nwk_update_id",
+                  "_required_": true
+                },
+                "pan_id": {
+                  "type": "string",
+                  "_name_": "pan_id",
+                  "_required_": true
+                },
+                "route_table": {
+                  "type": "object",
+                  "_name_": "route_table",
+                  "_required_": true
+                },
+                "security_level": {
+                  "type": "integer",
+                  "_name_": "security_level",
+                  "_required_": true
+                },
+                "source": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "_name_": "source",
+                  "_required_": true
+                },
+                "stack_specific": {
+                  "type": "object",
+                  "_name_": "stack_specific",
+                  "_required_": true
+                },
+                "tc_link_key": {
+                  "type": "object",
+                  "title": "ZhaNetworkBackupsListResultItemNetworkInfoTcLinkKey",
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "_name_": "key",
+                      "_required_": true
+                    },
+                    "partner_ieee": {
+                      "type": "string",
+                      "_name_": "partner_ieee",
+                      "_required_": true
+                    },
+                    "rx_counter": {
+                      "type": "integer",
+                      "_name_": "rx_counter",
+                      "_required_": true
+                    },
+                    "seq": {
+                      "type": "integer",
+                      "_name_": "seq",
+                      "_required_": true
+                    },
+                    "tx_counter": {
+                      "type": "integer",
+                      "_name_": "tx_counter",
+                      "_required_": true
+                    }
+                  },
+                  "_name_": "tc_link_key",
+                  "_required_": true
+                },
+                "tx_power": {
+                  "type": "integer",
+                  "_name_": "tx_power",
+                  "_required_": true
+                }
+              },
+              "_name_": "network_info",
+              "_required_": true
+            },
+            "node_info": {
+              "type": "object",
+              "title": "ZhaNetworkBackupsListResultItemNodeInfo",
+              "properties": {
+                "ieee": {
+                  "type": "string",
+                  "_name_": "ieee",
+                  "_required_": true
+                },
+                "logical_type": {
+                  "type": "string",
+                  "_name_": "logical_type",
+                  "_required_": true
+                },
+                "manufacturer": {
+                  "type": "string",
+                  "_name_": "manufacturer",
+                  "_required_": true
+                },
+                "model": {
+                  "type": "string",
+                  "_name_": "model",
+                  "_required_": true
+                },
+                "nwk": {
+                  "type": "string",
+                  "_name_": "nwk",
+                  "_required_": true
+                },
+                "version": {
+                  "type": "string",
+                  "_name_": "version",
+                  "_required_": true
+                }
+              },
+              "_name_": "node_info",
+              "_required_": true
+            },
+            "version": {
+              "type": "integer",
+              "_name_": "version",
+              "_required_": true
+            }
+          }
+        }
       }
     ],
     "source": "homeassistant/components/zha/websocket_api.py:1146"
@@ -32187,7 +34827,253 @@
     "accepts": [],
     "returns": [
       {
-        "title": "result"
+        "type": "object",
+        "title": "ZhaNetworkSettingsResult",
+        "properties": {
+          "device": {
+            "type": "object",
+            "title": "ZhaNetworkSettingsResultDevice",
+            "properties": {
+              "baudrate": {
+                "type": "integer",
+                "_name_": "baudrate",
+                "_required_": true
+              },
+              "flow_control": {
+                "_name_": "flow_control",
+                "_required_": true
+              },
+              "path": {
+                "type": "string",
+                "_name_": "path",
+                "_required_": true
+              }
+            },
+            "_name_": "device",
+            "_required_": true
+          },
+          "radio_type": {
+            "type": "string",
+            "_name_": "radio_type",
+            "_required_": true
+          },
+          "settings": {
+            "type": "object",
+            "title": "ZhaNetworkSettingsResultSettings",
+            "properties": {
+              "backup_time": {
+                "type": "string",
+                "format": "date-time",
+                "_name_": "backup_time",
+                "_required_": true
+              },
+              "network_info": {
+                "type": "object",
+                "title": "ZhaNetworkSettingsResultSettingsNetworkInfo",
+                "properties": {
+                  "channel": {
+                    "type": "integer",
+                    "_name_": "channel",
+                    "_required_": true
+                  },
+                  "channel_mask": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "_name_": "channel_mask",
+                    "_required_": true
+                  },
+                  "children": {
+                    "type": "array",
+                    "_name_": "children",
+                    "_required_": true
+                  },
+                  "extended_pan_id": {
+                    "type": "string",
+                    "_name_": "extended_pan_id",
+                    "_required_": true
+                  },
+                  "key_table": {
+                    "type": "array",
+                    "_name_": "key_table",
+                    "_required_": true
+                  },
+                  "metadata": {
+                    "type": "object",
+                    "_name_": "metadata",
+                    "_required_": true
+                  },
+                  "network_key": {
+                    "type": "object",
+                    "title": "ZhaNetworkSettingsResultSettingsNetworkInfoNetworkKey",
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "_name_": "key",
+                        "_required_": true
+                      },
+                      "partner_ieee": {
+                        "type": "string",
+                        "_name_": "partner_ieee",
+                        "_required_": true
+                      },
+                      "rx_counter": {
+                        "type": "integer",
+                        "_name_": "rx_counter",
+                        "_required_": true
+                      },
+                      "seq": {
+                        "type": "integer",
+                        "_name_": "seq",
+                        "_required_": true
+                      },
+                      "tx_counter": {
+                        "type": "integer",
+                        "_name_": "tx_counter",
+                        "_required_": true
+                      }
+                    },
+                    "_name_": "network_key",
+                    "_required_": true
+                  },
+                  "nwk_addresses": {
+                    "type": "object",
+                    "_name_": "nwk_addresses",
+                    "_required_": true
+                  },
+                  "nwk_manager_id": {
+                    "type": "string",
+                    "_name_": "nwk_manager_id",
+                    "_required_": true
+                  },
+                  "nwk_update_id": {
+                    "type": "integer",
+                    "_name_": "nwk_update_id",
+                    "_required_": true
+                  },
+                  "pan_id": {
+                    "type": "string",
+                    "_name_": "pan_id",
+                    "_required_": true
+                  },
+                  "route_table": {
+                    "type": "object",
+                    "_name_": "route_table",
+                    "_required_": true
+                  },
+                  "security_level": {
+                    "type": "integer",
+                    "_name_": "security_level",
+                    "_required_": true
+                  },
+                  "source": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "_name_": "source",
+                    "_required_": true
+                  },
+                  "stack_specific": {
+                    "type": "object",
+                    "_name_": "stack_specific",
+                    "_required_": true
+                  },
+                  "tc_link_key": {
+                    "type": "object",
+                    "title": "ZhaNetworkSettingsResultSettingsNetworkInfoTcLinkKey",
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "_name_": "key",
+                        "_required_": true
+                      },
+                      "partner_ieee": {
+                        "type": "string",
+                        "_name_": "partner_ieee",
+                        "_required_": true
+                      },
+                      "rx_counter": {
+                        "type": "integer",
+                        "_name_": "rx_counter",
+                        "_required_": true
+                      },
+                      "seq": {
+                        "type": "integer",
+                        "_name_": "seq",
+                        "_required_": true
+                      },
+                      "tx_counter": {
+                        "type": "integer",
+                        "_name_": "tx_counter",
+                        "_required_": true
+                      }
+                    },
+                    "_name_": "tc_link_key",
+                    "_required_": true
+                  },
+                  "tx_power": {
+                    "type": "integer",
+                    "_name_": "tx_power",
+                    "_required_": true
+                  }
+                },
+                "_name_": "network_info",
+                "_required_": true
+              },
+              "node_info": {
+                "type": "object",
+                "title": "ZhaNetworkSettingsResultSettingsNodeInfo",
+                "properties": {
+                  "ieee": {
+                    "type": "string",
+                    "_name_": "ieee",
+                    "_required_": true
+                  },
+                  "logical_type": {
+                    "type": "string",
+                    "_name_": "logical_type",
+                    "_required_": true
+                  },
+                  "manufacturer": {
+                    "type": "string",
+                    "_name_": "manufacturer",
+                    "_required_": true
+                  },
+                  "model": {
+                    "type": "string",
+                    "_name_": "model",
+                    "_required_": true
+                  },
+                  "nwk": {
+                    "type": "string",
+                    "_name_": "nwk",
+                    "_required_": true
+                  },
+                  "version": {
+                    "type": "string",
+                    "_name_": "version",
+                    "_required_": true
+                  }
+                },
+                "_name_": "node_info",
+                "_required_": true
+              },
+              "version": {
+                "type": "integer",
+                "_name_": "version",
+                "_required_": true
+              }
+            },
+            "_name_": "settings",
+            "_required_": true
+          }
+        }
       }
     ],
     "source": "homeassistant/components/zha/websocket_api.py:1126"

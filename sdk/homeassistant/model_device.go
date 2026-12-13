@@ -10,7 +10,7 @@ type Device struct {
 	ConfigEntryId           ConfigEntryID    `json:"config_entry_id"`
 	ConfigSubentryId        any              `json:"config_subentry_id"`
 	ConfigurationUrl        string           `json:"configuration_url,omitempty"`
-	Connections             []any            `json:"connections,omitzero"`
+	Connections             [][]string       `json:"connections,omitzero"`
 	CreatedAt               UnixFloat        `json:"created_at"`
 	DisabledBy              string           `json:"disabled_by"`
 	EntryType               DeviceEntryType  `json:"entry_type,omitempty"`

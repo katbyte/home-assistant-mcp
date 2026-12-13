@@ -5,5 +5,5 @@ package homeassistant
 // ZhaConfigurationUpdateFieldsData is the "ZhaConfigurationUpdateFieldsData" schema.
 type ZhaConfigurationUpdateFieldsData struct {
 	ZhaAlarmOptions *ZhaConfigurationUpdateFieldsDataZhaAlarmOptions `json:"zha_alarm_options,omitempty"`
-	ZhaOptions      *ZhaConfigurationUpdateFieldsDataZhaOptions      `json:"zha_options,omitempty"`
+	ZhaOptions      *ZhaConfigurationResultDataZhaOptions            `json:"zha_options,omitempty"`
 }

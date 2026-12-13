@@ -2,11 +2,9 @@
 
 package homeassistant
 
-import "encoding/json"
-
 // ZhaDevicesBindableResponse is the result of ZhaDevicesBindable.
 type ZhaDevicesBindableResponse struct {
-	Answer json.RawMessage
+	Answer []ZhaDevicesBindableResultItem
 }
 
 // Answered reports whether the server answered and the answer was decoded:

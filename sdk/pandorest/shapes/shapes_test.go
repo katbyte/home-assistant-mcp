@@ -193,6 +193,17 @@ func TestWhatAnIntegrationKeepsOfItsOwnIsNoKindHoweverAlikeTheOnesSeen(t *testin
 	}
 }
 
+func TestWhatTheSupervisorAnswersIsNoKindWhateverWasAsked(t *testing.T) {
+	t.Parallel()
+
+	if s := shaped(t, "supervisor/api", `{"name": "Tools Suite App", "state": "started"}`); !s.Any || s.Fields != nil {
+		t.Errorf("an answer of the Supervisor = %+v, want it holding anything", s)
+	}
+	if s := shaped(t, "supervisor/ingress/session", `{"session": "abc"}`); s.Any || s.Fields["session"].Kind() != String {
+		t.Errorf("an answer of a command beside it = %+v, want its fields noted", s)
+	}
+}
+
 func TestATextThatIsADateEveryTimeIsADateAndOnceNotIsText(t *testing.T) {
 	t.Parallel()
 

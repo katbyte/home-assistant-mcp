@@ -13,8 +13,14 @@ import (
 //
 // It changes nothing on the server.
 func (c Client) Group(ctx context.Context, fields homeassistant.ZhaGroupFields) (result homeassistant.ZhaGroupResponse, err error) {
+	result.ZhaGroupResult = &homeassistant.ZhaGroupResult{}
 	params := client.CallParams(1, fields)
-	err = c.Caller.Call(ctx, "zha/group", params, &result.Answer)
+	var answer homeassistant.ZhaGroupResult
+	if err := c.Caller.Call(ctx, "zha/group", params, &answer); err != nil {
+		return result, err
+	}
+	result.Answer = &answer
+	result.ZhaGroupResult = result.Answer
 
-	return result, err
+	return result, nil
 }

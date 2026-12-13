@@ -54,7 +54,7 @@ var Toolsets = map[string][]string{
 	},
 	// find what is wrong: each audit only reports, and changes nothing
 	"audit": {
-		"audit_all", "audit_integrations", "audit_repairs", "audit_entities", "audit_devices", "audit_batteries", "audit_updates", "audit_esphome", "audit_automations", "audit_references", "audit_backups", "audit_names",
+		"audit_all", "audit_integrations", "audit_repairs", "audit_entities", "audit_devices", "audit_batteries", "audit_updates", "audit_esphome", "audit_zigbee", "audit_machine", "audit_automations", "audit_references", "audit_backups", "audit_names",
 		"audit_statistics", "audit_energy", "audit_categories",
 	},
 	// read, debug, write and run automations, scripts, scenes and blueprints: what one is set up as, how its runs went step by step, what
@@ -96,6 +96,8 @@ var Toolsets = map[string][]string{
 	// the apps Home Assistant OS runs beside Home Assistant, called add-ons before 2026, as Settings > Apps does: listed, read with their log,
 	// installed, set up, started, stopped and removed
 	"apps": {"app_list", "app_get", "app_install", "app_update", "app_start", "app_stop", "app_restart", "app_uninstall"},
+	// the machine Home Assistant OS runs on, as Settings > System > Hardware and Network do: read it, rename it, set its network and restart it
+	"machine": {"machine_get", "machine_update", "machine_restart"},
 	// the to-do lists, as the app's To-do lists page does: listed, read, and their items added, changed, moved and removed
 	"todos": {"todo_list", "todo_get", "todo_item_add", "todo_item_update", "todo_item_move", "todo_item_remove"},
 	// the calendars, as the app's Calendar page does: listed, their events read over a stretch of time, made, changed and removed
@@ -106,6 +108,8 @@ var Toolsets = map[string][]string{
 	"energy": {"energy_get", "energy_update"},
 	// the ESPHome devices, as Home Assistant knows them: online or not, the firmware they run and what is waiting, and whether they are encrypted
 	"esphome": {"esphome_list"},
+	// the Zigbee network ZHA runs: its radio and channel, and each device's signal and when it was last heard from
+	"zigbee": {"zigbee_get", "zigbee_list"},
 	// look after Home Assistant itself, as Settings > System and Developer tools > YAML do: check, reload and restart it, change its name,
 	// place and units, raise one integration's logging, install or skip updates and ignore repairs
 	"server": {"server_check", "server_reload", "server_restart", "server_update", "log_level", "update_install", "update_skip", "repair_ignore"},
@@ -117,7 +121,7 @@ var Toolsets = map[string][]string{
 }
 
 // ToolsetOrder is the order a listing shows the sets in: the base first.
-var ToolsetOrder = []string{mcpregistry.Core, "audit", "automations", "devices", "areas", "integrations", "helpers", "dashboards", "todos", "calendars", "statistics", "energy", "esphome", "apps", "server", backupsSet, actionsSet}
+var ToolsetOrder = []string{mcpregistry.Core, "audit", "automations", "devices", "areas", "integrations", "helpers", "dashboards", "todos", "calendars", "statistics", "energy", "esphome", "zigbee", "apps", "machine", "server", backupsSet, actionsSet}
 
 // EssentialTools is the preset --allow-tools essential asks for: enough to know which Home Assistant this is and find a device or an entity.
 var EssentialTools = []string{
@@ -200,6 +204,9 @@ var toolHints = map[string]mcpregistry.Hints{
 	// installs one, or refuses one installed already; a restart stops it for a while each time
 	"app_install": {},
 	"app_restart": {},
+	// sets what it is given, which a second time changes nothing more; a restart restarts again
+	"machine_update":  {Idempotent: true},
+	"machine_restart": {},
 	// set what they are given, or leave one as asked, which a second time changes nothing more
 	"app_update": {Idempotent: true},
 	"app_start":  {Idempotent: true},
@@ -303,7 +310,9 @@ func queueTools(r *registry) {
 	registerStatisticTools(r)
 	registerEnergyTools(r)
 	registerESPHomeTools(r)
+	registerZigbeeTools(r)
 	registerAppTools(r)
+	registerMachineTools(r)
 	registerSystemTools(r)
 	registerUpkeepTools(r)
 	registerBackupTools(r)

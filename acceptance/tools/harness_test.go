@@ -4,6 +4,7 @@ package tools_test
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"maps"
 	"os"
@@ -105,19 +106,29 @@ func start(ctx context.Context) (*homeassistantws.Conn, error) {
 	if err := env.Broker(ctx); err != nil {
 		return nil, err
 	}
+	if err := env.ESPHome(ctx); err != nil && !errors.Is(err, testenv.ErrNoESPHome) {
+		return nil, err
+	}
+	if err := env.Zigbee(ctx); err != nil && !errors.Is(err, testenv.ErrNoZigbee) {
+		return nil, err
+	}
 	if err := testenv.Pretending(ha).Standing(ctx); err != nil {
 		return nil, err
 	}
 
-	// all leaves out running actions and restoring backups, which are asked for by name. With no Supervisor the app tools only refuse, so
-	// they are left out here, where every tool must answer, and the apps journey asks for them on their own
+	// all leaves out running actions and restoring backups, which are asked for by name. With no Supervisor the app and machine tools only
+	// refuse, and with no Zigbee radio the Zigbee tools do, so they are left out here, where every tool must answer, and their journeys ask
+	// for them on their own
 	// every change keeps an undo file, so every journey also holds keeping them to never getting in a change's way
 	if undos, err = os.MkdirTemp("", "home-assistant-mcp-undos-"); err != nil {
 		return nil, err
 	}
 	everything := tools.Options{Toolsets: []string{registry.All, "actions", "backups"}, EnableWrite: true, EnableDelete: true, Undo: true, UndoDir: undos}
 	if testenv.App() == "" {
-		everything.Deny = []string{"app_*"}
+		everything.Deny = []string{"app_*", "machine_*"}
+	}
+	if testenv.ZigbeeContainer() == "" {
+		everything.Deny = append(everything.Deny, "zigbee_*")
 	}
 	connected, err := served(ctx, conn, everything)
 	if err != nil {

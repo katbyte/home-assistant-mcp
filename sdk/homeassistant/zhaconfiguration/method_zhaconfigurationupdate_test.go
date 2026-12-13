@@ -13,7 +13,7 @@ import (
 func TestOperationZhaConfigurationUpdate(t *testing.T) {
 	t.Parallel()
 
-	c, r := newCallRecorder(t, "{}", nil)
+	c, r := newCallRecorder(t, "true", nil)
 	result, err := c.Update(t.Context(), homeassistant.ZhaConfigurationUpdateFields{})
 	if err != nil {
 		t.Fatal(err)

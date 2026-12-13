@@ -12,7 +12,7 @@ The live suites need Docker, curl and python3, and QEMU for Home Assistant OS (`
 
 ## The test server
 
-`.scripts/testenv.sh up` starts Home Assistant 2026.12.1 in Docker with an MQTT broker beside it, answers the questions a new install asks, makes a token and prints the environment the suites read. Ports are open on 127.0.0.1 only.
+`.scripts/testenv.sh up` starts Home Assistant 2026.12.1 in Docker with an MQTT broker, a pretend ESPHome plug and a pretend Zigbee radio beside it, answers the questions a new install asks, makes a token and prints the environment the suites read. Ports are open on 127.0.0.1 only.
 
 `.scripts/haosenv.sh up` does the same in Home Assistant OS 18.4, in a QEMU machine. Its first run downloads the OS and installs Home Assistant, a few minutes; later runs start from that disk in under a minute. `make testacc-haos-sdk` and `make testacc-haos-tools` run one suite on it.
 
@@ -39,6 +39,10 @@ Each suite sets MQTT up against the broker and announces three devices of its ow
 | Suite Door Sensor | battery at 7% |
 | Suite Plug | cannot be reached |
 | Suite Thermometer | nothing |
+
+On the container, each suite also sets up the pretend ESPHome plug, with its encryption key, as a real one is. ESPHome builds it to run as a program. Home Assistant OS has none.
+
+It sets ZHA up on the pretend Zigbee radio too (`.scripts/pretend-radio.py`), and lets its three devices join: a plug heard well, a sensor heard weakly, and a remote that goes quiet a few minutes later. ZHA is told to wait only a minute before it counts a device as gone.
 
 A test changes what one says and puts it back:
 

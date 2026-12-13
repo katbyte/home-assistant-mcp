@@ -2,13 +2,30 @@
 
 package homeassistant
 
-import "encoding/json"
+import "errors"
 
 // EsphomeGetEncryptionKeyResponse is the result of EsphomeGetEncryptionKey.
+//
+// Answer is the EsphomeGetEncryptionKeyResult answered, nil when the server answered none (a 204), which
+// Answered tells. The same record is embedded, so res.Answer.Name may be read as
+// res.Name; when nothing was answered the embedded record is a zero one, so that
+// read is empty rather than a panic. Only the method sets the two; a response built
+// by hand sets both or neither.
 type EsphomeGetEncryptionKeyResponse struct {
-	Answer json.RawMessage
+	Answer *EsphomeGetEncryptionKeyResult
+	*EsphomeGetEncryptionKeyResult
 }
 
 // Answered reports whether the server answered and the answer was decoded:
 // false for a call that failed.
 func (r EsphomeGetEncryptionKeyResponse) Answered() bool { return r.Answer != nil }
+
+// Record is the EsphomeGetEncryptionKeyResult answered, as a value to change and write back, or an
+// error when the server answered none.
+func (r EsphomeGetEncryptionKeyResponse) Record() (EsphomeGetEncryptionKeyResult, error) {
+	if r.Answer == nil {
+		return EsphomeGetEncryptionKeyResult{}, errors.New("no EsphomeGetEncryptionKeyResult answered by EsphomeGetEncryptionKey")
+	}
+
+	return *r.Answer, nil
+}

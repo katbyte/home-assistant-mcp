@@ -12,7 +12,7 @@ import (
 func TestOperationZhaDevices(t *testing.T) {
 	t.Parallel()
 
-	c, r := newCallRecorder(t, "{}", nil)
+	c, r := newCallRecorder(t, "[{}]", nil)
 	result, err := c.Devices(t.Context())
 	if err != nil {
 		t.Fatal(err)

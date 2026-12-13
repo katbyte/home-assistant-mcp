@@ -102,7 +102,10 @@ func TestWebReadSweep(t *testing.T) {
 	if slices.Contains(integrations, "hassio") {
 		cases["GetErrorLog"] = sweep.Case{Status: 404, Why: "the Supervisor keeps Home Assistant's log, and it is read through the Supervisor"}
 		cases["GetHassioByPath"] = sweep.Case{Path: map[string]string{"path": "core/logs"}}
-		cases["GetHassioIngressByTokenByPath"] = sweep.Case{Skip: noAddOnPage}
+		cases["GetHassioIngressByTokenByPath"] = sweep.Case{Skip: "an app's page is opened by TestAnAppsPageIsOpenedThroughHomeAssistant, which installs the pretend app first"}
+	}
+	if slices.Contains(integrations, "esphome") {
+		cases["GetEsphomeFfmpegProxyByDeviceIdByFilename"] = sweep.Case{Status: 404, Path: map[string]string{"device_id": "suite-none", "filename": "suite-none.mp3"}, Why: "ESPHome converts media only for a device playing it, and the pretend plug plays nothing"}
 	}
 	if why := testenv.Offline(); why != "" {
 		for _, name := range webOnline {

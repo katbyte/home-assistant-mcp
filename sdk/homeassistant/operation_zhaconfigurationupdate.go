@@ -2,11 +2,9 @@
 
 package homeassistant
 
-import "encoding/json"
-
 // ZhaConfigurationUpdateResponse is the result of ZhaConfigurationUpdate.
 type ZhaConfigurationUpdateResponse struct {
-	Answer json.RawMessage
+	Answer *bool
 }
 
 // Answered reports whether the server answered and the answer was decoded:

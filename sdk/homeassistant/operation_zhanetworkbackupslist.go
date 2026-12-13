@@ -2,11 +2,9 @@
 
 package homeassistant
 
-import "encoding/json"
-
 // ZhaNetworkBackupsListResponse is the result of ZhaNetworkBackupsList.
 type ZhaNetworkBackupsListResponse struct {
-	Answer json.RawMessage
+	Answer []ZhaNetworkSettingsResultSettings
 }
 
 // Answered reports whether the server answered and the answer was decoded:

@@ -12,8 +12,14 @@ import (
 //
 // It changes nothing on the server.
 func (c Client) Settings(ctx context.Context) (result homeassistant.ZhaNetworkSettingsResponse, err error) {
+	result.ZhaNetworkSettingsResult = &homeassistant.ZhaNetworkSettingsResult{}
 	var params []any
-	err = c.Caller.Call(ctx, "zha/network/settings", params, &result.Answer)
+	var answer homeassistant.ZhaNetworkSettingsResult
+	if err := c.Caller.Call(ctx, "zha/network/settings", params, &answer); err != nil {
+		return result, err
+	}
+	result.Answer = &answer
+	result.ZhaNetworkSettingsResult = result.Answer
 
-	return result, err
+	return result, nil
 }

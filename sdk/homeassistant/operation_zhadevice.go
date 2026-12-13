@@ -2,13 +2,30 @@
 
 package homeassistant
 
-import "encoding/json"
+import "errors"
 
 // ZhaDeviceResponse is the result of ZhaDevice.
+//
+// Answer is the ZhaDeviceResult answered, nil when the server answered none (a 204), which
+// Answered tells. The same record is embedded, so res.Answer.Name may be read as
+// res.Name; when nothing was answered the embedded record is a zero one, so that
+// read is empty rather than a panic. Only the method sets the two; a response built
+// by hand sets both or neither.
 type ZhaDeviceResponse struct {
-	Answer json.RawMessage
+	Answer *ZhaDeviceResult
+	*ZhaDeviceResult
 }
 
 // Answered reports whether the server answered and the answer was decoded:
 // false for a call that failed.
 func (r ZhaDeviceResponse) Answered() bool { return r.Answer != nil }
+
+// Record is the ZhaDeviceResult answered, as a value to change and write back, or an
+// error when the server answered none.
+func (r ZhaDeviceResponse) Record() (ZhaDeviceResult, error) {
+	if r.Answer == nil {
+		return ZhaDeviceResult{}, errors.New("no ZhaDeviceResult answered by ZhaDevice")
+	}
+
+	return *r.Answer, nil
+}

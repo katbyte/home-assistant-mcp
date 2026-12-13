@@ -221,15 +221,27 @@ make_disk() {
 }
 
 # app starts the registry with the pretend app's image in it, links the machine to it, and offers the app in the Supervisor's local folder.
-# The app prints its options when it starts, so a test reads them back in its log.
+# The app prints its options when it starts, so a test reads them back in its log, and serves a page of its own, which opens inside Home
+# Assistant: a line of text, and at cgi-bin/echo a line saying which way it was asked, whichever that is.
 app() {
-  local tag="127.0.0.1:${REGISTRY_PORT}/tools-suite/${APP_ARCH}-app:1.0.0"
+  local tag="127.0.0.1:${REGISTRY_PORT}/tools-suite/${APP_ARCH}-app:1.0.0" build="${DATA}/app"
   log "starting ${REGISTRY_IMAGE} as ${REGISTRY} on ${REGISTRY_PORT}, with the tools suite's app in it"
   docker run -d --name "$REGISTRY" -p "127.0.0.1:${REGISTRY_PORT}:5000" "$REGISTRY_IMAGE" >/dev/null
-  docker build -q -t "$tag" - >/dev/null <<EOF
-FROM ${APP_BASE_IMAGE}
-CMD ["/bin/sh", "-c", "echo tools suite app started; cat /data/options.json; echo; trap 'echo tools suite app stopped; exit 0' TERM; sleep 2147483647 & wait"]
+
+  mkdir -p "${build}/www/cgi-bin"
+  echo "tools suite app page" > "${build}/www/index.html"
+  cat > "${build}/www/cgi-bin/echo" <<'EOF'
+#!/bin/sh
+printf 'Content-Type: text/plain\r\n\r\n'
+echo "tools suite app page answered ${REQUEST_METHOD}"
 EOF
+  chmod +x "${build}/www/cgi-bin/echo"
+  cat > "${build}/Dockerfile" <<EOF
+FROM ${APP_BASE_IMAGE}
+COPY www /www
+CMD ["/bin/sh", "-c", "httpd -p 8099 -h /www; echo tools suite app started; cat /data/options.json; echo; trap 'echo tools suite app stopped; exit 0' TERM; sleep 2147483647 & wait"]
+EOF
+  docker build -q -t "$tag" "$build" >/dev/null
   wait_for "the registry" 15 "curl -fsS http://127.0.0.1:${REGISTRY_PORT}/v2/"
   docker push -q "$tag" >/dev/null
   docker rmi "$tag" >/dev/null
@@ -249,6 +261,8 @@ image: ${REGISTRY_INSIDE}/tools-suite/{arch}-app
 init: false
 startup: application
 boot: manual
+ingress: true
+ingress_port: 8099
 ports:
   8080/tcp: 8080
 ports_description:
@@ -313,6 +327,9 @@ up() {
   # the suites' configuration, in place before Home Assistant first starts, as the container has it
   tar --no-xattrs -C "${DATA}/config" -cf - . | vm "tar -C ${CONFIG} -xf - && chown -R root:root ${CONFIG}"
   ha_free core start
+  # the kept disk leaves Home Assistant stopped at boot, until the configuration is in place; this run's starts it, as the tool suite
+  # restarts the machine last
+  ha_free core options --boot=true
   wait_for "Home Assistant to ask who its owner is" 90 "curl -fsS ${URL}/api/onboarding"
 
   local access token

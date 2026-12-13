@@ -2,11 +2,9 @@
 
 package homeassistant
 
-import "encoding/json"
-
 // ZhaDevicesClustersAttributesResponse is the result of ZhaDevicesClustersAttributes.
 type ZhaDevicesClustersAttributesResponse struct {
-	Answer json.RawMessage
+	Answer []ZhaDevicesClustersAttributesResultItem
 }
 
 // Answered reports whether the server answered and the answer was decoded:

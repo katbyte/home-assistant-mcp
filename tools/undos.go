@@ -670,6 +670,53 @@ type deviceThingListed struct {
 	deviceThing
 }
 
+// setupThing is a setup of an integration's settings as its undo file keeps them.
+type setupThing struct {
+	Title       string `json:"title"`
+	Disabled    bool   `json:"disabled"`
+	NewDisabled bool   `json:"pref_disable_new_entities"`
+	NoPolling   bool   `json:"pref_disable_polling"`
+}
+
+// the kind for a setup of an integration's settings, by its entry_id
+var _ = undoable(&undoKind{
+	name: "integration",
+	read: func(ctx context.Context, r *registry, id string) (json.RawMessage, error) {
+		got, err := r.ha.ConfigEntries.GetSingle(ctx, homeassistant.ConfigEntriesGetSingleFields{EntryId: homeassistant.ConfigEntryID(id)})
+		if refused := new(client.CallError); errors.As(err, &refused) && refused.ErrName == "not_found" {
+			return nil, nil
+		}
+		if err != nil {
+			return nil, err
+		}
+		if got.Answer == nil || got.Answer.ConfigEntry == nil {
+			return nil, nil
+		}
+		e := got.Answer.ConfigEntry
+
+		return json.Marshal(setupThing{Title: e.Title, Disabled: e.DisabledBy != "", NewDisabled: e.PrefDisableNewEntities, NoPolling: e.PrefDisablePolling})
+	},
+	put: func(ctx context.Context, r *registry, id string, was, now json.RawMessage) error {
+		if was == nil || now == nil {
+			return errors.New("a setup removed is not put back from its settings: it is set up again from the start")
+		}
+		before, err := fromJSON[setupThing](was)
+		if err != nil {
+			return err
+		}
+		current, err := fromJSON[setupThing](now)
+		if err != nil {
+			return err
+		}
+
+		e := &homeassistant.ConfigEntry{EntryId: homeassistant.ConfigEntryID(id), Title: current.Title}
+		fields := homeassistant.ConfigEntriesUpdateFields{EntryId: e.EntryId, Title: before.Title, PrefDisableNewEntities: new(before.NewDisabled), PrefDisablePolling: new(before.NoPolling)}
+		_, err = r.changeSetup(ctx, e, fields, current.Disabled && !before.Disabled, before.Disabled && !current.Disabled)
+
+		return err
+	},
+})
+
 // userOrNone is what disabled_by or hidden_by is put back as: only the user can be set, and Home Assistant sets the rest itself.
 func userOrNone(by *string) any {
 	if by == nil {

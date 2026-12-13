@@ -2,13 +2,30 @@
 
 package homeassistant
 
-import "encoding/json"
+import "errors"
 
 // ZhaGroupResponse is the result of ZhaGroup.
+//
+// Answer is the ZhaGroupResult answered, nil when the server answered none (a 204), which
+// Answered tells. The same record is embedded, so res.Answer.Name may be read as
+// res.Name; when nothing was answered the embedded record is a zero one, so that
+// read is empty rather than a panic. Only the method sets the two; a response built
+// by hand sets both or neither.
 type ZhaGroupResponse struct {
-	Answer json.RawMessage
+	Answer *ZhaGroupResult
+	*ZhaGroupResult
 }
 
 // Answered reports whether the server answered and the answer was decoded:
 // false for a call that failed.
 func (r ZhaGroupResponse) Answered() bool { return r.Answer != nil }
+
+// Record is the ZhaGroupResult answered, as a value to change and write back, or an
+// error when the server answered none.
+func (r ZhaGroupResponse) Record() (ZhaGroupResult, error) {
+	if r.Answer == nil {
+		return ZhaGroupResult{}, errors.New("no ZhaGroupResult answered by ZhaGroup")
+	}
+
+	return *r.Answer, nil
+}

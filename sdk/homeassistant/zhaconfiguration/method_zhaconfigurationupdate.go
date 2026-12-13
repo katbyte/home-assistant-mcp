@@ -12,7 +12,11 @@ import (
 // Update calls zha/configuration/update.
 func (c Client) Update(ctx context.Context, fields homeassistant.ZhaConfigurationUpdateFields) (result homeassistant.ZhaConfigurationUpdateResponse, err error) {
 	params := client.CallParams(1, fields)
-	err = c.Caller.Call(ctx, "zha/configuration/update", params, &result.Answer)
+	var answer bool
+	if err := c.Caller.Call(ctx, "zha/configuration/update", params, &answer); err != nil {
+		return result, err
+	}
+	result.Answer = &answer
 
-	return result, err
+	return result, nil
 }

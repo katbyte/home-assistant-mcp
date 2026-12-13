@@ -2,11 +2,9 @@
 
 package homeassistant
 
-import "encoding/json"
-
 // ZhaDevicesGroupableResponse is the result of ZhaDevicesGroupable.
 type ZhaDevicesGroupableResponse struct {
-	Answer json.RawMessage
+	Answer []ZhaDevicesGroupableResultItem
 }
 
 // Answered reports whether the server answered and the answer was decoded:

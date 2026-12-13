@@ -88,7 +88,7 @@ func setupAsked(entries []homeassistant.ConfigEntry, asked string) (*homeassista
 	}
 	named := make([]string, 0, len(found))
 	for _, e := range found {
-		named = append(named, fmt.Sprintf("%s (%s)", e.Title, e.EntryId))
+		named = append(named, fmt.Sprintf("%s (%s)", setupTitle(e), e.EntryId))
 	}
 
 	return nil, fmt.Errorf("%d setups go by %q: ask for one by its entry_id, %s", len(found), asked, strings.Join(named, " or "))
@@ -378,31 +378,31 @@ func registerFlowTools(r *registry) {
 		var started *homeassistantweb.FlowResult
 		if in.Reconfigure {
 			if !e.SupportsReconfigure {
-				return nil, stepAnswer{}, fmt.Errorf("%s (%s) cannot be reconfigured: what it was set up with stays as it is", e.Title, e.Domain)
+				return nil, stepAnswer{}, fmt.Errorf("%s (%s) cannot be reconfigured: what it was set up with stays as it is", setupTitle(e), e.Domain)
 			}
-			if !done.did("started reconfiguring %s", e.Title) {
+			if !done.did("started reconfiguring %s", setupTitle(e)) {
 				return nil, stepAnswer{Changes: done.list()}, nil
 			}
 			got, err := r.web.Config.PostConfigConfigEntriesFlow(ctx, mustJSON(map[string]any{"handler": e.Domain, "entry_id": e.EntryId}))
 			if err != nil {
-				return nil, stepAnswer{}, fmt.Errorf("reconfiguring %s: %w", e.Title, err)
+				return nil, stepAnswer{}, fmt.Errorf("reconfiguring %s: %w", setupTitle(e), err)
 			}
 			started = got.Answer
 		} else {
 			if !e.SupportsOptions {
-				return nil, stepAnswer{}, fmt.Errorf("%s (%s) has no options to change", e.Title, e.Domain)
+				return nil, stepAnswer{}, fmt.Errorf("%s (%s) has no options to change", setupTitle(e), e.Domain)
 			}
-			if !done.did("started changing the options of %s", e.Title) {
+			if !done.did("started changing the options of %s", setupTitle(e)) {
 				return nil, stepAnswer{Changes: done.list()}, nil
 			}
 			got, err := r.web.Config.PostConfigConfigEntriesOptionsFlow(ctx, mustJSON(map[string]any{"handler": e.EntryId}))
 			if err != nil {
-				return nil, stepAnswer{}, fmt.Errorf("changing the options of %s: %w", e.Title, err)
+				return nil, stepAnswer{}, fmt.Errorf("changing the options of %s: %w", setupTitle(e), err)
 			}
 			started = got.Answer
 		}
 		if started == nil {
-			return nil, stepAnswer{}, fmt.Errorf("no answer came of starting to change %s", e.Title)
+			return nil, stepAnswer{}, fmt.Errorf("no answer came of starting to change %s", setupTitle(e))
 		}
 
 		return r.answerStep(ctx, started, !in.Reconfigure, done)
@@ -424,6 +424,7 @@ func registerSetupTools(r *registry) {
 		Changes []string `json:"changes"`
 		Setup   entryOut `json:"setup"                    jsonschema:"the setup read back afterwards; with a dry run, as it is now"`
 		Restart bool     `json:"restart_needed,omitempty" jsonschema:"Home Assistant needs a restart to finish the change"`
+		undoOut
 	}
 	add(r, writeTool, &mcp.Tool{
 		Name:        "integration_update",
@@ -463,12 +464,15 @@ func registerSetupTools(r *registry) {
 
 		done := &changes{dry: in.DryRun}
 		out := updateOut{Setup: entryOf(e)}
-		if len(said) == 0 || !done.didTo(e.Title, said) {
+		if len(said) == 0 || !done.didTo(setupTitle(e), said) {
 			out.Changed, out.Changes = len(done.said) > 0, done.list()
 
 			return nil, out, nil
 		}
 
+		if err := r.keep(ctx, "integration", string(e.EntryId), "integration."+slugOf(setupTitle(e))); err != nil {
+			return nil, out, err
+		}
 		if out.Restart, err = r.changeSetup(ctx, e, fields, enable, disable); err != nil {
 			return nil, out, err
 		}
@@ -511,17 +515,17 @@ func registerSetupTools(r *registry) {
 		}
 		for _, e := range asked {
 			if e.DisabledBy != "" {
-				return nil, out, fmt.Errorf("%s is disabled, so it was not reloaded, nor any other: integration_update enables it, which sets it up", e.Title)
+				return nil, out, fmt.Errorf("%s is disabled, so it was not reloaded, nor any other: integration_update enables it, which sets it up", setupTitle(e))
 			}
 		}
 
 		done := &changes{dry: in.DryRun}
 		for _, e := range asked {
 			now := e
-			if done.did("reloaded %s", e.Title) {
+			if done.did("reloaded %s", setupTitle(e)) {
 				got, err := r.web.Config.PostConfigConfigEntriesEntryByEntryIdReload(ctx, string(e.EntryId))
 				if err != nil {
-					return nil, out, fmt.Errorf("reloading %s: %w", e.Title, err)
+					return nil, out, fmt.Errorf("reloading %s: %w", setupTitle(e), err)
 				}
 				out.Restart = out.Restart || got.Answer != nil && got.Answer.RequireRestart
 				if now, err = r.setup(ctx, e.EntryId); err != nil {
@@ -556,7 +560,7 @@ func registerSetupTools(r *registry) {
 		done := &changes{dry: in.DryRun}
 		restart := false
 		for _, e := range asked {
-			said := fmt.Sprintf("removed %s (%s) and its %s and %s", e.Title, e.Domain, many(devices[e.EntryId], "device", "devices"), many(entities[e.EntryId], "entity", "entities"))
+			said := fmt.Sprintf("removed %s (%s) and its %s and %s", setupTitle(e), e.Domain, many(devices[e.EntryId], "device", "devices"), many(entities[e.EntryId], "entity", "entities"))
 			switch {
 			case e.Source == "ignore" && e.Title == e.Domain:
 				said = "stopped ignoring what " + e.Domain + " found"
@@ -568,7 +572,7 @@ func registerSetupTools(r *registry) {
 			}
 			got, err := r.web.Config.DeleteConfigConfigEntriesEntryByEntryId(ctx, string(e.EntryId))
 			if err != nil {
-				return nil, out, fmt.Errorf("removing %s: %w", e.Title, err)
+				return nil, out, fmt.Errorf("removing %s: %w", setupTitle(e), err)
 			}
 			restart = restart || got.Answer != nil && got.Answer.RequireRestart
 		}
@@ -588,7 +592,7 @@ func (r *registry) changeSetup(ctx context.Context, e *homeassistant.ConfigEntry
 	if fields.Title != "" || fields.PrefDisableNewEntities != nil || fields.PrefDisablePolling != nil {
 		got, err := r.ha.ConfigEntries.Update(ctx, fields)
 		if err != nil {
-			return false, fmt.Errorf("changing %s: %w", e.Title, err)
+			return false, fmt.Errorf("changing %s: %w", setupTitle(e), err)
 		}
 		restart = got.Answer != nil && got.Answer.RequireRestart
 	}
@@ -602,7 +606,7 @@ func (r *registry) changeSetup(ctx context.Context, e *homeassistant.ConfigEntry
 	}
 	got, err := r.ha.ConfigEntries.Disable(ctx, homeassistant.ConfigEntriesDisableFields{EntryId: e.EntryId, DisabledBy: by})
 	if err != nil {
-		return false, fmt.Errorf("changing whether %s is enabled: %w", e.Title, err)
+		return false, fmt.Errorf("changing whether %s is enabled: %w", setupTitle(e), err)
 	}
 
 	return restart || got.Answer != nil && got.Answer.RequireRestart, nil
@@ -617,3 +621,6 @@ func mustJSON(v any) []byte {
 
 	return data
 }
+
+// setupTitle is what a setup is called: its title, or its integration's domain for one with none, as ZHA's on a radio reached over the network.
+func setupTitle(e *homeassistant.ConfigEntry) string { return cmp.Or(e.Title, e.Domain) }

@@ -13,7 +13,7 @@ import (
 func TestOperationZhaDevicesClustersCommands(t *testing.T) {
 	t.Parallel()
 
-	c, r := newCallRecorder(t, "{}", nil)
+	c, r := newCallRecorder(t, "[{}]", nil)
 	result, err := c.Commands(t.Context(), homeassistant.ZhaDevicesClustersCommandsFields{})
 	if err != nil {
 		t.Fatal(err)

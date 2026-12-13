@@ -13,7 +13,7 @@ import (
 func TestOperationZhaGroupRemove(t *testing.T) {
 	t.Parallel()
 
-	c, r := newCallRecorder(t, "{}", nil)
+	c, r := newCallRecorder(t, "[{}]", nil)
 	result, err := c.Remove(t.Context(), homeassistant.ZhaGroupRemoveFields{})
 	if err != nil {
 		t.Fatal(err)

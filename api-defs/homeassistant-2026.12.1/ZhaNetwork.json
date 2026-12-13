@@ -40,7 +40,8 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "RawObject"
+          "Type": "Reference",
+          "ReferenceName": "ZhaNetworkSettingsResult"
         }
       },
       "ExpectedStatusCodes": null,
@@ -63,6 +64,68 @@
           "JsonName": "new_channel",
           "Type": {
             "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaNetworkSettingsResult",
+      "SchemaName": "ZhaNetworkSettingsResult",
+      "Fields": [
+        {
+          "Name": "Device",
+          "JsonName": "device",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaNetworkSettingsResultDevice"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RadioType",
+          "JsonName": "radio_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Settings",
+          "JsonName": "settings",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaNetworkSettingsResultSettings"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaNetworkSettingsResultDevice",
+      "SchemaName": "ZhaNetworkSettingsResultDevice",
+      "Fields": [
+        {
+          "Name": "Baudrate",
+          "JsonName": "baudrate",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FlowControl",
+          "JsonName": "flow_control",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Path",
+          "JsonName": "path",
+          "Type": {
+            "Type": "String"
           },
           "Required": true
         }

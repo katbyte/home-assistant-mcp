@@ -2,11 +2,9 @@
 
 package homeassistant
 
-import "encoding/json"
-
 // ZhaGroupRemoveResponse is the result of ZhaGroupRemove.
 type ZhaGroupRemoveResponse struct {
-	Answer json.RawMessage
+	Answer []any
 }
 
 // Answered reports whether the server answered and the answer was decoded:

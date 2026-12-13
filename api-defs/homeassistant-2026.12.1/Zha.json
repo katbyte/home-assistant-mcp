@@ -10,7 +10,8 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "RawObject"
+          "Type": "Reference",
+          "ReferenceName": "ZhaConfigurationResult"
         }
       },
       "ExpectedStatusCodes": null,
@@ -30,7 +31,8 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "RawObject"
+          "Type": "Reference",
+          "ReferenceName": "ZhaDeviceResult"
         }
       },
       "ExpectedStatusCodes": null,
@@ -61,7 +63,11 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "RawObject"
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDevicesResultItem"
+          }
         }
       },
       "ExpectedStatusCodes": null,
@@ -81,7 +87,8 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "RawObject"
+          "Type": "Reference",
+          "ReferenceName": "ZhaGroupResult"
         }
       },
       "ExpectedStatusCodes": null,
@@ -112,7 +119,11 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "RawObject"
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaGroupsResultItem"
+          }
         }
       },
       "ExpectedStatusCodes": null,
@@ -127,12 +138,733 @@
   ],
   "Models": [
     {
+      "Name": "ZhaConfigurationResult",
+      "SchemaName": "ZhaConfigurationResult",
+      "Fields": [
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaConfigurationResultData"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Schemas",
+          "JsonName": "schemas",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaConfigurationResultSchemas"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaConfigurationResultData",
+      "SchemaName": "ZhaConfigurationResultData",
+      "Fields": [
+        {
+          "Name": "ZhaOptions",
+          "JsonName": "zha_options",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaConfigurationResultDataZhaOptions"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaConfigurationResultSchemas",
+      "SchemaName": "ZhaConfigurationResultSchemas",
+      "Fields": [
+        {
+          "Name": "ZhaOptions",
+          "JsonName": "zha_options",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Dictionary",
+              "NestedItem": {
+                "Type": "Any"
+              }
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
       "Name": "ZhaDeviceFields",
       "SchemaName": "ZhaDeviceFields",
       "Fields": [
         {
           "Name": "Ieee",
           "JsonName": "ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDeviceResult",
+      "SchemaName": "ZhaDeviceResult",
+      "Fields": [
+        {
+          "Name": "ActiveCoordinator",
+          "JsonName": "active_coordinator",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "AreaId",
+          "JsonName": "area_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "AreaID"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Available",
+          "JsonName": "available",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceRegId",
+          "JsonName": "device_reg_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceType",
+          "JsonName": "device_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EndpointNames",
+          "JsonName": "endpoint_names",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ShoppingListItemsAddFields"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Entities",
+          "JsonName": "entities",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ZhaDeviceResultEntitiesItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ExposesFeatures",
+          "JsonName": "exposes_features",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ieee",
+          "JsonName": "ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastSeen",
+          "JsonName": "last_seen",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Lqi",
+          "JsonName": "lqi",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Manufacturer",
+          "JsonName": "manufacturer",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ManufacturerCode",
+          "JsonName": "manufacturer_code",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Model",
+          "JsonName": "model",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Neighbors",
+          "JsonName": "neighbors",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Nwk",
+          "JsonName": "nwk",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PowerSource",
+          "JsonName": "power_source",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "QuirkApplied",
+          "JsonName": "quirk_applied",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "QuirkClass",
+          "JsonName": "quirk_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Routes",
+          "JsonName": "routes",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Rssi",
+          "JsonName": "rssi",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Signature",
+          "JsonName": "signature",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDeviceResultSignature"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UserGivenName",
+          "JsonName": "user_given_name",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDeviceResultEntitiesItem",
+      "SchemaName": "ZhaDeviceResultEntitiesItem",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDeviceResultSignature",
+      "SchemaName": "ZhaDeviceResultSignature",
+      "Fields": [
+        {
+          "Name": "Endpoints",
+          "JsonName": "endpoints",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ZhaDeviceResultSignatureEndpointsValue"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Manufacturer",
+          "JsonName": "manufacturer",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Model",
+          "JsonName": "model",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NodeDescriptor",
+          "JsonName": "node_descriptor",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDeviceResultSignatureNodeDescriptor"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDeviceResultSignatureEndpointsValue",
+      "SchemaName": "ZhaDeviceResultSignatureEndpointsValue",
+      "Fields": [
+        {
+          "Name": "DeviceType",
+          "JsonName": "device_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "InputClusters",
+          "JsonName": "input_clusters",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "OutputClusters",
+          "JsonName": "output_clusters",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ProfileId",
+          "JsonName": "profile_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDevicesResultItem",
+      "SchemaName": "ZhaDevicesResultItem",
+      "Fields": [
+        {
+          "Name": "ActiveCoordinator",
+          "JsonName": "active_coordinator",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "AreaId",
+          "JsonName": "area_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "AreaID"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Available",
+          "JsonName": "available",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceRegId",
+          "JsonName": "device_reg_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceType",
+          "JsonName": "device_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EndpointNames",
+          "JsonName": "endpoint_names",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ShoppingListItemsAddFields"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Entities",
+          "JsonName": "entities",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ZhaDevicesResultItemEntitiesItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ExposesFeatures",
+          "JsonName": "exposes_features",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ieee",
+          "JsonName": "ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastSeen",
+          "JsonName": "last_seen",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Lqi",
+          "JsonName": "lqi",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "Required": true,
+          "KeepsNull": true
+        },
+        {
+          "Name": "Manufacturer",
+          "JsonName": "manufacturer",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ManufacturerCode",
+          "JsonName": "manufacturer_code",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Model",
+          "JsonName": "model",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Neighbors",
+          "JsonName": "neighbors",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Nwk",
+          "JsonName": "nwk",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PowerSource",
+          "JsonName": "power_source",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "QuirkApplied",
+          "JsonName": "quirk_applied",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "QuirkClass",
+          "JsonName": "quirk_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Routes",
+          "JsonName": "routes",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Rssi",
+          "JsonName": "rssi",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Nullable": true,
+          "Required": true,
+          "KeepsNull": true
+        },
+        {
+          "Name": "Signature",
+          "JsonName": "signature",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDevicesResultItemSignature"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UserGivenName",
+          "JsonName": "user_given_name",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDevicesResultItemEntitiesItem",
+      "SchemaName": "ZhaDevicesResultItemEntitiesItem",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDevicesResultItemSignature",
+      "SchemaName": "ZhaDevicesResultItemSignature",
+      "Fields": [
+        {
+          "Name": "Endpoints",
+          "JsonName": "endpoints",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ZhaDevicesResultItemSignatureEndpointsValue"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Manufacturer",
+          "JsonName": "manufacturer",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Model",
+          "JsonName": "model",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NodeDescriptor",
+          "JsonName": "node_descriptor",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDeviceResultSignatureNodeDescriptor"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDevicesResultItemSignatureEndpointsValue",
+      "SchemaName": "ZhaDevicesResultItemSignatureEndpointsValue",
+      "Fields": [
+        {
+          "Name": "DeviceType",
+          "JsonName": "device_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "InputClusters",
+          "JsonName": "input_clusters",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "OutputClusters",
+          "JsonName": "output_clusters",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ProfileId",
+          "JsonName": "profile_id",
           "Type": {
             "Type": "String"
           },
@@ -149,6 +881,800 @@
           "JsonName": "group_id",
           "Type": {
             "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupResult",
+      "SchemaName": "ZhaGroupResult",
+      "Fields": [
+        {
+          "Name": "GroupId",
+          "JsonName": "group_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Members",
+          "JsonName": "members",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ZhaGroupResultMembersItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupResultMembersItem",
+      "SchemaName": "ZhaGroupResultMembersItem",
+      "Fields": [
+        {
+          "Name": "Device",
+          "JsonName": "device",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaGroupResultMembersItemDevice"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EndpointId",
+          "JsonName": "endpoint_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Entities",
+          "JsonName": "entities",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupResultMembersItemDevice",
+      "SchemaName": "ZhaGroupResultMembersItemDevice",
+      "Fields": [
+        {
+          "Name": "ActiveCoordinator",
+          "JsonName": "active_coordinator",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "AreaId",
+          "JsonName": "area_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "AreaID"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Available",
+          "JsonName": "available",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceRegId",
+          "JsonName": "device_reg_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceType",
+          "JsonName": "device_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EndpointNames",
+          "JsonName": "endpoint_names",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ShoppingListItemsAddFields"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Entities",
+          "JsonName": "entities",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ZhaGroupResultMembersItemDeviceEntitiesItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ExposesFeatures",
+          "JsonName": "exposes_features",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ieee",
+          "JsonName": "ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastSeen",
+          "JsonName": "last_seen",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Lqi",
+          "JsonName": "lqi",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Manufacturer",
+          "JsonName": "manufacturer",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ManufacturerCode",
+          "JsonName": "manufacturer_code",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Model",
+          "JsonName": "model",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Neighbors",
+          "JsonName": "neighbors",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Nwk",
+          "JsonName": "nwk",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PowerSource",
+          "JsonName": "power_source",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "QuirkApplied",
+          "JsonName": "quirk_applied",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "QuirkClass",
+          "JsonName": "quirk_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Routes",
+          "JsonName": "routes",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Rssi",
+          "JsonName": "rssi",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Signature",
+          "JsonName": "signature",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaGroupResultMembersItemDeviceSignature"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UserGivenName",
+          "JsonName": "user_given_name",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupResultMembersItemDeviceEntitiesItem",
+      "SchemaName": "ZhaGroupResultMembersItemDeviceEntitiesItem",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupResultMembersItemDeviceSignature",
+      "SchemaName": "ZhaGroupResultMembersItemDeviceSignature",
+      "Fields": [
+        {
+          "Name": "Endpoints",
+          "JsonName": "endpoints",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ZhaGroupResultMembersItemDeviceSignatureEndpointsValue"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Manufacturer",
+          "JsonName": "manufacturer",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Model",
+          "JsonName": "model",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NodeDescriptor",
+          "JsonName": "node_descriptor",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDeviceResultSignatureNodeDescriptor"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupResultMembersItemDeviceSignatureEndpointsValue",
+      "SchemaName": "ZhaGroupResultMembersItemDeviceSignatureEndpointsValue",
+      "Fields": [
+        {
+          "Name": "DeviceType",
+          "JsonName": "device_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "InputClusters",
+          "JsonName": "input_clusters",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "OutputClusters",
+          "JsonName": "output_clusters",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ProfileId",
+          "JsonName": "profile_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupsResultItem",
+      "SchemaName": "ZhaGroupsResultItem",
+      "Fields": [
+        {
+          "Name": "GroupId",
+          "JsonName": "group_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Members",
+          "JsonName": "members",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ZhaGroupsResultItemMembersItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupsResultItemMembersItem",
+      "SchemaName": "ZhaGroupsResultItemMembersItem",
+      "Fields": [
+        {
+          "Name": "Device",
+          "JsonName": "device",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaGroupsResultItemMembersItemDevice"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EndpointId",
+          "JsonName": "endpoint_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Entities",
+          "JsonName": "entities",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupsResultItemMembersItemDevice",
+      "SchemaName": "ZhaGroupsResultItemMembersItemDevice",
+      "Fields": [
+        {
+          "Name": "ActiveCoordinator",
+          "JsonName": "active_coordinator",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "AreaId",
+          "JsonName": "area_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "AreaID"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "Available",
+          "JsonName": "available",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceRegId",
+          "JsonName": "device_reg_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "DeviceID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceType",
+          "JsonName": "device_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EndpointNames",
+          "JsonName": "endpoint_names",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ShoppingListItemsAddFields"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Entities",
+          "JsonName": "entities",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ZhaGroupsResultItemMembersItemDeviceEntitiesItem"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ExposesFeatures",
+          "JsonName": "exposes_features",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ieee",
+          "JsonName": "ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LastSeen",
+          "JsonName": "last_seen",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Lqi",
+          "JsonName": "lqi",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Manufacturer",
+          "JsonName": "manufacturer",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ManufacturerCode",
+          "JsonName": "manufacturer_code",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Model",
+          "JsonName": "model",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Neighbors",
+          "JsonName": "neighbors",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Nwk",
+          "JsonName": "nwk",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PowerSource",
+          "JsonName": "power_source",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "QuirkApplied",
+          "JsonName": "quirk_applied",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "QuirkClass",
+          "JsonName": "quirk_class",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Routes",
+          "JsonName": "routes",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Rssi",
+          "JsonName": "rssi",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Signature",
+          "JsonName": "signature",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaGroupsResultItemMembersItemDeviceSignature"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UserGivenName",
+          "JsonName": "user_given_name",
+          "Type": {
+            "Type": "Any"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupsResultItemMembersItemDeviceEntitiesItem",
+      "SchemaName": "ZhaGroupsResultItemMembersItemDeviceEntitiesItem",
+      "Fields": [
+        {
+          "Name": "EntityId",
+          "JsonName": "entity_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "EntityID"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupsResultItemMembersItemDeviceSignature",
+      "SchemaName": "ZhaGroupsResultItemMembersItemDeviceSignature",
+      "Fields": [
+        {
+          "Name": "Endpoints",
+          "JsonName": "endpoints",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "ZhaGroupsResultItemMembersItemDeviceSignatureEndpointsValue"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Manufacturer",
+          "JsonName": "manufacturer",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Model",
+          "JsonName": "model",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NodeDescriptor",
+          "JsonName": "node_descriptor",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDeviceResultSignatureNodeDescriptor"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaGroupsResultItemMembersItemDeviceSignatureEndpointsValue",
+      "SchemaName": "ZhaGroupsResultItemMembersItemDeviceSignatureEndpointsValue",
+      "Fields": [
+        {
+          "Name": "DeviceType",
+          "JsonName": "device_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "InputClusters",
+          "JsonName": "input_clusters",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "OutputClusters",
+          "JsonName": "output_clusters",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ProfileId",
+          "JsonName": "profile_id",
+          "Type": {
+            "Type": "String"
           },
           "Required": true
         }

@@ -34,7 +34,7 @@ type auditFinding struct {
 	Audit    string `json:"audit,omitempty" jsonschema:"the audit that found it, in audit_all's answer"`
 	Severity string `json:"severity"        jsonschema:"critical: it has stopped working; warning: it is going wrong or will; notice: worth knowing, harming nothing yet"`
 	Check    string `json:"check"           jsonschema:"what was found, as one word that by_check counts"`
-	Kind     string `json:"kind"            jsonschema:"what it is about: integration, repair, entity, device or backup"`
+	Kind     string `json:"kind"            jsonschema:"what it is about: integration, repair, entity, device, backup or machine"`
 	ID       string `json:"id"              jsonschema:"which one, as the tool that describes it takes it: an entity_id, a device's id, an integration's entry_id, a repair's issue_id, a backup's id; backups for a finding about them all"`
 	Name     string `json:"name"            jsonschema:"what it is shown as"`
 	Area     string `json:"area,omitempty"  jsonschema:"the area it is in"`
@@ -156,12 +156,14 @@ var audits = []audit{
 	{"audit_batteries", "Find batteries running low: every entity of device class battery measured in percent under battery_below (20 unless given; under 5 is critical), and every battery sensor that only says low or not and says low. A battery that is unavailable is audit_entities' to report.", auditBatteries},
 	{"audit_updates", "Find updates that are waiting: every update entity that says a newer version is out than the one installed (notice), with both versions. One being installed says so. A skipped version is not reported, as Home Assistant no longer offers it. entity_get gives the release notes' address.", auditUpdates},
 	{"audit_esphome", "Find ESPHome devices that need a look: ones that cannot be reached (offline: warning), ones Home Assistant talks to without encryption (unencrypted: warning), and ones with newer firmware waiting (firmware_behind: notice), and, where the ESPHome app is used, online ones it has no configuration for, which cannot be updated from Home Assistant (not_in_app: notice).", auditESPHome},
+	{"audit_zigbee", "Find Zigbee devices on the network ZHA runs that need a look: ones not heard from for longer than ZHA waits, so it counts them as gone (quiet: warning), and ones whose last message was heard weakly, which are likely to drop messages (weak_signal: notice). A Home Assistant that does not run ZHA has nothing to find.", auditZigbee},
+	{"audit_machine", "Check the Home Assistant OS machine: its disk under a tenth free (disk_low: notice), worn past nine tenths of its life (disk_worn: warning), no internet (no_internet: warning), a clock not kept right (clock: notice), and weak Wi-Fi (weak_wifi: notice). A disk under 2 GB free, network storage that fails and a system the Supervisor calls unhealthy are repairs, which audit_repairs reports. A Home Assistant with no Supervisor has nothing to find.", auditMachine},
 	{"audit_automations", "Find automations that do not run: ones that did not load because their configuration is wrong (broken: warning), ones turned off (off: notice), and ones that are on and have never been triggered (never_ran: notice). entity_get says when one last ran.", auditAutomations},
 	{"audit_references", "Find automations, scripts, scenes and dashboards that name an entity Home Assistant does not have (entity_missing: warning): one renamed or removed since, which that part no longer reaches. Templates are looked through too; helpers and groups are not.", auditReferences},
 	{"audit_backups", "Check the backups: none at all (warning), the newest older than backup_older_than days (7 unless given: warning), one that did not finish everywhere it was sent (incomplete: warning), a location that could not be read (warning), an automatic backup that did not complete (warning), and no automatic backup scheduled (notice). A Home Assistant that does not run its backup integration is one finding saying so.", auditBackups},
 	{"audit_names", "Find names that get in the way: a device or an integration's setup with no name (no_name), and a name of a device, entity, area, floor or integration that starts or ends with a space or has two together (spaces), all notices. Each says whether the name came from the integration or from whoever named it.", auditNames},
 	{"audit_statistics", "Find long-term statistics Home Assistant has stopped keeping or cannot keep, as Developer tools > Statistics does: a sensor whose unit changed to one its statistics cannot be converted to, that lost its state class or changed how its mean is worked out (warning), and statistics of a sensor that is gone or no longer recorded (notice). Each says how it is put right.", auditStatistics},
-	{"audit_energy", "Find what the energy dashboard cannot use, as its settings page does: a meter or price that is not there, unavailable (notice), not a number, below zero, in a unit, device class or state class it does not take, or left out by the recorder, and a battery measured to or from a grid or solar panels that are not set up (warning).", auditEnergy},
+	{"audit_energy", "Find what the energy dashboard cannot use, as its settings page does: a meter or price that is not there, unavailable (notice), not a number, below zero, in a unit, device class or state class it does not take, or left out by the recorder, and a battery measured to or from a grid or solar panels that are not set up (warning). Also finds a plug that looks plugged into another, from their power over three days, and is not set under it (plugged_into: notice).", auditEnergy},
 	{"audit_categories", "Find categories of automations, scripts, scenes or helpers with nothing in them, and, on a page with categories set up, how many of its things are in none, as one finding with a count. All notices.", auditCategories},
 }
 
@@ -192,7 +194,7 @@ func registerAudits(r *registry) {
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "audit_all",
-		Description: "Run every audit and answer what they found as one list, the gravest first, each finding naming its audit: integrations that are not working, open repairs, entities that are not reporting, devices that are unreachable, left behind or in no area, batteries running low, updates waiting, ESPHome devices offline, unencrypted or behind, automations that do not run, automations, scripts, scenes and dashboards naming entities that are not there, backups that are missing, old or failing, names that are blank or have stray spaces, statistics no longer kept, energy settings the energy dashboard cannot use, and empty categories. What fails for one cause is one finding: an integration that is not working stands for its devices and entities, and a device that cannot be reached for its entities. by_audit and by_check count the findings. The place to start when asked what is wrong with a home. Changes nothing.",
+		Description: "Run every audit and answer what they found as one list, the gravest first, each finding naming its audit: integrations that are not working, open repairs, entities that are not reporting, devices that are unreachable, left behind or in no area, batteries running low, updates waiting, ESPHome devices offline, unencrypted or behind, Zigbee devices gone quiet or heard weakly, a Home Assistant OS machine whose disk is filling or worn or that is off the internet, automations that do not run, automations, scripts, scenes and dashboards naming entities that are not there, backups that are missing, old or failing, names that are blank or have stray spaces, statistics no longer kept, energy settings the energy dashboard cannot use, and empty categories. What fails for one cause is one finding: an integration that is not working stands for its devices and entities, and a device that cannot be reached for its entities. by_audit and by_check count the findings. The place to start when asked what is wrong with a home. Changes nothing.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in in) (*mcp.CallToolResult, allOut, error) {
 		h, err := r.home(ctx)
 		if err != nil {
@@ -501,8 +503,8 @@ func known(d *homeassistant.Device) string {
 		return " (" + what + ")"
 	}
 	for _, c := range d.Connections {
-		if pair, ok := c.([]any); ok && len(pair) == 2 {
-			return fmt.Sprintf(" (%v %v)", pair[0], pair[1])
+		if len(c) == 2 {
+			return fmt.Sprintf(" (%s %s)", c[0], c[1])
 		}
 	}
 

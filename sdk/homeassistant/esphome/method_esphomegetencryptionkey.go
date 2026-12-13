@@ -13,8 +13,14 @@ import (
 //
 // It changes nothing on the server.
 func (c Client) GetEncryptionKey(ctx context.Context, fields homeassistant.EsphomeGetEncryptionKeyFields) (result homeassistant.EsphomeGetEncryptionKeyResponse, err error) {
+	result.EsphomeGetEncryptionKeyResult = &homeassistant.EsphomeGetEncryptionKeyResult{}
 	params := client.CallParams(1, fields)
-	err = c.Caller.Call(ctx, "esphome/get_encryption_key", params, &result.Answer)
+	var answer homeassistant.EsphomeGetEncryptionKeyResult
+	if err := c.Caller.Call(ctx, "esphome/get_encryption_key", params, &answer); err != nil {
+		return result, err
+	}
+	result.Answer = &answer
+	result.EsphomeGetEncryptionKeyResult = result.Answer
 
-	return result, err
+	return result, nil
 }

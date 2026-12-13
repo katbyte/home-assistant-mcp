@@ -23,13 +23,14 @@
 - Running any action, off unless asked for by name.
 - Long-term statistics: read, fix and remove them.
 - The energy dashboard: read and set it up.
+- ESPHome devices: list and audit them, tested against a pretend plug ESPHome builds.
+- Zigbee: ZHA's radio and devices, and those gone quiet or heard weakly, tested against a pretend radio.
+- The Home Assistant OS machine: its disk, network and storage, renamed, readdressed and restarted.
 - Undo: with `--undo`, each change keeps a file that puts it back.
 
 ## Next
 
-1. **The Home Assistant OS machine.** Its network, disks and restarts.
-2. **Zigbee.** Which integration, which radio, signal strength, devices that have gone quiet. Needs a pretend radio to test against.
-3. **More audits.** Helpers nothing uses, automations that name things that are gone.
+1. **More audits.** Helpers nothing uses, automations that name things that are gone.
 
 ## Design rules
 

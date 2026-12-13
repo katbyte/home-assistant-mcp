@@ -10,7 +10,8 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "RawObject"
+          "Type": "Reference",
+          "ReferenceName": "EsphomeGetDeviceCapabilitiesResult"
         }
       },
       "ExpectedStatusCodes": null,
@@ -41,7 +42,8 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "RawObject"
+          "Type": "Reference",
+          "ReferenceName": "EsphomeGetDeviceWizardResult"
         }
       },
       "ExpectedStatusCodes": null,
@@ -72,7 +74,8 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "RawObject"
+          "Type": "Reference",
+          "ReferenceName": "EsphomeGetEncryptionKeyResult"
         }
       },
       "ExpectedStatusCodes": null,
@@ -113,6 +116,110 @@
       ]
     },
     {
+      "Name": "EsphomeGetDeviceCapabilitiesResult",
+      "SchemaName": "EsphomeGetDeviceCapabilitiesResult",
+      "Fields": [
+        {
+          "Name": "BluetoothProxy",
+          "JsonName": "bluetooth_proxy",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "EsphomeGetDeviceCapabilitiesResultBluetoothProxy"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Sendspin",
+          "JsonName": "sendspin",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "EsphomeGetDeviceCapabilitiesResultSendspin"
+          },
+          "Required": true
+        },
+        {
+          "Name": "SerialProxies",
+          "JsonName": "serial_proxies",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ZwaveProxy",
+          "JsonName": "zwave_proxy",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "EsphomeGetDeviceCapabilitiesResultZwaveProxy"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "EsphomeGetDeviceCapabilitiesResultBluetoothProxy",
+      "SchemaName": "EsphomeGetDeviceCapabilitiesResultBluetoothProxy",
+      "Fields": [
+        {
+          "Name": "Supported",
+          "JsonName": "supported",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "EsphomeGetDeviceCapabilitiesResultSendspin",
+      "SchemaName": "EsphomeGetDeviceCapabilitiesResultSendspin",
+      "Fields": [
+        {
+          "Name": "Supported",
+          "JsonName": "supported",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "EsphomeGetDeviceCapabilitiesResultZwaveProxy",
+      "SchemaName": "EsphomeGetDeviceCapabilitiesResultZwaveProxy",
+      "Fields": [
+        {
+          "Name": "ConfigEntryId",
+          "JsonName": "config_entry_id",
+          "Type": {
+            "Type": "ID",
+            "ReferenceName": "ConfigEntryID"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "HomeId",
+          "JsonName": "home_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Supported",
+          "JsonName": "supported",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
       "Name": "EsphomeGetDeviceWizardFields",
       "SchemaName": "EsphomeGetDeviceWizardFields",
       "Fields": [
@@ -128,6 +235,23 @@
       ]
     },
     {
+      "Name": "EsphomeGetDeviceWizardResult",
+      "SchemaName": "EsphomeGetDeviceWizardResult",
+      "Fields": [
+        {
+          "Name": "Pages",
+          "JsonName": "pages",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
       "Name": "EsphomeGetEncryptionKeyFields",
       "SchemaName": "EsphomeGetEncryptionKeyFields",
       "Fields": [
@@ -137,6 +261,20 @@
           "Type": {
             "Type": "ID",
             "ReferenceName": "ConfigEntryID"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "EsphomeGetEncryptionKeyResult",
+      "SchemaName": "EsphomeGetEncryptionKeyResult",
+      "Fields": [
+        {
+          "Name": "EncryptionKey",
+          "JsonName": "encryption_key",
+          "Type": {
+            "Type": "String"
           },
           "Required": true
         }

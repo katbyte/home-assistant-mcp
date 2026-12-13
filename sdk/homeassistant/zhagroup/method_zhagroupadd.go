@@ -11,8 +11,14 @@ import (
 
 // Add calls zha/group/add.
 func (c Client) Add(ctx context.Context, fields homeassistant.ZhaGroupAddFields) (result homeassistant.ZhaGroupAddResponse, err error) {
+	result.ZhaGroupAddResult = &homeassistant.ZhaGroupAddResult{}
 	params := client.CallParams(1, fields)
-	err = c.Caller.Call(ctx, "zha/group/add", params, &result.Answer)
+	var answer homeassistant.ZhaGroupAddResult
+	if err := c.Caller.Call(ctx, "zha/group/add", params, &answer); err != nil {
+		return result, err
+	}
+	result.Answer = &answer
+	result.ZhaGroupAddResult = result.Answer
 
-	return result, err
+	return result, nil
 }

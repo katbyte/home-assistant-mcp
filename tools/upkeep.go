@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"time"
 
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistantws"
@@ -56,6 +57,33 @@ func (r *registry) stateOf(ctx context.Context, entity homeassistant.EntityID) (
 	}
 
 	return nil, nil
+}
+
+// installWait is how long update_install waits, once Home Assistant says an install is done, for the update to report the new version: a
+// device such as an ESPHome one restarts with its new firmware first. installPoll is how often it looks.
+const (
+	installWait = 2 * time.Minute
+	installPoll = time.Second
+)
+
+// reported is the update read until it says the version wanted is installed, or until installWait is up.
+func (r *registry) reported(ctx context.Context, asked, want string) (*homeassistant.State, error) {
+	start := time.Now()
+	for {
+		s, err := r.updateAsked(ctx, asked)
+		if err != nil {
+			return nil, err
+		}
+		if u := updateOf(s); u.Installed == want && !u.Installing || time.Since(start) > installWait {
+			return s, nil
+		}
+
+		select {
+		case <-ctx.Done():
+			return nil, ctx.Err()
+		case <-time.After(installPoll):
+		}
+	}
 }
 
 // updateAsked is the update entity asked for, by its entity_id.
@@ -136,10 +164,14 @@ func registerUpkeepTools(r *registry) {
 			case err != nil:
 				return nil, out, fmt.Errorf("installing %s: %w", u.said(), err)
 			default:
-				if s, err = r.updateAsked(ctx, in.Update); err != nil {
+				want := cmp.Or(in.Version, u.Latest)
+				if s, err = r.reported(ctx, in.Update, want); err != nil {
 					return nil, out, err
 				}
 				out.Update = updateOf(s)
+				if out.Update.Installed != want {
+					done.said = append(done.said, fmt.Sprintf("it still says %s after %s: a device restarts with its new firmware first, so read it again in a minute", cmp.Or(out.Update.Installed, "no version"), installWait))
+				}
 			}
 		}
 		out.Changed, out.Changes = true, done.list()

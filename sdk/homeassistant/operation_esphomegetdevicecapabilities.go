@@ -2,13 +2,30 @@
 
 package homeassistant
 
-import "encoding/json"
+import "errors"
 
 // EsphomeGetDeviceCapabilitiesResponse is the result of EsphomeGetDeviceCapabilities.
+//
+// Answer is the EsphomeGetDeviceCapabilitiesResult answered, nil when the server answered none (a 204), which
+// Answered tells. The same record is embedded, so res.Answer.Name may be read as
+// res.Name; when nothing was answered the embedded record is a zero one, so that
+// read is empty rather than a panic. Only the method sets the two; a response built
+// by hand sets both or neither.
 type EsphomeGetDeviceCapabilitiesResponse struct {
-	Answer json.RawMessage
+	Answer *EsphomeGetDeviceCapabilitiesResult
+	*EsphomeGetDeviceCapabilitiesResult
 }
 
 // Answered reports whether the server answered and the answer was decoded:
 // false for a call that failed.
 func (r EsphomeGetDeviceCapabilitiesResponse) Answered() bool { return r.Answer != nil }
+
+// Record is the EsphomeGetDeviceCapabilitiesResult answered, as a value to change and write back, or an
+// error when the server answered none.
+func (r EsphomeGetDeviceCapabilitiesResponse) Record() (EsphomeGetDeviceCapabilitiesResult, error) {
+	if r.Answer == nil {
+		return EsphomeGetDeviceCapabilitiesResult{}, errors.New("no EsphomeGetDeviceCapabilitiesResult answered by EsphomeGetDeviceCapabilities")
+	}
+
+	return *r.Answer, nil
+}

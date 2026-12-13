@@ -497,5 +497,9 @@ func (r *registry) stepped(ctx context.Context, f *homeassistantweb.FlowResult, 
 		return step, domain + ": " + step.Reason, nil
 	}
 
+	if f.Title == "" {
+		return step, "set up " + domain, nil
+	}
+
 	return step, fmt.Sprintf("set up %s as %q", domain, f.Title), nil
 }

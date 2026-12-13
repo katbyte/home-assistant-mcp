@@ -10,7 +10,11 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "RawObject"
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDevicesClustersAttributesResultItem"
+          }
         }
       },
       "ExpectedStatusCodes": null,
@@ -41,7 +45,11 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "RawObject"
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaDevicesClustersCommandsResultItem"
+          }
         }
       },
       "ExpectedStatusCodes": null,
@@ -105,6 +113,28 @@
       ]
     },
     {
+      "Name": "ZhaDevicesClustersAttributesResultItem",
+      "SchemaName": "ZhaDevicesClustersAttributesResultItem",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
       "Name": "ZhaDevicesClustersCommandsFields",
       "SchemaName": "ZhaDevicesClustersCommandsFields",
       "Fields": [
@@ -135,6 +165,50 @@
         {
           "Name": "Ieee",
           "JsonName": "ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDevicesClustersCommandsResultItem",
+      "SchemaName": "ZhaDevicesClustersCommandsResultItem",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Schema",
+          "JsonName": "schema",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Dictionary",
+              "NestedItem": {
+                "Type": "Any"
+              }
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
           "Type": {
             "Type": "String"
           },

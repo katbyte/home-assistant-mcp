@@ -4,9 +4,11 @@ import (
 	"encoding/json"
 	"fmt"
 	"maps"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/katbyte/go-kt/mcp/acctest"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistanttest"
@@ -177,5 +179,71 @@ func TestTheEnergyDashboardIsSetUp(t *testing.T) {
 	}
 	if sent := sentLast(t, home.Home, "energy/save_prefs"); sent["energy_sources"] != nil || len(objects(sent["device_consumption"])) != 0 || sent["device_consumption"] == nil {
 		t.Errorf("removing the heater was sent as %v", sent)
+	}
+}
+
+func TestAPlugPluggedIntoAnotherIsFoundByItsPower(t *testing.T) {
+	t.Parallel()
+
+	// the desk is plugged into the shelves, and so is the fan, which the energy dashboard already sets under it; the router is plugged into the
+	// storage, which measures it as more than it is; the lamp is on its own, and the heater draws the same all day, so nothing can tell where
+	// it is plugged in
+	m := meters(t)
+	m.prefs = map[string]any{"device_consumption": []any{
+		map[string]any{"stat_consumption": "sensor.shelves_energy"},
+		map[string]any{"stat_consumption": "sensor.fan_energy", "included_in_stat": "sensor.shelves_energy"},
+	}}
+	plugs := []string{"shelves", "desk", "fan", "lamp", "heater", "router", "storage"}
+	devices, entities, states := make([]map[string]any, 0, len(plugs)), make([]map[string]any, 0, 2*len(plugs)), make([]map[string]any, 0, 2*len(plugs))
+	for _, plug := range plugs {
+		devices = append(devices, map[string]any{"id": "d-" + plug, "name": plug + " plug", "area_id": "kitchen", "primary_config_entry": "e-mqtt", "config_entries": []string{"e-mqtt"}})
+		for _, measures := range []string{"power", "energy"} {
+			id := "sensor." + plug + "_" + measures
+			entities = append(entities, map[string]any{"entity_id": id, "device_id": "d-" + plug, "platform": "mqtt", "config_entry_id": "e-mqtt", "unique_id": id})
+			states = append(states, map[string]any{"entity_id": id, "state": "1", "attributes": map[string]any{"device_class": measures, "state_class": "measurement", "unit_of_measurement": map[string]string{"power": "W", "energy": "kWh"}[measures]}})
+		}
+	}
+	m.Answer("config/device_registry/list", devices)
+	m.Answer("config/entity_registry/list", entities)
+	m.Answer("get_states", states)
+
+	// three days of five-minute averages: the desk switches between 60 and 110 W every 35 minutes, the fan between 20 and 35 every 25, the
+	// lamp between 10 and 50 every 65, and the shelves draw 150, or 180 every other 55 minutes, besides the desk and the fan; the router
+	// wavers around 29 W, 3 more every other 45 minutes, and the storage draws 65 besides 1.7 times the router
+	watts := map[string][]float64{}
+	for i := range 864 {
+		desk, fan, lamp, router := 60+50*float64(i/7%2), 20+15*float64(i/5%2), 10+40*float64(i/13%2), 29+3*float64(i/9%2)+0.1*float64(i%2)
+		watts["sensor.router_power"] = append(watts["sensor.router_power"], router)
+		watts["sensor.storage_power"] = append(watts["sensor.storage_power"], 65+1.7*router)
+		watts["sensor.desk_power"] = append(watts["sensor.desk_power"], desk)
+		watts["sensor.fan_power"] = append(watts["sensor.fan_power"], fan)
+		watts["sensor.lamp_power"] = append(watts["sensor.lamp_power"], lamp)
+		watts["sensor.heater_power"] = append(watts["sensor.heater_power"], 900)
+		watts["sensor.shelves_power"] = append(watts["sensor.shelves_power"], 150+30*float64(i/11%2)+desk+fan)
+	}
+	from := time.Date(2026, 12, 9, 0, 0, 0, 0, time.UTC)
+	m.Handle("recorder/statistics_during_period", func(map[string]json.RawMessage) (any, *homeassistanttest.Refusal) {
+		out := map[string]any{}
+		for id, all := range watts {
+			values := make([]map[string]any, 0, len(all))
+			for i, w := range all {
+				at := from.Add(time.Duration(i) * 5 * time.Minute)
+				values = append(values, map[string]any{"start": at.UnixMilli(), "end": at.Add(5 * time.Minute).UnixMilli(), "mean": w})
+			}
+			out[id] = values
+		}
+
+		return out, nil
+	})
+
+	var found []map[string]any
+	for _, f := range acctest.Rows(t, session(t, m.Home).Call(t, "audit_energy", map[string]any{})["findings"], "findings") {
+		if f["check"] == "plugged_into" {
+			found = append(found, f)
+		}
+	}
+	slices.SortFunc(found, func(a, b map[string]any) int { return strings.Compare(acctest.Str(a["id"]), acctest.Str(b["id"])) })
+	if len(found) != 2 || !strings.Contains(acctest.Str(found[0]["detail"]), "Kitchen desk plug looks plugged into Kitchen shelves plug") || !strings.Contains(acctest.Str(found[1]["detail"]), "Kitchen router plug looks plugged into Kitchen storage plug") {
+		t.Errorf("audit_energy found %v, want the desk plugged into the shelves and the router into the storage", found)
 	}
 }

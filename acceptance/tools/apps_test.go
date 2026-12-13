@@ -71,7 +71,7 @@ func TestJourneyAnAppIsInstalledSetUpRunAndRemoved(t *testing.T) {
 		t.Fatalf("a dry run of installing the app answered %v", dry)
 	}
 	installed := acctest.Object(t, call(t, "app_install", map[string]any{"app": "Tools Suite App"})["app"], "app")
-	if installed["state"] != "stopped" || installed["version"] != "1.0.0" || installed["boot"] != "manual" || len(acctest.Rows(t, installed["settings"], "settings")) != 3 {
+	if installed["state"] != "stopped" || installed["version"] != "1.0.0" || installed["boot"] != "manual" || len(acctest.Rows(t, installed["settings"], "settings")) != 3 || !acctest.IsBool(installed["page"], true) {
 		t.Errorf("the app installed reads back as %v", installed)
 	}
 	if said := refused(t, "app_install", map[string]any{"app": app}); !strings.Contains(said, "is installed already, at 1.0.0") {

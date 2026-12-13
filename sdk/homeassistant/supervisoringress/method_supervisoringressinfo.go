@@ -11,8 +11,14 @@ import (
 
 // Info calls supervisor/ingress/info.
 func (c Client) Info(ctx context.Context, fields homeassistant.SupervisorIngressInfoFields) (result homeassistant.SupervisorIngressInfoResponse, err error) {
+	result.SupervisorIngressInfoResult = &homeassistant.SupervisorIngressInfoResult{}
 	params := client.CallParams(1, fields)
-	err = c.Caller.Call(ctx, "supervisor/ingress/info", params, &result.Answer)
+	var answer homeassistant.SupervisorIngressInfoResult
+	if err := c.Caller.Call(ctx, "supervisor/ingress/info", params, &answer); err != nil {
+		return result, err
+	}
+	result.Answer = &answer
+	result.SupervisorIngressInfoResult = result.Answer
 
-	return result, err
+	return result, nil
 }

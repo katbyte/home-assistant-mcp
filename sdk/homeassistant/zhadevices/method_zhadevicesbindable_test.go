@@ -13,7 +13,7 @@ import (
 func TestOperationZhaDevicesBindable(t *testing.T) {
 	t.Parallel()
 
-	c, r := newCallRecorder(t, "{}", nil)
+	c, r := newCallRecorder(t, "[{}]", nil)
 	result, err := c.Bindable(t.Context(), homeassistant.ZhaDevicesBindableFields{})
 	if err != nil {
 		t.Fatal(err)

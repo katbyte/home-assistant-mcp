@@ -10,7 +10,8 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "RawObject"
+          "Type": "Reference",
+          "ReferenceName": "SupervisorIngressInfoResult"
         }
       },
       "ExpectedStatusCodes": null,
@@ -40,7 +41,8 @@
       "Response": {
         "ContentType": "application/json",
         "Type": {
-          "Type": "RawObject"
+          "Type": "Reference",
+          "ReferenceName": "SupervisorIngressSessionResult"
         }
       },
       "ExpectedStatusCodes": null,
@@ -109,12 +111,72 @@
       ]
     },
     {
+      "Name": "SupervisorIngressInfoResult",
+      "SchemaName": "SupervisorIngressInfoResult",
+      "Fields": [
+        {
+          "Name": "IngressUrl",
+          "JsonName": "ingress_url",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Slug",
+          "JsonName": "slug",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
       "Name": "SupervisorIngressSessionFields",
       "SchemaName": "SupervisorIngressSessionFields",
       "Fields": [
         {
           "Name": "Slug",
           "JsonName": "slug",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "SupervisorIngressSessionResult",
+      "SchemaName": "SupervisorIngressSessionResult",
+      "Fields": [
+        {
+          "Name": "Session",
+          "JsonName": "session",
           "Type": {
             "Type": "String"
           },

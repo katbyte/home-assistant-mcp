@@ -11,8 +11,14 @@ import (
 
 // Session calls supervisor/ingress/session.
 func (c Client) Session(ctx context.Context, fields homeassistant.SupervisorIngressSessionFields) (result homeassistant.SupervisorIngressSessionResponse, err error) {
+	result.SupervisorIngressSessionResult = &homeassistant.SupervisorIngressSessionResult{}
 	params := client.CallParams(1, fields)
-	err = c.Caller.Call(ctx, "supervisor/ingress/session", params, &result.Answer)
+	var answer homeassistant.SupervisorIngressSessionResult
+	if err := c.Caller.Call(ctx, "supervisor/ingress/session", params, &answer); err != nil {
+		return result, err
+	}
+	result.Answer = &answer
+	result.SupervisorIngressSessionResult = result.Answer
 
-	return result, err
+	return result, nil
 }

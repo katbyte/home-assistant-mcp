@@ -1685,7 +1685,17 @@
         "connections": {
           "kinds": [
             "array"
-          ]
+          ],
+          "items": {
+            "kinds": [
+              "array"
+            ],
+            "items": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
         },
         "created_at": {
           "kinds": [
@@ -4033,6 +4043,86 @@
             "string"
           ]
         }
+      }
+    }
+  },
+  "esphome/get_device_capabilities": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "bluetooth_proxy": {
+        "kinds": [
+          "object"
+        ],
+        "fields": {
+          "supported": {
+            "kinds": [
+              "boolean"
+            ]
+          }
+        }
+      },
+      "sendspin": {
+        "kinds": [
+          "object"
+        ],
+        "fields": {
+          "supported": {
+            "kinds": [
+              "boolean"
+            ]
+          }
+        }
+      },
+      "serial_proxies": {
+        "kinds": [
+          "array"
+        ]
+      },
+      "zwave_proxy": {
+        "kinds": [
+          "object"
+        ],
+        "fields": {
+          "config_entry_id": {
+            "null": true
+          },
+          "home_id": {
+            "kinds": [
+              "integer"
+            ]
+          },
+          "supported": {
+            "kinds": [
+              "boolean"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "esphome/get_device_wizard": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "pages": {
+        "kinds": [
+          "array"
+        ]
+      }
+    }
+  },
+  "esphome/get_encryption_key": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "encryption_key": {
+        "kinds": [
+          "string"
+        ]
       }
     }
   },
@@ -11517,6 +11607,56 @@
       }
     }
   },
+  "supervisor/api": {
+    "any": true
+  },
+  "supervisor/ingress/info": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "ingress_url": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "name": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "slug": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "state": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "version": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "supervisor/ingress/session": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "session": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "supervisor/ingress/validate_session": {
+    "null": true
+  },
   "system_log/list": {
     "kinds": [
       "array"
@@ -12686,6 +12826,2751 @@
           "kinds": [
             "string"
           ]
+        }
+      }
+    }
+  },
+  "zha/configuration": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "kinds": [
+          "object"
+        ],
+        "fields": {
+          "zha_options": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "consider_unavailable_battery": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "consider_unavailable_mains": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "default_light_transition": {
+                "kinds": [
+                  "number"
+                ]
+              },
+              "enable_identify_on_join": {
+                "kinds": [
+                  "boolean"
+                ]
+              },
+              "enable_mains_startup_polling": {
+                "kinds": [
+                  "boolean"
+                ]
+              },
+              "enhanced_light_transition": {
+                "kinds": [
+                  "boolean"
+                ]
+              },
+              "group_members_assume_state": {
+                "kinds": [
+                  "boolean"
+                ]
+              },
+              "light_transitioning_flag": {
+                "kinds": [
+                  "boolean"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "schemas": {
+        "kinds": [
+          "object"
+        ],
+        "fields": {
+          "zha_options": {
+            "kinds": [
+              "array"
+            ],
+            "items": {
+              "kinds": [
+                "object"
+              ],
+              "keyed": {
+                "kinds": [
+                  "boolean",
+                  "number",
+                  "string"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "zha/configuration/update": {
+    "kinds": [
+      "boolean"
+    ]
+  },
+  "zha/device": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "active_coordinator": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "area_id": {
+        "null": true
+      },
+      "available": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "device_reg_id": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "device_type": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "endpoint_names": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "name": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
+      },
+      "entities": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "entity_id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "name": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
+      },
+      "exposes_features": {
+        "kinds": [
+          "array"
+        ]
+      },
+      "ieee": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "last_seen": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "lqi": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "manufacturer": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "manufacturer_code": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "model": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "name": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "neighbors": {
+        "kinds": [
+          "array"
+        ]
+      },
+      "nwk": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "power_source": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "quirk_applied": {
+        "kinds": [
+          "boolean"
+        ]
+      },
+      "quirk_class": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "routes": {
+        "kinds": [
+          "array"
+        ]
+      },
+      "rssi": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "signature": {
+        "kinds": [
+          "object"
+        ],
+        "fields": {
+          "endpoints": {
+            "kinds": [
+              "object"
+            ],
+            "keyed": {
+              "kinds": [
+                "object"
+              ],
+              "fields": {
+                "device_type": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "input_clusters": {
+                  "kinds": [
+                    "array"
+                  ],
+                  "items": {
+                    "kinds": [
+                      "string"
+                    ]
+                  }
+                },
+                "output_clusters": {
+                  "kinds": [
+                    "array"
+                  ],
+                  "items": {
+                    "kinds": [
+                      "string"
+                    ]
+                  }
+                },
+                "profile_id": {
+                  "kinds": [
+                    "string"
+                  ]
+                }
+              }
+            }
+          },
+          "manufacturer": {
+            "kinds": [
+              "string"
+            ]
+          },
+          "model": {
+            "kinds": [
+              "string"
+            ]
+          },
+          "node_descriptor": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "aps_flags": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "complex_descriptor_available": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "descriptor_capability_field": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "frequency_band": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "logical_type": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "mac_capability_flags": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "manufacturer_code": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "maximum_buffer_size": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "maximum_incoming_transfer_size": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "maximum_outgoing_transfer_size": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "reserved": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "server_mask": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "user_descriptor_available": {
+                "kinds": [
+                  "integer"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "user_given_name": {
+        "null": true
+      }
+    }
+  },
+  "zha/devices": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "active_coordinator": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "area_id": {
+          "null": true
+        },
+        "available": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "device_reg_id": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "device_type": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "endpoint_names": {
+          "kinds": [
+            "array"
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "name": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          }
+        },
+        "entities": {
+          "kinds": [
+            "array"
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "entity_id": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "name": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          }
+        },
+        "exposes_features": {
+          "kinds": [
+            "array"
+          ]
+        },
+        "ieee": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "last_seen": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "lqi": {
+          "kinds": [
+            "integer"
+          ],
+          "null": true
+        },
+        "manufacturer": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "manufacturer_code": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "model": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "neighbors": {
+          "kinds": [
+            "array"
+          ]
+        },
+        "nwk": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "power_source": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "quirk_applied": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "quirk_class": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "routes": {
+          "kinds": [
+            "array"
+          ]
+        },
+        "rssi": {
+          "kinds": [
+            "integer"
+          ],
+          "null": true
+        },
+        "signature": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "endpoints": {
+              "kinds": [
+                "object"
+              ],
+              "keyed": {
+                "kinds": [
+                  "object"
+                ],
+                "fields": {
+                  "device_type": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "input_clusters": {
+                    "kinds": [
+                      "array"
+                    ],
+                    "items": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "output_clusters": {
+                    "kinds": [
+                      "array"
+                    ],
+                    "items": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "profile_id": {
+                    "kinds": [
+                      "string"
+                    ]
+                  }
+                }
+              }
+            },
+            "manufacturer": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "model": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "node_descriptor": {
+              "kinds": [
+                "object"
+              ],
+              "fields": {
+                "aps_flags": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "complex_descriptor_available": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "descriptor_capability_field": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "frequency_band": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "logical_type": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "mac_capability_flags": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "manufacturer_code": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "maximum_buffer_size": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "maximum_incoming_transfer_size": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "maximum_outgoing_transfer_size": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "reserved": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "server_mask": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "user_descriptor_available": {
+                  "kinds": [
+                    "integer"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "user_given_name": {
+          "null": true
+        }
+      }
+    }
+  },
+  "zha/devices/bindable": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "active_coordinator": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "area_id": {
+          "null": true
+        },
+        "available": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "device_reg_id": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "device_type": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "endpoint_names": {
+          "kinds": [
+            "array"
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "name": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          }
+        },
+        "entities": {
+          "kinds": [
+            "array"
+          ]
+        },
+        "exposes_features": {
+          "kinds": [
+            "array"
+          ]
+        },
+        "ieee": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "last_seen": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "lqi": {
+          "null": true
+        },
+        "manufacturer": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "manufacturer_code": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "model": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "neighbors": {
+          "kinds": [
+            "array"
+          ]
+        },
+        "nwk": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "power_source": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "quirk_applied": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "quirk_class": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "routes": {
+          "kinds": [
+            "array"
+          ]
+        },
+        "rssi": {
+          "null": true
+        },
+        "signature": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "endpoints": {
+              "kinds": [
+                "object"
+              ],
+              "keyed": {
+                "kinds": [
+                  "object"
+                ],
+                "fields": {
+                  "device_type": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "input_clusters": {
+                    "kinds": [
+                      "array"
+                    ],
+                    "items": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "output_clusters": {
+                    "kinds": [
+                      "array"
+                    ],
+                    "items": {
+                      "kinds": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "profile_id": {
+                    "kinds": [
+                      "string"
+                    ]
+                  }
+                }
+              }
+            },
+            "manufacturer": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "model": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "node_descriptor": {
+              "kinds": [
+                "object"
+              ],
+              "fields": {
+                "aps_flags": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "complex_descriptor_available": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "descriptor_capability_field": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "frequency_band": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "logical_type": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "mac_capability_flags": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "manufacturer_code": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "maximum_buffer_size": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "maximum_incoming_transfer_size": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "maximum_outgoing_transfer_size": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "reserved": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "server_mask": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "user_descriptor_available": {
+                  "kinds": [
+                    "integer"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "user_given_name": {
+          "null": true
+        }
+      }
+    }
+  },
+  "zha/devices/clusters": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "endpoint_id": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "id": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "type": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "zha/devices/clusters/attributes": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "id": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "zha/devices/clusters/commands": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "id": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "schema": {
+          "kinds": [
+            "array"
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "keyed": {
+              "kinds": [
+                "array",
+                "boolean",
+                "integer",
+                "string"
+              ],
+              "items": {
+                "kinds": [
+                  "array",
+                  "string"
+                ],
+                "items": {
+                  "kinds": [
+                    "string"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "type": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "zha/devices/groupable": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "device": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "active_coordinator": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "area_id": {
+              "null": true
+            },
+            "available": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "device_reg_id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "device_type": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "endpoint_names": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "object"
+                ],
+                "fields": {
+                  "name": {
+                    "kinds": [
+                      "string"
+                    ]
+                  }
+                }
+              }
+            },
+            "entities": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "object"
+                ],
+                "fields": {
+                  "entity_id": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "name": {
+                    "kinds": [
+                      "string"
+                    ]
+                  }
+                }
+              }
+            },
+            "exposes_features": {
+              "kinds": [
+                "array"
+              ]
+            },
+            "ieee": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "last_seen": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "lqi": {
+              "kinds": [
+                "integer"
+              ]
+            },
+            "manufacturer": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "manufacturer_code": {
+              "kinds": [
+                "integer"
+              ]
+            },
+            "model": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "name": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "neighbors": {
+              "kinds": [
+                "array"
+              ]
+            },
+            "nwk": {
+              "kinds": [
+                "integer"
+              ]
+            },
+            "power_source": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "quirk_applied": {
+              "kinds": [
+                "boolean"
+              ]
+            },
+            "quirk_class": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "routes": {
+              "kinds": [
+                "array"
+              ]
+            },
+            "rssi": {
+              "kinds": [
+                "integer"
+              ]
+            },
+            "signature": {
+              "kinds": [
+                "object"
+              ],
+              "fields": {
+                "endpoints": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "keyed": {
+                    "kinds": [
+                      "object"
+                    ],
+                    "fields": {
+                      "device_type": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "input_clusters": {
+                        "kinds": [
+                          "array"
+                        ],
+                        "items": {
+                          "kinds": [
+                            "string"
+                          ]
+                        }
+                      },
+                      "output_clusters": {
+                        "kinds": [
+                          "array"
+                        ],
+                        "items": {
+                          "kinds": [
+                            "string"
+                          ]
+                        }
+                      },
+                      "profile_id": {
+                        "kinds": [
+                          "string"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "manufacturer": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "model": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "node_descriptor": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "aps_flags": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "complex_descriptor_available": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "descriptor_capability_field": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "frequency_band": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "logical_type": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "mac_capability_flags": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "manufacturer_code": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "maximum_buffer_size": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "maximum_incoming_transfer_size": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "maximum_outgoing_transfer_size": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "reserved": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "server_mask": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    },
+                    "user_descriptor_available": {
+                      "kinds": [
+                        "integer"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "user_given_name": {
+              "null": true
+            }
+          }
+        },
+        "endpoint_id": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "entities": {
+          "kinds": [
+            "array"
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "name": {
+                "null": true
+              },
+              "original_name": {
+                "kinds": [
+                  "string"
+                ],
+                "null": true
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "zha/group": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "group_id": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "members": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "device": {
+              "kinds": [
+                "object"
+              ],
+              "fields": {
+                "active_coordinator": {
+                  "kinds": [
+                    "boolean"
+                  ]
+                },
+                "area_id": {
+                  "null": true
+                },
+                "available": {
+                  "kinds": [
+                    "boolean"
+                  ]
+                },
+                "device_reg_id": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "device_type": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "endpoint_names": {
+                  "kinds": [
+                    "array"
+                  ],
+                  "items": {
+                    "kinds": [
+                      "object"
+                    ],
+                    "fields": {
+                      "name": {
+                        "kinds": [
+                          "string"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "entities": {
+                  "kinds": [
+                    "array"
+                  ],
+                  "items": {
+                    "kinds": [
+                      "object"
+                    ],
+                    "fields": {
+                      "entity_id": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "name": {
+                        "kinds": [
+                          "string"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "exposes_features": {
+                  "kinds": [
+                    "array"
+                  ]
+                },
+                "ieee": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "last_seen": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "lqi": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "manufacturer": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "manufacturer_code": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "model": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "name": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "neighbors": {
+                  "kinds": [
+                    "array"
+                  ]
+                },
+                "nwk": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "power_source": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "quirk_applied": {
+                  "kinds": [
+                    "boolean"
+                  ]
+                },
+                "quirk_class": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "routes": {
+                  "kinds": [
+                    "array"
+                  ]
+                },
+                "rssi": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "signature": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "endpoints": {
+                      "kinds": [
+                        "object"
+                      ],
+                      "keyed": {
+                        "kinds": [
+                          "object"
+                        ],
+                        "fields": {
+                          "device_type": {
+                            "kinds": [
+                              "string"
+                            ]
+                          },
+                          "input_clusters": {
+                            "kinds": [
+                              "array"
+                            ],
+                            "items": {
+                              "kinds": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "output_clusters": {
+                            "kinds": [
+                              "array"
+                            ],
+                            "items": {
+                              "kinds": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "profile_id": {
+                            "kinds": [
+                              "string"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "manufacturer": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "model": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "node_descriptor": {
+                      "kinds": [
+                        "object"
+                      ],
+                      "fields": {
+                        "aps_flags": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "complex_descriptor_available": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "descriptor_capability_field": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "frequency_band": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "logical_type": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "mac_capability_flags": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "manufacturer_code": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "maximum_buffer_size": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "maximum_incoming_transfer_size": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "maximum_outgoing_transfer_size": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "reserved": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "server_mask": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "user_descriptor_available": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "user_given_name": {
+                  "null": true
+                }
+              }
+            },
+            "endpoint_id": {
+              "kinds": [
+                "integer"
+              ]
+            },
+            "entities": {
+              "kinds": [
+                "array"
+              ]
+            }
+          }
+        }
+      },
+      "name": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "zha/group/add": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "group_id": {
+        "kinds": [
+          "integer"
+        ]
+      },
+      "members": {
+        "kinds": [
+          "array"
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "device": {
+              "kinds": [
+                "object"
+              ],
+              "fields": {
+                "active_coordinator": {
+                  "kinds": [
+                    "boolean"
+                  ]
+                },
+                "area_id": {
+                  "null": true
+                },
+                "available": {
+                  "kinds": [
+                    "boolean"
+                  ]
+                },
+                "device_reg_id": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "device_type": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "endpoint_names": {
+                  "kinds": [
+                    "array"
+                  ],
+                  "items": {
+                    "kinds": [
+                      "object"
+                    ],
+                    "fields": {
+                      "name": {
+                        "kinds": [
+                          "string"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "entities": {
+                  "kinds": [
+                    "array"
+                  ],
+                  "items": {
+                    "kinds": [
+                      "object"
+                    ],
+                    "fields": {
+                      "entity_id": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "name": {
+                        "kinds": [
+                          "string"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "exposes_features": {
+                  "kinds": [
+                    "array"
+                  ]
+                },
+                "ieee": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "last_seen": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "lqi": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "manufacturer": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "manufacturer_code": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "model": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "name": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "neighbors": {
+                  "kinds": [
+                    "array"
+                  ]
+                },
+                "nwk": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "power_source": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "quirk_applied": {
+                  "kinds": [
+                    "boolean"
+                  ]
+                },
+                "quirk_class": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "routes": {
+                  "kinds": [
+                    "array"
+                  ]
+                },
+                "rssi": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "signature": {
+                  "kinds": [
+                    "object"
+                  ],
+                  "fields": {
+                    "endpoints": {
+                      "kinds": [
+                        "object"
+                      ],
+                      "keyed": {
+                        "kinds": [
+                          "object"
+                        ],
+                        "fields": {
+                          "device_type": {
+                            "kinds": [
+                              "string"
+                            ]
+                          },
+                          "input_clusters": {
+                            "kinds": [
+                              "array"
+                            ],
+                            "items": {
+                              "kinds": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "output_clusters": {
+                            "kinds": [
+                              "array"
+                            ],
+                            "items": {
+                              "kinds": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "profile_id": {
+                            "kinds": [
+                              "string"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "manufacturer": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "model": {
+                      "kinds": [
+                        "string"
+                      ]
+                    },
+                    "node_descriptor": {
+                      "kinds": [
+                        "object"
+                      ],
+                      "fields": {
+                        "aps_flags": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "complex_descriptor_available": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "descriptor_capability_field": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "frequency_band": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "logical_type": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "mac_capability_flags": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "manufacturer_code": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "maximum_buffer_size": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "maximum_incoming_transfer_size": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "maximum_outgoing_transfer_size": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "reserved": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "server_mask": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        },
+                        "user_descriptor_available": {
+                          "kinds": [
+                            "integer"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "user_given_name": {
+                  "null": true
+                }
+              }
+            },
+            "endpoint_id": {
+              "kinds": [
+                "integer"
+              ]
+            },
+            "entities": {
+              "kinds": [
+                "array"
+              ]
+            }
+          }
+        }
+      },
+      "name": {
+        "kinds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "zha/group/remove": {
+    "kinds": [
+      "array"
+    ]
+  },
+  "zha/groups": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "group_id": {
+          "kinds": [
+            "integer"
+          ]
+        },
+        "members": {
+          "kinds": [
+            "array"
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "device": {
+                "kinds": [
+                  "object"
+                ],
+                "fields": {
+                  "active_coordinator": {
+                    "kinds": [
+                      "boolean"
+                    ]
+                  },
+                  "area_id": {
+                    "null": true
+                  },
+                  "available": {
+                    "kinds": [
+                      "boolean"
+                    ]
+                  },
+                  "device_reg_id": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "device_type": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "endpoint_names": {
+                    "kinds": [
+                      "array"
+                    ],
+                    "items": {
+                      "kinds": [
+                        "object"
+                      ],
+                      "fields": {
+                        "name": {
+                          "kinds": [
+                            "string"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "entities": {
+                    "kinds": [
+                      "array"
+                    ],
+                    "items": {
+                      "kinds": [
+                        "object"
+                      ],
+                      "fields": {
+                        "entity_id": {
+                          "kinds": [
+                            "string"
+                          ]
+                        },
+                        "name": {
+                          "kinds": [
+                            "string"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "exposes_features": {
+                    "kinds": [
+                      "array"
+                    ]
+                  },
+                  "ieee": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "last_seen": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "lqi": {
+                    "kinds": [
+                      "integer"
+                    ]
+                  },
+                  "manufacturer": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "manufacturer_code": {
+                    "kinds": [
+                      "integer"
+                    ]
+                  },
+                  "model": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "name": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "neighbors": {
+                    "kinds": [
+                      "array"
+                    ]
+                  },
+                  "nwk": {
+                    "kinds": [
+                      "integer"
+                    ]
+                  },
+                  "power_source": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "quirk_applied": {
+                    "kinds": [
+                      "boolean"
+                    ]
+                  },
+                  "quirk_class": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "routes": {
+                    "kinds": [
+                      "array"
+                    ]
+                  },
+                  "rssi": {
+                    "kinds": [
+                      "integer"
+                    ]
+                  },
+                  "signature": {
+                    "kinds": [
+                      "object"
+                    ],
+                    "fields": {
+                      "endpoints": {
+                        "kinds": [
+                          "object"
+                        ],
+                        "keyed": {
+                          "kinds": [
+                            "object"
+                          ],
+                          "fields": {
+                            "device_type": {
+                              "kinds": [
+                                "string"
+                              ]
+                            },
+                            "input_clusters": {
+                              "kinds": [
+                                "array"
+                              ],
+                              "items": {
+                                "kinds": [
+                                  "string"
+                                ]
+                              }
+                            },
+                            "output_clusters": {
+                              "kinds": [
+                                "array"
+                              ],
+                              "items": {
+                                "kinds": [
+                                  "string"
+                                ]
+                              }
+                            },
+                            "profile_id": {
+                              "kinds": [
+                                "string"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "manufacturer": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "model": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "node_descriptor": {
+                        "kinds": [
+                          "object"
+                        ],
+                        "fields": {
+                          "aps_flags": {
+                            "kinds": [
+                              "integer"
+                            ]
+                          },
+                          "complex_descriptor_available": {
+                            "kinds": [
+                              "integer"
+                            ]
+                          },
+                          "descriptor_capability_field": {
+                            "kinds": [
+                              "integer"
+                            ]
+                          },
+                          "frequency_band": {
+                            "kinds": [
+                              "integer"
+                            ]
+                          },
+                          "logical_type": {
+                            "kinds": [
+                              "integer"
+                            ]
+                          },
+                          "mac_capability_flags": {
+                            "kinds": [
+                              "integer"
+                            ]
+                          },
+                          "manufacturer_code": {
+                            "kinds": [
+                              "integer"
+                            ]
+                          },
+                          "maximum_buffer_size": {
+                            "kinds": [
+                              "integer"
+                            ]
+                          },
+                          "maximum_incoming_transfer_size": {
+                            "kinds": [
+                              "integer"
+                            ]
+                          },
+                          "maximum_outgoing_transfer_size": {
+                            "kinds": [
+                              "integer"
+                            ]
+                          },
+                          "reserved": {
+                            "kinds": [
+                              "integer"
+                            ]
+                          },
+                          "server_mask": {
+                            "kinds": [
+                              "integer"
+                            ]
+                          },
+                          "user_descriptor_available": {
+                            "kinds": [
+                              "integer"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "user_given_name": {
+                    "null": true
+                  }
+                }
+              },
+              "endpoint_id": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "entities": {
+                "kinds": [
+                  "array"
+                ]
+              }
+            }
+          }
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "zha/network/backups/list": {
+    "kinds": [
+      "array"
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "backup_time": {
+          "kinds": [
+            "date"
+          ]
+        },
+        "network_info": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "channel": {
+              "kinds": [
+                "integer"
+              ]
+            },
+            "channel_mask": {
+              "kinds": [
+                "array"
+              ],
+              "items": {
+                "kinds": [
+                  "integer"
+                ]
+              }
+            },
+            "children": {
+              "kinds": [
+                "array"
+              ]
+            },
+            "extended_pan_id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "key_table": {
+              "kinds": [
+                "array"
+              ]
+            },
+            "metadata": {
+              "kinds": [
+                "object"
+              ]
+            },
+            "network_key": {
+              "kinds": [
+                "object"
+              ],
+              "fields": {
+                "key": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "partner_ieee": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "rx_counter": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "seq": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "tx_counter": {
+                  "kinds": [
+                    "integer"
+                  ]
+                }
+              }
+            },
+            "nwk_addresses": {
+              "kinds": [
+                "object"
+              ]
+            },
+            "nwk_manager_id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "nwk_update_id": {
+              "kinds": [
+                "integer"
+              ]
+            },
+            "pan_id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "route_table": {
+              "kinds": [
+                "object"
+              ]
+            },
+            "security_level": {
+              "kinds": [
+                "integer"
+              ]
+            },
+            "source": {
+              "null": true
+            },
+            "stack_specific": {
+              "kinds": [
+                "object"
+              ]
+            },
+            "tc_link_key": {
+              "kinds": [
+                "object"
+              ],
+              "fields": {
+                "key": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "partner_ieee": {
+                  "kinds": [
+                    "string"
+                  ]
+                },
+                "rx_counter": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "seq": {
+                  "kinds": [
+                    "integer"
+                  ]
+                },
+                "tx_counter": {
+                  "kinds": [
+                    "integer"
+                  ]
+                }
+              }
+            },
+            "tx_power": {
+              "kinds": [
+                "integer"
+              ]
+            }
+          }
+        },
+        "node_info": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "ieee": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "logical_type": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "manufacturer": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "model": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "nwk": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "version": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        },
+        "version": {
+          "kinds": [
+            "integer"
+          ]
+        }
+      }
+    }
+  },
+  "zha/network/settings": {
+    "kinds": [
+      "object"
+    ],
+    "fields": {
+      "device": {
+        "kinds": [
+          "object"
+        ],
+        "fields": {
+          "baudrate": {
+            "kinds": [
+              "integer"
+            ]
+          },
+          "flow_control": {
+            "null": true
+          },
+          "path": {
+            "kinds": [
+              "string"
+            ]
+          }
+        }
+      },
+      "radio_type": {
+        "kinds": [
+          "string"
+        ]
+      },
+      "settings": {
+        "kinds": [
+          "object"
+        ],
+        "fields": {
+          "backup_time": {
+            "kinds": [
+              "date"
+            ]
+          },
+          "network_info": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "channel": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "channel_mask": {
+                "kinds": [
+                  "array"
+                ],
+                "items": {
+                  "kinds": [
+                    "integer"
+                  ]
+                }
+              },
+              "children": {
+                "kinds": [
+                  "array"
+                ]
+              },
+              "extended_pan_id": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "key_table": {
+                "kinds": [
+                  "array"
+                ]
+              },
+              "metadata": {
+                "kinds": [
+                  "object"
+                ]
+              },
+              "network_key": {
+                "kinds": [
+                  "object"
+                ],
+                "fields": {
+                  "key": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "partner_ieee": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "rx_counter": {
+                    "kinds": [
+                      "integer"
+                    ]
+                  },
+                  "seq": {
+                    "kinds": [
+                      "integer"
+                    ]
+                  },
+                  "tx_counter": {
+                    "kinds": [
+                      "integer"
+                    ]
+                  }
+                }
+              },
+              "nwk_addresses": {
+                "kinds": [
+                  "object"
+                ]
+              },
+              "nwk_manager_id": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "nwk_update_id": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "pan_id": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "route_table": {
+                "kinds": [
+                  "object"
+                ]
+              },
+              "security_level": {
+                "kinds": [
+                  "integer"
+                ]
+              },
+              "source": {
+                "null": true
+              },
+              "stack_specific": {
+                "kinds": [
+                  "object"
+                ]
+              },
+              "tc_link_key": {
+                "kinds": [
+                  "object"
+                ],
+                "fields": {
+                  "key": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "partner_ieee": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "rx_counter": {
+                    "kinds": [
+                      "integer"
+                    ]
+                  },
+                  "seq": {
+                    "kinds": [
+                      "integer"
+                    ]
+                  },
+                  "tx_counter": {
+                    "kinds": [
+                      "integer"
+                    ]
+                  }
+                }
+              },
+              "tx_power": {
+                "kinds": [
+                  "integer"
+                ]
+              }
+            }
+          },
+          "node_info": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "ieee": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "logical_type": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "manufacturer": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "model": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "nwk": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "version": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          },
+          "version": {
+            "kinds": [
+              "integer"
+            ]
+          }
         }
       }
     }

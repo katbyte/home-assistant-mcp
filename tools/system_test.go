@@ -27,6 +27,8 @@ type serving struct {
 	issues   []map[string]any
 	backups  []map[string]any
 	starting int
+	// rebooting is how many reads of the states are left before the plug flashed comes back with its new firmware
+	rebooting int
 }
 
 // objectOf is a value as a record, or nil when it is not one.
@@ -55,6 +57,7 @@ func newServing(t *testing.T) *serving {
 		{"entity_id": "update.addon", "state": "on", "attributes": map[string]any{"title": "AdGuard Home", "installed_version": "1.0.0", "latest_version": "1.0.1", "supported_features": 9, "in_progress": false}},
 		{"entity_id": "update.bulb", "state": "on", "attributes": map[string]any{"title": "Lamp Firmware", "installed_version": "1.93.3", "latest_version": "1.94.2", "supported_features": 0, "in_progress": false}},
 		{"entity_id": "update.current", "state": "off", "attributes": map[string]any{"title": "Router", "installed_version": "2.0", "latest_version": "2.0", "supported_features": 1, "in_progress": false}},
+		{"entity_id": "update.plug", "state": "on", "attributes": map[string]any{"title": "ESPHome", "installed_version": "2026.5.3", "latest_version": "2026.11.3", "supported_features": 1, "in_progress": false}},
 	}
 	s.issues = []map[string]any{
 		{"issue_id": "old_yaml", "domain": "mqtt", "severity": "warning", "translation_key": "deprecated_yaml", "ignored": false},
@@ -120,6 +123,15 @@ func newServing(t *testing.T) *serving {
 		s.mu.Lock()
 		defer s.mu.Unlock()
 
+		// a plug comes back with its new firmware on the second read after it is flashed
+		if s.rebooting > 0 {
+			s.rebooting--
+			if s.rebooting == 0 {
+				plug := s.updates[3]
+				objectOf(plug["attributes"])["installed_version"], plug["state"] = "2026.11.3", "off"
+			}
+		}
+
 		return slices.Clone(s.updates), nil
 	})
 	s.Handle("call_service", func(fields map[string]json.RawMessage) (any, *homeassistanttest.Refusal) {
@@ -133,6 +145,11 @@ func newServing(t *testing.T) *serving {
 				attributes := objectOf(u["attributes"])
 				switch sent["service"] {
 				case "install":
+					if entity == "update.plug" {
+						u["state"], s.rebooting = "unavailable", 2
+
+						continue
+					}
 					attributes["installed_version"], u["state"] = attributes["latest_version"], "off"
 				case "skip":
 					attributes["skipped_version"], u["state"] = attributes["latest_version"], "off"
@@ -424,5 +441,15 @@ func TestABackupIsMadeWhereItIsAsked(t *testing.T) {
 	}
 	if raw, _ := json.Marshal(made); strings.Contains(string(raw), "hunter2") {
 		t.Errorf("the answer says the password: %s", raw)
+	}
+}
+
+func TestAnUpdateIsReadBackOnceItReportsTheNewVersion(t *testing.T) {
+	t.Parallel()
+
+	// the plug restarts with its new firmware, and says so on the second read after it is flashed
+	installed := session(t, newServing(t).Home).Call(t, "update_install", map[string]any{"update": "update.plug"})
+	if u := acctest.Object(t, installed["update"], "update"); u["installed"] != "2026.11.3" || !acctest.IsBool(u["waiting"], false) || changesSaid(t, installed) != "installed 2026.11.3 of ESPHome (update.plug), which was at 2026.5.3" {
+		t.Errorf("installing the plug's firmware answered %v", installed)
 	}
 }

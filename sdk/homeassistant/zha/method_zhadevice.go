@@ -13,8 +13,14 @@ import (
 //
 // It changes nothing on the server.
 func (c Client) Device(ctx context.Context, fields homeassistant.ZhaDeviceFields) (result homeassistant.ZhaDeviceResponse, err error) {
+	result.ZhaDeviceResult = &homeassistant.ZhaDeviceResult{}
 	params := client.CallParams(1, fields)
-	err = c.Caller.Call(ctx, "zha/device", params, &result.Answer)
+	var answer homeassistant.ZhaDeviceResult
+	if err := c.Caller.Call(ctx, "zha/device", params, &answer); err != nil {
+		return result, err
+	}
+	result.Answer = &answer
+	result.ZhaDeviceResult = result.Answer
 
-	return result, err
+	return result, nil
 }

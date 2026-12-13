@@ -5,6 +5,7 @@ package homeassistant_test
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"testing"
@@ -60,6 +61,12 @@ func pretend() error {
 	defer cancel()
 
 	if err := env.Broker(ctx); err != nil {
+		return err
+	}
+	if err := env.ESPHome(ctx); err != nil && !errors.Is(err, testenv.ErrNoESPHome) {
+		return err
+	}
+	if err := env.Zigbee(ctx); err != nil && !errors.Is(err, testenv.ErrNoZigbee) {
 		return err
 	}
 

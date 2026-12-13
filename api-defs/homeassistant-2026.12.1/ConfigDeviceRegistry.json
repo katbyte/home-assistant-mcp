@@ -366,7 +366,10 @@
           "Type": {
             "Type": "List",
             "NestedItem": {
-              "Type": "Any"
+              "Type": "List",
+              "NestedItem": {
+                "Type": "String"
+              }
             }
           }
         },

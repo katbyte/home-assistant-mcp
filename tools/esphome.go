@@ -3,7 +3,6 @@ package tools
 import (
 	"cmp"
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"slices"
@@ -165,14 +164,11 @@ func (r *registry) encrypted(ctx context.Context, entry homeassistant.ConfigEntr
 		return false, false, fmt.Errorf("reading whether the ESPHome setup %s is encrypted: %w", entry, err)
 	}
 
-	var answer struct {
-		Key string `json:"encryption_key"`
-	}
-	if err := json.Unmarshal(got.Answer, &answer); err != nil {
-		return false, false, fmt.Errorf("reading whether the ESPHome setup %s is encrypted: %w", entry, err)
+	if !got.Answered() {
+		return false, false, nil
 	}
 
-	return answer.Key != "", true, nil
+	return got.EncryptionKey != "", true, nil
 }
 
 func auditESPHome(ctx context.Context, r *registry, h *home, _ auditOptions) (*findings, error) {

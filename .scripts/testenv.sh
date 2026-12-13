@@ -15,7 +15,9 @@
 #
 # The configuration file loads what a new install loads (default_config) and Home Assistant's two integrations of pretend devices, demo and
 # kitchen_sink, which are only added from that file. The broker is there for the pretend devices the suites make themselves: a device announced
-# over MQTT is one Home Assistant sets up like any other, and it is how Zigbee2MQTT's devices reach it too.
+# over MQTT is one Home Assistant sets up like any other, and it is how Zigbee2MQTT's devices reach it too. Beside them runs a pretend ESPHome
+# plug, built by ESPHome itself to run as a program, with a key made for the run, and a pretend Zigbee radio with three devices on its network
+# (.scripts/pretend-radio.py): the suites set both up as real ones are.
 #
 # Nothing here is reachable from another machine: both ports are published on 127.0.0.1 only.
 
@@ -25,10 +27,15 @@ set -euo pipefail
 # generate against that release's source, and bump this.
 IMAGE="${HOME_ASSISTANT_TEST_IMAGE:-ghcr.io/home-assistant/home-assistant:2026.12.1}"
 BROKER_IMAGE="${HOME_ASSISTANT_TEST_BROKER_IMAGE:-eclipse-mosquitto:2.0.22}"
+ESPHOME_IMAGE="${HOME_ASSISTANT_TEST_ESPHOME_IMAGE:-ghcr.io/esphome/esphome:2026.11.3}"
 PORT="${HOME_ASSISTANT_TEST_PORT:-18123}"
 BROKER_PORT="${HOME_ASSISTANT_TEST_BROKER_PORT:-$((PORT + 1))}"
 NAME="${HOME_ASSISTANT_TEST_CONTAINER:-home-assistant-mcp-test}"
 BROKER="${NAME}-mqtt"
+ESPHOME="${NAME}-esphome"
+# the pretend ESPHome plug's node name, which its configuration and the program ESPHome builds from it are named for
+ESPHOME_NODE="suite-esphome-plug"
+ZIGBEE="${NAME}-zigbee"
 NETWORK="${NAME}-net"
 # not TMPDIR: on macOS that is /var/folders/..., which Docker Desktop and Colima do not share by default, and the bind mounts come up empty
 DATA="${HOME_ASSISTANT_TEST_DATA:-${HOME}/.cache/home-assistant-mcp/testenv/default}"
@@ -262,6 +269,34 @@ broker_configuration() {
   printf 'listener 1883\nallow_anonymous true\npersistence false\n' > "${DATA}/mqtt/mosquitto.conf"
 }
 
+# esphome_configuration KEY writes the pretend ESPHome plug's: a relay and the status every ESPHome device has, on an encrypted connection.
+esphome_configuration() {
+  mkdir -p "${DATA}/esphome"
+  cat > "${DATA}/esphome/${ESPHOME_NODE}.yaml" <<EOF
+esphome:
+  name: ${ESPHOME_NODE}
+  friendly_name: Suite ESPHome Plug
+
+host:
+  mac_address: "02:00:00:00:00:01"
+
+logger:
+
+api:
+  encryption:
+    key: "$1"
+
+switch:
+  - platform: template
+    name: Relay
+    optimistic: true
+
+binary_sensor:
+  - platform: status
+    name: Status
+EOF
+}
+
 # wait_for WHAT TRIES COMMAND
 wait_for() {
   local what=$1 tries=$2 cmd=$3
@@ -327,6 +362,10 @@ logs() {
   docker logs "$NAME" 2>&1 | tail -80 >&2
   echo "==> docker logs ${BROKER}" >&2
   docker logs "$BROKER" 2>&1 | tail -20 >&2
+  echo "==> docker logs ${ESPHOME}" >&2
+  docker logs "$ESPHOME" 2>&1 | tail -20 >&2
+  echo "==> docker logs ${ZIGBEE}" >&2
+  docker logs "$ZIGBEE" 2>&1 | tail -20 >&2
 }
 
 up() {
@@ -337,15 +376,36 @@ up() {
   down >/dev/null 2>&1 || true
   configuration
   broker_configuration
+  local key
+  key=$(python3 -c 'import base64, os; print(base64.b64encode(os.urandom(32)).decode())')
+  esphome_configuration "$key"
+  mkdir -p "${DATA}/zigbee"
+  cp "$(dirname "$0")/pretend-radio.py" "${DATA}/zigbee/"
 
   docker network create "$NETWORK" >/dev/null
 
   # a folder removed and made again a moment ago is not always there yet for a container, on a Mac, and the broker would start without its file
-  wait_for "the containers to see the configuration" 15 "docker run --rm -v '${DATA}:/data:ro' '${BROKER_IMAGE}' test -f /data/mqtt/mosquitto.conf -a -f /data/config/configuration.yaml"
+  wait_for "the containers to see the configuration" 15 "docker run --rm -v '${DATA}:/data:ro' '${BROKER_IMAGE}' test -f /data/mqtt/mosquitto.conf -a -f /data/config/configuration.yaml -a -f /data/esphome/${ESPHOME_NODE}.yaml -a -f /data/zigbee/pretend-radio.py"
+
+  log "building the pretend ESPHome plug with ${ESPHOME_IMAGE}"
+  if ! docker run --rm -v "${DATA}/esphome:/config" "$ESPHOME_IMAGE" compile "/config/${ESPHOME_NODE}.yaml" > "${DATA}/esphome-build.log" 2>&1; then
+    tail -40 "${DATA}/esphome-build.log" >&2
+    exit 1
+  fi
 
   log "starting ${BROKER_IMAGE} as ${BROKER} on ${BROKER_PORT}"
   docker run -d --name "$BROKER" --network "$NETWORK" -p "127.0.0.1:${BROKER_PORT}:1883" \
     -v "${DATA}/mqtt/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro" "$BROKER_IMAGE" >/dev/null
+
+  # reached by Home Assistant on the containers' own network only
+  log "starting the pretend ESPHome plug as ${ESPHOME}"
+  # the image's health check asks for ESPHome's own dashboard, which the plug does not run
+  docker run -d --name "$ESPHOME" --network "$NETWORK" --no-healthcheck -v "${DATA}/esphome:/config:ro" \
+    --entrypoint "/config/.esphome/build/${ESPHOME_NODE}/.pioenvs/${ESPHOME_NODE}/program" "$ESPHOME_IMAGE" >/dev/null
+
+  # Home Assistant's own image has the Zigbee libraries the pretend radio speaks with, and nothing of it runs but the radio
+  log "starting the pretend Zigbee radio as ${ZIGBEE}"
+  docker run -d --name "$ZIGBEE" --network "$NETWORK" --no-healthcheck -v "${DATA}/zigbee:/radio:ro" --entrypoint python3 "$IMAGE" /radio/pretend-radio.py >/dev/null
 
   log "starting ${IMAGE} as ${NAME} on ${PORT}"
   docker run -d --name "$NAME" --network "$NETWORK" --hostname "$NAME" -p "127.0.0.1:${PORT}:8123" \
@@ -370,17 +430,24 @@ up() {
   # the broker: where the suites reach it, and where the Home Assistant does
   echo "export HOME_ASSISTANT_TEST_BROKER='127.0.0.1:${BROKER_PORT}'"
   echo "export HOME_ASSISTANT_TEST_BROKER_INSIDE='${BROKER}:1883'"
+  # the pretend ESPHome plug: where Home Assistant reaches it, the key it takes, and its container, for a suite to stop and start it
+  echo "export HOME_ASSISTANT_TEST_ESPHOME_INSIDE='${ESPHOME}:6053'"
+  echo "export HOME_ASSISTANT_TEST_ESPHOME_KEY='${key}'"
+  echo "export HOME_ASSISTANT_TEST_ESPHOME_CONTAINER='${ESPHOME}'"
+  # the pretend Zigbee radio: where ZHA reaches it, and its container
+  echo "export HOME_ASSISTANT_TEST_ZIGBEE_INSIDE='ws://${ZIGBEE}:6638'"
+  echo "export HOME_ASSISTANT_TEST_ZIGBEE_CONTAINER='${ZIGBEE}'"
   # where Home Assistant reaches itself, to fetch a file it serves as it would one from the web
   echo "export HOME_ASSISTANT_TEST_INSIDE='http://127.0.0.1:${INSIDE_PORT}'"
 }
 
 down() {
   log "removing ${NAME}"
-  docker rm -f "$NAME" "$BROKER" >/dev/null 2>&1 || true
+  docker rm -f "$NAME" "$BROKER" "$ESPHOME" "$ZIGBEE" >/dev/null 2>&1 || true
   docker network rm "$NETWORK" >/dev/null 2>&1 || true
   # Home Assistant writes its files as root, which a plain rm on Linux cannot remove
   if [ -d "$DATA" ]; then
-    docker run --rm -v "${DATA}:/data" "$BROKER_IMAGE" sh -c 'rm -rf /data/config /data/mqtt' >/dev/null 2>&1 || true
+    docker run --rm -v "${DATA}:/data" "$BROKER_IMAGE" sh -c 'rm -rf /data/config /data/mqtt /data/esphome /data/zigbee' >/dev/null 2>&1 || true
     rm -rf "$DATA" 2>/dev/null || true
   fi
 }

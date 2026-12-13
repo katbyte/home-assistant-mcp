@@ -57,7 +57,7 @@ A field only ever seen as null is `any` until a test sets it. What each integrat
 
 ## How it is tested
 
-Against a real Home Assistant, in `acceptance/homeassistant`. A sweep calls all 226 reads through the generated client; each must answer something that fits its type with nothing lost, or have a case in `sweep_cases_test.go` saying why not. On the test home 121 answer, 27 answer nothing, 75 are refused (60 belong to integrations it does not run) and 3 are skipped.
+Against a real Home Assistant, in `acceptance/homeassistant`. A sweep calls all 226 reads through the generated client; each must answer something that fits its type with nothing lost, or have a case in `sweep_cases_test.go` saying why not. On the test home 122 answer, 29 answer nothing, 72 are refused (57 belong to integrations it does not run) and 3 are skipped.
 
 Other tests write: the registries, one item in every kept list, a field set and cleared again, a state change heard, a device announced over MQTT and taken back.
 
@@ -77,7 +77,7 @@ A method is named after its verb and address, and grouped by the address's first
 
 Left out, by name in `sdk/pandorest/views.go`: three views with an address per thing a home sets up, which the source cannot list, and the pretend Hue bridge, which is a server of its own.
 
-Tested live in `acceptance/homeassistant/web_*_test.go`. The sweep calls all 106 GETs: 53 answer, 1 answers nothing, 50 are refused (36 belong to integrations the test home does not run), 2 are skipped. Other tests set up and remove a helper, walk a repair, log in, write the automation, script and scene files, and send files and a backup. A whole run fails unless each of the 194 was called or is excused by name in `web_coverage_test.go`.
+Tested live in `acceptance/homeassistant/web_*_test.go`. The sweep calls all 106 GETs: 53 answer, 1 answers nothing, 50 are refused (35 belong to integrations the test home does not run), 2 are skipped. Other tests set up and remove a helper, walk a repair, log in, write the automation, script and scene files, send files and a backup, and open an app's page. A whole run fails unless each of the 194 was called or is excused by name in `web_coverage_test.go`.
 
 ## The connection
 

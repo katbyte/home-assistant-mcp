@@ -2,9 +2,11 @@ package tools
 
 import (
 	"encoding/json"
+	"maps"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/katbyte/go-kt/mcp/acctest"
@@ -158,4 +160,55 @@ func readFile(t *testing.T, path string) string {
 	}
 
 	return string(raw)
+}
+
+func TestASetupsSettingsAreUndone(t *testing.T) {
+	t.Parallel()
+
+	// the broker's setup as Home Assistant keeps it, changed by what is sent
+	home := lived(t)
+	var mu sync.Mutex
+	broker := map[string]any{"entry_id": "e-mqtt", "domain": "mqtt", "title": "Broker", "state": "loaded", "source": "user", "disabled_by": nil, "pref_disable_polling": false, "pref_disable_new_entities": false}
+	read := func() map[string]any {
+		mu.Lock()
+		defer mu.Unlock()
+
+		return maps.Clone(broker)
+	}
+	home.Handle("config_entries/get", func(map[string]json.RawMessage) (any, *homeassistanttest.Refusal) { return []any{read()}, nil })
+	home.Handle("config_entries/get_single", func(map[string]json.RawMessage) (any, *homeassistanttest.Refusal) {
+		return map[string]any{"config_entry": read()}, nil
+	})
+	home.Handle("config_entries/update", func(fields map[string]json.RawMessage) (any, *homeassistanttest.Refusal) {
+		mu.Lock()
+		for k, v := range recordOf(fields) {
+			if k != "entry_id" {
+				broker[k] = v
+			}
+		}
+		mu.Unlock()
+
+		return map[string]any{"config_entry": read(), "require_restart": false}, nil
+	})
+	home.Handle("config_entries/disable", func(fields map[string]json.RawMessage) (any, *homeassistanttest.Refusal) {
+		mu.Lock()
+		broker["disabled_by"] = recordOf(fields)["disabled_by"]
+		mu.Unlock()
+
+		return map[string]any{"require_restart": false}, nil
+	})
+	s, _ := undoSession(t, home)
+
+	file := undoFileOf(t, s.Call(t, "integration_update", map[string]any{"integration": "Broker", "title": "Home Broker", "polling": false, "enabled": false}))
+	if !strings.HasPrefix(filepath.Base(file), "integration.broker-") {
+		t.Errorf("the setup was kept in %s", file)
+	}
+	if got := read(); got["title"] != "Home Broker" || got["disabled_by"] != "user" {
+		t.Fatalf("the change left %v", got)
+	}
+
+	s.Call(t, "undo", map[string]any{"file": file})
+	if got := read(); got["title"] != "Broker" || !acctest.IsBool(got["pref_disable_polling"], false) || got["disabled_by"] != nil {
+		t.Errorf("undoing the change left %v", got)
+	}
 }

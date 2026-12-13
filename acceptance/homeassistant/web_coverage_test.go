@@ -53,23 +53,15 @@ var webOnline = []string{
 	"GetMapTilesRasterByZByXByYPng", "GetMapTilesSpritesBySpriteSetByNameJson", "GetMapTilesSpritesBySpriteSetByNamePng", "GetMapTilesTilejsonJson", "GetMapTilesVectorByZByXByYMvt", "GetMediaPlayerProxyByEntityId",
 }
 
-// noAddOnPage is why nothing of an add-on's own page is called.
-const noAddOnPage = "no add-on with a page of its own is installed"
-
 // webSupervised are the addresses a Home Assistant under the Supervisor has that the suite leaves alone, and why.
 var webSupervised = map[string]string{
-	"PostHassioByPath":                 "changes the machine through the Supervisor: an add-on installed, a backup restored, the host restarted",
-	"PostHassioAuth":                   "is asked only by an add-on, from the Supervisor's own network",
-	"PostHassioAuthPasswordReset":      "is asked only by an add-on, from the Supervisor's own network",
-	"DeleteHassioIngressByTokenByPath": noAddOnPage,
-	"GetHassioIngressByTokenByPath":    noAddOnPage,
-	"PatchHassioIngressByTokenByPath":  noAddOnPage,
-	"PostHassioIngressByTokenByPath":   noAddOnPage,
-	"PutHassioIngressByTokenByPath":    noAddOnPage,
-	"DeleteHassioPushDiscoveryByUuid":  "is pushed only by the Supervisor, when an add-on offers a service",
-	"PostHassioPushDiscoveryByUuid":    "is pushed only by the Supervisor, when an add-on offers a service",
-	"DeleteHassioPushPanelByAddon":     "is pushed only by the Supervisor, when an add-on adds a panel",
-	"PostHassioPushPanelByAddon":       "is pushed only by the Supervisor, when an add-on adds a panel",
+	"PostHassioByPath":                "changes the machine through the Supervisor: an add-on installed, a backup restored, the host restarted",
+	"PostHassioAuth":                  "is asked only by an add-on, from the Supervisor's own network",
+	"PostHassioAuthPasswordReset":     "is asked only by an add-on, from the Supervisor's own network",
+	"DeleteHassioPushDiscoveryByUuid": "is pushed only by the Supervisor, when an add-on offers a service",
+	"PostHassioPushDiscoveryByUuid":   "is pushed only by the Supervisor, when an add-on offers a service",
+	"DeleteHassioPushPanelByAddon":    "is pushed only by the Supervisor, when an add-on adds a panel",
+	"PostHassioPushPanelByAddon":      "is pushed only by the Supervisor, when an add-on adds a panel",
 }
 
 // webUncovered is what a whole run left wrong with the web client's operations, and how many there are: each one nothing called that is

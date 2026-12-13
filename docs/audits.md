@@ -73,6 +73,27 @@ Looks at every ESPHome device that is not disabled. In `audit_all`, an offline d
 | `firmware_behind` | notice | the ESPHome app builds a newer ESPHome than it runs |
 | `not_in_app` | notice | it is online and the ESPHome app, used for other devices, has no configuration for it, so its firmware cannot be updated from Home Assistant |
 
+## audit_zigbee
+
+Looks at every device on the network ZHA runs, the radio left out. In `audit_all`, a quiet device whose every entity is unavailable is said once by `audit_devices`.
+
+| Check | Severity | Found when |
+|---|---|---|
+| `quiet` | warning | it has not been heard from for longer than ZHA waits for a device on mains or battery, so ZHA counts it as gone |
+| `weak_signal` | notice | its last message was heard with a link quality under 50 or a signal under -80 dBm |
+
+## audit_machine
+
+Looks at the Home Assistant OS machine. A disk under 2 GB free, network storage that fails and a system the Supervisor calls unhealthy are repairs, which `audit_repairs` reports.
+
+| Check | Severity | Found when |
+|---|---|---|
+| `disk_low` | notice | under a tenth of the disk is free |
+| `disk_worn` | warning | the disk has used nine tenths of the life its maker gives it |
+| `no_internet` | warning | the machine does not reach the internet |
+| `clock` | notice | its clock is not kept right from the internet |
+| `weak_wifi` | notice | it hears its Wi-Fi network at under 40% |
+
 ## audit_automations
 
 | Check | Severity | Found when |
@@ -137,6 +158,7 @@ Looks at the energy dashboard's settings, as its settings page does. Each findin
 | `recorder_untracked` | warning | the recorder leaves it out |
 | `battery_*_without_*` | warning | a battery is measured to or from a grid or solar panels that are not set up |
 | `counted_twice` | warning | a device set as under another, and both counted in the grid, so the grid counts it twice |
+| `plugged_into` | notice | over three days, a plug's power jumps match another's at the same moments, and the other never draws less: it looks plugged into that one, and is not set under it. A plug that draws the same all day cannot be found this way |
 
 ## audit_categories
 

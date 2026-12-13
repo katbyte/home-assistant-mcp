@@ -13,8 +13,14 @@ import (
 //
 // It changes nothing on the server.
 func (c Client) GetDeviceCapabilities(ctx context.Context, fields homeassistant.EsphomeGetDeviceCapabilitiesFields) (result homeassistant.EsphomeGetDeviceCapabilitiesResponse, err error) {
+	result.EsphomeGetDeviceCapabilitiesResult = &homeassistant.EsphomeGetDeviceCapabilitiesResult{}
 	params := client.CallParams(1, fields)
-	err = c.Caller.Call(ctx, "esphome/get_device_capabilities", params, &result.Answer)
+	var answer homeassistant.EsphomeGetDeviceCapabilitiesResult
+	if err := c.Caller.Call(ctx, "esphome/get_device_capabilities", params, &answer); err != nil {
+		return result, err
+	}
+	result.Answer = &answer
+	result.EsphomeGetDeviceCapabilitiesResult = result.Answer
 
-	return result, err
+	return result, nil
 }

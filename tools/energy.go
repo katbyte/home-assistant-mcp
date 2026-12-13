@@ -291,6 +291,10 @@ func auditEnergy(ctx context.Context, r *registry, h *home, _ auditOptions) (*fi
 		f.add(warning, "counted_twice", "energy", meter, name, "", fmt.Sprintf("%s is set as a device under %s, and both are grid connections, so what it uses is counted twice in what comes from the grid: take %s out of the grid", meter, under, meter))
 	}
 
+	if err := pluggedInto(ctx, r, h, read.settings, f); err != nil {
+		return nil, err
+	}
+
 	return f, nil
 }
 

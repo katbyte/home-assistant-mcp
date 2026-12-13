@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-12)
 
 - **The licence is now AGPL-3.0.** Anyone who runs a changed copy for others over a network must share their changes.
 - **Changing a home, not only reading it.** Write tools load with `--enable-write`, removing ones with `--enable-delete` too; each takes `dry_run`.
@@ -18,9 +18,13 @@
 - **Statistics.** Read long-term statistics, fix their units and sums, and remove them, with the `statistics` toolset.
 - **The energy dashboard.** Read and set it up with the `energy` toolset.
 - **Categories.** Sort automations, scripts, scenes and helpers into categories with the `areas` toolset and `entity_update`.
-- **Four more audits.** `audit_statistics`, `audit_energy`, `audit_categories`, and `audit_references` for what names an entity that is gone.
+- **Five more audits.** `audit_statistics`, `audit_energy`, `audit_categories`, `audit_machine`, and `audit_references` for what names an entity that is gone.
 - **ESPHome devices.** `esphome_list` and `audit_esphome` show which are offline, behind, unencrypted or missing from the ESPHome app.
+- **Zigbee.** `zigbee_get`, `zigbee_list` and `audit_zigbee` show ZHA's radio and channel, and devices gone quiet or heard weakly.
+- **The Home Assistant OS machine.** Read its disk and network, rename it, set its addresses and restart it with the `machine` toolset.
+- **A plug plugged into another is found.** `audit_energy` matches their power over three days.
 - **Offline ESPHome devices are found.** Their status sensor no longer hides them from `audit_devices`.
+- **Firmware installs wait for the device.** `update_install` answers once the device runs the new version.
 - **Undo.** With `--undo`, each change keeps a file that `undo` puts back.
 - **Renaming an entity without breaking what uses it.** `entity_used_by` finds what names it; `update_uses` changes those to the new name.
 - **Devices that share a name.** Ask for one with its area in front, as "kitchen sink plug".
@@ -32,6 +36,7 @@
 - **SDK: the web client can read only.** `homeassistantweb.ReadsOnly` refuses anything that changes something.
 - **SDK: a connection that only reads can read the Supervisor.** A `supervisor/api` get is let through.
 - **SDK: statistics and webhooks read whole.** Statistics answer `Change`, `State` and `Sum` as numbers; webhooks answer `WebhookListResultItem`.
+- **SDK: more answers typed.** ESPHome's and ZHA's reads and an app page's address and session answer records; `Device.Connections` is `[][]string`.
 
 ## 0.1.1 (2026-12-11)
 

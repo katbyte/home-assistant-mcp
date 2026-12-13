@@ -305,6 +305,20 @@
       ]
     },
     {
+      "Name": "ShoppingListItemsAddFields",
+      "SchemaName": "ShoppingListItemsAddFields",
+      "Fields": [
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
       "Name": "SubscribeEventsFields",
       "SchemaName": "SubscribeEventsFields",
       "Fields": [
@@ -338,6 +352,538 @@
             "NestedItem": {
               "Type": "String"
             }
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaConfigurationResultDataZhaOptions",
+      "SchemaName": "ZhaConfigurationResultDataZhaOptions",
+      "Fields": [
+        {
+          "Name": "ConsiderUnavailableBattery",
+          "JsonName": "consider_unavailable_battery",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ConsiderUnavailableMains",
+          "JsonName": "consider_unavailable_mains",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DefaultLightTransition",
+          "JsonName": "default_light_transition",
+          "Type": {
+            "Type": "Double"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EnableIdentifyOnJoin",
+          "JsonName": "enable_identify_on_join",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EnableMainsStartupPolling",
+          "JsonName": "enable_mains_startup_polling",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "EnhancedLightTransition",
+          "JsonName": "enhanced_light_transition",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "GroupMembersAssumeState",
+          "JsonName": "group_members_assume_state",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LightTransitioningFlag",
+          "JsonName": "light_transitioning_flag",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaDeviceResultSignatureNodeDescriptor",
+      "SchemaName": "ZhaDeviceResultSignatureNodeDescriptor",
+      "Fields": [
+        {
+          "Name": "ApsFlags",
+          "JsonName": "aps_flags",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ComplexDescriptorAvailable",
+          "JsonName": "complex_descriptor_available",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DescriptorCapabilityField",
+          "JsonName": "descriptor_capability_field",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "FrequencyBand",
+          "JsonName": "frequency_band",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LogicalType",
+          "JsonName": "logical_type",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MacCapabilityFlags",
+          "JsonName": "mac_capability_flags",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ManufacturerCode",
+          "JsonName": "manufacturer_code",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MaximumBufferSize",
+          "JsonName": "maximum_buffer_size",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MaximumIncomingTransferSize",
+          "JsonName": "maximum_incoming_transfer_size",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MaximumOutgoingTransferSize",
+          "JsonName": "maximum_outgoing_transfer_size",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Reserved",
+          "JsonName": "reserved",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ServerMask",
+          "JsonName": "server_mask",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "UserDescriptorAvailable",
+          "JsonName": "user_descriptor_available",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaNetworkBackupsListResultItemNetworkInfoNetworkKey",
+      "SchemaName": "ZhaNetworkBackupsListResultItemNetworkInfoNetworkKey",
+      "Fields": [
+        {
+          "Name": "Key",
+          "JsonName": "key",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PartnerIeee",
+          "JsonName": "partner_ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RxCounter",
+          "JsonName": "rx_counter",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Seq",
+          "JsonName": "seq",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TxCounter",
+          "JsonName": "tx_counter",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaNetworkBackupsListResultItemNetworkInfoTcLinkKey",
+      "SchemaName": "ZhaNetworkBackupsListResultItemNetworkInfoTcLinkKey",
+      "Fields": [
+        {
+          "Name": "Key",
+          "JsonName": "key",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PartnerIeee",
+          "JsonName": "partner_ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RxCounter",
+          "JsonName": "rx_counter",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Seq",
+          "JsonName": "seq",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TxCounter",
+          "JsonName": "tx_counter",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaNetworkSettingsResultSettings",
+      "SchemaName": "ZhaNetworkSettingsResultSettings",
+      "Fields": [
+        {
+          "Name": "BackupTime",
+          "JsonName": "backup_time",
+          "Type": {
+            "Type": "DateTime"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NetworkInfo",
+          "JsonName": "network_info",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaNetworkSettingsResultSettingsNetworkInfo"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NodeInfo",
+          "JsonName": "node_info",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaNetworkSettingsResultSettingsNodeInfo"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaNetworkSettingsResultSettingsNetworkInfo",
+      "SchemaName": "ZhaNetworkSettingsResultSettingsNetworkInfo",
+      "Fields": [
+        {
+          "Name": "Channel",
+          "JsonName": "channel",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ChannelMask",
+          "JsonName": "channel_mask",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Integer"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Children",
+          "JsonName": "children",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "ExtendedPanId",
+          "JsonName": "extended_pan_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "KeyTable",
+          "JsonName": "key_table",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Metadata",
+          "JsonName": "metadata",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "NetworkKey",
+          "JsonName": "network_key",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaNetworkBackupsListResultItemNetworkInfoNetworkKey"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NwkAddresses",
+          "JsonName": "nwk_addresses",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "NwkManagerId",
+          "JsonName": "nwk_manager_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NwkUpdateId",
+          "JsonName": "nwk_update_id",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PanId",
+          "JsonName": "pan_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RouteTable",
+          "JsonName": "route_table",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "SecurityLevel",
+          "JsonName": "security_level",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Source",
+          "JsonName": "source",
+          "Type": {
+            "Type": "String"
+          },
+          "Nullable": true,
+          "Required": true
+        },
+        {
+          "Name": "StackSpecific",
+          "JsonName": "stack_specific",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "TcLinkKey",
+          "JsonName": "tc_link_key",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ZhaNetworkBackupsListResultItemNetworkInfoTcLinkKey"
+          },
+          "Required": true
+        },
+        {
+          "Name": "TxPower",
+          "JsonName": "tx_power",
+          "Type": {
+            "Type": "Integer"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "ZhaNetworkSettingsResultSettingsNodeInfo",
+      "SchemaName": "ZhaNetworkSettingsResultSettingsNodeInfo",
+      "Fields": [
+        {
+          "Name": "Ieee",
+          "JsonName": "ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LogicalType",
+          "JsonName": "logical_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Manufacturer",
+          "JsonName": "manufacturer",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Model",
+          "JsonName": "model",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Nwk",
+          "JsonName": "nwk",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "String"
           },
           "Required": true
         }

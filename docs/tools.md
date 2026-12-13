@@ -39,12 +39,14 @@ It covers automations, scripts, scenes, dashboards, helpers, areas, floors, labe
 | `audit_batteries` | Batteries under `battery_below` percent (20 by default). |
 | `audit_updates` | Updates that are waiting, with both versions. |
 | `audit_esphome` | ESPHome devices offline, talked to without encryption, with newer firmware waiting, or missing from the ESPHome app. |
+| `audit_zigbee` | Zigbee devices ZHA counts as gone, or whose last message was heard weakly. |
+| `audit_machine` | The Home Assistant OS machine's disk nearly full or worn out, no internet, a clock not kept right, or weak Wi-Fi. |
 | `audit_automations` | Automations that did not load, are off, or never ran. |
 | `audit_references` | Automations, scripts, scenes and dashboards that name an entity that is gone. |
 | `audit_backups` | No backup, the newest older than `backup_older_than` days (7 by default), or one that failed. |
 | `audit_names` | Devices and integrations with no name, and names with stray spaces. |
 | `audit_statistics` | Statistics Home Assistant stopped keeping or cannot keep. |
-| `audit_energy` | What the energy dashboard cannot use, and a device under another counted twice in the grid. |
+| `audit_energy` | What the energy dashboard cannot use, a device under another counted twice in the grid, and a plug that looks plugged into another. |
 | `audit_categories` | Empty categories, and things in none where a page has some. |
 
 ## automations
@@ -215,6 +217,15 @@ The ESPHome devices, as Home Assistant knows them. Building and editing their fi
 |---|---|
 | `esphome_list` | Each device: online or not, the ESPHome version it runs, newer firmware waiting, whether the ESPHome app has it, and whether it is encrypted. Never the key. |
 
+## zigbee
+
+The Zigbee network ZHA, Home Assistant's own Zigbee integration, runs. Devices from Zigbee2MQTT come over MQTT and are not here.
+
+| Tool | What it does |
+|---|---|
+| `zigbee_get` | The radio, where it is reached and its firmware, the channel, how many devices are on it and how many are gone, and its backups. Never the keys. |
+| `zigbee_list` | Each device: router or not, mains or battery, how well its last message was heard, when it was last heard from, and whether ZHA counts it as gone. |
+
 ## apps
 
 Install and run the apps Home Assistant OS keeps beside Home Assistant, called add-ons before 2026, as Settings > Apps does. A Home Assistant with no Supervisor, as in a container, has none.
@@ -229,6 +240,16 @@ Install and run the apps Home Assistant OS keeps beside Home Assistant, called a
 | `app_stop` | Stop an app. |
 | `app_restart` | Restart an app, so it takes up changed settings. |
 | `app_uninstall` | Uninstall apps, and with `remove_files` their files too. |
+
+## machine
+
+The machine Home Assistant OS runs on, as Settings > System > Hardware and Network do. A Home Assistant with no Supervisor, as in a container, has none.
+
+| Tool | What it does |
+|---|---|
+| `machine_get` | Its name, system and board, its disk and how full and worn it is, whether it reaches the internet, each network interface and the network storage it reaches. |
+| `machine_update` | Rename it, or set how an interface gets its address: from the router, by hand, or turned off. |
+| `machine_restart` | Restart the machine and wait for Home Assistant to come back. |
 
 ## server
 

@@ -2,11 +2,11 @@
 
 package homeassistant
 
-// ZhaConfigurationUpdateFieldsDataZhaOptions is the "ZhaConfigurationUpdateFieldsDataZhaOptions" schema.
-type ZhaConfigurationUpdateFieldsDataZhaOptions struct {
-	ConsiderUnavailableBattery int     `json:"consider_unavailable_battery,omitempty"`
-	ConsiderUnavailableMains   int     `json:"consider_unavailable_mains,omitempty"`
-	DefaultLightTransition     float64 `json:"default_light_transition,omitempty"`
+// ZhaConfigurationResultDataZhaOptions is the "ZhaConfigurationResultDataZhaOptions" schema.
+type ZhaConfigurationResultDataZhaOptions struct {
+	ConsiderUnavailableBattery int     `json:"consider_unavailable_battery"`
+	ConsiderUnavailableMains   int     `json:"consider_unavailable_mains"`
+	DefaultLightTransition     float64 `json:"default_light_transition"`
 	EnableIdentifyOnJoin       bool    `json:"enable_identify_on_join"`
 	EnableMainsStartupPolling  bool    `json:"enable_mains_startup_polling"`
 	EnhancedLightTransition    bool    `json:"enhanced_light_transition"`

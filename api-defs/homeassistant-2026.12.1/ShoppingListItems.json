@@ -144,20 +144,6 @@
   ],
   "Models": [
     {
-      "Name": "ShoppingListItemsAddFields",
-      "SchemaName": "ShoppingListItemsAddFields",
-      "Fields": [
-        {
-          "Name": "Name",
-          "JsonName": "name",
-          "Type": {
-            "Type": "String"
-          },
-          "Required": true
-        }
-      ]
-    },
-    {
       "Name": "ShoppingListItemsRemoveFields",
       "SchemaName": "ShoppingListItemsRemoveFields",
       "Fields": [
