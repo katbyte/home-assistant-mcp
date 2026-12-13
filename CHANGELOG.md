@@ -22,7 +22,7 @@
 - **ESPHome devices.** `esphome_list` and `audit_esphome` show which are offline, behind, unencrypted or missing from the ESPHome app.
 - **Zigbee.** `zigbee_get`, `zigbee_list` and `audit_zigbee` show ZHA's radio and channel, and devices gone quiet or heard weakly.
 - **The Home Assistant OS machine.** Read its disk and network, rename it, set its addresses and restart it with the `machine` toolset.
-- **Configuration files.** `file_get` and `file_update` read and change YAML such as `configuration.yaml`, passwords hidden, through the File editor app.
+- **Configuration files.** `file_get` and `file_update` read and change YAML like `configuration.yaml` through the File editor app, hiding passwords and putting back a breaking change.
 - **A plug plugged into another is found.** `audit_energy` matches their power over three days.
 - **Offline ESPHome devices are found.** Their status sensor no longer hides them from `audit_devices`.
 - **Firmware installs wait for the device.** `update_install` answers once the device runs the new version.
