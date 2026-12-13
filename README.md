@@ -35,7 +35,7 @@ Use an administrator's token. Home Assistant refuses other users most of what th
 | Toolset | Tools | For |
 |---|---|---|
 | `core` | 10 | which Home Assistant this is, its integrations, devices, entities and areas, the repairs it has raised and the errors it has logged, and with writes on undoing a change |
-| `audit` | 14 | finding what is wrong; each only reports |
+| `audit` | 15 | finding what is wrong; each only reports |
 | `automations` | 22 | automations, scripts, scenes and blueprints: read them, trace their runs, check them, and with writes on make, fix, run and remove them |
 | `devices` | 6 | find what uses an entity, and with writes on, name, move, label, enable and disable devices and entities, give them icons, and remove what is left behind |
 | `areas` | 19 | areas, floors, labels, zones and categories: list them, and with writes on make, change and remove them |
@@ -46,6 +46,7 @@ Use an administrator's token. Home Assistant refuses other users most of what th
 | `calendars` | 5 | the calendars and their events, and with writes on make, change and remove events |
 | `statistics` | 4 | the long-term statistics, and with writes on fix their units and sums or remove them |
 | `energy` | 2 | the energy dashboard's settings, and with writes on set it up |
+| `esphome` | 1 | the ESPHome devices: online or not, their firmware, updates waiting, and encryption |
 | `apps` | 8 | the apps Home Assistant OS runs, once called add-ons: read them and their logs, and with writes on install, set up, start, stop and remove them |
 | `server` | 8 | check the configuration, and with writes on reload or restart, change the home's settings, turn on debug logging, install or skip updates and ignore repairs |
 | `backups` | 3 | the backups, and with writes on make one; restoring one needs deletes on, and `all` does not bring it |
@@ -65,6 +66,7 @@ Use an administrator's token. Home Assistant refuses other users most of what th
 | `audit_devices` | devices that are unreachable, have no entities, are disabled, or are in no area |
 | `audit_batteries` | batteries under 20 percent, or under the level you give |
 | `audit_updates` | updates that are waiting |
+| `audit_esphome` | ESPHome devices offline, unencrypted, behind, or missing from the ESPHome app |
 | `audit_automations` | automations that did not load, are turned off, or never ran |
 | `audit_references` | automations, scripts, scenes and dashboards that name an entity that is gone |
 | `audit_backups` | no backup, an old one, or one that failed |
@@ -85,7 +87,7 @@ Each is a flag, an environment variable, or a line in `~/.home-assistant-mcp` (o
 | `--token` | `HOME_ASSISTANT_TOKEN` | the long-lived access token |
 | `--enable-write` | `HOME_ASSISTANT_ENABLE_WRITE` | register tools that change something |
 | `--enable-delete` | `HOME_ASSISTANT_ENABLE_DELETE` | register tools that delete; needs `--enable-write` |
-| `--toolsets` | `HOME_ASSISTANT_TOOLSETS` | which groups to load: `all`, `core`, `audit`, `automations`, `devices`, `areas`, `integrations`, `helpers`, `dashboards`, `todos`, `calendars`, `statistics`, `energy`, `apps`, `server`, `backups`, `actions`, or a family such as `script` |
+| `--toolsets` | `HOME_ASSISTANT_TOOLSETS` | which groups to load: `all`, `core`, `audit`, `automations`, `devices`, `areas`, `integrations`, `helpers`, `dashboards`, `todos`, `calendars`, `statistics`, `energy`, `esphome`, `apps`, `server`, `backups`, `actions`, or a family such as `script` |
 | `--allow-tools` | `HOME_ASSISTANT_ALLOW_TOOLS` | tools to add by name or pattern |
 | `--deny-tools` | `HOME_ASSISTANT_DENY_TOOLS` | tools to leave out |
 | `--undo` | `HOME_ASSISTANT_UNDO` | keep what each change changes in a file, which `undo` puts back; needs `--enable-write` |

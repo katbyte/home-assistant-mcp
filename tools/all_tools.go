@@ -54,7 +54,7 @@ var Toolsets = map[string][]string{
 	},
 	// find what is wrong: each audit only reports, and changes nothing
 	"audit": {
-		"audit_all", "audit_integrations", "audit_repairs", "audit_entities", "audit_devices", "audit_batteries", "audit_updates", "audit_automations", "audit_references", "audit_backups", "audit_names",
+		"audit_all", "audit_integrations", "audit_repairs", "audit_entities", "audit_devices", "audit_batteries", "audit_updates", "audit_esphome", "audit_automations", "audit_references", "audit_backups", "audit_names",
 		"audit_statistics", "audit_energy", "audit_categories",
 	},
 	// read, debug, write and run automations, scripts, scenes and blueprints: what one is set up as, how its runs went step by step, what
@@ -104,6 +104,8 @@ var Toolsets = map[string][]string{
 	"statistics": {"statistic_list", "statistic_get", "statistic_update", "statistic_delete"},
 	// the energy dashboard's settings, as Settings > Dashboards > Energy keeps them: read and set
 	"energy": {"energy_get", "energy_update"},
+	// the ESPHome devices, as Home Assistant knows them: online or not, the firmware they run and what is waiting, and whether they are encrypted
+	"esphome": {"esphome_list"},
 	// look after Home Assistant itself, as Settings > System and Developer tools > YAML do: check, reload and restart it, change its name,
 	// place and units, raise one integration's logging, install or skip updates and ignore repairs
 	"server": {"server_check", "server_reload", "server_restart", "server_update", "log_level", "update_install", "update_skip", "repair_ignore"},
@@ -115,7 +117,7 @@ var Toolsets = map[string][]string{
 }
 
 // ToolsetOrder is the order a listing shows the sets in: the base first.
-var ToolsetOrder = []string{mcpregistry.Core, "audit", "automations", "devices", "areas", "integrations", "helpers", "dashboards", "todos", "calendars", "statistics", "energy", "apps", "server", backupsSet, actionsSet}
+var ToolsetOrder = []string{mcpregistry.Core, "audit", "automations", "devices", "areas", "integrations", "helpers", "dashboards", "todos", "calendars", "statistics", "energy", "esphome", "apps", "server", backupsSet, actionsSet}
 
 // EssentialTools is the preset --allow-tools essential asks for: enough to know which Home Assistant this is and find a device or an entity.
 var EssentialTools = []string{
@@ -300,6 +302,7 @@ func queueTools(r *registry) {
 	registerCalendarTools(r)
 	registerStatisticTools(r)
 	registerEnergyTools(r)
+	registerESPHomeTools(r)
 	registerAppTools(r)
 	registerSystemTools(r)
 	registerUpkeepTools(r)

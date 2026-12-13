@@ -62,6 +62,17 @@ Looks at every update entity.
 |---|---|---|
 | `waiting` | notice | a newer version is out than the one installed; a skipped version is not reported |
 
+## audit_esphome
+
+Looks at every ESPHome device that is not disabled. In `audit_all`, an offline device is said once by `audit_devices`, and waiting firmware by `audit_updates`.
+
+| Check | Severity | Found when |
+|---|---|---|
+| `offline` | warning | Home Assistant cannot reach it |
+| `unencrypted` | warning | Home Assistant talks to it without an encryption key, so anything on the network can listen in and control it |
+| `firmware_behind` | notice | the ESPHome app builds a newer ESPHome than it runs |
+| `not_in_app` | notice | it is online and the ESPHome app, used for other devices, has no configuration for it, so its firmware cannot be updated from Home Assistant |
+
 ## audit_automations
 
 | Check | Severity | Found when |

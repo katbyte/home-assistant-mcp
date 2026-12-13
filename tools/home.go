@@ -138,8 +138,9 @@ func reasonOf(e *homeassistant.ConfigEntry) string {
 	return e.Reason
 }
 
-// unreachable is the devices that cannot be reached, each with how many enabled entities it has: every one of them is unavailable. A device
-// with none enabled is not one of them.
+// unreachable is the devices that cannot be reached, each with how many enabled entities it has: every one of them is unavailable, or is a
+// sensor of the device's connection that says it is not connected, as ESPHome's status sensor stays available to say. A device with none
+// enabled is not one of them.
 func (h *home) unreachable() map[homeassistant.DeviceID]int {
 	enabled, unavailable := map[homeassistant.DeviceID]int{}, map[homeassistant.DeviceID]int{}
 	for _, e := range h.entities {
@@ -148,7 +149,7 @@ func (h *home) unreachable() map[homeassistant.DeviceID]int {
 		}
 
 		enabled[e.DeviceId]++
-		if s := h.state[e.EntityId]; s != nil && s.State == "unavailable" {
+		if s := h.state[e.EntityId]; s != nil && (s.State == "unavailable" || disconnected(s)) {
 			unavailable[e.DeviceId]++
 		}
 	}
@@ -161,6 +162,11 @@ func (h *home) unreachable() map[homeassistant.DeviceID]int {
 	}
 
 	return out
+}
+
+// disconnected is whether a state is a sensor of a device's connection saying it is not connected.
+func disconnected(s *homeassistant.State) bool {
+	return domainOf(s.EntityId) == "binary_sensor" && text(s.Attributes["device_class"]) == "connectivity" && s.State == "off"
 }
 
 // entityIDs is every entity there is, sorted: the ones Home Assistant keeps a record of, which may be disabled and have no state, and the

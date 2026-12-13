@@ -38,6 +38,7 @@ It covers automations, scripts, scenes, dashboards, helpers, areas, floors, labe
 | `audit_devices` | Devices that are unreachable, have no entities, are disabled, or are in no area. |
 | `audit_batteries` | Batteries under `battery_below` percent (20 by default). |
 | `audit_updates` | Updates that are waiting, with both versions. |
+| `audit_esphome` | ESPHome devices offline, talked to without encryption, with newer firmware waiting, or missing from the ESPHome app. |
 | `audit_automations` | Automations that did not load, are off, or never ran. |
 | `audit_references` | Automations, scripts, scenes and dashboards that name an entity that is gone. |
 | `audit_backups` | No backup, the newest older than `backup_older_than` days (7 by default), or one that failed. |
@@ -205,6 +206,14 @@ The energy dashboard's settings, as Settings > Dashboards > Energy does.
 |---|---|
 | `energy_get` | The grid, solar panels, batteries, meters and devices set up, each with what is wrong with it. |
 | `energy_update` | Replace any of those lists; the rest are kept. |
+
+## esphome
+
+The ESPHome devices, as Home Assistant knows them. Building and editing their firmware is the ESPHome app's, which this does not reach; `update_install` installs new firmware.
+
+| Tool | What it does |
+|---|---|
+| `esphome_list` | Each device: online or not, the ESPHome version it runs, newer firmware waiting, whether the ESPHome app has it, and whether it is encrypted. Never the key. |
 
 ## apps
 

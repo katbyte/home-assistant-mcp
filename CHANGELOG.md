@@ -18,6 +18,8 @@
 - **The energy dashboard.** Read and set it up with the `energy` toolset.
 - **Categories.** Sort automations, scripts, scenes and helpers into categories with the `areas` toolset and `entity_update`.
 - **Four more audits.** `audit_statistics`, `audit_energy`, `audit_categories`, and `audit_references` for what names an entity that is gone.
+- **ESPHome devices.** `esphome_list` and `audit_esphome` show which are offline, behind, unencrypted or missing from the ESPHome app.
+- **Offline ESPHome devices are found.** Their status sensor no longer hides them from `audit_devices`.
 - **Undo.** With `--undo`, each change keeps a file that `undo` puts back.
 - **Renaming an entity without breaking what uses it.** `entity_used_by` finds what names it; `update_uses` changes those to the new name.
 - **Devices that share a name.** Ask for one with its area in front, as "kitchen sink plug".
