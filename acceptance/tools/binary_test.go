@@ -183,9 +183,18 @@ func toolNamesOf(t *testing.T, session *mcp.ClientSession) []string {
 func TestTheBinaryServesTheDefaultToolsOverStdio(t *testing.T) {
 	session, stderr := stdio(t, serverEnv(t))
 
-	want := slices.Sorted(slices.Values(slices.Concat(tools.Toolsets["core"], tools.Toolsets["audit"])))
-	if got := toolNamesOf(t, session); !slices.Equal(got, want) {
-		t.Errorf("the binary told nothing about its tools serves %v, want core and audit: %v", got, want)
+	// the tools of core and audit that read, as the ones that change something load only with writes on
+	described, err := tools.Describe(tools.Options{Toolsets: []string{"core", "audit"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := make([]string, 0, len(described))
+	for _, d := range described {
+		want = append(want, d.Name)
+	}
+	slices.Sort(want)
+	if got := toolNamesOf(t, session); !slices.Equal(got, want) || slices.Contains(want, "undo") || !slices.Contains(want, "audit_all") {
+		t.Errorf("the binary told nothing about its tools serves %v, want the reads of core and audit: %v", got, want)
 	}
 
 	res, err := session.CallTool(t.Context(), &mcp.CallToolParams{Name: "server_info"})

@@ -330,6 +330,7 @@ type appChanged struct {
 	Changes []string `json:"changes"`
 	Restart bool     `json:"restart,omitempty" jsonschema:"it runs with its old settings until restarted, which app_restart does"`
 	App     appOut   `json:"app"               jsonschema:"the app read back afterwards; with a dry run, as it is now"`
+	undoOut
 }
 
 func registerAppTools(r *registry) {
@@ -526,6 +527,9 @@ func registerAppTools(r *registry) {
 		}
 
 		if len(body) > 0 && !in.DryRun {
+			if err := r.keep(ctx, "app", a.Slug, "app."+a.Slug); err != nil {
+				return nil, out, err
+			}
 			if err := r.supervisor(ctx, "post", "/addons/"+a.Slug+"/options", body, appRunWait, nil); err != nil {
 				return nil, out, fmt.Errorf("changing %s: %w", a.said(), err)
 			}

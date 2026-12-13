@@ -144,6 +144,7 @@ func registerLabelTools(r *registry) {
 		Changed bool      `json:"changed"         jsonschema:"something was changed; with a dry run, something would be"`
 		Changes []string  `json:"changes"`
 		Label   *labelOut `json:"label,omitempty" jsonschema:"the label as Home Assistant made it; absent with a dry run"`
+		undoOut
 	}
 	add(r, writeTool, &mcp.Tool{
 		Name:        "label_create",
@@ -181,6 +182,7 @@ func registerLabelTools(r *registry) {
 			if made.Answer == nil {
 				return nil, out, errors.New("no answer came of the label made")
 			}
+			r.madeListed(ctx, "label", string(made.Answer.LabelId), made.Answer.Name)
 			out.Label = &labelOut{LabelID: made.Answer.LabelId, Name: made.Answer.Name, Color: made.Answer.Color, Icon: made.Answer.Icon, Description: made.Answer.Description}
 		}
 		out.Changes = done.list()
@@ -200,6 +202,7 @@ func registerLabelTools(r *registry) {
 		Changed bool     `json:"changed" jsonschema:"something was changed; with a dry run, something would be"`
 		Changes []string `json:"changes"`
 		Label   labelOut `json:"label"   jsonschema:"the label read back afterwards; with a dry run, as it is now"`
+		undoOut
 	}
 	add(r, writeTool, &mcp.Tool{
 		Name:        "label_update",
@@ -240,7 +243,10 @@ func registerLabelTools(r *registry) {
 
 		done := &changes{dry: in.DryRun}
 		out := updateOut{Label: h.labelOut(l)}
-		if len(said) > 0 && done.did("%s: %s", l.Name, strings.Join(said, ", ")) {
+		if len(said) > 0 && done.didTo(l.Name, said) {
+			if err := r.keepListed(ctx, "label", string(l.LabelId), l.Name); err != nil {
+				return nil, out, err
+			}
 			got, err := r.ha.ConfigLabelRegistry.Update(ctx, fields)
 			if err != nil {
 				return nil, out, fmt.Errorf("changing the label %s: %w", l.Name, err)
@@ -280,6 +286,9 @@ func registerLabelTools(r *registry) {
 		for _, l := range gone {
 			if !done.did("removed the label %s, which was on %s", l.Name, h.labelOut(l).on()) {
 				continue
+			}
+			if err := r.keepListed(ctx, "label", string(l.LabelId), l.Name); err != nil {
+				return nil, out, err
 			}
 			if _, err := r.ha.ConfigLabelRegistry.Delete(ctx, homeassistant.ConfigLabelRegistryDeleteFields{LabelId: l.LabelId}); err != nil {
 				return nil, out, fmt.Errorf("removing the label %s: %w", l.Name, err)

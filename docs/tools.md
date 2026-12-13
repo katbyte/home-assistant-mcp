@@ -4,7 +4,13 @@ Tools that change something load only with `--enable-write`, and ones that remov
 
 Lists take `limit` (100 by default, 1000 at most) and `offset`, and answer `total` and, while there is more, `next_offset`.
 
-An entity is named by its `entity_id`, a device by its id or exact name, an area by its `area_id` or exact name, an integration by its domain.
+An entity is named by its `entity_id`, a device by its id or exact name (with its area in front, as `kitchen sink plug`, when two share the name), an area by its `area_id` or exact name, an integration by its domain.
+
+## Undo
+
+With `--undo`, each change keeps what it changes in a file first and answers the file's path. The files are in `~/.local/state/home-assistant-mcp/undos/`, named for the thing and the time, such as `automation.porch_lights-2026-12-12-101503.json`. `undo` takes one and puts the thing back. It refuses when the thing was changed again since, unless given `force`, which undoes the later changes too. An undo is kept as well, so it can be undone.
+
+It covers automations, scripts, scenes, dashboards, helpers, areas, floors, labels, zones, categories, to-do items and events, and the settings of devices, entities, apps, the home and the energy dashboard. Actions run, restarts, updates, restores, statistics and integrations cannot be undone, nor one time of a repeating event removed.
 
 ## core
 
@@ -19,6 +25,7 @@ An entity is named by its `entity_id`, a device by its id or exact name, an area
 | `area_list` | Areas with their floor and how many devices and entities are in each. |
 | `repair_list` | The repairs Home Assistant has raised, the gravest first. |
 | `log_list` | The warnings and errors logged since it started, the latest first. |
+| `undo` | Put back what a change made with `--undo` changed, from its file. Loads with `--enable-write`. |
 
 ## audit
 
@@ -32,8 +39,12 @@ An entity is named by its `entity_id`, a device by its id or exact name, an area
 | `audit_batteries` | Batteries under `battery_below` percent (20 by default). |
 | `audit_updates` | Updates that are waiting, with both versions. |
 | `audit_automations` | Automations that did not load, are off, or never ran. |
+| `audit_references` | Automations, scripts, scenes and dashboards that name an entity that is gone. |
 | `audit_backups` | No backup, the newest older than `backup_older_than` days (7 by default), or one that failed. |
 | `audit_names` | Devices and integrations with no name, and names with stray spaces. |
+| `audit_statistics` | Statistics Home Assistant stopped keeping or cannot keep. |
+| `audit_energy` | What the energy dashboard cannot use, and a device under another counted twice in the grid. |
+| `audit_categories` | Empty categories, and things in none where a page has some. |
 
 ## automations
 
@@ -74,15 +85,16 @@ Change devices and entities as their pages in the app do, and remove what is lef
 |---|---|
 | `device_update` | Rename a device, move devices to an area, label them, or disable or enable them. |
 | `device_delete` | Remove devices with their entities, where their integration allows it. |
-| `entity_update` | Rename an entity or change its `entity_id`, icon, area, labels or voice names; show or hide it, to Assist too; enable or disable it; set a sensor's unit and decimal places. |
+| `entity_update` | Rename an entity or change its `entity_id`, or give it back the one Home Assistant would make, with `update_uses` changing what names it to match; change its icon, area, labels, category or voice names; show or hide it, to Assist too; enable or disable it; set a sensor's unit and decimal places. |
 | `entity_delete` | Remove entities nothing provides any more. |
+| `entity_used_by` | What names entities, before renaming or removing them: automations, scripts, scenes, dashboards and the energy dashboard. |
 | `icon_suggest` | Icons for an entity or for words, from the ones Home Assistant offers. |
 
 An integration may not let a device go, often only once it is gone; the tool says so and removes nothing. An entity still provided is kept: disable it, or remove its device.
 
 ## areas
 
-The places of the home and what sorts its things: areas, floors, labels and zones.
+The places of the home and what sorts its things: areas, floors, labels, zones, and the categories of automations, scripts, scenes and helpers.
 
 | Tool | What it does |
 |---|---|
@@ -101,6 +113,10 @@ The places of the home and what sorts its things: areas, floors, labels and zone
 | `zone_create` | Make a zone where it is given, with its radius and icon. |
 | `zone_update` | Rename, move or resize a zone. |
 | `zone_delete` | Remove zones. |
+| `category_list` | Categories of each page, with what is in each. |
+| `category_create` | Make a category with its icon. |
+| `category_update` | Rename a category or change its icon. |
+| `category_delete` | Remove categories; what was in them is left in none. |
 
 ## integrations
 
@@ -170,6 +186,26 @@ Read and keep calendars as the app's Calendar page does. Only calendars that all
 | `calendar_event_update` | Change an event, or for a repeating one a single time, or a time and those after it. |
 | `calendar_event_delete` | Remove an event, a single time of a repeating one, or a time and those after it. |
 
+## statistics
+
+Long-term statistics, as Developer tools > Statistics does.
+
+| Tool | What it does |
+|---|---|
+| `statistic_list` | The statistics kept, with their unit and where they come from. |
+| `statistic_get` | Statistics over a time, a value per 5 minutes, hour, day, week or month. |
+| `statistic_update` | Fix the unit a statistic is kept in, or adjust a running sum from an hour on. |
+| `statistic_delete` | Remove the statistics kept for something. |
+
+## energy
+
+The energy dashboard's settings, as Settings > Dashboards > Energy does.
+
+| Tool | What it does |
+|---|---|
+| `energy_get` | The grid, solar panels, batteries, meters and devices set up, each with what is wrong with it. |
+| `energy_update` | Replace any of those lists; the rest are kept. |
+
 ## apps
 
 Install and run the apps Home Assistant OS keeps beside Home Assistant, called add-ons before 2026, as Settings > Apps does. A Home Assistant with no Supervisor, as in a container, has none.
@@ -221,7 +257,7 @@ Run any action, as Developer tools > Actions does. `--toolsets all` leaves out `
 
 ## What is left out on purpose
 
-`server_info` and `server_update` do not say where the home is on a map, and `zone_list` does not say where each zone is. No tool needs it.
+`server_info` and `server_update` do not say where the home is on a map, and `zone_list` does not say where each zone is. No tool needs it. An undo file of the home's settings or a zone holds it, on this machine only.
 
 `integration_flow` never shows a password or a key a setup already has.
 

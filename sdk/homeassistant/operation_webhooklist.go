@@ -4,7 +4,7 @@ package homeassistant
 
 // WebhookListResponse is the result of WebhookList.
 type WebhookListResponse struct {
-	Answer []any
+	Answer []WebhookListResultItem
 }
 
 // Answered reports whether the server answered and the answer was decoded:

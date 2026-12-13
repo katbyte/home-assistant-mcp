@@ -54,7 +54,7 @@ func WithAnswers(heard func(method string, answer json.RawMessage)) Option {
 }
 
 // ReadsOnly has the connection refuse, unsent, every command isRead does not say changes nothing: homeassistant.IsRead is the generated
-// client's word on each. It is a second lock for a caller that means to change nothing, whatever code is written over the connection.
+// client's word on each. A get from the Supervisor through supervisor/api is let through as the read it is. It is a second lock for a caller that means to change nothing, whatever code is written over the connection.
 func ReadsOnly(isRead func(method string) bool) Option {
 	return func(c *Conn) { c.isRead = isRead }
 }
@@ -362,13 +362,12 @@ func (l *link) listen() {
 // client names it, and params is nothing or the one record of the command's fields, which are sent by name beside the command's own. A command
 // Home Assistant refuses is a *client.CallError, whose ErrName is the code it gave (not_found, unauthorized, invalid_format).
 func (c *Conn) Call(ctx context.Context, method string, params []any, into any) error {
-	if c.isRead != nil && !c.isRead(method) {
-		return fmt.Errorf("%s: %w", method, ErrOnlyReads)
-	}
-
 	message, err := record(method, params)
 	if err != nil {
 		return err
+	}
+	if c.isRead != nil && !c.isRead(method) && !supervisorRead(method, message) {
+		return fmt.Errorf("%s: %w", method, ErrOnlyReads)
 	}
 
 	l, err := c.connected(ctx)
@@ -419,6 +418,14 @@ func record(method string, params []any) (map[string]json.RawMessage, error) {
 	}
 
 	return message, nil
+}
+
+// supervisorRead reports whether a command only asks the Supervisor for something: supervisor/api reads with the method get and changes with
+// any other, so its name alone cannot say.
+func supervisorRead(method string, message map[string]json.RawMessage) bool {
+	var asked string
+
+	return method == "supervisor/api" && json.Unmarshal(message["method"], &asked) == nil && strings.EqualFold(asked, "get")
 }
 
 // withDeadline is the context a command waits under: its own when it sets a deadline, and DefaultCallWait when it sets none.

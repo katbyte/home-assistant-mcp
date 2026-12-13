@@ -25933,6 +25933,14 @@
         "title": "RecorderStatisticDuringPeriodResult",
         "properties": {
           "change": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "_name_": "change",
             "_required_": true
           },
@@ -26196,6 +26204,18 @@
             "type": "object",
             "title": "RecorderStatisticsDuringPeriodResultValueItem",
             "properties": {
+              "change": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "_name_": "change",
+                "_required_": false
+              },
               "end": {
                 "type": "integer",
                 "_name_": "end",
@@ -26206,17 +26226,38 @@
                 "_required_": true
               },
               "max": {
-                "type": "number",
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
                 "_name_": "max",
                 "_required_": true
               },
               "mean": {
-                "type": "number",
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
                 "_name_": "mean",
                 "_required_": true
               },
               "min": {
-                "type": "number",
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
                 "_name_": "min",
                 "_required_": true
               },
@@ -26224,6 +26265,30 @@
                 "type": "integer",
                 "_name_": "start",
                 "_required_": true
+              },
+              "state": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "_name_": "state",
+                "_required_": false
+              },
+              "sum": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "_name_": "sum",
+                "_required_": false
               }
             }
           }
@@ -31061,7 +31126,41 @@
     "accepts": [],
     "returns": [
       {
-        "type": "array"
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "WebhookListResultItem",
+          "properties": {
+            "allowed_methods": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "_name_": "allowed_methods",
+              "_required_": true
+            },
+            "domain": {
+              "type": "string",
+              "_name_": "domain",
+              "_required_": true
+            },
+            "local_only": {
+              "type": "boolean",
+              "_name_": "local_only",
+              "_required_": true
+            },
+            "name": {
+              "type": "string",
+              "_name_": "name",
+              "_required_": true
+            },
+            "webhook_id": {
+              "type": "string",
+              "_name_": "webhook_id",
+              "_required_": true
+            }
+          }
+        }
       }
     ],
     "source": "homeassistant/components/webhook/__init__.py:269"

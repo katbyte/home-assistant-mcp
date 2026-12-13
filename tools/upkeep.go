@@ -97,9 +97,8 @@ func registerUpkeepTools(r *registry) {
 		Update  updateOut `json:"update"  jsonschema:"the update read back afterwards; with a dry run, as it is now"`
 	}
 	add(r, writeTool, &mcp.Tool{
-		Name: "update_install",
-		Description: "Install an update, as Settings > Updates does: the newest version, or one asked for, with a backup first where it offers one. " +
-			"Waits for it to finish. An update of Home Assistant itself restarts it. Answers the update read back afterwards.",
+		Name:        "update_install",
+		Description: "Install an update, as Settings > Updates does: the newest version, or one asked for, with a backup first where it offers one. Waits for it to finish. An update of Home Assistant itself restarts it. Answers the update read back afterwards.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in installIn) (*mcp.CallToolResult, updateAnswer, error) {
 		s, err := r.updateAsked(ctx, in.Update)
 		if err != nil {
@@ -154,9 +153,8 @@ func registerUpkeepTools(r *registry) {
 		dryRunIn
 	}
 	add(r, writeTool, &mcp.Tool{
-		Name: "update_skip",
-		Description: "Skip the newest version of an update, as Settings > Updates does, so it is not offered until a newer one is out; or stop skipping " +
-			"it. Answers the update read back afterwards.",
+		Name:        "update_skip",
+		Description: "Skip the newest version of an update, as Settings > Updates does, so it is not offered until a newer one is out; or stop skipping it. Answers the update read back afterwards.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in skipIn) (*mcp.CallToolResult, updateAnswer, error) {
 		s, err := r.updateAsked(ctx, in.Update)
 		if err != nil {
@@ -203,9 +201,8 @@ func registerUpkeepTools(r *registry) {
 		Repair  repairRow `json:"repair"  jsonschema:"the repair read back afterwards; with a dry run, as it is now"`
 	}
 	add(r, writeTool, &mcp.Tool{
-		Name: "repair_ignore",
-		Description: "Ignore a repair, as its Ignore button on Settings > Repairs does, so it is no longer listed unless ignored ones are asked for; or " +
-			"stop ignoring it. Answers the repair read back afterwards.",
+		Name:        "repair_ignore",
+		Description: "Ignore a repair, as its Ignore button on Settings > Repairs does, so it is no longer listed unless ignored ones are asked for; or stop ignoring it. Answers the repair read back afterwards.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in ignoreIn) (*mcp.CallToolResult, ignoreOut, error) {
 		find := func() (repairRow, error) {
 			rows, err := r.repairs(ctx)

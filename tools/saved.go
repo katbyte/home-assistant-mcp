@@ -165,6 +165,9 @@ func (r *registry) readSaved(ctx context.Context, k *savedKind, key string) (jso
 
 // writeSaved writes a config to the file under a key, and Home Assistant reads the file again before it answers.
 func (r *registry) writeSaved(ctx context.Context, k *savedKind, key string, config map[string]any) error {
+	if err := r.keepSaved(ctx, k, key, config); err != nil {
+		return err
+	}
 	raw, err := json.Marshal(config)
 	if err != nil {
 		return err
@@ -198,6 +201,10 @@ func refusedSaving(k *savedKind, err error) error {
 
 // dropSaved removes what the file holds under a key, and Home Assistant stops running it before it answers.
 func (r *registry) dropSaved(ctx context.Context, k *savedKind, key string) error {
+	if err := r.keepSaved(ctx, k, key, nil); err != nil {
+		return err
+	}
+
 	var err error
 	switch k {
 	case automations:

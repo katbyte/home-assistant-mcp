@@ -143,9 +143,8 @@ func (r *registry) logLevelOf(ctx context.Context, integration string) (string, 
 
 func registerSystemTools(r *registry) {
 	add(r, readTool, &mcp.Tool{
-		Name: "server_check",
-		Description: "Check the configuration files, as Developer tools > YAML does before a restart: whether they are valid, what makes them not, and what " +
-			"they warn of. Changes nothing.",
+		Name:        "server_check",
+		Description: "Check the configuration files, as Developer tools > YAML does before a restart: whether they are valid, what makes them not, and what they warn of. Changes nothing.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, _ struct{}) (*mcp.CallToolResult, configChecked, error) {
 		checked, err := r.configCheck(ctx)
 
@@ -157,9 +156,8 @@ func registerSystemTools(r *registry) {
 		dryRunIn
 	}
 	add(r, writeTool, &mcp.Tool{
-		Name: "server_reload",
-		Description: "Reload what configuration.yaml sets up, without a restart, as Developer tools > YAML does: all of it, or the parts named. The " +
-			"configuration is checked first, and nothing is reloaded when it is not valid; server_check says why.",
+		Name:        "server_reload",
+		Description: "Reload what configuration.yaml sets up, without a restart, as Developer tools > YAML does: all of it, or the parts named. The configuration is checked first, and nothing is reloaded when it is not valid; server_check says why.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in reloadIn) (*mcp.CallToolResult, removedOut, error) {
 		out := removedOut{Changes: []string{}}
 		parts, err := r.reloadables(ctx)
@@ -218,9 +216,8 @@ func registerSystemTools(r *registry) {
 		SafeMode bool     `json:"safe_mode,omitempty" jsonschema:"it came back in safe mode"`
 	}
 	add(r, writeTool, &mcp.Tool{
-		Name: "server_restart",
-		Description: "Restart Home Assistant, as Settings > System > Restart does, and wait up to five minutes for it to come back. The configuration " +
-			"is checked first, and it is not restarted when it is not valid; server_check says why. Everything it runs stops while it restarts.",
+		Name:        "server_restart",
+		Description: "Restart Home Assistant, as Settings > System > Restart does, and wait up to five minutes for it to come back. The configuration is checked first, and it is not restarted when it is not valid; server_check says why. Everything it runs stops while it restarts.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in restartIn) (*mcp.CallToolResult, restartOut, error) {
 		out := restartOut{Changed: true}
 		if err := r.refuseBroken(ctx, "restarted"); err != nil {
@@ -281,14 +278,14 @@ func registerSystemTools(r *registry) {
 		Changed  bool        `json:"changed"  jsonschema:"something was changed; with a dry run, something would be"`
 		Changes  []string    `json:"changes"`
 		Settings settingsOut `json:"settings" jsonschema:"the home's settings read back afterwards, where it is left out; with a dry run, as they are now"`
+		undoOut
 	}
 	settingsOf := func(c *homeassistant.GetConfigResult) settingsOut {
 		return settingsOut{Name: c.LocationName, UnitSystem: unitSystemOf(c.UnitSystem), TimeZone: c.TimeZone, Currency: c.Currency, Country: c.Country, Language: c.Language, InternalURL: text(c.InternalUrl), ExternalURL: text(c.ExternalUrl)}
 	}
 	add(r, writeTool, &mcp.Tool{
-		Name: "server_update",
-		Description: "Change the home's settings, as Settings > System > General does: its name, where it is, its units, time zone, currency, country, " +
-			"language and addresses. Settings not given are kept. Answers the settings read back afterwards; where it is on a map is never said back.",
+		Name:        "server_update",
+		Description: "Change the home's settings, as Settings > System > General does: its name, where it is, its units, time zone, currency, country, language and addresses. Settings not given are kept. Answers the settings read back afterwards; where it is on a map is never said back.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in serverIn) (*mcp.CallToolResult, serverOut, error) {
 		if in == (serverIn{dryRunIn: in.dryRunIn, UpdateUnits: in.UpdateUnits}) {
 			return nil, serverOut{}, errors.New("nothing was given to change")
@@ -347,6 +344,9 @@ func registerSystemTools(r *registry) {
 		done := &changes{dry: in.DryRun}
 		out := serverOut{Settings: settingsOf(now)}
 		if len(said) > 0 && done.did("%s", strings.Join(said, ", ")) {
+			if err := r.keep(ctx, "server", "core", "server"); err != nil {
+				return nil, out, err
+			}
 			if _, err := r.ha.ConfigCore.Update(ctx, fields); err != nil {
 				return nil, out, fmt.Errorf("changing the settings: %w", err)
 			}
@@ -375,9 +375,8 @@ func registerSystemTools(r *registry) {
 		Level   string   `json:"level"   jsonschema:"the level it logs at, read back afterwards, which is warning by default; with a dry run, as it is now"`
 	}
 	add(r, writeTool, &mcp.Tool{
-		Name: "log_level",
-		Description: "Set how much one integration logs, as its page's Enable debug logging does: debug while chasing a problem, then default to put it " +
-			"back. What it logs is in log_list.",
+		Name:        "log_level",
+		Description: "Set how much one integration logs, as its page's Enable debug logging does: debug while chasing a problem, then default to put it back. What it logs is in log_list.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in levelIn) (*mcp.CallToolResult, levelOut, error) {
 		level := strings.ToLower(in.Level)
 		if _, ok := logLevels[level]; !ok {

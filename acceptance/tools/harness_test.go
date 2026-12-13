@@ -28,6 +28,8 @@ var (
 	// planting is a connection of the suite's own for making what a test needs and checking what a tool said, apart from the tools' one
 	planting *homeassistantws.Conn
 	ha       *homeassistantclient.Client
+	// undos is the folder the suite's changes keep their undo files in, removed when it ends
+	undos string
 )
 
 // runSuite connects to the Home Assistant, runs the tests and holds the run to having called every tool and shown no secret, returning
@@ -50,6 +52,7 @@ func runSuite(m *testing.M) int {
 
 	code := m.Run()
 	removeBinary()
+	_ = os.RemoveAll(undos)
 
 	// every registered tool must have answered something above, not only refused it. Only a whole run can say that, so a -run or -skip
 	// filter skips the check
@@ -108,7 +111,11 @@ func start(ctx context.Context) (*homeassistantws.Conn, error) {
 
 	// all leaves out running actions and restoring backups, which are asked for by name. With no Supervisor the app tools only refuse, so
 	// they are left out here, where every tool must answer, and the apps journey asks for them on their own
-	everything := tools.Options{Toolsets: []string{registry.All, "actions", "backups"}, EnableWrite: true, EnableDelete: true}
+	// every change keeps an undo file, so every journey also holds keeping them to never getting in a change's way
+	if undos, err = os.MkdirTemp("", "home-assistant-mcp-undos-"); err != nil {
+		return nil, err
+	}
+	everything := tools.Options{Toolsets: []string{registry.All, "actions", "backups"}, EnableWrite: true, EnableDelete: true, Undo: true, UndoDir: undos}
 	if testenv.App() == "" {
 		everything.Deny = []string{"app_*"}
 	}

@@ -314,4 +314,16 @@ func TestAConnectionThatOnlyReadsRefusesAChangeWithoutSendingIt(t *testing.T) {
 	if sent := home.Sent("config/device_registry/update"); len(sent) != 0 {
 		t.Fatal("the change was sent to the Home Assistant before it was refused")
 	}
+
+	// the Supervisor is read and changed by the one command, and only a get reads
+	home.Answer("supervisor/api", map[string]any{"addons": []any{}})
+	if err := conn.Call(t.Context(), "supervisor/api", []any{map[string]any{"endpoint": "/addons", "method": "get"}}, nil); err != nil {
+		t.Fatalf("a get from the Supervisor on a connection that only reads: %v", err)
+	}
+	if err := conn.Call(t.Context(), "supervisor/api", []any{map[string]any{"endpoint": "/addons/x/restart", "method": "post"}}, nil); !errors.Is(err, homeassistantws.ErrOnlyReads) {
+		t.Fatalf("a post to the Supervisor on a connection that only reads = %v, want it refused", err)
+	}
+	if sent := home.Sent("supervisor/api"); len(sent) != 1 {
+		t.Fatalf("the Supervisor was sent %d commands, want only the get", len(sent))
+	}
 }

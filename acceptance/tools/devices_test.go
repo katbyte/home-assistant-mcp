@@ -112,7 +112,7 @@ func TestJourneyADeviceAndItsEntitiesAreTidiedAndRemoved(t *testing.T) {
 	}
 
 	// hidden from Assist and the dashboards, a dry run first, and shown again
-	if dry := call(t, "entity_update", map[string]any{"entities": []any{renamed}, "voice": false, "hidden": true, "dry_run": true}); !strings.HasPrefix(changesOf(dry), "would have ") || acctest.Rows(t, dry["entities"], "entities")[0]["hidden_by"] != nil {
+	if dry := call(t, "entity_update", map[string]any{"entities": []any{renamed}, "voice": false, "hidden": true, "dry_run": true}); !strings.HasPrefix(changesOf(dry), renamed+": would have hidden it") || acctest.Rows(t, dry["entities"], "entities")[0]["hidden_by"] != nil {
 		t.Errorf("a dry run of hiding it answered %v", dry)
 	}
 	hidden := acctest.Rows(t, call(t, "entity_update", map[string]any{"entities": []any{renamed}, "voice": false, "hidden": true})["entities"], "entities")[0]

@@ -33,6 +33,10 @@ const (
 	sweepIssue      = "bad_psu"
 	sweepEnglish    = "en"
 	sweepStatistic  = "kitchen_sink:temperature_outdoor"
+	// sweepSumStatistic is one that adds up, so a read of it answers a sum and a change, which one of a temperature leaves empty, and
+	// sweepMeterStatistic one Home Assistant records from a meter, which answers the meter's reading as its state too
+	sweepSumStatistic   = "kitchen_sink:energy_consumption_kwh"
+	sweepMeterStatistic = "sensor.total_energy_kwh"
 )
 
 // with is a case that asks a command with the fields given.
@@ -197,7 +201,7 @@ func sweepCases(t *testing.T, conn *homeassistantws.Conn, ha *homeassistantclien
 		"ManifestGet":                               with(homeassistant.ManifestGetFields{Integration: "light"}),
 		"MediaPlayerBrowseMedia":                    with(homeassistant.MediaPlayerBrowseMediaFields{EntityId: sweepBrowser}),
 		"NumberDeviceClassConvertibleUnits":         with(homeassistant.NumberDeviceClassConvertibleUnitsFields{DeviceClass: "temperature"}),
-		"RecorderStatisticsDuringPeriod":            with(homeassistant.RecorderStatisticsDuringPeriodFields{StartTime: p.longAgo, Period: "hour", StatisticIds: []string{sweepStatistic}}),
+		"RecorderStatisticsDuringPeriod":            with(homeassistant.RecorderStatisticsDuringPeriodFields{StartTime: p.longAgo, Period: "hour", StatisticIds: []string{sweepStatistic, sweepSumStatistic, sweepMeterStatistic}, Types: []string{"change", "last_reset", "max", "mean", "min", "state", "sum"}}),
 		"RecorderStatisticDuringPeriod":             with(homeassistant.RecorderStatisticDuringPeriodFields{StatisticId: sweepStatistic}),
 		"ScriptConfig":                              with(homeassistant.ScriptConfigFields{EntityId: sweepScript}),
 		"SearchRelated":                             with(homeassistant.SearchRelatedFields{ItemType: "entity", ItemId: sweepLight}),

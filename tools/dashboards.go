@@ -107,6 +107,9 @@ func (r *registry) boardConfig(ctx context.Context, b *board) (config map[string
 
 // saveBoard replaces what is saved for a dashboard.
 func (r *registry) saveBoard(ctx context.Context, b *board, config map[string]any) error {
+	if err := r.keepBoard(ctx, b.UrlPath); err != nil {
+		return err
+	}
 	if _, err := r.ha.LovelaceConfig.Save(ctx, homeassistant.LovelaceConfigSaveFields{Config: config, UrlPath: b.url()}); err != nil {
 		return fmt.Errorf("saving the dashboard %s: %w", b.Title, err)
 	}
@@ -354,7 +357,7 @@ func typeOf(card any) string {
 // boardChanges says how one dashboard's config differs from another: views added, changed and removed, and its other parts changed.
 func boardChanges(b *board, before map[string]any, saved bool, after map[string]any) []string {
 	if !saved {
-		return []string{fmt.Sprintf("took over %s from Home Assistant, with %d views", b.Title, len(viewsOf(after)))}
+		return []string{fmt.Sprintf("took over %s from Home Assistant, with %s", b.Title, many(len(viewsOf(after)), "view", "views"))}
 	}
 
 	// what tells a view apart from one save to the next: its path, else its title, else its place, which also tells a second of one name
@@ -500,6 +503,7 @@ type boardOut struct {
 	Changed   bool         `json:"changed"   jsonschema:"something was changed; with a dry run, something would be"`
 	Changes   []string     `json:"changes"`
 	Dashboard dashboardOut `json:"dashboard" jsonschema:"the dashboard read back afterwards; with a dry run, as it is now"`
+	undoOut
 }
 
 // boardBack is a dashboard and its views read back.
@@ -549,6 +553,9 @@ func registerDashboardWriteTools(r *registry) {
 		done := &changes{dry: in.DryRun}
 		out := boardOut{Changed: true, Dashboard: dashboardOut{URL: url, Title: title, Icon: in.Icon, Sidebar: *fields.ShowInSidebar, AdminOnly: in.AdminOnly, MadeBy: "Home Assistant", Views: []viewOut{}}}
 		if done.did("made the dashboard %s at /%s", title, url) {
+			if err := r.keepBoard(ctx, url); err != nil {
+				return nil, out, err
+			}
 			if _, err := r.ha.LovelaceDashboards.Create(ctx, fields); err != nil {
 				return nil, out, fmt.Errorf("making the dashboard %s: %w", title, err)
 			}
@@ -604,7 +611,10 @@ func registerDashboardWriteTools(r *registry) {
 
 		done := &changes{dry: in.DryRun}
 		var out boardOut
-		if len(said) > 0 && done.did("%s: %s", b.Title, strings.Join(said, ", ")) {
+		if len(said) > 0 && done.didTo(b.Title, said) {
+			if err := r.keepBoard(ctx, b.UrlPath); err != nil {
+				return nil, out, err
+			}
 			if _, err := r.ha.LovelaceDashboards.Update(ctx, fields); err != nil {
 				return nil, out, fmt.Errorf("changing the dashboard %s: %w", b.Title, err)
 			}
@@ -629,6 +639,7 @@ func registerDashboardWriteTools(r *registry) {
 		Changes   []string     `json:"changes"`
 		Dashboard dashboardOut `json:"dashboard" jsonschema:"the dashboard read back afterwards; with a dry run, as it is now"`
 		Cards     []cardOut    `json:"cards"     jsonschema:"each card and where it is, read back afterwards"`
+		undoOut
 	}
 	add(r, writeTool, &mcp.Tool{
 		Name:        "dashboard_save",
@@ -734,6 +745,9 @@ func registerDashboardWriteTools(r *registry) {
 		for _, b := range gone {
 			if b.standIn {
 				if done.did("removed the cards saved for the Overview, which Home Assistant makes itself again") {
+					if err := r.keepBoard(ctx, b.UrlPath); err != nil {
+						return nil, out, err
+					}
 					if _, err := r.ha.LovelaceConfig.Delete(ctx, homeassistant.LovelaceConfigDeleteFields{}); err != nil {
 						return nil, out, fmt.Errorf("removing the Overview's cards: %w", err)
 					}
@@ -742,6 +756,9 @@ func registerDashboardWriteTools(r *registry) {
 				continue
 			}
 			if done.did("removed the dashboard %s at /%s", b.Title, b.UrlPath) {
+				if err := r.keepBoard(ctx, b.UrlPath); err != nil {
+					return nil, out, err
+				}
 				if _, err := r.ha.LovelaceDashboards.Delete(ctx, homeassistant.LovelaceDashboardsDeleteFields{DashboardId: b.Id}); err != nil {
 					return nil, out, fmt.Errorf("removing the dashboard %s: %w", b.Title, err)
 				}
@@ -759,6 +776,7 @@ type cardsOut struct {
 	Changes []string         `json:"changes"`
 	Cards   []cardOut        `json:"cards"             jsonschema:"the cards of each view changed and where they are, read back afterwards; with a dry run, as they are now"`
 	Removed []map[string]any `json:"removed,omitempty" jsonschema:"each card removed, as it was, to add back with dashboard_card_add"`
+	undoOut
 }
 
 // cardsIn is where a card tool works: a dashboard, one of its views, and in a sections view one of its sections.

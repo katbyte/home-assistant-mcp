@@ -332,10 +332,7 @@ func settingSaid(name string, value any) string {
 }
 
 // helperSettings describes the settings each kind of helper takes, for the tools that make and change them.
-const helperSettings = "by kind: toggle initial (true or false; left out, it keeps its state over a restart); number min and max (needed), step, initial, " +
-	"mode (slider or box), unit_of_measurement, device_class; dropdown options (needed, a list), initial; text min and max (its length), initial, pattern, " +
-	"mode (text or password), unit_of_measurement; datetime has_date, has_time, initial; counter initial, minimum, maximum, step, restore; timer " +
-	"duration (00:05:00), restore; schedule monday to sunday, each a list of {from, to, data} as {from: 07:00:00, to: 09:00:00}; button none"
+const helperSettings = "by kind: toggle initial (true or false; left out, it keeps its state over a restart); number min and max (needed), step, initial, mode (slider or box), unit_of_measurement, device_class; dropdown options (needed, a list), initial; text min and max (its length), initial, pattern, mode (text or password), unit_of_measurement; datetime has_date, has_time, initial; counter initial, minimum, maximum, step, restore; timer duration (00:05:00), restore; schedule monday to sunday, each a list of {from, to, data} as {from: 07:00:00, to: 09:00:00}; button none"
 
 func registerHelperTools(r *registry) {
 	type listIn struct {
@@ -348,9 +345,8 @@ func registerHelperTools(r *registry) {
 		pageOut
 	}
 	add(r, readTool, &mcp.Tool{
-		Name: "helper_list",
-		Description: "List the helpers made in the app: toggles, buttons, numbers, dropdowns, texts, dates and times, counters, timers and schedules, each with " +
-			"its entity, what it is now and its settings. A helper set up as an integration, such as a template, is in integration_list.",
+		Name:        "helper_list",
+		Description: "List the helpers made in the app: toggles, buttons, numbers, dropdowns, texts, dates and times, counters, timers and schedules, each with its entity, what it is now and its settings. A helper set up as an integration, such as a template, is in integration_list.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in listIn) (*mcp.CallToolResult, listOut, error) {
 		kinds, err := r.helperKindsAsked(in.Kind)
 		if err != nil {
@@ -396,11 +392,11 @@ func registerHelperTools(r *registry) {
 		Changed bool       `json:"changed"          jsonschema:"something was changed; with a dry run, something would be"`
 		Changes []string   `json:"changes"`
 		Helper  *helperOut `json:"helper,omitempty" jsonschema:"the helper as Home Assistant made it; absent with a dry run"`
+		undoOut
 	}
 	add(r, writeTool, &mcp.Tool{
-		Name: "helper_create",
-		Description: "Make a helper, as Settings > Devices & services > Helpers does: a toggle, button, number, dropdown, text, date and time, counter, " +
-			"timer or schedule, with its settings " + helperSettings + ". Answers the helper made, with its entity.",
+		Name:        "helper_create",
+		Description: "Make a helper, as Settings > Devices & services > Helpers does: a toggle, button, number, dropdown, text, date and time, counter, timer or schedule, with its settings " + helperSettings + ". Answers the helper made, with its entity.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in createIn) (*mcp.CallToolResult, createOut, error) {
 		if in.Kind == "" {
 			return nil, createOut{}, errors.New("kind is needed: toggle, button, number, dropdown, text, datetime, counter, timer or schedule")
@@ -457,6 +453,7 @@ func registerHelperTools(r *registry) {
 				if !slices.ContainsFunc(before, func(b helperRow) bool { return b.id() == row.id() }) {
 					made := h.helperOut(row)
 					out.Helper = &made
+					r.made(ctx, "helper", k.domain+"/"+row.id(), helperName(row))
 				}
 			}
 			if out.Helper == nil {
@@ -479,11 +476,11 @@ func registerHelperTools(r *registry) {
 		Changed bool      `json:"changed" jsonschema:"something was changed; with a dry run, something would be"`
 		Changes []string  `json:"changes"`
 		Helper  helperOut `json:"helper"  jsonschema:"the helper read back afterwards; with a dry run, as it is now"`
+		undoOut
 	}
 	add(r, writeTool, &mcp.Tool{
-		Name: "helper_update",
-		Description: "Change a helper made in the app: rename it, change its icon, or change its settings, as helper_create takes them. Settings not given " +
-			"are kept. Answers the helper read back afterwards.",
+		Name:        "helper_update",
+		Description: "Change a helper made in the app: rename it, change its icon, or change its settings, as helper_create takes them. Settings not given are kept. Answers the helper read back afterwards.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in updateIn) (*mcp.CallToolResult, updateOut, error) {
 		if in.Name == "" && in.Icon == "" && len(in.Settings) == 0 {
 			return nil, updateOut{}, errors.New("nothing was given to change")
@@ -539,6 +536,9 @@ func registerHelperTools(r *registry) {
 		done := &changes{dry: in.DryRun}
 		out := updateOut{Helper: h.helperOut(row)}
 		if len(said) > 0 && done.did("changed %s: %s", row.said(), strings.Join(said, ", ")) {
+			if err := r.keepHelper(ctx, row); err != nil {
+				return nil, out, err
+			}
 			if err := k.update.send(ctx, record); err != nil {
 				return nil, out, fmt.Errorf("changing %s: %w", row.said(), err)
 			}
@@ -558,9 +558,8 @@ func registerHelperTools(r *registry) {
 		dryRunIn
 	}
 	add(r, deleteTool, &mcp.Tool{
-		Name: "helper_delete",
-		Description: "Remove helpers made in the app, and their entities. Every one asked for is found before any is removed. An automation, script or " +
-			"dashboard that names one is left naming an entity that is gone.",
+		Name:        "helper_delete",
+		Description: "Remove helpers made in the app, and their entities. Every one asked for is found before any is removed. An automation, script or dashboard that names one is left naming an entity that is gone.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in deleteIn) (*mcp.CallToolResult, removedOut, error) {
 		out := removedOut{Changes: []string{}}
 		if len(in.Helpers) == 0 {
@@ -586,6 +585,9 @@ func registerHelperTools(r *registry) {
 		for _, row := range gone {
 			if !done.did("removed %s", row.said()) {
 				continue
+			}
+			if err := r.keepHelper(ctx, row); err != nil {
+				return nil, out, err
 			}
 			if err := row.kind.remove.send(ctx, map[string]any{row.kind.domain + "_id": row.id()}); err != nil {
 				return nil, out, fmt.Errorf("removing %s: %w", row.said(), err)

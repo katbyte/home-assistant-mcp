@@ -318,6 +318,7 @@ func registerAutomationTools(r *registry) {
 		State    string                 `json:"state,omitempty" jsonschema:"on or off, read back"`
 		Name     string                 `json:"name"`
 		Mode     string                 `json:"mode,omitempty"`
+		undoOut
 	}
 	add(r, writeTool, &mcp.Tool{
 		Name:        "automation_update",
@@ -375,6 +376,11 @@ func registerAutomationTools(r *registry) {
 			}
 		}
 		if turn != "" {
+			if s.key != "" {
+				if err := r.keepSaved(ctx, automations, s.key, after); err != nil {
+					return nil, out, err
+				}
+			}
 			if _, err := r.ha.Core.CallService(ctx, homeassistant.CallServiceFields{Domain: "automation", Service: turn, Target: &homeassistant.FieldsTarget{EntityId: s.entity}}); err != nil {
 				return nil, out, fmt.Errorf("turning %s %s: %w", s.entity, turn, err)
 			}
@@ -469,6 +475,7 @@ func registerAutomationTools(r *registry) {
 type removedOut struct {
 	Changed bool     `json:"changed" jsonschema:"something was changed; with a dry run, something would be"`
 	Changes []string `json:"changes"`
+	undoOut
 }
 
 // deleteSaved removes automations, scripts or scenes from their file once every one has been found and can be.

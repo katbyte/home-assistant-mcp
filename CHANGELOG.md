@@ -14,12 +14,21 @@
 - **Looking after the server.** Check, reload and restart it, change its settings and install updates with the `server` toolset.
 - **Backups.** List, make and restore them with the `backups` toolset; restoring loads only when asked for by name.
 - **Running actions.** Turn lights on, send notifications and more with the `actions` toolset, loaded only when asked for by name.
+- **Statistics.** Read long-term statistics, fix their units and sums, and remove them, with the `statistics` toolset.
+- **The energy dashboard.** Read and set it up with the `energy` toolset.
+- **Categories.** Sort automations, scripts, scenes and helpers into categories with the `areas` toolset and `entity_update`.
+- **Four more audits.** `audit_statistics`, `audit_energy`, `audit_categories`, and `audit_references` for what names an entity that is gone.
+- **Undo.** With `--undo`, each change keeps a file that `undo` puts back.
+- **Renaming an entity without breaking what uses it.** `entity_used_by` finds what names it; `update_uses` changes those to the new name.
+- **Devices that share a name.** Ask for one with its area in front, as "kitchen sink plug".
 - **SDK: one `Context` type.** `StateContext`, `CallServiceResultContext` and `TraceGetResultContext` are now `homeassistant.Context`.
 - **SDK: free-form answers kept whole.** History attributes, blueprint selectors, saved automations, scripts and scenes, and action responses keep every field.
 - **SDK: entity aliases keep the entity's own name.** It is nil in `EntityEntry.Aliases`, and can be sent back.
 - **SDK: setup and repair answers read whole.** A stopped setup keeps its `Reason`; repair placeholders can be numbers; refusals name the field.
 - **SDK: helpers hold every setting.** A schedule's days are lists of `ScheduleTime`, sent and answered.
 - **SDK: the web client can read only.** `homeassistantweb.ReadsOnly` refuses anything that changes something.
+- **SDK: a connection that only reads can read the Supervisor.** A `supervisor/api` get is let through.
+- **SDK: statistics and webhooks read whole.** Statistics answer `Change`, `State` and `Sum` as numbers; webhooks answer `WebhookListResultItem`.
 
 ## 0.1.1 (2026-12-11)
 

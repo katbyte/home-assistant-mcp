@@ -37,8 +37,14 @@ func connected(t *testing.T, home *homeassistanttest.Home) *homeassistantws.Conn
 func session(t *testing.T, home *homeassistanttest.Home) *acctest.Suite {
 	t.Helper()
 
+	return sessionWith(t, home, everything)
+}
+
+// sessionWith is a session with every tool of some options.
+func sessionWith(t *testing.T, home *homeassistanttest.Home, opts Options) *acctest.Suite {
+	t.Helper()
+
 	srv := mcp.NewServer(&mcp.Implementation{Name: "t", Version: "0"}, nil)
-	opts := everything
 	web, err := homeassistantwebclient.New(home.Address(), homeassistanttest.Token)
 	if err != nil {
 		t.Fatal(err)
@@ -113,6 +119,8 @@ func lived(t *testing.T) *homeassistanttest.Home {
 		{"entity_id": "button.identify", "state": "unknown", "attributes": map[string]any{}},
 	})
 	home.Answer("config/entity_registry/get", map[string]any{"entity_id": "switch.kettle", "aliases": []string{"the kettle"}})
+	home.Answer("config/category_registry/list", []any{})
+	home.Answer("manifest/list", []map[string]any{{"domain": "mqtt", "integration_type": "hub"}})
 	// one backup an hour old that is whole, and the next one scheduled: nothing to find
 	home.Answer("backup/info", map[string]any{
 		"backups":                         []map[string]any{{"backup_id": "b-new", "name": "Automatic backup", "date": time.Now().Add(-time.Hour).Format(time.RFC3339), "failed_agent_ids": []string{}, "failed_addons": []string{}, "failed_folders": []string{}, "agents": map[string]any{"backup.local": map[string]any{"size": 10, "protected": false}}}},

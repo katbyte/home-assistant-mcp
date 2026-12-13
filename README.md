@@ -1,6 +1,6 @@
 # home-assistant-mcp - a Home Assistant MCP server, CLI and Go SDK
 
-An MCP server for looking after a Home Assistant from an AI client such as Claude Code. It is for checking and administering a home first: what is set up, what is broken, what is unreachable, what is running low. With writes on, it also makes, fixes and runs automations, scripts and scenes, names, moves and tidies devices and entities, lays out areas, floors, labels and zones, adds and sets up integrations, makes helpers, builds dashboards, keeps to-do lists and calendars, installs and runs apps, installs updates, makes and restores backups, restarts Home Assistant, and runs any action it is asked to.
+An MCP server for looking after a Home Assistant from an AI client such as Claude Code. It is for checking and administering a home first: what is set up, what is broken, what is unreachable, what is running low. With writes on, it also makes, fixes and runs automations, scripts and scenes, names, moves and tidies devices and entities, lays out areas, floors, labels, zones and categories, adds and sets up integrations, makes helpers, builds dashboards, keeps to-do lists and calendars, fixes statistics, sets up the energy dashboard, installs and runs apps, installs updates, makes and restores backups, restarts Home Assistant, and runs any action it is asked to. With `--undo` as well, most changes can be put back.
 
 It only reads unless told otherwise. Every tool is tested against a real Home Assistant.
 
@@ -34,16 +34,18 @@ Use an administrator's token. Home Assistant refuses other users most of what th
 
 | Toolset | Tools | For |
 |---|---|---|
-| `core` | 9 | which Home Assistant this is, its integrations, devices, entities and areas, the repairs it has raised and the errors it has logged |
-| `audit` | 10 | finding what is wrong; each only reports |
+| `core` | 10 | which Home Assistant this is, its integrations, devices, entities and areas, the repairs it has raised and the errors it has logged, and with writes on undoing a change |
+| `audit` | 14 | finding what is wrong; each only reports |
 | `automations` | 22 | automations, scripts, scenes and blueprints: read them, trace their runs, check them, and with writes on make, fix, run and remove them |
-| `devices` | 5 | with writes on, name, move, label, enable and disable devices and entities, give them icons, and remove what is left behind |
-| `areas` | 15 | areas, floors, labels and zones: list them, and with writes on make, change and remove them |
+| `devices` | 6 | find what uses an entity, and with writes on, name, move, label, enable and disable devices and entities, give them icons, and remove what is left behind |
+| `areas` | 19 | areas, floors, labels, zones and categories: list them, and with writes on make, change and remove them |
 | `integrations` | 8 | what was found to set up, and with writes on add integrations by answering their questions, change their options, and enable, reload, ignore and remove them |
 | `helpers` | 4 | the toggles, numbers, dropdowns, counters, timers, schedules and other helpers, and with writes on make, change and remove them |
 | `dashboards` | 10 | dashboards and their cards: read them, and with writes on make, change and remove them, a view or a card at a time |
 | `todos` | 6 | the to-do lists and their items, and with writes on add, change, tick off, move and remove items |
 | `calendars` | 5 | the calendars and their events, and with writes on make, change and remove events |
+| `statistics` | 4 | the long-term statistics, and with writes on fix their units and sums or remove them |
+| `energy` | 2 | the energy dashboard's settings, and with writes on set it up |
 | `apps` | 8 | the apps Home Assistant OS runs, once called add-ons: read them and their logs, and with writes on install, set up, start, stop and remove them |
 | `server` | 8 | check the configuration, and with writes on reload or restart, change the home's settings, turn on debug logging, install or skip updates and ignore repairs |
 | `backups` | 3 | the backups, and with writes on make one; restoring one needs deletes on, and `all` does not bring it |
@@ -64,8 +66,12 @@ Use an administrator's token. Home Assistant refuses other users most of what th
 | `audit_batteries` | batteries under 20 percent, or under the level you give |
 | `audit_updates` | updates that are waiting |
 | `audit_automations` | automations that did not load, are turned off, or never ran |
+| `audit_references` | automations, scripts, scenes and dashboards that name an entity that is gone |
 | `audit_backups` | no backup, an old one, or one that failed |
 | `audit_names` | devices with no name, and names with stray spaces |
+| `audit_statistics` | statistics Home Assistant stopped keeping or cannot keep |
+| `audit_energy` | what the energy dashboard cannot use, and a device counted twice |
+| `audit_categories` | empty categories, and things in none |
 
 An audit reports and leaves the judgement to whoever asked. [docs/audits.md](docs/audits.md) says what each check means.
 
@@ -79,9 +85,11 @@ Each is a flag, an environment variable, or a line in `~/.home-assistant-mcp` (o
 | `--token` | `HOME_ASSISTANT_TOKEN` | the long-lived access token |
 | `--enable-write` | `HOME_ASSISTANT_ENABLE_WRITE` | register tools that change something |
 | `--enable-delete` | `HOME_ASSISTANT_ENABLE_DELETE` | register tools that delete; needs `--enable-write` |
-| `--toolsets` | `HOME_ASSISTANT_TOOLSETS` | which groups to load: `all`, `core`, `audit`, `automations`, `devices`, `areas`, `integrations`, `helpers`, `dashboards`, `todos`, `calendars`, `apps`, `server`, `backups`, `actions`, or a family such as `script` |
+| `--toolsets` | `HOME_ASSISTANT_TOOLSETS` | which groups to load: `all`, `core`, `audit`, `automations`, `devices`, `areas`, `integrations`, `helpers`, `dashboards`, `todos`, `calendars`, `statistics`, `energy`, `apps`, `server`, `backups`, `actions`, or a family such as `script` |
 | `--allow-tools` | `HOME_ASSISTANT_ALLOW_TOOLS` | tools to add by name or pattern |
 | `--deny-tools` | `HOME_ASSISTANT_DENY_TOOLS` | tools to leave out |
+| `--undo` | `HOME_ASSISTANT_UNDO` | keep what each change changes in a file, which `undo` puts back; needs `--enable-write` |
+| `--undo-dir` | `HOME_ASSISTANT_UNDO_DIR` | where those files go, `~/.local/state/home-assistant-mcp/undos` by default |
 | `--listen` | `HOME_ASSISTANT_LISTEN` | serve over HTTP at this address in place of stdio |
 | `--auth-token` | `HOME_ASSISTANT_AUTH_TOKEN` | the bearer token HTTP clients must send |
 

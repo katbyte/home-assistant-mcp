@@ -226,7 +226,7 @@ func TestDashboardsAreMadeChangedSavedAndRemoved(t *testing.T) {
 
 	// the Overview taken over is saved with no url, as Home Assistant keeps it
 	over := map[string]any{"views": []any{map[string]any{"title": "Home", "cards": []any{map[string]any{"type": "tile", "entity": "sun.sun"}}}}}
-	if dry := s.Call(t, "dashboard_save", map[string]any{"dashboard": "lovelace", "config": over, "dry_run": true}); changesSaid(t, dry) != "would have taken over Overview from Home Assistant, with 1 views" || len(home.Sent("lovelace/config/save")) != 0 {
+	if dry := s.Call(t, "dashboard_save", map[string]any{"dashboard": "lovelace", "config": over, "dry_run": true}); changesSaid(t, dry) != "would have taken over Overview from Home Assistant, with 1 view" || len(home.Sent("lovelace/config/save")) != 0 {
 		t.Errorf("a dry run of taking over the Overview answered %v", dry)
 	}
 	taken := s.Call(t, "dashboard_save", map[string]any{"dashboard": "lovelace", "config": over})

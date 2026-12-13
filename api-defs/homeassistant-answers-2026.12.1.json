@@ -10465,6 +10465,12 @@
           "object"
         ],
         "fields": {
+          "change": {
+            "kinds": [
+              "number"
+            ],
+            "null": true
+          },
           "end": {
             "kinds": [
               "integer"
@@ -10476,24 +10482,44 @@
           "max": {
             "kinds": [
               "number"
-            ]
+            ],
+            "null": true
           },
           "mean": {
             "kinds": [
               "number"
-            ]
+            ],
+            "null": true
           },
           "min": {
             "kinds": [
               "number"
-            ]
+            ],
+            "null": true
           },
           "start": {
             "kinds": [
               "integer"
             ]
+          },
+          "state": {
+            "kinds": [
+              "number"
+            ],
+            "null": true
+          },
+          "sum": {
+            "kinds": [
+              "number"
+            ],
+            "null": true
           }
-        }
+        },
+        "optional": [
+          "change",
+          "state",
+          "sum"
+        ]
       }
     }
   },
@@ -12625,7 +12651,44 @@
   "webhook/list": {
     "kinds": [
       "array"
-    ]
+    ],
+    "items": {
+      "kinds": [
+        "object"
+      ],
+      "fields": {
+        "allowed_methods": {
+          "kinds": [
+            "array"
+          ],
+          "items": {
+            "kinds": [
+              "string"
+            ]
+          }
+        },
+        "domain": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "local_only": {
+          "kinds": [
+            "boolean"
+          ]
+        },
+        "name": {
+          "kinds": [
+            "string"
+          ]
+        },
+        "webhook_id": {
+          "kinds": [
+            "string"
+          ]
+        }
+      }
+    }
   },
   "zone/create": {
     "kinds": [

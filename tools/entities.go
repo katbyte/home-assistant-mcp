@@ -66,6 +66,8 @@ func (r *registry) exposed(ctx context.Context) (map[string]bool, error) {
 
 // entityChange is what one entity is to be sent, and what is said of it.
 type entityChange struct {
+	// key is the id Home Assistant keeps the entity by, which stays when its entity_id is changed
+	key    string
 	fields homeassistant.ConfigEntityRegistryUpdateFields
 	send   bool
 	voice  *bool
@@ -118,35 +120,40 @@ func options(e *homeassistant.EntityEntry, domain string) map[string]any {
 
 func registerEntityWriteTools(r *registry) {
 	type updateIn struct {
-		Entities     []string `json:"entities"                jsonschema:"the entities to change, by entity_id: one, or several to move, label, show, hide, enable or disable together"`
-		Name         string   `json:"name,omitempty"          jsonschema:"a new name, for one entity"`
-		ResetName    bool     `json:"reset_name,omitempty"    jsonschema:"go back to the name its integration gives it"`
-		EntityID     string   `json:"entity_id,omitempty"     jsonschema:"a new entity_id, for one entity; automations and dashboards that name the old one are not changed"`
-		Icon         string   `json:"icon,omitempty"          jsonschema:"an icon such as mdi:lamp; icon_suggest finds one"`
-		ResetIcon    bool     `json:"reset_icon,omitempty"    jsonschema:"go back to the icon its integration gives it"`
-		Area         string   `json:"area,omitempty"          jsonschema:"an area to put them in apart from their device, by name or area_id; device to follow their device's area again"`
-		AddLabels    []string `json:"add_labels,omitempty"    jsonschema:"labels to put on them, by id or name"`
-		RemoveLabels []string `json:"remove_labels,omitempty" jsonschema:"labels to take off them, by id or name"`
-		Aliases      []string `json:"aliases,omitempty"       jsonschema:"for one entity, the other names a voice assistant knows it by, in place of the ones it has; an empty list for none. Its own name stays one"`
-		Voice        *bool    `json:"voice,omitempty"         jsonschema:"whether Assist, the voice assistant, may see and control them"`
-		Enabled      *bool    `json:"enabled,omitempty"       jsonschema:"false disables them, so they have no state; true enables them again"`
-		Hidden       *bool    `json:"hidden,omitempty"        jsonschema:"true hides them from the dashboards made for you, false shows them"`
-		DeviceClass  string   `json:"device_class,omitempty"  jsonschema:"what kind of thing they are, such as door or window for a binary sensor; it changes how they are shown"`
-		Unit         string   `json:"unit,omitempty"          jsonschema:"for sensors, the unit to show them in, converted by Home Assistant, such as °F or kWh"`
-		Precision    *int     `json:"precision,omitempty"     jsonschema:"for sensors, how many decimal places to show"`
+		Entities      []string `json:"entities"                  jsonschema:"the entities to change, by entity_id: one, or several to move, label, show, hide, enable or disable together"`
+		Name          string   `json:"name,omitempty"            jsonschema:"a new name, for one entity"`
+		ResetName     bool     `json:"reset_name,omitempty"      jsonschema:"go back to the name its integration gives it"`
+		EntityID      string   `json:"entity_id,omitempty"       jsonschema:"a new entity_id, for one entity; what names the old one is changed only with update_uses"`
+		ResetEntityID bool     `json:"reset_entity_id,omitempty" jsonschema:"give them the entity_id Home Assistant makes from their area, device and name, as the app's Recreate entity ID does; what names the old one is changed only with update_uses"`
+		UpdateUses    bool     `json:"update_uses,omitempty"     jsonschema:"with entity_id or reset_entity_id, also change what names an old entity_id to name the new one: automations, scripts and scenes saved in the app, saved dashboards and the energy dashboard, as entity_used_by finds them"`
+		Icon          string   `json:"icon,omitempty"            jsonschema:"an icon such as mdi:lamp; icon_suggest finds one"`
+		ResetIcon     bool     `json:"reset_icon,omitempty"      jsonschema:"go back to the icon its integration gives it"`
+		Area          string   `json:"area,omitempty"            jsonschema:"an area to put them in apart from their device, by name or area_id; device to follow their device's area again"`
+		Category      string   `json:"category,omitempty"        jsonschema:"for automations, scripts, scenes and helpers, the category of their page to put them in, by name or category_id; none takes them out of theirs. Not the config or diagnostic category an entity is answered with"`
+		AddLabels     []string `json:"add_labels,omitempty"      jsonschema:"labels to put on them, by id or name"`
+		RemoveLabels  []string `json:"remove_labels,omitempty"   jsonschema:"labels to take off them, by id or name"`
+		Aliases       []string `json:"aliases,omitempty"         jsonschema:"for one entity, the other names a voice assistant knows it by, in place of the ones it has; an empty list for none. Its own name stays one"`
+		Voice         *bool    `json:"voice,omitempty"           jsonschema:"whether Assist, the voice assistant, may see and control them"`
+		Enabled       *bool    `json:"enabled,omitempty"         jsonschema:"false disables them, so they have no state; true enables them again"`
+		Hidden        *bool    `json:"hidden,omitempty"          jsonschema:"true hides them from the dashboards made for you, false shows them"`
+		DeviceClass   string   `json:"device_class,omitempty"    jsonschema:"what kind of thing they are, such as door or window for a binary sensor; it changes how they are shown"`
+		Unit          string   `json:"unit,omitempty"            jsonschema:"for sensors, the unit to show them in, converted by Home Assistant, such as °F or kWh"`
+		Precision     *int     `json:"precision,omitempty"       jsonschema:"for sensors, how many decimal places to show"`
 		dryRunIn
 	}
 	type updateOut struct {
-		Changed  bool        `json:"changed"        jsonschema:"something was changed; with a dry run, something would be"`
+		Changed  bool        `json:"changed"             jsonschema:"something was changed; with a dry run, something would be"`
 		Changes  []string    `json:"changes"`
-		Entities []entityOut `json:"entities"       jsonschema:"each entity read back afterwards, by its entity_id now; with a dry run, as it is now"`
+		Entities []entityOut `json:"entities"            jsonschema:"each entity read back afterwards, by its entity_id now; with a dry run, as it is now"`
 		Note     string      `json:"note,omitempty"`
+		UsesLeft []string    `json:"uses_left,omitempty" jsonschema:"what names an old entity_id and could not be changed with it"`
+		undoOut
 	}
 	add(r, writeTool, &mcp.Tool{
 		Name:        "entity_update",
-		Description: "Change entities as the entity settings in the app do: rename one or change its entity_id, give it an icon, an area apart from its device, labels, or other names for voice, let Assist see it or not, enable, disable, hide or show it, or change how a sensor is shown: its device class, unit and decimal places. Answers each entity read back afterwards.",
+		Description: "Change entities as the entity settings in the app do: rename one, change its entity_id or give it back the one Home Assistant would make, and change what names it to match, give it an icon, an area apart from its device, labels, or other names for voice, put an automation, script, scene or helper in a category, let Assist see it or not, enable, disable, hide or show it, or change how a sensor is shown: its device class, unit and decimal places. Answers each entity read back afterwards.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in updateIn) (*mcp.CallToolResult, updateOut, error) {
-		if in.Name == "" && !in.ResetName && in.EntityID == "" && in.Icon == "" && !in.ResetIcon && in.Area == "" && len(in.AddLabels)+len(in.RemoveLabels) == 0 && in.Aliases == nil && in.Voice == nil && in.Enabled == nil && in.Hidden == nil && in.DeviceClass == "" && in.Unit == "" && in.Precision == nil {
+		if in.Name == "" && !in.ResetName && in.EntityID == "" && !in.ResetEntityID && in.Icon == "" && !in.ResetIcon && in.Area == "" && in.Category == "" && len(in.AddLabels)+len(in.RemoveLabels) == 0 && in.Aliases == nil && in.Voice == nil && in.Enabled == nil && in.Hidden == nil && in.DeviceClass == "" && in.Unit == "" && in.Precision == nil {
 			return nil, updateOut{}, errors.New("nothing was given to change")
 		}
 		h, err := r.home(ctx)
@@ -160,6 +167,12 @@ func registerEntityWriteTools(r *registry) {
 		n := len(entities)
 		if err := errors.Join(onlyOne(n, "a name", in.Name != "" || in.ResetName), onlyOne(n, "an entity_id", in.EntityID != ""), onlyOne(n, "a list of aliases", in.Aliases != nil)); err != nil {
 			return nil, updateOut{}, err
+		}
+		switch {
+		case in.EntityID != "" && in.ResetEntityID:
+			return nil, updateOut{}, errors.New("give a new entity_id or reset_entity_id, not both")
+		case in.UpdateUses && in.EntityID == "" && !in.ResetEntityID:
+			return nil, updateOut{}, errors.New("update_uses changes what names an entity to its new entity_id, so it goes with entity_id or reset_entity_id")
 		}
 		if in.EntityID != "" && domainOf(homeassistant.EntityID(in.EntityID)) != domainOf(entities[0].EntityId) {
 			return nil, updateOut{}, fmt.Errorf("an entity_id keeps its domain: %s can become %s.<something>, not %s", entities[0].EntityId, domainOf(entities[0].EntityId), in.EntityID)
@@ -190,6 +203,24 @@ func registerEntityWriteTools(r *registry) {
 		if err != nil {
 			return nil, updateOut{}, err
 		}
+		filed, err := r.filing(ctx, in.Category, entities)
+		if err != nil {
+			return nil, updateOut{}, err
+		}
+
+		// the entity_ids Home Assistant would make, each kept from the others asked for
+		var automatic map[string]string
+		if in.ResetEntityID {
+			ids := make([]homeassistant.EntityID, 0, n)
+			for _, e := range entities {
+				ids = append(ids, e.EntityId)
+			}
+			got, autoErr := r.ha.ConfigEntityRegistry.GetAutomaticEntityIds(ctx, homeassistant.ConfigEntityRegistryGetAutomaticEntityIdsFields{EntityIds: ids})
+			if autoErr != nil {
+				return nil, updateOut{}, fmt.Errorf("finding the entity_ids Home Assistant would make: %w", autoErr)
+			}
+			automatic = got.Answer
+		}
 
 		done := &changes{dry: in.DryRun}
 		var plans []entityChange
@@ -199,7 +230,7 @@ func registerEntityWriteTools(r *registry) {
 				return nil, updateOut{}, fmt.Errorf("reading %s: %w", listed.EntityId, readErr)
 			}
 			e := got.Answer
-			c := entityChange{fields: homeassistant.ConfigEntityRegistryUpdateFields{EntityId: e.EntityId}}
+			c := entityChange{key: e.Id, fields: homeassistant.ConfigEntityRegistryUpdateFields{EntityId: e.EntityId}}
 			note := func(said string) { c.send, c.said = true, append(c.said, said) }
 
 			switch {
@@ -210,9 +241,9 @@ func registerEntityWriteTools(r *registry) {
 				c.fields.Name = client.NullableOf(in.Name)
 				note(fmt.Sprintf("renamed it %q", in.Name))
 			}
-			if in.EntityID != "" && in.EntityID != string(e.EntityId) {
-				c.fields.NewEntityId = homeassistant.EntityID(in.EntityID)
-				note("made its entity_id " + in.EntityID)
+			if newID := cmp.Or(in.EntityID, automatic[string(e.EntityId)]); newID != "" && newID != string(e.EntityId) {
+				c.fields.NewEntityId = homeassistant.EntityID(newID)
+				note("made its entity_id " + newID)
 			}
 			switch {
 			case in.ResetIcon && e.Icon != "":
@@ -229,6 +260,17 @@ func registerEntityWriteTools(r *registry) {
 			case strings.EqualFold(in.Area, "device") && e.AreaId != "":
 				c.fields.AreaId = client.Null[homeassistant.AreaID]()
 				note("has it follow its device's area again")
+			}
+			if f, ok := filed[e.EntityId]; ok {
+				now := text(e.Categories[f.scope])
+				switch {
+				case f.category == nil && now != "":
+					c.fields.Categories = map[string]any{f.scope: nil}
+					note("took it out of its category")
+				case f.category != nil && now != f.category.CategoryId:
+					c.fields.Categories = map[string]any{f.scope: f.category.CategoryId}
+					note("put it in the category " + f.category.Name)
+				}
 			}
 			if labels, added, removed := relabelled(e.Labels, add, remove); len(added)+len(removed) > 0 {
 				if labels == nil {
@@ -273,12 +315,30 @@ func registerEntityWriteTools(r *registry) {
 			}
 
 			if len(c.said) > 0 {
-				done.did("%s: %s", e.EntityId, strings.Join(c.said, ", "))
+				done.didTo(string(e.EntityId), c.said)
 				plans = append(plans, c)
 			}
 		}
 
-		out := updateOut{Changed: len(done.said) > 0, Changes: done.list(), Entities: []entityOut{}}
+		// what names the old entity_ids, found while it still does
+		renamed := map[homeassistant.EntityID]homeassistant.EntityID{}
+		for _, c := range plans {
+			if c.fields.NewEntityId != "" {
+				renamed[c.fields.EntityId] = c.fields.NewEntityId
+			}
+		}
+		var uses []useChange
+		var usesLeft []string
+		if in.UpdateUses && len(renamed) > 0 {
+			if uses, usesLeft, err = r.usesToRename(ctx, renamed); err != nil {
+				return nil, updateOut{}, err
+			}
+			for _, u := range uses {
+				done.did("%s", u.said)
+			}
+		}
+
+		out := updateOut{Changed: len(done.said) > 0, Changes: done.list(), Entities: []entityOut{}, UsesLeft: usesLeft}
 		if in.Enabled != nil && out.Changed {
 			out.Note = "an entity enabled or disabled is set up or stopped when its integration reloads, which Home Assistant does by itself about 30 seconds later"
 		}
@@ -290,6 +350,9 @@ func registerEntityWriteTools(r *registry) {
 		if !in.DryRun {
 			for _, c := range plans {
 				id := c.fields.EntityId
+				if err := r.keepEntity(ctx, c.key, id); err != nil {
+					return nil, out, err
+				}
 				if c.voice != nil {
 					if _, err := r.ha.Homeassistant.ExposeEntity(ctx, homeassistant.HomeassistantExposeEntityFields{Assistants: []string{"conversation"}, EntityIds: []homeassistant.EntityID{id}, ShouldExpose: *c.voice}); err != nil {
 						return nil, out, fmt.Errorf("changing whether Assist sees %s: %w", id, err)
@@ -301,6 +364,14 @@ func registerEntityWriteTools(r *registry) {
 					}
 					if c.fields.NewEntityId != "" {
 						ids[slices.Index(ids, id)] = c.fields.NewEntityId
+					}
+				}
+			}
+			if len(uses) > 0 {
+				rename := renaming(renamed)
+				for _, u := range uses {
+					if err := r.rewrite(ctx, u, rename); err != nil {
+						return nil, out, err
 					}
 				}
 			}

@@ -4,10 +4,13 @@ package homeassistant
 
 // RecorderStatisticsDuringPeriodResultValueItem is the "RecorderStatisticsDuringPeriodResultValueItem" schema.
 type RecorderStatisticsDuringPeriodResultValueItem struct {
+	Change    float64   `json:"change,omitempty"`
 	End       UnixMilli `json:"end"`
 	LastReset any       `json:"last_reset"`
 	Max       float64   `json:"max"`
 	Mean      float64   `json:"mean"`
 	Min       float64   `json:"min"`
 	Start     UnixMilli `json:"start"`
+	State     float64   `json:"state,omitempty"`
+	Sum       float64   `json:"sum,omitempty"`
 }

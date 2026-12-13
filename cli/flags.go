@@ -31,6 +31,8 @@ type FlagData struct {
 	Listen       string   `mapstructure:"listen"`
 	AuthToken    string   `mapstructure:"auth-token"`
 	AllowNoAuth  bool     `mapstructure:"allow-no-auth"`
+	Undo         bool     `mapstructure:"undo"`
+	UndoDir      string   `mapstructure:"undo-dir"`
 }
 
 // configName is the settings file read from $HOME and from the working directory.
@@ -49,6 +51,8 @@ var envNames = map[string]string{
 	"listen":        "HOME_ASSISTANT_LISTEN",
 	"auth-token":    "HOME_ASSISTANT_AUTH_TOKEN",
 	"allow-no-auth": "HOME_ASSISTANT_ALLOW_NO_AUTH",
+	"undo":          "HOME_ASSISTANT_UNDO",
+	"undo-dir":      "HOME_ASSISTANT_UNDO_DIR",
 }
 
 func configureFlags(root *cobra.Command) error {
@@ -59,6 +63,8 @@ func configureFlags(root *cobra.Command) error {
 
 	pflags.Bool("enable-write", false, "register the tools that change something; without it every tool only reads")
 	pflags.Bool("enable-delete", false, "register the tools that delete as well; needs --enable-write")
+	pflags.Bool("undo", false, "have each change keep what it changed in a file first and answer the file, which the undo tool takes to put it back; needs --enable-write")
+	pflags.String("undo-dir", "", "where the undo files are kept (default ~/.local/state/home-assistant-mcp/undos)")
 	pflags.Bool("read-only", false, "register only tools that never change anything: the default, said out loud, and refused beside --enable-write")
 	pflags.StringSlice("toolsets", nil, "groups of tools to register: all, "+strings.Join(tools.ToolsetOrder, ", ")+" (core and audit by default; core is always included; all leaves out service_call and backup_restore, which actions and backups add), or a resource family like device")
 	pflags.StringSlice("allow-tools", nil, "tools to register by name, prefix globs like device_*, or the essential preset: added to the --toolsets given, or with no --toolsets the only tools registered")
@@ -185,6 +191,8 @@ func (f *FlagData) ToolOptions() (tools.Options, error) {
 		Toolsets:     sets,
 		Allow:        f.AllowTools,
 		Deny:         f.DenyTools,
+		Undo:         f.Undo,
+		UndoDir:      f.UndoDir,
 	}, nil
 }
 

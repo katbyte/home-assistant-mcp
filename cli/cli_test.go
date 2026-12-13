@@ -196,7 +196,7 @@ func TestToolsListsWhatWouldBeRegisteredWithNothingConfigured(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"core (9)", "audit (10)", "server_info", "audit_all", "19 tools: 19 read, 0 write, 0 delete", "only tools that read are listed", "toolsets: all, actions, apps, areas, audit, automations, backups, calendars, core, dashboards, devices, helpers, integrations, server, todos"} {
+	for _, want := range []string{"core (9)", "audit (14)", "server_info", "audit_all", "23 tools: 23 read, 0 write, 0 delete", "only tools that read are listed", "toolsets: all, actions, apps, areas, audit, automations, backups, calendars, core, dashboards, devices, energy, helpers, integrations, server, statistics, todos"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("tools does not say %q:\n%s", want, out)
 		}

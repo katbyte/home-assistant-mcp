@@ -463,7 +463,7 @@ func registerSetupTools(r *registry) {
 
 		done := &changes{dry: in.DryRun}
 		out := updateOut{Setup: entryOf(e)}
-		if len(said) == 0 || !done.did("%s: %s", e.Title, strings.Join(said, ", ")) {
+		if len(said) == 0 || !done.didTo(e.Title, said) {
 			out.Changed, out.Changes = len(done.said) > 0, done.list()
 
 			return nil, out, nil

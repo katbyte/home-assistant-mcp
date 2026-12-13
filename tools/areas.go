@@ -44,13 +44,22 @@ func pick[T any](kind, lister string, list []T, asked string, id, name func(*T) 
 		ids = append(ids, id(f))
 	}
 
-	return nil, fmt.Errorf("%d %ss are named %q: ask for one by its id, %s", len(found), kind, asked, strings.Join(ids, " or "))
+	return nil, fmt.Errorf("%d %s are named %q: ask for one by its id, %s", len(found), kinds(kind), asked, strings.Join(ids, " or "))
+}
+
+// kinds is more than one of a kind, as "areas" or "categories".
+func kinds(kind string) string {
+	if stem, ok := strings.CutSuffix(kind, "y"); ok {
+		return stem + "ies"
+	}
+
+	return kind + "s"
 }
 
 // picks is each one of a kind asked for, once, in the order asked.
 func picks[T any](kind, lister string, list []T, asked []string, id, name func(*T) string) ([]*T, error) {
 	if len(asked) == 0 {
-		return nil, fmt.Errorf("name the %ss, by id or name", kind)
+		return nil, fmt.Errorf("name the %s, by id or name", kinds(kind))
 	}
 
 	out := make([]*T, 0, len(asked))
@@ -211,6 +220,7 @@ func registerAreaWriteTools(r *registry) {
 		Changed bool     `json:"changed"        jsonschema:"something was changed; with a dry run, something would be"`
 		Changes []string `json:"changes"`
 		Area    *areaOut `json:"area,omitempty" jsonschema:"the area as Home Assistant made it; absent with a dry run"`
+		undoOut
 	}
 	add(r, writeTool, &mcp.Tool{
 		Name:        "area_create",
@@ -258,6 +268,7 @@ func registerAreaWriteTools(r *registry) {
 			if made.Answer == nil {
 				return nil, out, errors.New("no answer came of the area made")
 			}
+			r.madeListed(ctx, "area", string(made.Answer.AreaId), made.Answer.Name)
 			out.Area = new(h.areaOut(made.Answer))
 		}
 		out.Changes = done.list()
@@ -282,6 +293,7 @@ func registerAreaWriteTools(r *registry) {
 		Changed bool     `json:"changed" jsonschema:"something was changed; with a dry run, something would be"`
 		Changes []string `json:"changes"`
 		Area    areaOut  `json:"area"    jsonschema:"the area read back afterwards; with a dry run, as it is now"`
+		undoOut
 	}
 	add(r, writeTool, &mcp.Tool{
 		Name:        "area_update",
@@ -362,7 +374,10 @@ func registerAreaWriteTools(r *registry) {
 
 		done := &changes{dry: in.DryRun}
 		out := updateOut{Area: h.areaOut(a)}
-		if len(said) > 0 && done.did("%s: %s", a.Name, strings.Join(said, ", ")) {
+		if len(said) > 0 && done.didTo(a.Name, said) {
+			if err := r.keepListed(ctx, "area", string(a.AreaId), a.Name); err != nil {
+				return nil, out, err
+			}
 			got, err := r.ha.ConfigAreaRegistry.Update(ctx, fields)
 			if err != nil {
 				return nil, out, fmt.Errorf("changing the area %s: %w", a.Name, err)
@@ -398,6 +413,9 @@ func registerAreaWriteTools(r *registry) {
 		for _, a := range areas {
 			if !done.did("removed the area %s and left %s in no area", a.Name, h.within(a.AreaId)) {
 				continue
+			}
+			if err := r.keepListed(ctx, "area", string(a.AreaId), a.Name); err != nil {
+				return nil, out, err
 			}
 			if _, err := r.ha.ConfigAreaRegistry.Delete(ctx, homeassistant.ConfigAreaRegistryDeleteFields{AreaId: a.AreaId}); err != nil {
 				return nil, out, fmt.Errorf("removing the area %s: %w", a.Name, err)
@@ -448,6 +466,7 @@ func registerFloorTools(r *registry) {
 		Changed bool      `json:"changed"         jsonschema:"something was changed; with a dry run, something would be"`
 		Changes []string  `json:"changes"`
 		Floor   *floorOut `json:"floor,omitempty" jsonschema:"the floor as Home Assistant made it; absent with a dry run"`
+		undoOut
 	}
 	add(r, writeTool, &mcp.Tool{
 		Name:        "floor_create",
@@ -479,6 +498,7 @@ func registerFloorTools(r *registry) {
 			if made.Answer == nil {
 				return nil, out, errors.New("no answer came of the floor made")
 			}
+			r.madeListed(ctx, "floor", string(made.Answer.FloorId), made.Answer.Name)
 			out.Floor = new(h.floorOut(made.Answer))
 		}
 		out.Changes = done.list()
@@ -499,6 +519,7 @@ func registerFloorTools(r *registry) {
 		Changed bool     `json:"changed" jsonschema:"something was changed; with a dry run, something would be"`
 		Changes []string `json:"changes"`
 		Floor   floorOut `json:"floor"   jsonschema:"the floor read back afterwards; with a dry run, as it is now"`
+		undoOut
 	}
 	add(r, writeTool, &mcp.Tool{
 		Name:        "floor_update",
@@ -539,7 +560,10 @@ func registerFloorTools(r *registry) {
 
 		done := &changes{dry: in.DryRun}
 		out := updateOut{Floor: h.floorOut(f)}
-		if len(said) > 0 && done.did("%s: %s", f.Name, strings.Join(said, ", ")) {
+		if len(said) > 0 && done.didTo(f.Name, said) {
+			if err := r.keepListed(ctx, "floor", string(f.FloorId), f.Name); err != nil {
+				return nil, out, err
+			}
 			got, err := r.ha.ConfigFloorRegistry.Update(ctx, fields)
 			if err != nil {
 				return nil, out, fmt.Errorf("changing the floor %s: %w", f.Name, err)
@@ -575,6 +599,9 @@ func registerFloorTools(r *registry) {
 		for _, f := range floors {
 			if !done.did("removed the floor %s and left %s on no floor", f.Name, many(h.floorOut(f).Areas, "area", "areas")) {
 				continue
+			}
+			if err := r.keepListed(ctx, "floor", string(f.FloorId), f.Name); err != nil {
+				return nil, out, err
 			}
 			if _, err := r.ha.ConfigFloorRegistry.Delete(ctx, homeassistant.ConfigFloorRegistryDeleteFields{FloorId: f.FloorId}); err != nil {
 				return nil, out, fmt.Errorf("removing the floor %s: %w", f.Name, err)

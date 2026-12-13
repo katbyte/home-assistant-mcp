@@ -121,6 +121,7 @@ type todoChanged struct {
 	Changed bool       `json:"changed" jsonschema:"something was changed; with a dry run, something would be"`
 	Changes []string   `json:"changes"`
 	Items   []todoItem `json:"items"   jsonschema:"the list's items read back afterwards; with a dry run, as they are now"`
+	undoOut
 }
 
 // todoDue is the field an item's due date or time is sent in, the bit a list needs to take it, and what it is called: a date alone is a due
@@ -390,6 +391,11 @@ func (r *registry) changeTodo(ctx context.Context, l *todoList, dry bool, change
 	}
 	out := todoChanged{Items: items}
 	done := &changes{dry: dry}
+	if !dry {
+		if err := r.keep(ctx, "todo", string(l.List), string(l.List)); err != nil {
+			return nil, out, err
+		}
+	}
 	if err := change(done, items); err != nil {
 		return nil, out, err
 	}

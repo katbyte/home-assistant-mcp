@@ -5,6 +5,7 @@ import (
 	"context"
 	"fmt"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
@@ -64,24 +65,25 @@ func registerIntegrationTools(r *registry) {
 
 // deviceRow is one device as a list gives it.
 type deviceRow struct {
-	ID           homeassistant.DeviceID  `json:"id"                      jsonschema:"what the device is asked for by, in device_get"`
-	Name         string                  `json:"name"                    jsonschema:"what it goes by: the name its owner gave it, or the one it came with"`
-	Manufacturer string                  `json:"manufacturer,omitempty"`
-	Model        string                  `json:"model,omitempty"`
-	Integration  string                  `json:"integration,omitempty"   jsonschema:"the integration it came from, by domain"`
-	Area         string                  `json:"area,omitempty"          jsonschema:"the area it is in"`
-	Entities     int                     `json:"entities"                jsonschema:"how many entities it has, disabled ones too"`
-	Version      string                  `json:"sw_version,omitempty"    jsonschema:"the firmware or software it says it runs"`
-	DisabledBy   string                  `json:"disabled_by,omitempty"   jsonschema:"who disabled it, when it is"`
-	ViaDeviceID  homeassistant.DeviceID  `json:"via_device_id,omitempty" jsonschema:"the hub or bridge it is reached through"`
-	Kind         string                  `json:"kind,omitempty"          jsonschema:"service for something that is not a physical device, such as a weather forecast"`
-	Labels       []homeassistant.LabelID `json:"labels,omitempty"`
+	ID           homeassistant.DeviceID      `json:"id"                      jsonschema:"what the device is asked for by, in device_get"`
+	Name         string                      `json:"name"                    jsonschema:"what it goes by: the name its owner gave it, or the one it came with"`
+	Manufacturer string                      `json:"manufacturer,omitempty"`
+	Model        string                      `json:"model,omitempty"`
+	Integration  string                      `json:"integration,omitempty"   jsonschema:"the integration it came from, by domain"`
+	EntryID      homeassistant.ConfigEntryID `json:"entry_id,omitempty"      jsonschema:"the integration's setup it came from, as integration_update takes it"`
+	Area         string                      `json:"area,omitempty"          jsonschema:"the area it is in"`
+	Entities     int                         `json:"entities"                jsonschema:"how many entities it has, disabled ones too"`
+	Version      string                      `json:"sw_version,omitempty"    jsonschema:"the firmware or software it says it runs"`
+	DisabledBy   string                      `json:"disabled_by,omitempty"   jsonschema:"who disabled it, when it is"`
+	ViaDeviceID  homeassistant.DeviceID      `json:"via_device_id,omitempty" jsonschema:"the hub or bridge it is reached through"`
+	Kind         string                      `json:"kind,omitempty"          jsonschema:"service for something that is not a physical device, such as a weather forecast"`
+	Labels       []homeassistant.LabelID     `json:"labels,omitempty"`
 }
 
 // deviceRow is everything a list says of one device.
 func (h *home) deviceRow(d *homeassistant.Device, entities int) deviceRow {
 	return deviceRow{
-		ID: d.Id, Name: deviceName(d), Manufacturer: d.Manufacturer, Model: d.Model, Integration: h.integrationOf(d), Area: h.areaName(d.AreaId),
+		ID: d.Id, Name: deviceName(d), Manufacturer: d.Manufacturer, Model: d.Model, Integration: h.integrationOf(d), EntryID: d.PrimaryConfigEntry, Area: h.areaName(d.AreaId),
 		Entities: entities, Version: d.SwVersion, DisabledBy: d.DisabledBy, ViaDeviceID: d.ViaDeviceId, Kind: string(d.EntryType), Labels: d.Labels,
 	}
 }
@@ -96,17 +98,16 @@ func (h *home) entitiesByDevice() map[homeassistant.DeviceID]int {
 	return count
 }
 
-// findDevice is the one device asked for by its id or its exact name, whatever the name's case.
+// findDevice is the one device asked for by its id or its exact name, whatever the name's case. A name several devices share takes the
+// area in front, as Home Assistant joins them in entity_ids: "kitchen sink plug".
 func (h *home) findDevice(asked string) (*homeassistant.Device, error) {
 	if d := h.device[homeassistant.DeviceID(asked)]; d != nil {
 		return d, nil
 	}
 
-	var found []*homeassistant.Device
-	for i := range h.devices {
-		if strings.EqualFold(deviceName(&h.devices[i]), asked) {
-			found = append(found, &h.devices[i])
-		}
+	found := h.devicesNamed(asked, deviceName)
+	if len(found) == 0 {
+		found = h.devicesNamed(asked, h.areaAndName)
 	}
 
 	switch len(found) {
@@ -114,14 +115,37 @@ func (h *home) findDevice(asked string) (*homeassistant.Device, error) {
 		return nil, fmt.Errorf("no device has the id or the name %q: device_list finds one by a part of its name", asked)
 	case 1:
 		return found[0], nil
-	default:
-		ids := make([]string, 0, len(found))
-		for _, d := range found {
-			ids = append(ids, string(d.Id))
-		}
-
-		return nil, fmt.Errorf("%d devices are named %q: ask for one by its id, %s", len(found), asked, strings.Join(ids, " or "))
 	}
+
+	// each by its area and name, unless that is what was asked or another has it too, and then by its id
+	ways := make([]string, 0, len(found))
+	for _, d := range found {
+		way := h.areaAndName(d)
+		if h.areaName(d.AreaId) == "" || strings.EqualFold(way, asked) || len(h.devicesNamed(way, h.areaAndName)) > 1 {
+			way = string(d.Id)
+		}
+		ways = append(ways, strconv.Quote(way))
+	}
+
+	return nil, fmt.Errorf("%d devices are named %q: ask for one as %s, with its area in front of its name or by its id", len(found), asked, strings.Join(ways, " or "))
+}
+
+// devicesNamed is the devices whose name, as name gives it, is the one asked, whatever its case.
+func (h *home) devicesNamed(asked string, name func(*homeassistant.Device) string) []*homeassistant.Device {
+	var found []*homeassistant.Device
+	for i := range h.devices {
+		if strings.EqualFold(name(&h.devices[i]), asked) {
+			found = append(found, &h.devices[i])
+		}
+	}
+
+	return found
+}
+
+// areaAndName is a device's area and name together, as Home Assistant joins them in entity_ids: "kitchen sink plug", or its name alone when
+// it is in no area.
+func (h *home) areaAndName(d *homeassistant.Device) string {
+	return strings.TrimSpace(h.areaName(d.AreaId) + " " + deviceName(d))
 }
 
 func registerDeviceTools(r *registry) {
@@ -166,7 +190,7 @@ func registerDeviceTools(r *registry) {
 	})
 
 	type getIn struct {
-		Device string `json:"device" jsonschema:"the device's id, or its exact name"`
+		Device string `json:"device" jsonschema:"the device's id, or its exact name, with its area in front when another has the name: kitchen sink plug"`
 	}
 	type getOut struct {
 		deviceRow

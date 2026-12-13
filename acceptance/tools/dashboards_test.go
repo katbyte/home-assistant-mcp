@@ -143,7 +143,7 @@ func TestJourneyADashboardIsMadeLaidOutAndRemoved(t *testing.T) {
 		_, _ = ha.LovelaceConfig.Delete(ktenv.CleanupContext(t), homeassistant.LovelaceConfigDeleteFields{})
 	})
 	overview := map[string]any{"views": []any{map[string]any{"title": "Tools Suite", "cards": []any{map[string]any{"type": "tile", "entity": "sun.sun"}}}}}
-	if taken := call(t, "dashboard_save", map[string]any{"dashboard": "lovelace", "config": overview}); changesOf(taken) != "took over Overview from Home Assistant, with 1 views" || acctest.Object(t, taken["dashboard"], "dashboard")["made_by"] != nil {
+	if taken := call(t, "dashboard_save", map[string]any{"dashboard": "lovelace", "config": overview}); changesOf(taken) != "took over Overview from Home Assistant, with 1 view" || acctest.Object(t, taken["dashboard"], "dashboard")["made_by"] != nil {
 		t.Errorf("taking over the Overview answered %v", taken)
 	}
 	if back := call(t, "dashboard_delete", map[string]any{"dashboards": []any{"lovelace"}}); !acctest.IsBool(back["changed"], true) || boardNamed(t, "lovelace")["made_by"] != "Home Assistant" {

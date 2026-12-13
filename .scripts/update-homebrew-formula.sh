@@ -45,8 +45,10 @@ if [ "${TAP_DRY_RUN:-0}" = "1" ]; then
 fi
 
 : "${HOMEBREW_TAP_GITHUB_TOKEN:?set HOMEBREW_TAP_GITHUB_TOKEN to a token with push access to katbyte/homebrew-tap}"
+# a token pasted into the secret can end in a newline, which git refuses in an address
+token=$(printf '%s' "$HOMEBREW_TAP_GITHUB_TOKEN" | tr -d '[:space:]')
 echo "==> pushing formula to katbyte/homebrew-tap..."
-git clone --depth 1 "https://x-access-token:${HOMEBREW_TAP_GITHUB_TOKEN}@github.com/katbyte/homebrew-tap.git" "$tmp/tap"
+git clone --depth 1 "https://x-access-token:${token}@github.com/katbyte/homebrew-tap.git" "$tmp/tap"
 mkdir -p "$tmp/tap/Formula"
 cp "$tmp/home-assistant-mcp.rb" "$tmp/tap/Formula/home-assistant-mcp.rb"
 cd "$tmp/tap"

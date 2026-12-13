@@ -96,6 +96,7 @@ func registerZoneTools(r *registry) {
 		Changed bool     `json:"changed"        jsonschema:"something was changed; with a dry run, something would be"`
 		Changes []string `json:"changes"`
 		Zone    *zoneOut `json:"zone,omitempty" jsonschema:"the zone as Home Assistant made it; absent with a dry run"`
+		undoOut
 	}
 	add(r, writeTool, &mcp.Tool{
 		Name:        "zone_create",
@@ -126,6 +127,7 @@ func registerZoneTools(r *registry) {
 			if made.Answer == nil {
 				return nil, out, errors.New("no answer came of the zone made")
 			}
+			r.madeListed(ctx, "zone", made.Answer.Id, made.Answer.Name)
 			out.Zone = new(zoneRow(made.Answer))
 		}
 		out.Changes = done.list()
@@ -147,6 +149,7 @@ func registerZoneTools(r *registry) {
 		Changed bool     `json:"changed" jsonschema:"something was changed; with a dry run, something would be"`
 		Changes []string `json:"changes"`
 		Zone    zoneOut  `json:"zone"    jsonschema:"the zone read back afterwards; with a dry run, as it is now"`
+		undoOut
 	}
 	add(r, writeTool, &mcp.Tool{
 		Name:        "zone_update",
@@ -187,7 +190,10 @@ func registerZoneTools(r *registry) {
 
 		done := &changes{dry: in.DryRun}
 		out := updateOut{Zone: zoneRow(z)}
-		if len(said) > 0 && done.did("%s: %s", z.Name, strings.Join(said, ", ")) {
+		if len(said) > 0 && done.didTo(z.Name, said) {
+			if err := r.keepListed(ctx, "zone", z.Id, z.Name); err != nil {
+				return nil, out, err
+			}
 			got, err := r.ha.Zone.Update(ctx, fields)
 			if err != nil {
 				return nil, out, fmt.Errorf("changing the zone %s: %w", z.Name, err)
@@ -223,6 +229,9 @@ func registerZoneTools(r *registry) {
 		for _, z := range gone {
 			if !done.did("removed the zone %s", z.Name) {
 				continue
+			}
+			if err := r.keepListed(ctx, "zone", z.Id, z.Name); err != nil {
+				return nil, out, err
 			}
 			if _, err := r.ha.Zone.Delete(ctx, homeassistant.ZoneDeleteFields{ZoneId: z.Id}); err != nil {
 				return nil, out, fmt.Errorf("removing the zone %s: %w", z.Name, err)

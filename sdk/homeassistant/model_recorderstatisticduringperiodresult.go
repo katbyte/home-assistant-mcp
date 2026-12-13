@@ -4,7 +4,7 @@ package homeassistant
 
 // RecorderStatisticDuringPeriodResult is the "RecorderStatisticDuringPeriodResult" schema.
 type RecorderStatisticDuringPeriodResult struct {
-	Change any     `json:"change"`
+	Change float64 `json:"change"`
 	Max    float64 `json:"max"`
 	Mean   float64 `json:"mean"`
 	Min    float64 `json:"min"`

@@ -156,8 +156,12 @@ var audits = []audit{
 	{"audit_batteries", "Find batteries running low: every entity of device class battery measured in percent under battery_below (20 unless given; under 5 is critical), and every battery sensor that only says low or not and says low. A battery that is unavailable is audit_entities' to report.", auditBatteries},
 	{"audit_updates", "Find updates that are waiting: every update entity that says a newer version is out than the one installed (notice), with both versions. One being installed says so. A skipped version is not reported, as Home Assistant no longer offers it. entity_get gives the release notes' address.", auditUpdates},
 	{"audit_automations", "Find automations that do not run: ones that did not load because their configuration is wrong (broken: warning), ones turned off (off: notice), and ones that are on and have never been triggered (never_ran: notice). entity_get says when one last ran.", auditAutomations},
+	{"audit_references", "Find automations, scripts, scenes and dashboards that name an entity Home Assistant does not have (entity_missing: warning): one renamed or removed since, which that part no longer reaches. Templates are looked through too; helpers and groups are not.", auditReferences},
 	{"audit_backups", "Check the backups: none at all (warning), the newest older than backup_older_than days (7 unless given: warning), one that did not finish everywhere it was sent (incomplete: warning), a location that could not be read (warning), an automatic backup that did not complete (warning), and no automatic backup scheduled (notice). A Home Assistant that does not run its backup integration is one finding saying so.", auditBackups},
 	{"audit_names", "Find names that get in the way: a device or an integration's setup with no name (no_name), and a name of a device, entity, area, floor or integration that starts or ends with a space or has two together (spaces), all notices. Each says whether the name came from the integration or from whoever named it.", auditNames},
+	{"audit_statistics", "Find long-term statistics Home Assistant has stopped keeping or cannot keep, as Developer tools > Statistics does: a sensor whose unit changed to one its statistics cannot be converted to, that lost its state class or changed how its mean is worked out (warning), and statistics of a sensor that is gone or no longer recorded (notice). Each says how it is put right.", auditStatistics},
+	{"audit_energy", "Find what the energy dashboard cannot use, as its settings page does: a meter or price that is not there, unavailable (notice), not a number, below zero, in a unit, device class or state class it does not take, or left out by the recorder, and a battery measured to or from a grid or solar panels that are not set up (warning).", auditEnergy},
+	{"audit_categories", "Find categories of automations, scripts, scenes or helpers with nothing in them, and, on a page with categories set up, how many of its things are in none, as one finding with a count. All notices.", auditCategories},
 }
 
 func registerAudits(r *registry) {
@@ -187,7 +191,7 @@ func registerAudits(r *registry) {
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "audit_all",
-		Description: "Run every audit and answer what they found as one list, the gravest first, each finding naming its audit: integrations that are not working, open repairs, entities that are not reporting, devices that are unreachable, left behind or in no area, batteries running low, updates waiting, automations that do not run, backups that are missing, old or failing, and names that are blank or have stray spaces. What fails for one cause is one finding: an integration that is not working stands for its devices and entities, and a device that cannot be reached for its entities. by_audit and by_check count the findings. The place to start when asked what is wrong with a home. Changes nothing.",
+		Description: "Run every audit and answer what they found as one list, the gravest first, each finding naming its audit: integrations that are not working, open repairs, entities that are not reporting, devices that are unreachable, left behind or in no area, batteries running low, updates waiting, automations that do not run, automations, scripts, scenes and dashboards naming entities that are not there, backups that are missing, old or failing, names that are blank or have stray spaces, statistics no longer kept, energy settings the energy dashboard cannot use, and empty categories. What fails for one cause is one finding: an integration that is not working stands for its devices and entities, and a device that cannot be reached for its entities. by_audit and by_check count the findings. The place to start when asked what is wrong with a home. Changes nothing.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in in) (*mcp.CallToolResult, allOut, error) {
 		h, err := r.home(ctx)
 		if err != nil {
@@ -286,7 +290,13 @@ func auditRepairs(ctx context.Context, r *registry, _ *home, _ auditOptions) (*f
 		if repair.Fixable {
 			detail += "; Home Assistant offers to fix it from Settings, Repairs"
 		}
-		f.add(cmp.Or(rated[repair.Severity], notice), "repair", "repair", repair.IssueID, repair.Key, "", detail)
+		found := auditFinding{Severity: cmp.Or(rated[repair.Severity], notice), Check: "repair", Kind: "repair", ID: repair.IssueID, Name: repair.Key, Detail: detail}
+
+		// a sensor raises each problem with its statistics as a repair too, which audit_statistics says with how to put it right
+		if statistic, ok := strings.CutPrefix(repair.IssueID, repair.Key+"_"); ok && repair.Domain == "sensor" {
+			found.coveredBy = key("statistic", statistic, repair.Key)
+		}
+		f.all = append(f.all, found)
 	}
 
 	return f, nil

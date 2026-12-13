@@ -42,7 +42,8 @@
         "Type": {
           "Type": "List",
           "NestedItem": {
-            "Type": "Any"
+            "Type": "Reference",
+            "ReferenceName": "WebhookListResultItem"
           }
         }
       },
@@ -92,6 +93,55 @@
           "Type": {
             "Type": "String"
           }
+        },
+        {
+          "Name": "WebhookId",
+          "JsonName": "webhook_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ]
+    },
+    {
+      "Name": "WebhookListResultItem",
+      "SchemaName": "WebhookListResultItem",
+      "Fields": [
+        {
+          "Name": "AllowedMethods",
+          "JsonName": "allowed_methods",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          },
+          "Required": true
+        },
+        {
+          "Name": "Domain",
+          "JsonName": "domain",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "LocalOnly",
+          "JsonName": "local_only",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
         },
         {
           "Name": "WebhookId",

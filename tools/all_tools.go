@@ -7,6 +7,7 @@
 package tools
 
 import (
+	"context"
 	"errors"
 	"maps"
 	"path"
@@ -34,6 +35,10 @@ type Options struct {
 	Allow []string
 	// Deny takes matching tools out of whatever Toolsets and Allow asked for.
 	Deny []string
+	// Undo has each change keep what it changed in a file in UndoDir first, and answer the file, which the undo tool takes to put it back.
+	Undo bool
+	// UndoDir is where the undo files are kept; home-assistant-mcp/undos under $XDG_STATE_HOME or ~/.local/state unless set.
+	UndoDir string
 }
 
 // Toolsets group the tools by the job someone is doing, so a client loads the part it needs and not all of them: every tool's definition is
@@ -44,10 +49,13 @@ var Toolsets = map[string][]string{
 	// assumes
 	mcpregistry.Core: {
 		"server_info", "integration_list", "device_list", "device_get", "entity_list", "entity_get", "area_list", "repair_list", "log_list",
+		// registered with --enable-write, to put back what a change made with --undo changed
+		"undo",
 	},
 	// find what is wrong: each audit only reports, and changes nothing
 	"audit": {
-		"audit_all", "audit_integrations", "audit_repairs", "audit_entities", "audit_devices", "audit_batteries", "audit_updates", "audit_automations", "audit_backups", "audit_names",
+		"audit_all", "audit_integrations", "audit_repairs", "audit_entities", "audit_devices", "audit_batteries", "audit_updates", "audit_automations", "audit_references", "audit_backups", "audit_names",
+		"audit_statistics", "audit_energy", "audit_categories",
 	},
 	// read, debug, write and run automations, scripts, scenes and blueprints: what one is set up as, how its runs went step by step, what
 	// changed and why, whether a template or a condition does what is meant; and with --enable-write make, change and run them, and with
@@ -62,12 +70,14 @@ var Toolsets = map[string][]string{
 	// change devices and entities as their pages in the app do: names, areas, labels, icons, what Assist sees, enabled or not; and remove the
 	// ones left behind
 	"devices": {
-		"device_update", "device_delete", "entity_update", "entity_delete", "icon_suggest",
+		"device_update", "device_delete", "entity_update", "entity_delete", "entity_used_by", "icon_suggest",
 	},
-	// the places of the home and what sorts its things: areas, the floors they are on, labels and zones, listed, made, changed and removed
+	// the places of the home and what sorts its things: areas, the floors they are on, labels, zones, and the categories of automations,
+	// scripts, scenes and helpers, listed, made, changed and removed
 	"areas": {
 		"area_create", "area_update", "area_delete", "floor_list", "floor_create", "floor_update", "floor_delete",
 		"label_list", "label_create", "label_update", "label_delete", "zone_list", "zone_create", "zone_update", "zone_delete",
+		"category_list", "category_create", "category_update", "category_delete",
 	},
 	// add, set up and change integrations as Settings > Devices & services does: what was found, the questions a setup asks, its options,
 	// and whether it is enabled; and reload, ignore and remove them
@@ -90,6 +100,10 @@ var Toolsets = map[string][]string{
 	"todos": {"todo_list", "todo_get", "todo_item_add", "todo_item_update", "todo_item_move", "todo_item_remove"},
 	// the calendars, as the app's Calendar page does: listed, their events read over a stretch of time, made, changed and removed
 	"calendars": {"calendar_list", "calendar_get", "calendar_event_create", "calendar_event_update", "calendar_event_delete"},
+	// the long-term statistics, as Developer tools > Statistics does: listed, read over a stretch of time, and put right or removed
+	"statistics": {"statistic_list", "statistic_get", "statistic_update", "statistic_delete"},
+	// the energy dashboard's settings, as Settings > Dashboards > Energy keeps them: read and set
+	"energy": {"energy_get", "energy_update"},
 	// look after Home Assistant itself, as Settings > System and Developer tools > YAML do: check, reload and restart it, change its name,
 	// place and units, raise one integration's logging, install or skip updates and ignore repairs
 	"server": {"server_check", "server_reload", "server_restart", "server_update", "log_level", "update_install", "update_skip", "repair_ignore"},
@@ -101,7 +115,7 @@ var Toolsets = map[string][]string{
 }
 
 // ToolsetOrder is the order a listing shows the sets in: the base first.
-var ToolsetOrder = []string{mcpregistry.Core, "audit", "automations", "devices", "areas", "integrations", "helpers", "dashboards", "todos", "calendars", "apps", "server", backupsSet, actionsSet}
+var ToolsetOrder = []string{mcpregistry.Core, "audit", "automations", "devices", "areas", "integrations", "helpers", "dashboards", "todos", "calendars", "statistics", "energy", "apps", "server", backupsSet, actionsSet}
 
 // EssentialTools is the preset --allow-tools essential asks for: enough to know which Home Assistant this is and find a device or an entity.
 var EssentialTools = []string{
@@ -149,17 +163,19 @@ var toolHints = map[string]mcpregistry.Hints{
 	// sets each entity to what the scene says, which a second time changes nothing more
 	"scene_apply": {Idempotent: true},
 	// set what they are given, which a second time changes nothing more
-	"device_update": {Idempotent: true},
-	"entity_update": {Idempotent: true},
-	"area_update":   {Idempotent: true},
-	"floor_update":  {Idempotent: true},
-	"label_update":  {Idempotent: true},
-	"zone_update":   {Idempotent: true},
+	"device_update":   {Idempotent: true},
+	"entity_update":   {Idempotent: true},
+	"area_update":     {Idempotent: true},
+	"floor_update":    {Idempotent: true},
+	"label_update":    {Idempotent: true},
+	"zone_update":     {Idempotent: true},
+	"category_update": {Idempotent: true},
 	// make one more each time, or refuse a name already taken
-	"area_create":  {},
-	"floor_create": {},
-	"label_create": {},
-	"zone_create":  {},
+	"area_create":     {},
+	"floor_create":    {},
+	"label_create":    {},
+	"zone_create":     {},
+	"category_create": {},
 	// start or move a setup along a step, which a second time starts another or answers the next step
 	"integration_add":     {},
 	"integration_flow":    {},
@@ -193,6 +209,12 @@ var toolHints = map[string]mcpregistry.Hints{
 	// set what they are given, which a second time changes nothing more
 	"todo_item_update":      {Idempotent: true},
 	"calendar_event_update": {Idempotent: true},
+	// relabels or converts to the unit given, which a second time changes nothing more; an adjustment adds again each time
+	"statistic_update": {},
+	// sets the lists given, which a second time changes nothing more
+	"energy_update": {Idempotent: true},
+	// puts back what was, or is refused once it has
+	"undo": {Idempotent: true},
 	// reloading or setting the same again changes nothing more
 	"server_reload": {Idempotent: true},
 	"server_update": {Idempotent: true},
@@ -227,15 +249,35 @@ func (r *registry) queued() *mcpregistry.Registry {
 // add queues a typed tool. go-kt's registry sets its annotations from its kind and hints, turns a panic into an error, and sends an empty
 // list as [] rather than null, which a client would read as "not fetched".
 func add[In, Out any](r *registry, kind mcpregistry.Kind, t *mcp.Tool, h mcp.ToolHandlerFor[In, Out]) {
+	if kind != readTool && r.opts.Undo {
+		h = undoing(r, t.Name, h)
+	}
 	mcpregistry.Add(r.queued(), kind, t, h)
+}
+
+// undoing has a tool keep what it changes, and answer the undo files written of it.
+func undoing[In, Out any](r *registry, tool string, h mcp.ToolHandlerFor[In, Out]) mcp.ToolHandlerFor[In, Out] {
+	return func(ctx context.Context, req *mcp.CallToolRequest, in In) (*mcp.CallToolResult, Out, error) {
+		k := &keptCall{}
+		res, out, err := h(context.WithValue(ctx, keptCallKey{}, k), req, in)
+
+		files, fileErr := r.undoFiles(ctx, k, tool)
+		if u, ok := any(&out).(interface{ setUndo(files []string) }); ok {
+			u.setUndo(files)
+		}
+
+		return res, out, errors.Join(err, fileErr)
+	}
 }
 
 // queueTools queues every tool there is; which of them a session gets is decided after.
 func queueTools(r *registry) {
 	registerServerTools(r)
+	registerUndoTools(r)
 	registerIntegrationTools(r)
 	registerDeviceTools(r)
 	registerEntityTools(r)
+	registerUseTools(r)
 	registerAreaTools(r)
 	registerDiagnoseTools(r)
 	registerAudits(r)
@@ -250,11 +292,14 @@ func queueTools(r *registry) {
 	registerFloorTools(r)
 	registerLabelTools(r)
 	registerZoneTools(r)
+	registerCategoryTools(r)
 	registerIntegrationWriteTools(r)
 	registerHelperTools(r)
 	registerDashboardTools(r)
 	registerTodoTools(r)
 	registerCalendarTools(r)
+	registerStatisticTools(r)
+	registerEnergyTools(r)
 	registerAppTools(r)
 	registerSystemTools(r)
 	registerUpkeepTools(r)
@@ -264,6 +309,9 @@ func queueTools(r *registry) {
 
 // check refuses options that contradict each other.
 func (o *Options) check() error {
+	if o.Undo && !o.EnableWrite {
+		return errors.New("--undo needs --enable-write (HOME_ASSISTANT_ENABLE_WRITE=true) beside it: with nothing changed there is nothing to undo")
+	}
 	if o.EnableDelete && !o.EnableWrite {
 		return errors.New("--enable-delete needs --enable-write (HOME_ASSISTANT_ENABLE_WRITE=true) beside it: a delete is a change, and no change is made without that")
 	}

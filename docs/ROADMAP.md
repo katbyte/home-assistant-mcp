@@ -9,10 +9,10 @@
 - A throwaway test server with pretend devices, an automation, a script and a scene.
 - Pretend devices the suites control, announced over MQTT: one with a flat battery, one that cannot be reached.
 - Read tools for integrations, devices, entities, areas, repairs and the log.
-- Nine audits and `audit_all`.
+- Twelve audits and `audit_all`.
 - Automations, scripts, scenes and blueprints: read, trace, check, save, run and remove, with the logbook, history, templates and conditions to debug them.
 - Devices and entities: rename, move, label, hide, disable and remove them, and suggest icons.
-- Areas, floors, labels and zones: list, make, change and remove them.
+- Areas, floors, labels, zones and categories: list, make, change and remove them.
 - Integrations: add, set up, change, reload, ignore and remove them.
 - Helpers: list, make, change and remove them.
 - Dashboards: make them and change them a view or a card at a time.
@@ -21,6 +21,9 @@
 - The server: check, reload, restart, settings, debug logging, updates and repairs.
 - Backups: list, make and restore them, restoring off unless asked for by name.
 - Running any action, off unless asked for by name.
+- Long-term statistics: read, fix and remove them.
+- The energy dashboard: read and set it up.
+- Undo: with `--undo`, each change keeps a file that puts it back.
 
 ## Next
 

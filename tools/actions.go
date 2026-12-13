@@ -23,7 +23,7 @@ var refusedActions = []string{"homeassistant.stop", "hassio.host_shutdown"}
 // actionTarget is what an action is asked to act on, picked as Developer tools > Actions picks it.
 type actionTarget struct {
 	Entities []string `json:"entities,omitempty" jsonschema:"entity_ids, as light.kitchen; a group stands for its members"`
-	Devices  []string `json:"devices,omitempty"  jsonschema:"devices, by id or exact name"`
+	Devices  []string `json:"devices,omitempty"  jsonschema:"devices, by id or exact name, with the area in front of a name two share: kitchen sink plug"`
 	Areas    []string `json:"areas,omitempty"    jsonschema:"areas, by area_id or exact name"`
 	Floors   []string `json:"floors,omitempty"   jsonschema:"floors, by floor_id or exact name"`
 	Labels   []string `json:"labels,omitempty"   jsonschema:"labels, by label_id or exact name"`

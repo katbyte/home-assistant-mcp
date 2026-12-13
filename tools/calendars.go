@@ -171,6 +171,7 @@ type eventChanged struct {
 	Changed bool      `json:"changed"         jsonschema:"something was changed; with a dry run, something would be"`
 	Changes []string  `json:"changes"`
 	Event   *eventRow `json:"event,omitempty" jsonschema:"the event read back afterwards; with a dry run, as it is now; absent once removed"`
+	undoOut
 }
 
 // eventIn is what an event is made of, as calendar_event_create and calendar_event_update take it.
@@ -311,6 +312,9 @@ func registerCalendarTools(r *registry) {
 			if out.Event, err = r.eventStarting(ctx, c, in.Start, func(e *eventRow) bool { return e.Summary == in.Summary }); err != nil {
 				return nil, out, err
 			}
+			if out.Event != nil {
+				r.madeEvent(ctx, c.Calendar, out.Event)
+			}
 		}
 		out.Changed, out.Changes = true, done.list()
 
@@ -377,6 +381,12 @@ func registerCalendarTools(r *registry) {
 					fields.RecurrenceRange = "THISANDFUTURE"
 				}
 			}
+			// a time and every later one of a repeating event are many, which are not kept
+			if !in.AndLater {
+				if err := r.keepEvent(ctx, c.Calendar, was, in.Recurrence); err != nil {
+					return nil, out, err
+				}
+			}
 			if _, err := r.ha.CalendarEvent.Update(ctx, fields); err != nil {
 				return nil, out, fmt.Errorf("changing the event %q: %w", was.Summary, err)
 			}
@@ -425,6 +435,12 @@ func registerCalendarTools(r *registry) {
 				fields.RecurrenceId = client.NullableOf(in.Recurrence)
 				if in.AndLater {
 					fields.RecurrenceRange = "THISANDFUTURE"
+				}
+			}
+			// one time of a repeating event removed cannot be put back, so it is not kept
+			if in.Recurrence == "" {
+				if err := r.keepEvent(ctx, c.Calendar, was, ""); err != nil {
+					return nil, out, err
 				}
 			}
 			if _, err := r.ha.CalendarEvent.Delete(ctx, fields); err != nil {

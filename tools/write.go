@@ -24,17 +24,38 @@ type changes struct {
 func (c *changes) did(format string, args ...any) bool {
 	text := fmt.Sprintf(format, args...)
 	if c.dry {
-		// "ran" and "took" are the words said first here that "would have" takes another form of
-		for past, after := range map[string]string{"ran ": "run ", "took ": "taken "} {
-			if rest, found := strings.CutPrefix(text, past); found {
-				text = after + rest
-			}
-		}
-		text = "would have " + text
+		text = "would have " + afterWouldHave(text)
 	}
 	c.said = append(c.said, text)
 
 	return !c.dry
+}
+
+// didTo records changes to one thing, said with the thing first: "Porch: renamed it, took it out of Kitchen", or with a dry run "Porch:
+// would have renamed it, taken it out of Kitchen".
+func (c *changes) didTo(thing string, parts []string) bool {
+	said := slices.Clone(parts)
+	if c.dry {
+		for i := range said {
+			said[i] = afterWouldHave(said[i])
+		}
+		said[0] = "would have " + said[0]
+	}
+	c.said = append(c.said, thing+": "+strings.Join(said, ", "))
+
+	return !c.dry
+}
+
+// afterWouldHave is a change said in the past as it reads after "would have": "gave", "hid", "ran", "showed", "took" and "undid" are the words
+// said first here that take another form there.
+func afterWouldHave(text string) string {
+	for past, after := range map[string]string{"gave ": "given ", "hid ": "hidden ", "ran ": "run ", "showed ": "shown ", "took ": "taken ", "undid ": "undone "} {
+		if rest, found := strings.CutPrefix(text, past); found {
+			return after + rest
+		}
+	}
+
+	return text
 }
 
 // list is what was said, [] for nothing.

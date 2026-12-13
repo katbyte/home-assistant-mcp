@@ -108,7 +108,7 @@ func enabledBy(enabled bool) client.Nullable[homeassistant.ConfigBy] {
 
 func registerDeviceWriteTools(r *registry) {
 	type updateIn struct {
-		Devices      []string `json:"devices"                 jsonschema:"the devices to change, by id or exact name: one, or several to move, label, enable or disable together"`
+		Devices      []string `json:"devices"                 jsonschema:"the devices to change, by id or exact name, with the area in front of a name two share: one, or several to move, label, enable or disable together"`
 		Name         string   `json:"name,omitempty"          jsonschema:"a new name, for one device"`
 		ResetName    bool     `json:"reset_name,omitempty"    jsonschema:"go back to the name the device came with"`
 		Area         string   `json:"area,omitempty"          jsonschema:"the area to move them to, by name or area_id, or none for no area; their entities follow, unless one has an area of its own"`
@@ -122,6 +122,7 @@ func registerDeviceWriteTools(r *registry) {
 		Changes []string    `json:"changes"`
 		Devices []deviceRow `json:"devices"        jsonschema:"each device read back afterwards; with a dry run, as it is now"`
 		Note    string      `json:"note,omitempty"`
+		undoOut
 	}
 	add(r, writeTool, &mcp.Tool{
 		Name:        "device_update",
@@ -193,7 +194,7 @@ func registerDeviceWriteTools(r *registry) {
 			if len(said) == 0 {
 				continue
 			}
-			done.did("%s (%s): %s", name, d.Id, strings.Join(said, ", "))
+			done.didTo(fmt.Sprintf("%s (%s)", name, d.Id), said)
 			sends = append(sends, fields)
 		}
 
@@ -203,6 +204,9 @@ func registerDeviceWriteTools(r *registry) {
 		}
 		if !in.DryRun {
 			for _, fields := range sends {
+				if err := r.keepDevice(ctx, h.device[fields.DeviceId]); err != nil {
+					return nil, out, err
+				}
 				if _, err := r.ha.ConfigDeviceRegistry.Update(ctx, fields); err != nil {
 					return nil, out, fmt.Errorf("changing the device %s: %w", fields.DeviceId, err)
 				}
@@ -223,7 +227,7 @@ func registerDeviceWriteTools(r *registry) {
 	})
 
 	type deleteIn struct {
-		Devices []string `json:"devices" jsonschema:"the devices to remove, by id or exact name"`
+		Devices []string `json:"devices" jsonschema:"the devices to remove, by id or exact name, with the area in front of a name two share"`
 		dryRunIn
 	}
 	add(r, deleteTool, &mcp.Tool{

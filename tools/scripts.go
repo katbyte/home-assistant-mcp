@@ -20,6 +20,7 @@ type savedOut struct {
 	State    string                 `json:"state,omitempty"     jsonschema:"its state once Home Assistant runs it; unavailable when it took it and cannot set it up"`
 	Warnings []problem              `json:"warnings,omitempty"  jsonschema:"what it names that is not there or is disabled: it is saved, and fails or skips that when it runs"`
 	After    map[string]any         `json:"after,omitempty"     jsonschema:"what is saved now, read back; with a dry run, what would be"`
+	undoOut
 }
 
 // save checks a config and writes it under a key, as a new one or over one found, then reads back what Home Assistant runs.

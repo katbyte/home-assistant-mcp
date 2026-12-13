@@ -70,6 +70,14 @@ Looks at every update entity.
 | `off` | notice | it is turned off |
 | `never_ran` | notice | it is on and has never been triggered |
 
+## audit_references
+
+Looks through every automation, script, scene and dashboard, templates included, for entity_ids Home Assistant does not have. Helpers and groups are not looked through.
+
+| Check | Severity | Found when |
+|---|---|---|
+| `entity_missing` | warning | it names an entity that was renamed or removed |
+
 ## audit_backups
 
 | Check | Severity | Found when |
@@ -90,3 +98,40 @@ Looks at devices, entities, areas, floors and integrations. Each finding says wh
 |---|---|---|
 | `no_name` | notice | a device or an integration's setup has no name |
 | `spaces` | notice | a name starts or ends with a space, or has two together |
+
+## audit_statistics
+
+Looks at the long-term statistics, as Developer tools > Statistics does. Each finding says how to put it right.
+
+| Check | Severity | Found when |
+|---|---|---|
+| `units_changed` | warning | a sensor's unit changed to one its statistics cannot be converted to, so none are kept |
+| `state_class_removed` | warning | a sensor lost its state class, so none are kept |
+| `mean_type_changed` | warning | a sensor changed how its mean is worked out |
+| `no_state` | notice | statistics are kept of a sensor that is gone |
+| `entity_no_longer_recorded` | notice | statistics are kept of a sensor the recorder now leaves out |
+| `entity_not_recorded` | notice | a sensor would have statistics, and the recorder leaves it out |
+
+## audit_energy
+
+Looks at the energy dashboard's settings, as its settings page does. Each finding says which list the meter is in. A check is named as Home Assistant names it.
+
+| Check | Severity | Found when |
+|---|---|---|
+| `entity_unavailable` | notice | a meter or price is unavailable |
+| `entity_not_defined` | warning | a meter or price is not there |
+| `statistics_not_defined` | warning | no statistics are kept of a meter yet |
+| `entity_state_non_numeric`, `entity_negative_state` | warning | it does not read as a number, or reads below zero |
+| `entity_unexpected_unit_*`, `entity_unexpected_device_class`, `entity_unexpected_state_class` | warning | it is in a unit, device class or state class the dashboard does not take |
+| `recorder_untracked` | warning | the recorder leaves it out |
+| `battery_*_without_*` | warning | a battery is measured to or from a grid or solar panels that are not set up |
+| `counted_twice` | warning | a device set as under another, and both counted in the grid, so the grid counts it twice |
+
+## audit_categories
+
+Looks at the categories of automations, scripts, scenes and helpers.
+
+| Check | Severity | Found when |
+|---|---|---|
+| `empty` | notice | a category has nothing in it |
+| `in_no_category` | notice | on a page with categories, some of its things are in none; one finding with a count |

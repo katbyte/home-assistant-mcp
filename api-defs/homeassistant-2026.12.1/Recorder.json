@@ -1400,8 +1400,9 @@
           "Name": "Change",
           "JsonName": "change",
           "Type": {
-            "Type": "Any"
+            "Type": "Double"
           },
+          "Nullable": true,
           "Required": true
         },
         {
@@ -1494,6 +1495,14 @@
       "SchemaName": "RecorderStatisticsDuringPeriodResultValueItem",
       "Fields": [
         {
+          "Name": "Change",
+          "JsonName": "change",
+          "Type": {
+            "Type": "Double"
+          },
+          "Nullable": true
+        },
+        {
           "Name": "End",
           "JsonName": "end",
           "Type": {
@@ -1515,6 +1524,7 @@
           "Type": {
             "Type": "Double"
           },
+          "Nullable": true,
           "Required": true
         },
         {
@@ -1523,6 +1533,7 @@
           "Type": {
             "Type": "Double"
           },
+          "Nullable": true,
           "Required": true
         },
         {
@@ -1531,6 +1542,7 @@
           "Type": {
             "Type": "Double"
           },
+          "Nullable": true,
           "Required": true
         },
         {
@@ -1540,6 +1552,22 @@
             "Type": "UnixMillis"
           },
           "Required": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "Double"
+          },
+          "Nullable": true
+        },
+        {
+          "Name": "Sum",
+          "JsonName": "sum",
+          "Type": {
+            "Type": "Double"
+          },
+          "Nullable": true
         }
       ]
     },

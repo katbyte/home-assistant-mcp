@@ -245,7 +245,7 @@ func TestDevicesAreRenamedMovedLabelledAndRemoved(t *testing.T) {
 
 	// a dry run sends nothing; a name is one device's; a label that is not there is an error
 	dry := s.Call(t, "device_update", map[string]any{"devices": []any{"d-plug"}, "area": "none", "name": "Kettle", "enabled": false, "dry_run": true})
-	if !acctest.IsBool(dry["changed"], true) || acctest.Strs(t, dry["changes"], "changes")[0] != `would have Kettle Plug (d-plug): renamed it "Kettle", took it out of Kitchen, disabled it` {
+	if !acctest.IsBool(dry["changed"], true) || acctest.Strs(t, dry["changes"], "changes")[0] != `Kettle Plug (d-plug): would have renamed it "Kettle", taken it out of Kitchen, disabled it` {
 		t.Errorf("a dry run answered %v", dry)
 	}
 	if len(k.Sent("config/device_registry/update")) != 2 {
@@ -354,6 +354,37 @@ func TestOnlyWhatIsLeftBehindIsRemoved(t *testing.T) {
 	s.Call(t, "entity_delete", map[string]any{"entities": []any{"sensor.left_behind", "sensor.removed_zigbee"}})
 	if sent := sentTo(k, "config/entity_registry/remove"); len(sent) != 2 || sent[1]["entity_id"] != "sensor.removed_zigbee" {
 		t.Errorf("sent %v", sent)
+	}
+}
+
+func TestADeviceNameSharedIsAskedForWithItsArea(t *testing.T) {
+	t.Parallel()
+
+	// a sink plug in the kitchen and one in the attic, and two lamps in the attic
+	home := lived(t)
+	home.Answer("config/device_registry/list", []map[string]any{
+		{"id": "d-plug", "name": "Plug", "name_by_user": "Kettle Plug", "area_id": "kitchen"},
+		{"id": "d-sink", "name": "Sink Plug", "area_id": "kitchen"},
+		{"id": "d-tap", "name": "Sink Plug", "area_id": "attic"},
+		{"id": "d-lamp", "name": "Lamp", "area_id": "attic"},
+		{"id": "d-lamp-2", "name": "Lamp", "area_id": "attic"},
+	})
+	s := session(t, home)
+
+	for asked, id := range map[string]string{"Kettle Plug": "d-plug", "kitchen kettle plug": "d-plug", "Kitchen Sink Plug": "d-sink", "attic sink plug": "d-tap"} {
+		if got := s.Call(t, "device_get", map[string]any{"device": asked}); got["id"] != id {
+			t.Errorf("%q found %v, want %s", asked, got["id"], id)
+		}
+	}
+
+	for asked, said := range map[string]string{
+		"sink plug":  `2 devices are named "sink plug": ask for one as "Kitchen Sink Plug" or "Attic Sink Plug", with its area in front of its name or by its id`,
+		"lamp":       `2 devices are named "lamp": ask for one as "d-lamp" or "d-lamp-2"`,
+		"attic lamp": `2 devices are named "attic lamp": ask for one as "d-lamp" or "d-lamp-2"`,
+	} {
+		if got := s.CallErr(t, "device_get", map[string]any{"device": asked}); !strings.Contains(got, said) {
+			t.Errorf("%q was refused with %s, want %s", asked, got, said)
+		}
 	}
 }
 
