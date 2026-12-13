@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Built with Go 1.27.5, which closes a hole that let a forged certificate pass as real.**
+
 ## 0.2.0 (2026-12-12)
 
 - **The licence is now AGPL-3.0.** Anyone who runs a changed copy for others over a network must share their changes.

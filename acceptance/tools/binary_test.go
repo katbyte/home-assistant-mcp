@@ -20,6 +20,7 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/katbyte/go-kt/mcp/acctest"
 	ktenv "github.com/katbyte/go-kt/test/env"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 	"github.com/katbyte/home-assistant-mcp/tools"
@@ -201,7 +202,7 @@ func TestTheBinaryServesTheDefaultToolsOverStdio(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	info, isObject := res.StructuredContent.(map[string]any)
+	info, isObject := acctest.Answer(res.StructuredContent)
 	if res.IsError || !isObject || info["version"] != homeassistant.DocumentVersion || info["user"] != "Suite Owner" {
 		t.Errorf("server_info through the binary answered %v", res.StructuredContent)
 	}
