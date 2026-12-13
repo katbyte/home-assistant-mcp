@@ -614,10 +614,11 @@ func registerFileTools(r *registry) {
 	})
 
 	type updateIn struct {
-		File string  `json:"file"           jsonschema:"the file, from the configuration folder: configuration.yaml, or packages/lights.yaml"`
-		Old  string  `json:"old,omitempty"  jsonschema:"the text to replace, as file_get shows it, <hidden> and all; it must be in the file once"`
-		New  *string `json:"new,omitempty"  jsonschema:"what to put in its place: empty to take it out. It may keep every <hidden> of old, in order, or none"`
-		Text *string `json:"text,omitempty" jsonschema:"the whole file instead of old and new, which makes a file that is not there"`
+		File  string  `json:"file"            jsonschema:"the file, from the configuration folder: configuration.yaml, or packages/lights.yaml"`
+		Old   string  `json:"old,omitempty"   jsonschema:"the text to replace, as file_get shows it, <hidden> and all; it must be in the file once"`
+		New   *string `json:"new,omitempty"   jsonschema:"what to put in its place: empty to take it out. It may keep every <hidden> of old, in order, or none"`
+		Text  *string `json:"text,omitempty"  jsonschema:"the whole file instead of old and new, which makes a file that is not there"`
+		Force bool    `json:"force,omitempty" jsonschema:"keep a change Home Assistant warns of, such as setting up an integration before it is installed; one that makes the configuration invalid is put back all the same"`
 		dryRunIn
 	}
 	type updateOut struct {
@@ -630,7 +631,7 @@ func registerFileTools(r *registry) {
 	}
 	add(r, writeTool, &mcp.Tool{
 		Name:        "file_update",
-		Description: "Change a YAML file in the configuration folder through the File editor app: old replaced by new, as file_get shows the file, or the whole of it by text, which also makes a new file. A credential shown as <hidden> keeps its value. The text has to be YAML, and the configuration is checked once it is saved: a change that makes it invalid is put back as it was, with why. Home Assistant reads the file again only at server_reload or server_restart.",
+		Description: "Change a YAML file in the configuration folder through the File editor app: old replaced by new, as file_get shows the file, or the whole of it by text, which also makes a new file. A credential shown as <hidden> keeps its value. The text has to be YAML, and the configuration is checked once it is saved: a change that makes it invalid is put back as it was, with why, and so is one Home Assistant warns of, unless force keeps it. Home Assistant reads the file again only at server_reload or server_restart.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in updateIn) (*mcp.CallToolResult, updateOut, error) {
 		out := updateOut{Changes: []string{}}
 		file, err := filePath(in.File)
@@ -714,9 +715,14 @@ func registerFileTools(r *registry) {
 		if err != nil {
 			return nil, out, fmt.Errorf("%s was saved, and checking the configuration after failed: %w", file, err)
 		}
-		after.Errors, after.Warnings = scrubbed(after.Errors, hiddenOf(was.text), hiddenOf(now)), scrubbed(after.Warnings, hiddenOf(was.text), hiddenOf(now))
+		hidden := append(hiddenOf(was.text), hiddenOf(now)...)
+		after.Errors, after.Warnings, before.Warnings = scrubbed(after.Errors, hidden), scrubbed(after.Warnings, hidden), scrubbed(before.Warnings, hidden)
 		if before.Valid && !after.Valid {
-			return nil, out, r.putBack(ctx, p, file, was, after.Errors)
+			return nil, out, r.putBack(ctx, p, file, was, "the change made the configuration invalid", after.Errors, "")
+		}
+		// Home Assistant starts with a warning, without the part it names: an integration misspelt, or a setting it does not take
+		if added := newWarnings(before.Warnings, after.Warnings); len(added) > 0 && !in.Force {
+			return nil, out, r.putBack(ctx, p, file, was, "Home Assistant warns of the change and would not set up what the warning names", strings.TrimSuffix(strings.Join(added, " "), "."), ". force keeps the change anyway")
 		}
 
 		shownBack, _ := hide(back.text)
@@ -726,8 +732,9 @@ func registerFileTools(r *registry) {
 	})
 }
 
-// putBack puts a file back as it was before a change that made the configuration invalid, and answers why it did.
-func (*registry) putBack(ctx context.Context, p *page, file string, was fileRead, why string) error {
+// putBack puts a file back as it was before a change, because of what Home Assistant said of it, and answers why; then is said last, once it
+// was put back.
+func (*registry) putBack(ctx context.Context, p *page, file string, was fileRead, because, said, then string) error {
 	var err error
 	if was.found {
 		err = p.save(ctx, file, was.text)
@@ -735,10 +742,37 @@ func (*registry) putBack(ctx context.Context, p *page, file string, was fileRead
 		err = p.remove(ctx, file)
 	}
 	if err != nil {
-		return fmt.Errorf("the change made the configuration invalid, and putting %s back as it was failed, so it holds the change: %w. Home Assistant says: %s", file, err, why)
+		return fmt.Errorf("%s, and putting %s back as it was failed, so it holds the change: %w. Home Assistant says: %s", because, file, err, said)
 	}
 
-	return fmt.Errorf("the change made the configuration invalid, so %s was put back as it was: %s", file, why)
+	return fmt.Errorf("%s, so %s was put back as it was: %s%s", because, file, said, then)
+}
+
+// lineNumber is a line a warning names, set aside when warnings are compared, as a change above a part moves it.
+var lineNumber = regexp.MustCompile(`\bline \d+`)
+
+// newWarnings are the warnings, one to a line as Home Assistant gives them, that after has and before did not, whatever line they name.
+func newWarnings(before, after string) []string {
+	had := map[string]int{}
+	for w := range strings.SplitSeq(before, "\n") {
+		had[lineNumber.ReplaceAllString(strings.TrimSpace(w), "line")]++
+	}
+
+	var added []string
+	for w := range strings.SplitSeq(after, "\n") {
+		w = strings.TrimSpace(w)
+		if w == "" {
+			continue
+		}
+		if key := lineNumber.ReplaceAllString(w, "line"); had[key] > 0 {
+			had[key]--
+
+			continue
+		}
+		added = append(added, w)
+	}
+
+	return added
 }
 
 // hiddenOf is the credentials a text holds.

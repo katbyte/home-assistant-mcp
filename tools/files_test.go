@@ -54,7 +54,8 @@ type pretendEditor struct {
 }
 
 // editorAt is the stand-in home with a Supervisor running a pretend File editor holding some files, by their path from the configuration
-// folder. Its configuration is invalid while configuration.yaml says broken, and its check then quotes the line with a credential on it.
+// folder. Its configuration is invalid while configuration.yaml says broken, and its check then quotes the line with a credential on it; it
+// warns of each part named unknown_ something, by its line.
 func editorAt(t *testing.T, files map[string]string) (*homeassistanttest.Home, *pretendEditor) {
 	t.Helper()
 
@@ -82,7 +83,17 @@ func editorAt(t *testing.T, files map[string]string) (*homeassistanttest.Home, *
 			return http.StatusOK, map[string]any{"result": "invalid", "errors": "Invalid config for 'broken' at configuration.yaml, line 7: the password hunter22 is not taken", "warnings": nil}
 		}
 
-		return http.StatusOK, map[string]any{"result": "valid", "errors": nil, "warnings": nil}
+		var warnings []string
+		for n, line := range strings.Split(e.files["configuration.yaml"], "\n") {
+			if name, _, ok := strings.Cut(line, ":"); ok && strings.HasPrefix(name, "unknown_") {
+				warnings = append(warnings, fmt.Sprintf("Invalid config for '%s' at configuration.yaml, line %d: no integration is called that.", name, n+1))
+			}
+		}
+		if len(warnings) == 0 {
+			return http.StatusOK, map[string]any{"result": "valid", "errors": nil, "warnings": nil}
+		}
+
+		return http.StatusOK, map[string]any{"result": "valid", "errors": nil, "warnings": strings.Join(warnings, "\n")}
 	})
 
 	return home, e
@@ -385,6 +396,45 @@ func TestAChangeThatBreaksTheConfigurationIsPutBack(t *testing.T) {
 	}
 	if kept, _ := os.ReadDir(undos); len(kept) != 0 {
 		t.Errorf("a change put back left undo files %v", kept)
+	}
+}
+
+func TestAChangeThatBringsAWarningIsPutBackUnlessForced(t *testing.T) {
+	t.Parallel()
+
+	stand, editor := editorAt(t, startingFiles())
+	s, undos := undoSession(t, stand)
+
+	thing := map[string]any{"file": "configuration.yaml", "old": "country_code: CA\n", "new": "country_code: CA\nunknown_thing: yes\n"}
+	said := s.CallErr(t, "file_update", thing)
+	if !strings.Contains(said, "Home Assistant warns of the change and would not set up what the warning names, so configuration.yaml was put back as it was: Invalid config for 'unknown_thing' at configuration.yaml, line 21: no integration is called that. force keeps the change anyway") {
+		t.Errorf("a change that brings a warning: %s", said)
+	}
+	if now, _ := editor.file("configuration.yaml"); now != configuration {
+		t.Errorf("put back, the file holds\n%s", now)
+	}
+	if kept, _ := os.ReadDir(undos); len(kept) != 0 {
+		t.Errorf("a change put back left undo files %v", kept)
+	}
+
+	thing["force"] = true
+	forced := s.Call(t, "file_update", thing)
+	if check := acctest.Object(t, forced["check"], "check"); check["warnings"] != "Invalid config for 'unknown_thing' at configuration.yaml, line 21: no integration is called that." || changesOf(forced) == "" {
+		t.Errorf("forced, a change that brings a warning answered %v", forced)
+	}
+	if kept, _ := os.ReadDir(undos); len(kept) != 1 {
+		t.Errorf("forced, a change kept the undo files %v", kept)
+	}
+
+	// the warning it had moves a line down, and is not new
+	if got := s.Call(t, "file_update", map[string]any{"file": "configuration.yaml", "old": "  name: Home\n", "new": "  name: Home\n  time_zone: UTC\n"}); !acctest.IsBool(got["changed"], true) {
+		t.Errorf("a change above a part warned of answered %v", got)
+	}
+
+	// only the warning the change brings is said
+	said = s.CallErr(t, "file_update", map[string]any{"file": "configuration.yaml", "old": "unknown_thing: yes\n", "new": "unknown_thing: yes\nunknown_other: yes\n"})
+	if !strings.Contains(said, "was put back as it was: Invalid config for 'unknown_other' at configuration.yaml, line 23: no integration is called that. force") || strings.Contains(said, "'unknown_thing'") {
+		t.Errorf("a second warning: %s", said)
 	}
 }
 

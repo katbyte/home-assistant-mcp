@@ -266,7 +266,7 @@ Look after Home Assistant itself, as Settings > System and Developer tools > YAM
 | `update_skip` | Skip an update's newest version, or stop skipping it. |
 | `repair_ignore` | Ignore a repair, or stop ignoring it. |
 | `file_get` | Read a YAML file in the configuration folder, such as `configuration.yaml`, with passwords and keys shown as `<hidden>`. |
-| `file_update` | Change a YAML file, or make one, then check the configuration and put the file back if the change broke it. |
+| `file_update` | Change a YAML file, or make one, then check the configuration and put the file back if the change broke it or brought a warning; `force` keeps one that only warns. |
 
 The file tools go through the File editor app, which has to be installed and started; Home Assistant has no other way to its files. They never read or change `secrets.yaml` or hidden folders such as `.storage`. A hidden value keeps its value through a change.
 

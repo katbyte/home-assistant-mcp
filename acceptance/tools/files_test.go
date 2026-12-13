@@ -17,7 +17,7 @@ import (
 
 // Journey: the File editor .scripts/haosenv.sh offers, Home Assistant's own built from its source, is found missing, installed, found stopped
 // and started. configuration.yaml is read and given a line, which a dry run first leaves alone, and the change is undone from its file; a
-// change that makes the configuration invalid is put back. A file of the suite's own is made with a password in it, which is shown hidden
+// change that makes the configuration invalid is put back, and so is one it warns of, until force keeps it. A file of the suite's own is made with a password in it, which is shown hidden
 // and kept through a change, and removed by undoing its making. A Home Assistant with no Supervisor, as in a container, refuses.
 func TestJourneyAFileIsReadChangedAndPutBack(t *testing.T) {
 	editor := testenv.FileEditor()
@@ -88,14 +88,32 @@ func TestJourneyAFileIsReadChangedAndPutBack(t *testing.T) {
 		t.Fatalf("undone, configuration.yaml reads\n%s", now)
 	}
 
-	// a unit system there is none of makes the configuration invalid, and the change is put back; an integration there is none of would only
-	// warn, and stand
+	// a unit system there is none of makes the configuration invalid, and the change is put back
 	said := refused(t, "file_update", map[string]any{"file": "configuration.yaml", "old": "  unit_system: metric\n", "new": "  unit_system: furlongs\n"})
 	if !strings.Contains(said, "the change made the configuration invalid, so configuration.yaml was put back as it was") || !strings.Contains(said, "unit_system") {
 		t.Errorf("a change that breaks the configuration: %s", said)
 	}
 	if now := acctest.Str(call(t, "file_get", configuration)["text"]); now != was {
 		t.Fatalf("put back, configuration.yaml reads\n%s", now)
+	}
+
+	// an integration there is none of only warns, and the change is put back until force keeps it
+	nothing := map[string]any{"file": "configuration.yaml", "old": "\ndemo:\n", "new": "\ndemo:\ntools_suite_nothing:\n"}
+	said = refused(t, "file_update", nothing)
+	if !strings.Contains(said, "Home Assistant warns of the change and would not set up what the warning names, so configuration.yaml was put back as it was") || !strings.Contains(said, "tools_suite_nothing") || !strings.Contains(said, "force keeps the change anyway") {
+		t.Errorf("a change Home Assistant warns of: %s", said)
+	}
+	if now := acctest.Str(call(t, "file_get", configuration)["text"]); now != was {
+		t.Fatalf("put back, configuration.yaml reads\n%s", now)
+	}
+	nothing["force"] = true
+	forced := call(t, "file_update", nothing)
+	if !strings.Contains(acctest.Str(acctest.Object(t, forced["check"], "check")["warnings"]), "tools_suite_nothing") {
+		t.Errorf("forced, a change Home Assistant warns of answered %v", forced)
+	}
+	call(t, "undo", map[string]any{"file": undoOf(t, forced)})
+	if now := acctest.Str(call(t, "file_get", configuration)["text"]); now != was {
+		t.Fatalf("undone, configuration.yaml reads\n%s", now)
 	}
 
 	// a file of the suite's own, which nothing includes, with a password in it
