@@ -24,7 +24,7 @@
 - Long-term statistics: read, fix and remove them.
 - The energy dashboard: read and set it up.
 - ESPHome devices: list and audit them, tested against a pretend plug ESPHome builds.
-- Zigbee: ZHA's radio and devices, and those gone quiet or heard weakly, tested against a pretend radio.
+- Zigbee: ZHA's radio and devices, those gone quiet or heard weakly, which device each reaches the network through, and pairing, removing, setting up again and binding devices, backups and settings, tested against a pretend radio.
 - The Home Assistant OS machine: its disk, network and storage, renamed, readdressed and restarted.
 - The YAML files in the configuration folder: read and changed through the File editor app, passwords hidden, checked and put back when a change breaks them.
 - Undo: with `--undo`, each change keeps a file that puts it back.

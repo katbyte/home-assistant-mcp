@@ -397,7 +397,8 @@
           "Type": {
             "Type": "List",
             "NestedItem": {
-              "Type": "Any"
+              "Type": "Reference",
+              "ReferenceName": "ZhaDevicesBindableResultItemNeighborsItem"
             }
           },
           "Required": true
@@ -440,7 +441,8 @@
           "Type": {
             "Type": "List",
             "NestedItem": {
-              "Type": "Any"
+              "Type": "Reference",
+              "ReferenceName": "ZhaDevicesBindableResultItemRoutesItem"
             }
           },
           "Required": true
@@ -468,6 +470,140 @@
           "JsonName": "user_given_name",
           "Type": {
             "Type": "Any"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "ZhaDevicesBindableResultItemNeighborsItem",
+      "SchemaName": "ZhaDevicesBindableResultItemNeighborsItem",
+      "Fields": [
+        {
+          "Name": "Depth",
+          "JsonName": "depth",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceType",
+          "JsonName": "device_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ExtendedPanId",
+          "JsonName": "extended_pan_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ieee",
+          "JsonName": "ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Lqi",
+          "JsonName": "lqi",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Nwk",
+          "JsonName": "nwk",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PermitJoining",
+          "JsonName": "permit_joining",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Relationship",
+          "JsonName": "relationship",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RxOnWhenIdle",
+          "JsonName": "rx_on_when_idle",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "ZhaDevicesBindableResultItemRoutesItem",
+      "SchemaName": "ZhaDevicesBindableResultItemRoutesItem",
+      "Fields": [
+        {
+          "Name": "DestNwk",
+          "JsonName": "dest_nwk",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ManyToOne",
+          "JsonName": "many_to_one",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "MemoryConstrained",
+          "JsonName": "memory_constrained",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "NextHop",
+          "JsonName": "next_hop",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RouteRecordRequired",
+          "JsonName": "route_record_required",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RouteStatus",
+          "JsonName": "route_status",
+          "Type": {
+            "Type": "String"
           },
           "Required": true
         }
@@ -796,7 +932,8 @@
           "Type": {
             "Type": "List",
             "NestedItem": {
-              "Type": "Any"
+              "Type": "Reference",
+              "ReferenceName": "ZhaDevicesGroupableResultItemDeviceNeighborsItem"
             }
           },
           "Required": true
@@ -888,6 +1025,85 @@
         {
           "Name": "Name",
           "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        }
+      ],
+      "Learned": true
+    },
+    {
+      "Name": "ZhaDevicesGroupableResultItemDeviceNeighborsItem",
+      "SchemaName": "ZhaDevicesGroupableResultItemDeviceNeighborsItem",
+      "Fields": [
+        {
+          "Name": "Depth",
+          "JsonName": "depth",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "DeviceType",
+          "JsonName": "device_type",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "ExtendedPanId",
+          "JsonName": "extended_pan_id",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Ieee",
+          "JsonName": "ieee",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Lqi",
+          "JsonName": "lqi",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Nwk",
+          "JsonName": "nwk",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "PermitJoining",
+          "JsonName": "permit_joining",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "Relationship",
+          "JsonName": "relationship",
+          "Type": {
+            "Type": "String"
+          },
+          "Required": true
+        },
+        {
+          "Name": "RxOnWhenIdle",
+          "JsonName": "rx_on_when_idle",
           "Type": {
             "Type": "String"
           },

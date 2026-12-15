@@ -1,8 +1,8 @@
 """A pretend Zigbee radio for the test suites, with three pretend devices on its network.
 
 ZHA reaches it as a Ziggurat radio, over a WebSocket. Once ZHA lets devices join, they do, and answer what ZHA asks them: a plug with a good
-signal, a sensor with a weak one, and a remote that sleeps half a minute after it joins and is never heard again, so it goes quiet. The plug and
-the sensor report every few seconds. It runs in Home Assistant's own image, whose zigpy and zigpy-ziggurat encode every frame as ZHA reads
+signal, a sensor with a weak one that reaches the network through the plug, and a remote that sleeps half a minute after it joins and is never
+heard again, so it goes quiet. The plug and the sensor report every few seconds, and the radio and the plug say who they hear. It runs in Home Assistant's own image, whose zigpy and zigpy-ziggurat encode every frame as ZHA reads
 them.
 
     python3 pretend-radio.py [PORT] [-v]
@@ -57,6 +57,8 @@ class Device:
     outputs: list[int] = field(default_factory=lambda: [0x0019])
     # how long it answers after it joins, in seconds, as a sleepy device stays awake while it is set up; None is for ever
     awake: float | None = None
+    # the device it reaches the network through, the radio itself unless set
+    parent: t.NWK = field(default_factory=lambda: t.NWK(0x0000))
     joined: float | None = None
     tsn: int = 0
 
@@ -117,6 +119,7 @@ DEVICES = [
         lqi=35,
         rssi=-89,
         reports=[(0x0402, 0x0000), (0x0001, 0x0021)],
+        parent=t.NWK(0x1001),
     ),
     Device(
         model="Pretend Remote",
@@ -244,8 +247,9 @@ class Radio:
                 await reply()
             case p.RequestCommand.PERMIT_JOINS:
                 await reply()
+                # the radio alone letting devices join, which only those that reach the network through it hear
                 if req.duration > 0:
-                    asyncio.get_running_loop().create_task(self.join())
+                    asyncio.get_running_loop().create_task(self.join(0x0000))
             case p.RequestCommand.CANCEL_REQUEST:
                 await reply(payload=p.CancelResult(cancelled=t.Bool(False)))
             case p.RequestCommand.SEND_UNICAST:
@@ -265,10 +269,11 @@ class Radio:
                 # a reset, loading what the radio knew, a key or a tunable: taken as asked
                 await reply()
 
-    async def join(self) -> None:
-        """Each device not yet on the network joins it and announces itself, as one does when ZHA lets devices join."""
+    async def join(self, through: int | None = None) -> None:
+        """Each device not yet on the network joins it and announces itself, as one does when ZHA lets devices join: only those that reach
+        the network through the device given, when one is."""
         for d in self.devices.values():
-            if d.joined is not None:
+            if d.joined is not None or (through is not None and int(d.parent) != through):
                 continue
             await asyncio.sleep(1)
             # ZHA lets devices join in two ways at once, so another join may have taken this one while this waited
@@ -277,7 +282,7 @@ class Radio:
             d.joined = time.monotonic()
             log.info("%s joins", d.model)
             device_type = p.ChildDeviceType.ROUTER if d.router else p.ChildDeviceType.END_DEVICE
-            joined = p.DeviceJoined(nwk=d.nwk, ieee=d.ieee, parent=t.NWK(0x0000), rx_on_when_idle=t.uint1_t(d.router), device_type=device_type, reserved=t.uint5_t(0))
+            joined = p.DeviceJoined(nwk=d.nwk, ieee=d.ieee, parent=d.parent, rx_on_when_idle=t.uint1_t(d.router), device_type=device_type, reserved=t.uint5_t(0))
             await self.notify(p.NotificationCommand.DEVICE_JOINED, joined)
             capability = int(d.node_descriptor().mac_capability_flags)
             await self.received(d, 0x0000, 0x0013, 0, 0, zdo(0x0013, d.next_tsn(), d.nwk, d.ieee, capability), destination=0xFFFD)
@@ -346,18 +351,24 @@ class Radio:
             reserved1=0,
             permit_joining=zdo_t.Neighbor.PermitJoins.NotAccepting,
             reserved2=0,
-            depth=1,
+            depth=1 if int(d.parent) == 0x0000 else 2,
             lqi=d.lqi,
         )
 
+    def children(self, parent: int) -> list[zdo_t.Neighbor]:
+        """The devices that joined through a device, as its neighbours."""
+        return [self.neighbour(d, zdo_t.Neighbor.Relationship.Child) for d in self.devices.values() if d.joined is not None and int(d.parent) == parent]
+
     async def coordinator_zdo(self, cluster: int, asdu: bytes) -> None:
-        """The coordinator's own neighbours, every device that joined, and no routes."""
+        """The coordinator's own neighbours, the devices that joined through it, and its way to each device that joined through another."""
         tsn, _ = zdo_args(cluster, asdu)
         if cluster == 0x0031:
-            neighbours = [self.neighbour(d, zdo_t.Neighbor.Relationship.Child) for d in self.devices.values() if d.joined is not None and self.state is not None]
+            neighbours = self.children(0x0000) if self.state is not None else []
             answer = zdo(0x8031, tsn, zdo_t.Status.SUCCESS, zdo_t.Neighbors(Entries=len(neighbours), StartIndex=0, NeighborTableList=neighbours))
         else:
-            answer = zdo(0x8032, tsn, zdo_t.Status.SUCCESS, zdo_t.Routes(Entries=0, StartIndex=0, RoutingTableList=[]))
+            active = zdo_t.RouteStatus.Active
+            routes = [zdo_t.Route(DstNWK=d.nwk, RouteStatus=active, MemoryConstrained=0, ManyToOne=0, RouteRecordRequired=0, Reserved=0, NextHop=d.parent) for d in self.devices.values() if d.joined is not None and int(d.parent) != 0x0000]
+            answer = zdo(0x8032, tsn, zdo_t.Status.SUCCESS, zdo_t.Routes(Entries=len(routes), StartIndex=0, RoutingTableList=routes))
 
         frame = p.ReceivedAps(
             source=t.NWK(0x0000),
@@ -380,6 +391,7 @@ class Radio:
         """A device's answer to a ZDO request: what it is, its endpoint, a binding, its neighbours, or that it does not do that."""
         tsn, args = zdo_args(cluster, asdu) if cluster in zdo_t.CLUSTERS else (asdu[0], [])
         ok = zdo_t.Status.SUCCESS
+        leaving: Device | None = None
         match cluster:
             case 0x0001:
                 answer = zdo(0x8001, tsn, ok, d.ieee, d.nwk)
@@ -404,10 +416,19 @@ class Radio:
                     depth=0,
                     lqi=d.lqi,
                 )
-                answer = zdo(0x8031, tsn, ok, zdo_t.Neighbors(Entries=1, StartIndex=0, NeighborTableList=[coordinator]))
+                neighbours = [coordinator, *self.children(int(d.nwk))]
+                answer = zdo(0x8031, tsn, ok, zdo_t.Neighbors(Entries=len(neighbours), StartIndex=0, NeighborTableList=neighbours))
             case 0x0032 if d.router:
                 answer = zdo(0x8032, tsn, ok, zdo_t.Routes(Entries=0, StartIndex=0, RoutingTableList=[]))
-            case 0x0021 | 0x0022 | 0x0034 | 0x0036:
+            case 0x0034:
+                # told to leave, by itself or by the router it reaches the network through: it does once it has answered
+                leaving = next((o for o in self.devices.values() if o.ieee == args[0]), d)
+                answer = zdo(0x8034, tsn, ok)
+            case 0x0036 if d.router:
+                if args[0] > 0:
+                    asyncio.get_running_loop().create_task(self.join(int(d.nwk)))
+                answer = zdo(0x8036, tsn, ok)
+            case 0x0021 | 0x0022 | 0x0036:
                 answer = zdo(cluster | 0x8000, tsn, ok)
             case _:
                 if (cluster | 0x8000) not in zdo_t.CLUSTERS:
@@ -415,6 +436,9 @@ class Radio:
                 answer = zdo(cluster | 0x8000, tsn, zdo_t.Status.NOT_SUPPORTED)
 
         await self.received(d, 0x0000, cluster | 0x8000, 0, 0, answer)
+        if leaving is not None:
+            leaving.joined = None
+            log.info("%s leaves", leaving.model)
 
     async def device_zcl(self, d: Device, profile: int, cluster: int, src_ep: int, dst_ep: int, asdu: bytes) -> None:
         """A device's answer to a ZCL command: the attributes asked for, a setting taken, its relay switched, or that it does not do that."""

@@ -108,8 +108,9 @@ var Toolsets = map[string][]string{
 	"energy": {"energy_get", "energy_update"},
 	// the ESPHome devices, as Home Assistant knows them: online or not, the firmware they run and what is waiting, and whether they are encrypted
 	"esphome": {"esphome_list"},
-	// the Zigbee network ZHA runs: its radio and channel, and each device's signal and when it was last heard from
-	"zigbee": {"zigbee_get", "zigbee_list"},
+	// the Zigbee network ZHA runs: its radio and channel, each device's signal and when it was last heard from, and who reaches the network
+	// through whom, and with writes on pair devices through a chosen router and remove them
+	"zigbee": {"zigbee_get", "zigbee_list", "zigbee_links", "zigbee_scan", "zigbee_attributes", "zigbee_permit", "zigbee_remove", "zigbee_reconfigure", "zigbee_backup", "zigbee_update", "zigbee_bind", "zigbee_unbind"},
 	// look after Home Assistant itself, as Settings > System and Developer tools > YAML do: check, reload and restart it, change its name,
 	// place and units, raise one integration's logging, install or skip updates and ignore repairs; and read and change the YAML files in
 	// the configuration folder, as configuration.yaml, through the File editor app, credentials hidden
@@ -237,6 +238,13 @@ var toolHints = map[string]mcpregistry.Hints{
 	"backup_create":  {},
 	// an action does whatever it does, and many do more each time they are run
 	"service_call": {},
+	// lets devices join, and backs up, which only ever add
+	"zigbee_permit":      {Additive: true},
+	"zigbee_backup":      {Additive: true},
+	"zigbee_reconfigure": {Idempotent: true},
+	"zigbee_update":      {Idempotent: true},
+	"zigbee_bind":        {Idempotent: true},
+	"zigbee_unbind":      {Idempotent: true},
 	// replaces text that is there, which a second time is not; a whole file given again changes nothing more, but a part is not told apart
 	"file_update": {},
 }
@@ -314,6 +322,7 @@ func queueTools(r *registry) {
 	registerEnergyTools(r)
 	registerESPHomeTools(r)
 	registerZigbeeTools(r)
+	registerZigbeeChanges(r)
 	registerAppTools(r)
 	registerMachineTools(r)
 	registerSystemTools(r)

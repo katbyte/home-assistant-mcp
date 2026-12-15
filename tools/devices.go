@@ -248,6 +248,8 @@ func registerDeviceWriteTools(r *registry) {
 			switch {
 			case entry == nil:
 				return nil, out, fmt.Errorf("%s belongs to no integration Home Assistant has, so none can let it go", deviceName(d))
+			case !entry.SupportsRemoveDevice && entry.Domain == "zha":
+				return nil, out, fmt.Errorf("ZHA does not let a device be removed here, so %s was not, nor any other: zigbee_remove takes a Zigbee device off the network", deviceName(d))
 			case !entry.SupportsRemoveDevice:
 				return nil, out, fmt.Errorf("the %s integration does not let a device be removed, so %s was not, nor any other: disable it with device_update, or remove it in %s", entry.Domain, deviceName(d), entry.Domain)
 			}

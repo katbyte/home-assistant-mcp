@@ -23,8 +23,8 @@ const (
 	EnvZigbeeContainer = "HOME_ASSISTANT_TEST_ZIGBEE_CONTAINER"
 )
 
-// The pretend devices on the radio's network, as ZHA names them: a plug heard well, a sensor heard badly, and a remote that sleeps half a
-// minute after it joins and is never heard again. ZigbeeQuiet is how long ZHA is set to give a device, in seconds, before it counts as gone: a
+// The pretend devices on the radio's network, as ZHA names them: a plug heard well, a sensor heard badly that reaches the network through the
+// plug, and a remote that sleeps half a minute after it joins and is never heard again. ZigbeeQuiet is how long ZHA is set to give a device, in seconds, before it counts as gone: a
 // minute, so the remote goes quiet while the suites run.
 const (
 	ZigbeePlug   = "Tools Suite Pretend Plug"
@@ -43,7 +43,7 @@ var ErrNoZigbee = errors.New(EnvZigbee + " is not set: .scripts/testenv.sh start
 func ZigbeeContainer() string { return os.Getenv(EnvZigbeeContainer) }
 
 // Zigbee sets ZHA up on the pretend radio unless it already is, gives a device ZigbeeQuiet seconds before it counts as gone, lets the pretend
-// devices join, and waits for all three; ErrNoZigbee when there is no radio. It is the web API that sets ZHA up, by answering its questions.
+// devices join, waits for all three, and has ZHA find who hears whom; ErrNoZigbee when there is no radio. It is the web API that sets ZHA up, by answering its questions.
 func (e *Env) Zigbee(ctx context.Context) error {
 	radio := os.Getenv(EnvZigbee)
 	if radio == "" {
@@ -80,8 +80,11 @@ func (e *Env) Zigbee(ctx context.Context) error {
 	if _, err := api.Services.PostServicesByDomainByService(ctx, "zha", "permit", json.RawMessage(`{"duration": 60}`), ""); err != nil {
 		return fmt.Errorf("letting the pretend Zigbee devices join: %w", err)
 	}
+	if err := joined(ctx, ha); err != nil {
+		return err
+	}
 
-	return joined(ctx, ha)
+	return mapped(ctx, ha)
 }
 
 // setUpZHA answers what setting ZHA up asks: where the radio is, what kind it is, how it is reached, and to form a new network on it.
@@ -181,6 +184,39 @@ func quietAfter(ctx context.Context, ha *homeassistantclient.Client) error {
 }
 
 // joined waits for ZHA to list the three pretend devices, which it does once it has asked each what it is.
+// mapped asks ZHA to find who hears whom now, which it does on its own only four hours after it starts, and waits until the radio and the plug
+// have said. ZHA never answers the asking, so it is sent with a short wait.
+func mapped(ctx context.Context, ha *homeassistantclient.Client) error {
+	asking, cancel := context.WithTimeout(ctx, 2*time.Second)
+	_, err := ha.ZhaTopology.Update(asking)
+	cancel()
+	if err != nil && !errors.Is(err, context.DeadlineExceeded) {
+		return fmt.Errorf("asking ZHA who hears whom on the pretend Zigbee network: %w", err)
+	}
+
+	ctx, cancel = context.WithTimeout(ctx, 2*time.Minute)
+	defer cancel()
+	for {
+		said := 0
+		if got, err := ha.Zha.Devices(ctx); err == nil {
+			for _, d := range got.Answer {
+				if (d.DeviceType == "Coordinator" || d.Name == ZigbeePlug) && len(d.Neighbors) > 0 {
+					said++
+				}
+			}
+		}
+		if said == 2 {
+			return nil
+		}
+
+		select {
+		case <-ctx.Done():
+			return errors.New("ZHA never found who hears whom on the pretend Zigbee network: the radio and the plug list no neighbours")
+		case <-time.After(look):
+		}
+	}
+}
+
 func joined(ctx context.Context, ha *homeassistantclient.Client) error {
 	ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)
 	defer cancel()

@@ -98,7 +98,7 @@ var reads = []string{
 	"web_rtc/ice_servers",
 	"webhook/list",
 	"wyoming/info",
-	"zha/configuration", "zha/device", "zha/devices", "zha/devices/bindable", "zha/devices/clusters", "zha/devices/clusters/attributes", "zha/devices/clusters/commands", "zha/devices/groupable", "zha/group", "zha/groups", "zha/network/backups/list", "zha/network/settings",
+	"zha/configuration", "zha/device", "zha/devices", "zha/devices/bindable", "zha/devices/clusters", "zha/devices/clusters/attributes", "zha/devices/clusters/commands", "zha/devices/groupable", "zha/group", "zha/groups", "zha/network/backups/list", "zha/network/settings", "zha/topology/update",
 	"zone/list",
 	"zwave_js/data_collection_status", "zwave_js/get_config_parameters", "zwave_js/get_log_config", "zwave_js/get_node_firmware_update_capabilities", "zwave_js/get_provisioning_entries", "zwave_js/is_any_ota_firmware_update_in_progress", "zwave_js/is_node_firmware_update_in_progress", "zwave_js/lookup_device", "zwave_js/network_status", "zwave_js/node_alerts", "zwave_js/node_capabilities", "zwave_js/node_metadata", "zwave_js/node_status", "zwave_js/parse_qr_code_string", "zwave_js/supports_feature", "zwave_js/try_parse_dsk_from_qr_code_string",
 }

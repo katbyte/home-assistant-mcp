@@ -65,6 +65,7 @@ type Home struct {
 	sockets  []*websocket.Conn
 	logins   int
 	streams  map[string]bool
+	silent   map[string]bool
 	subs     []subscription
 	pings    int
 	deaf     bool
@@ -93,7 +94,7 @@ const (
 func New(tb testing.TB) *Home {
 	tb.Helper()
 
-	h := &Home{Release: Release, handlers: map[string]Handler{}, sent: map[string][]map[string]json.RawMessage{}, streams: map[string]bool{}, web: map[string]WebHandler{}, webUnder: map[string]func(string, json.RawMessage) (int, any){}, webSent: map[string][]json.RawMessage{}, pages: map[string]appPage{}}
+	h := &Home{Release: Release, handlers: map[string]Handler{}, sent: map[string][]map[string]json.RawMessage{}, streams: map[string]bool{}, silent: map[string]bool{}, web: map[string]WebHandler{}, webUnder: map[string]func(string, json.RawMessage) (int, any){}, webSent: map[string][]json.RawMessage{}, pages: map[string]appPage{}}
 	h.server = httptest.NewServer(http.HandlerFunc(h.serve))
 	tb.Cleanup(h.server.Close)
 
@@ -169,6 +170,14 @@ func (h *Home) Stream(command string) {
 	defer h.mu.Unlock()
 
 	h.streams[command] = true
+}
+
+// Silent has a command taken and never answered, as Home Assistant takes zha/topology/update: it starts ZHA's scan and says nothing.
+func (h *Home) Silent(command string) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+
+	h.silent[command] = true
 }
 
 // Event sends an event to everyone subscribed by a command, and says how many that was.
@@ -289,7 +298,7 @@ func (h *Home) serve(w http.ResponseWriter, r *http.Request) {
 		}
 
 		h.mu.Lock()
-		handler := h.handlers[command]
+		handler, silent := h.handlers[command], h.silent[command]
 		h.sent[command] = append(h.sent[command], message)
 		if h.streams[command] {
 			h.subs = append(h.subs, subscription{command: command, socket: socket, id: id})
@@ -302,6 +311,9 @@ func (h *Home) serve(w http.ResponseWriter, r *http.Request) {
 			handler = func(map[string]json.RawMessage) (any, *Refusal) { return nil, nil }
 		}
 		h.mu.Unlock()
+		if silent {
+			continue
+		}
 
 		answer := map[string]any{"id": id, typeField: resultType, "success": true, "result": nil}
 		switch handler {

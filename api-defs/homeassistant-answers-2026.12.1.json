@@ -13030,7 +13030,59 @@
       "neighbors": {
         "kinds": [
           "array"
-        ]
+        ],
+        "items": {
+          "kinds": [
+            "object"
+          ],
+          "fields": {
+            "depth": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "device_type": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "extended_pan_id": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "ieee": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "lqi": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "nwk": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "permit_joining": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "relationship": {
+              "kinds": [
+                "string"
+              ]
+            },
+            "rx_on_when_idle": {
+              "kinds": [
+                "string"
+              ]
+            }
+          }
+        }
       },
       "nwk": {
         "kinds": [
@@ -13313,7 +13365,59 @@
         "neighbors": {
           "kinds": [
             "array"
-          ]
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "depth": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "device_type": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "extended_pan_id": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "ieee": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "lqi": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "nwk": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "permit_joining": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "relationship": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "rx_on_when_idle": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          }
         },
         "nwk": {
           "kinds": [
@@ -13338,7 +13442,44 @@
         "routes": {
           "kinds": [
             "array"
-          ]
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "dest_nwk": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "many_to_one": {
+                "kinds": [
+                  "boolean"
+                ]
+              },
+              "memory_constrained": {
+                "kinds": [
+                  "boolean"
+                ]
+              },
+              "next_hop": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "route_record_required": {
+                "kinds": [
+                  "boolean"
+                ]
+              },
+              "route_status": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          }
         },
         "rssi": {
           "kinds": [
@@ -13553,6 +13694,9 @@
           ]
         },
         "lqi": {
+          "kinds": [
+            "integer"
+          ],
           "null": true
         },
         "manufacturer": {
@@ -13578,7 +13722,59 @@
         "neighbors": {
           "kinds": [
             "array"
-          ]
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "depth": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "device_type": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "extended_pan_id": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "ieee": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "lqi": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "nwk": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "permit_joining": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "relationship": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "rx_on_when_idle": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          }
         },
         "nwk": {
           "kinds": [
@@ -13603,9 +13799,49 @@
         "routes": {
           "kinds": [
             "array"
-          ]
+          ],
+          "items": {
+            "kinds": [
+              "object"
+            ],
+            "fields": {
+              "dest_nwk": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "many_to_one": {
+                "kinds": [
+                  "boolean"
+                ]
+              },
+              "memory_constrained": {
+                "kinds": [
+                  "boolean"
+                ]
+              },
+              "next_hop": {
+                "kinds": [
+                  "string"
+                ]
+              },
+              "route_record_required": {
+                "kinds": [
+                  "boolean"
+                ]
+              },
+              "route_status": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            }
+          }
         },
         "rssi": {
+          "kinds": [
+            "integer"
+          ],
           "null": true
         },
         "signature": {
@@ -13974,7 +14210,59 @@
             "neighbors": {
               "kinds": [
                 "array"
-              ]
+              ],
+              "items": {
+                "kinds": [
+                  "object"
+                ],
+                "fields": {
+                  "depth": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "device_type": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "extended_pan_id": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "ieee": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "lqi": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "nwk": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "permit_joining": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "relationship": {
+                    "kinds": [
+                      "string"
+                    ]
+                  },
+                  "rx_on_when_idle": {
+                    "kinds": [
+                      "string"
+                    ]
+                  }
+                }
+              }
             },
             "nwk": {
               "kinds": [
@@ -14300,7 +14588,59 @@
                 "neighbors": {
                   "kinds": [
                     "array"
-                  ]
+                  ],
+                  "items": {
+                    "kinds": [
+                      "object"
+                    ],
+                    "fields": {
+                      "depth": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "device_type": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "extended_pan_id": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "ieee": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "lqi": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "nwk": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "permit_joining": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "relationship": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "rx_on_when_idle": {
+                        "kinds": [
+                          "string"
+                        ]
+                      }
+                    }
+                  }
                 },
                 "nwk": {
                   "kinds": [
@@ -14617,7 +14957,59 @@
                 "neighbors": {
                   "kinds": [
                     "array"
-                  ]
+                  ],
+                  "items": {
+                    "kinds": [
+                      "object"
+                    ],
+                    "fields": {
+                      "depth": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "device_type": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "extended_pan_id": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "ieee": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "lqi": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "nwk": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "permit_joining": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "relationship": {
+                        "kinds": [
+                          "string"
+                        ]
+                      },
+                      "rx_on_when_idle": {
+                        "kinds": [
+                          "string"
+                        ]
+                      }
+                    }
+                  }
                 },
                 "nwk": {
                   "kinds": [
@@ -14943,7 +15335,59 @@
                   "neighbors": {
                     "kinds": [
                       "array"
-                    ]
+                    ],
+                    "items": {
+                      "kinds": [
+                        "object"
+                      ],
+                      "fields": {
+                        "depth": {
+                          "kinds": [
+                            "string"
+                          ]
+                        },
+                        "device_type": {
+                          "kinds": [
+                            "string"
+                          ]
+                        },
+                        "extended_pan_id": {
+                          "kinds": [
+                            "string"
+                          ]
+                        },
+                        "ieee": {
+                          "kinds": [
+                            "string"
+                          ]
+                        },
+                        "lqi": {
+                          "kinds": [
+                            "string"
+                          ]
+                        },
+                        "nwk": {
+                          "kinds": [
+                            "string"
+                          ]
+                        },
+                        "permit_joining": {
+                          "kinds": [
+                            "string"
+                          ]
+                        },
+                        "relationship": {
+                          "kinds": [
+                            "string"
+                          ]
+                        },
+                        "rx_on_when_idle": {
+                          "kinds": [
+                            "string"
+                          ]
+                        }
+                      }
+                    }
                   },
                   "nwk": {
                     "kinds": [

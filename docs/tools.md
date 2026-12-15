@@ -39,7 +39,7 @@ It covers automations, scripts, scenes, dashboards, helpers, areas, floors, labe
 | `audit_batteries` | Batteries under `battery_below` percent (20 by default). |
 | `audit_updates` | Updates that are waiting, with both versions. |
 | `audit_esphome` | ESPHome devices offline, talked to without encryption, with newer firmware waiting, or missing from the ESPHome app. |
-| `audit_zigbee` | Zigbee devices ZHA counts as gone, or whose last message was heard weakly. |
+| `audit_zigbee` | Zigbee devices ZHA counts as gone, or heard weakly, and the router a gone one went through. |
 | `audit_machine` | The Home Assistant OS machine's disk nearly full or worn out, no internet, a clock not kept right, or weak Wi-Fi. |
 | `audit_automations` | Automations that did not load, are off, or never ran. |
 | `audit_references` | Automations, scripts, scenes and dashboards that name an entity that is gone. |
@@ -224,7 +224,17 @@ The Zigbee network ZHA, Home Assistant's own Zigbee integration, runs. Devices f
 | Tool | What it does |
 |---|---|
 | `zigbee_get` | The radio, where it is reached and its firmware, the channel, how many devices are on it and how many are gone, and its backups. Never the keys. |
-| `zigbee_list` | Each device: router or not, mains or battery, how well its last message was heard, when it was last heard from, and whether ZHA counts it as gone. |
+| `zigbee_list` | Each device: router or not, mains or battery, how well it is heard, what it reaches the network through, when it was last heard from, and whether ZHA counts it as gone. |
+| `zigbee_links` | One device's links: what it reaches the network through, what goes through it, and who hears whom and how well. |
+| `zigbee_scan` | Have ZHA ask every router who it hears now, rather than at its next look every four hours. |
+| `zigbee_attributes` | A device's settings and readings as ZHA last heard them, such as a sensor's sensitivity or battery voltage. |
+| `zigbee_permit` | Let devices join for a while, through one chosen router or any, and say what joined. |
+| `zigbee_remove` | Take devices off the Zigbee network with their entities. |
+| `zigbee_reconfigure` | Set a device up again, to mend one that stopped reporting without pairing it again. |
+| `zigbee_backup` | Back the network up now. |
+| `zigbee_update` | Change how long ZHA waits before it counts a device as gone. |
+| `zigbee_bind` | Bind a remote or switch straight to a bulb, plug, blind or ZHA group, so it works with Home Assistant down. |
+| `zigbee_unbind` | Take a binding away. |
 
 ## apps
 

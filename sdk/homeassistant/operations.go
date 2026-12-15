@@ -588,7 +588,7 @@ var Operations = []OperationInfo{
 	{Name: "ZhaNetworkBackupsCreate", Method: "zha/network/backups/create", Group: "ZhaNetworkBackups"},
 	{Name: "ZhaNetworkBackupsList", Method: "zha/network/backups/list", Group: "ZhaNetworkBackups", Read: true},
 	{Name: "ZhaNetworkBackupsRestore", Method: "zha/network/backups/restore", Group: "ZhaNetworkBackups"},
-	{Name: "ZhaTopologyUpdate", Method: "zha/topology/update", Group: "ZhaTopology"},
+	{Name: "ZhaTopologyUpdate", Method: "zha/topology/update", Group: "ZhaTopology", Read: true},
 	{Name: "ZoneCreate", Method: "zone/create", Group: "Zone"},
 	{Name: "ZoneDelete", Method: "zone/delete", Group: "Zone"},
 	{Name: "ZoneList", Method: "zone/list", Group: "Zone", Read: true},

@@ -9,6 +9,8 @@ import (
 )
 
 // Update calls zha/topology/update.
+//
+// It changes nothing on the server.
 func (c Client) Update(ctx context.Context) (result homeassistant.ZhaTopologyUpdateResponse, err error) {
 	var params []any
 	err = c.Caller.Call(ctx, "zha/topology/update", params, &result.Answer)

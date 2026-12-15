@@ -47,7 +47,7 @@ Use an administrator's token. Home Assistant refuses other users most of what th
 | `statistics` | 4 | the long-term statistics, and with writes on fix their units and sums or remove them |
 | `energy` | 2 | the energy dashboard's settings, and with writes on set it up |
 | `esphome` | 1 | the ESPHome devices: online or not, their firmware, updates waiting, and encryption |
-| `zigbee` | 2 | the Zigbee network ZHA runs: its radio and channel, and how well each device is heard and when it was last |
+| `zigbee` | 12 | the Zigbee network ZHA runs: its radio and channel, how well each device is heard, what it goes through and its settings; pairing, removing, setting up again and binding devices, backups, and how long before a device counts as gone |
 | `machine` | 3 | the Home Assistant OS machine: its disk, network and storage, and with writes on rename it, set its addresses and restart it |
 | `apps` | 8 | the apps Home Assistant OS runs, once called add-ons: read them and their logs, and with writes on install, set up, start, stop and remove them |
 | `server` | 10 | check the configuration and read its YAML files, and with writes on change those files, reload or restart, change the home's settings, turn on debug logging, install or skip updates and ignore repairs |

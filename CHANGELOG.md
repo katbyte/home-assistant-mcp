@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Which device a Zigbee sensor goes through.** `zigbee_list` and `zigbee_links` show who reaches the network through whom; `zigbee_scan` looks again now.
+- **Weak Zigbee sensors judged by their own link.** `audit_zigbee` also says when the router a gone device went through is gone too.
+- **Pair and remove Zigbee devices.** `zigbee_permit` lets one join through a chosen router; `zigbee_remove` takes one off.
+- **More Zigbee care.** Set a device up again, bind a remote to a light, back up, read a device's settings, and change when one counts as gone.
+- **SDK: ZHA's neighbours and routes typed.** A ZHA device's `Neighbors` and `Routes` hold records, not `[]any`.
+
 ## 0.2.0 (2026-12-13)
 
 - **The licence is now AGPL-3.0.** Anyone who runs a changed copy for others over a network must share their changes.

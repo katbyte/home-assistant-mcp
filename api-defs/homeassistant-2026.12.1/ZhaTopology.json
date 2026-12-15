@@ -16,6 +16,7 @@
       "ExpectedStatusCodes": null,
       "Call": {
         "Method": "zha/topology/update",
+        "Read": true,
         "Roles": [
           "admin"
         ]
