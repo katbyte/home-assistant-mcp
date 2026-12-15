@@ -43,8 +43,8 @@ type backupRow struct {
 	Failed        []string `json:"failed,omitempty"         jsonschema:"places it was meant for and did not reach"`
 }
 
-func backupOf(b *homeassistant.BackupInfoResultBackupsItem) backupRow {
-	row := backupRow{BackupID: b.BackupId, Name: b.Name, Date: when(b.Date), Database: b.DatabaseIncluded, Folders: b.Folders, Automatic: b.WithAutomaticSettings != nil && *b.WithAutomaticSettings}
+func backupOf(b *homeassistant.BackupInfoResultBackupsItem, c clock) backupRow {
+	row := backupRow{BackupID: b.BackupId, Name: b.Name, Date: c.when(b.Date), Database: b.DatabaseIncluded, Folders: b.Folders, Automatic: b.WithAutomaticSettings != nil && *b.WithAutomaticSettings}
 	if b.HomeassistantIncluded {
 		row.HomeAssistant = cmp.Or(b.HomeassistantVersion, "unknown")
 	}
@@ -99,7 +99,7 @@ func registerBackupTools(r *registry) {
 		var rows []backupRow
 		for i := range info.Backups {
 			if b := &info.Backups[i]; has(in.Query, b.Name) {
-				rows = append(rows, backupOf(b))
+				rows = append(rows, backupOf(b, r.clock(ctx)))
 			}
 		}
 		out := listOut{}
@@ -186,7 +186,7 @@ func registerBackupTools(r *registry) {
 				}
 				for i := range now.Backups {
 					if b := &now.Backups[i]; !had[b.BackupId] && now.State == "idle" {
-						made := backupOf(b)
+						made := backupOf(b, r.clock(ctx))
 						out.Backup = &made
 					}
 				}
@@ -229,7 +229,7 @@ func registerBackupTools(r *registry) {
 		if err != nil {
 			return nil, restoreOut{}, err
 		}
-		row := backupOf(b)
+		row := backupOf(b, r.clock(ctx))
 		out := restoreOut{Backup: row}
 
 		if len(row.Places) == 0 {

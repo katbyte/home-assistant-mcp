@@ -215,7 +215,7 @@ func registerDeviceTools(r *registry) {
 			return nil, getOut{}, err
 		}
 
-		out := getOut{ModelID: text(d.ModelId), HwVersion: text(d.HwVersion), SerialNumber: text(d.SerialNumber), Configuration: d.ConfigurationUrl, Created: stamp(d.CreatedAt.Time), Modified: stamp(d.ModifiedAt.Time), EntityRows: []entityRow{}}
+		out := getOut{ModelID: text(d.ModelId), HwVersion: text(d.HwVersion), SerialNumber: text(d.SerialNumber), Configuration: d.ConfigurationUrl, Created: h.clock.stamp(d.CreatedAt.Time), Modified: h.clock.stamp(d.ModifiedAt.Time), EntityRows: []entityRow{}}
 		for _, id := range h.entityIDs() {
 			if e := h.registered[id]; e != nil && e.DeviceId == d.Id {
 				out.EntityRows = append(out.EntityRows, h.entityRow(id))
@@ -312,7 +312,7 @@ func registerEntityTools(r *registry) {
 
 		out := getOut{entityRow: h.entityRow(in.EntityID), Attributes: map[string]any{}}
 		if s := h.state[in.EntityID]; s != nil {
-			out.Attributes, out.Updated, out.Reported = s.Attributes, when(s.LastUpdated), when(s.LastReported)
+			out.Attributes, out.Updated, out.Reported = h.clock.toldEach(s.Attributes), h.clock.when(s.LastUpdated), h.clock.when(s.LastReported)
 		}
 		if e := h.registered[in.EntityID]; e != nil {
 			out.Registered, out.UniqueID, out.OriginalName, out.Icon = true, e.UniqueId, e.OriginalName, e.Icon

@@ -33,6 +33,7 @@ type FlagData struct {
 	AllowNoAuth  bool     `mapstructure:"allow-no-auth"`
 	Undo         bool     `mapstructure:"undo"`
 	UndoDir      string   `mapstructure:"undo-dir"`
+	TimeZone     string   `mapstructure:"time-zone"`
 }
 
 // configName is the settings file read from $HOME and from the working directory.
@@ -53,6 +54,7 @@ var envNames = map[string]string{
 	"allow-no-auth": "HOME_ASSISTANT_ALLOW_NO_AUTH",
 	"undo":          "HOME_ASSISTANT_UNDO",
 	"undo-dir":      "HOME_ASSISTANT_UNDO_DIR",
+	"time-zone":     "HOME_ASSISTANT_TIME_ZONE",
 }
 
 func configureFlags(root *cobra.Command) error {
@@ -72,6 +74,7 @@ func configureFlags(root *cobra.Command) error {
 	pflags.String("listen", "", "serve MCP over HTTP on this address (e.g. :8080) instead of stdio")
 	pflags.String("auth-token", "", "bearer token required on the HTTP endpoint (consider exporting to HOME_ASSISTANT_AUTH_TOKEN instead)")
 	pflags.Bool("allow-no-auth", false, "serve HTTP with no bearer token: anyone who can reach the port can use every tool")
+	pflags.String("time-zone", "", "the time zone answers give their times in, as America/Vancouver or UTC (default the home's own)")
 
 	for name, env := range envNames {
 		if err := viper.BindPFlag(name, pflags.Lookup(name)); err != nil {
@@ -193,6 +196,7 @@ func (f *FlagData) ToolOptions() (tools.Options, error) {
 		Deny:         f.DenyTools,
 		Undo:         f.Undo,
 		UndoDir:      f.UndoDir,
+		TimeZone:     f.TimeZone,
 	}, nil
 }
 

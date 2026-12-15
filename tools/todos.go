@@ -104,13 +104,13 @@ func (r *registry) todoItems(ctx context.Context, list homeassistant.EntityID) (
 	if err != nil {
 		return nil, fmt.Errorf("reading the items of %s: %w", list, err)
 	}
-	items := []todoItem{}
+	items, times := []todoItem{}, r.clock(ctx)
 	if got.Answer == nil {
 		return items, nil
 	}
 	for i, raw := range anyList(anyRecord(anyRecord(got.Answer.Response)[string(list)])["items"]) {
 		item := anyRecord(raw)
-		items = append(items, todoItem{Place: i + 1, Item: text(item["uid"]), Summary: text(item["summary"]), Done: item["status"] == "completed", Due: text(item["due"]), Description: text(item["description"])})
+		items = append(items, todoItem{Place: i + 1, Item: text(item["uid"]), Summary: text(item["summary"]), Done: item["status"] == "completed", Due: times.told(text(item["due"])), Description: text(item["description"])})
 	}
 
 	return items, nil
@@ -216,7 +216,7 @@ func registerTodoTools(r *registry) {
 			if l.bits&needs == 0 {
 				return nil, todoChanged{}, fmt.Errorf("the to-do list %s does not take %s", l.Name, called)
 			}
-			data[field] = in.Due
+			data[field] = r.clock(ctx).sent(in.Due)
 		}
 		if in.Description != "" {
 			if l.bits&todoDescription == 0 {
@@ -275,7 +275,7 @@ func registerTodoTools(r *registry) {
 				case *in.Due == "none":
 					data[field], said = nil, append(said, "cleared when it is due")
 				default:
-					data[field], said = *in.Due, append(said, "set it due "+*in.Due)
+					data[field], said = r.clock(ctx).sent(*in.Due), append(said, "set it due "+*in.Due)
 				}
 			}
 			if in.Description != nil && *in.Description != item.Description {

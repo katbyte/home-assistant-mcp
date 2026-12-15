@@ -36,8 +36,9 @@ func (r *registry) repairs(ctx context.Context) ([]repairRow, error) {
 	if listed.Answer == nil {
 		return rows, nil
 	}
+	c := r.clock(ctx)
 	for _, i := range listed.Answer.Issues {
-		rows = append(rows, repairRow{IssueID: i.IssueId, Domain: i.Domain, About: differs(i.IssueDomain, i.Domain), Severity: string(i.Severity), Key: i.TranslationKey, Fixable: i.IsFixable, Ignored: i.Ignored, BreaksIn: text(i.BreaksInHaVersion), Created: text(i.Created), LearnURL: text(i.LearnMoreUrl)})
+		rows = append(rows, repairRow{IssueID: i.IssueId, Domain: i.Domain, About: differs(i.IssueDomain, i.Domain), Severity: string(i.Severity), Key: i.TranslationKey, Fixable: i.IsFixable, Ignored: i.Ignored, BreaksIn: text(i.BreaksInHaVersion), Created: c.told(text(i.Created)), LearnURL: text(i.LearnMoreUrl)})
 	}
 	order := []string{"critical", "error", "warning"}
 	slices.SortFunc(rows, func(a, b repairRow) int {
@@ -111,15 +112,17 @@ func registerDiagnoseTools(r *registry) {
 			return nil, logOut{}, fmt.Errorf("reading the log: %w", err)
 		}
 
-		rows := []logRow{}
+		// by when they were last logged, not by the text of it, which an hour's change of the clocks would put out of order
+		slices.SortStableFunc(listed.Answer, func(a, b homeassistant.SystemLogListResultItem) int { return b.Timestamp.Compare(a.Timestamp.Time) })
+
+		c, rows := r.clock(ctx), []logRow{}
 		for _, l := range listed.Answer {
-			row := logRow{Level: string(l.Level), Name: l.Name, Message: strings.Join(l.Message, "\n"), Count: l.Count, First: stamp(l.FirstOccurred.Time), Last: stamp(l.Timestamp.Time), Source: placeOf(l), Exception: l.Exception}
+			row := logRow{Level: string(l.Level), Name: l.Name, Message: strings.Join(l.Message, "\n"), Count: l.Count, First: c.stamp(l.FirstOccurred.Time), Last: c.stamp(l.Timestamp.Time), Source: placeOf(l), Exception: l.Exception}
 			if !has(in.Query, row.Name, row.Message) || !same(in.Level, row.Level) {
 				continue
 			}
 			rows = append(rows, row)
 		}
-		slices.SortStableFunc(rows, func(a, b logRow) int { return cmp.Compare(b.Last, a.Last) })
 
 		var out logOut
 		out.Lines, out.pageOut = pageRows(rows, in.pageIn)

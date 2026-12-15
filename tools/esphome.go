@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
@@ -87,6 +88,7 @@ func esphomeDevices(ctx context.Context, r *registry, h *home) ([]esphomeRow, er
 		row := esphomeRow{ID: d.Id, Name: deviceName(d), Area: h.areaName(d.AreaId), EntryID: d.PrimaryConfigEntry, Model: d.Model}
 		row.Online = h.stopped(d.PrimaryConfigEntry) == nil && unreachable[d.Id] == 0
 		row.Firmware, row.Project, row.Built = firmwareOf(d.SwVersion)
+		row.Built = h.clock.built(row.Built)
 
 		if id, ok := updates[d.Id]; ok {
 			row.UpdateEntity = id
@@ -128,6 +130,19 @@ func firmwareOf(said string) (esphome, project, built string) {
 	}
 
 	return version, "", rest
+}
+
+// built is when a firmware says it was built, as an answer gives a time. ESPHome writes it with its offset, or before 2026 with none, which is
+// taken to be the home's zone, where the ESPHome app builds it. Text that is no time is given back as it is.
+func (c clock) built(said string) string {
+	if at, err := time.Parse("2006-01-02 15:04:05 -0700", said); err == nil {
+		return c.stamp(at)
+	}
+	if at, err := time.ParseInLocation("Jan _2 2006, 15:04:05", said, c.homeOr()); err == nil {
+		return c.stamp(at)
+	}
+
+	return said
 }
 
 // firmwareUpdates is each ESPHome device's firmware update, by the device's id: the one from the ESPHome app, titled ESPHome, over an update

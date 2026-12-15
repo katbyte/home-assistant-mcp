@@ -17,18 +17,19 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
-// span is the stretch of time a logbook or history read covers: from start, or a day back, to end, or now.
-func span(start, end string) (from, to time.Time, err error) {
+// span is the stretch of time a logbook or history read covers: from start, or a day back, to end, or now. A time with no offset is read in
+// the clock's zone.
+func span(start, end string, c clock) (from, to time.Time, err error) {
 	to = time.Now()
 	if end != "" {
-		if to, err = time.Parse(time.RFC3339, end); err != nil {
-			return from, to, fmt.Errorf("end %q is not a time like 2026-12-11T08:00:00Z", end)
+		if to, err = c.read(end); err != nil {
+			return from, to, fmt.Errorf("end %w", err)
 		}
 	}
 	from = to.Add(-24 * time.Hour)
 	if start != "" {
-		if from, err = time.Parse(time.RFC3339, start); err != nil {
-			return from, to, fmt.Errorf("start %q is not a time like 2026-12-11T08:00:00Z", start)
+		if from, err = c.read(start); err != nil {
+			return from, to, fmt.Errorf("start %w", err)
 		}
 	}
 	if !from.Before(to) {
@@ -55,8 +56,8 @@ func registerDebugTools(r *registry) {
 	type logbookIn struct {
 		Entities []string `json:"entities,omitempty" jsonschema:"entity_ids to read the logbook of; every entity when neither these nor devices are given"`
 		Devices  []string `json:"devices,omitempty"  jsonschema:"or device ids, for every entity of each"`
-		Start    string   `json:"start,omitempty"    jsonschema:"from when, RFC 3339; a day before end unless given"`
-		End      string   `json:"end,omitempty"      jsonschema:"to when, RFC 3339; now unless given"`
+		Start    string   `json:"start,omitempty"    jsonschema:"from when, as 2026-12-11T08:00:00; a day before end unless given"`
+		End      string   `json:"end,omitempty"      jsonschema:"to when; now unless given"`
 		Context  string   `json:"context,omitempty"  jsonschema:"only what one context did: a context id from a trace or an earlier row"`
 		pageIn
 	}
@@ -78,7 +79,8 @@ func registerDebugTools(r *registry) {
 		Name:        "logbook_list",
 		Description: "Read the logbook: what changed and when, latest first, and what caused each change: the automation or script, the action called, or the person. The way to find why a light came on, or what an automation did. Narrow it to entities, devices, a time, or everything one cause did.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in logbookIn) (*mcp.CallToolResult, logbookOut, error) {
-		from, to, err := span(in.Start, in.End)
+		c := r.clock(ctx)
+		from, to, err := span(in.Start, in.End, c)
 		if err != nil {
 			return nil, logbookOut{}, err
 		}
@@ -94,7 +96,7 @@ func registerDebugTools(r *registry) {
 
 		rows := make([]logbookRow, 0, len(got.Answer))
 		for _, e := range slices.Backward(got.Answer) {
-			row := logbookRow{When: stamp(e.When.Time), EntityID: string(e.EntityId), Name: e.Name, State: e.State, Message: e.Message, Context: e.ContextId}
+			row := logbookRow{When: c.stamp(e.When.Time), EntityID: string(e.EntityId), Name: e.Name, State: e.State, Message: e.Message, Context: e.ContextId}
 			switch {
 			case e.ContextEntityId != "":
 				row.By, row.ByWhy = e.ContextEntityId, e.ContextMessage
@@ -114,8 +116,8 @@ func registerDebugTools(r *registry) {
 
 	type historyIn struct {
 		Entities   []string `json:"entities"             jsonschema:"entity_ids to read the history of"`
-		Start      string   `json:"start,omitempty"      jsonschema:"from when, RFC 3339; a day before end unless given"`
-		End        string   `json:"end,omitempty"        jsonschema:"to when, RFC 3339; now unless given"`
+		Start      string   `json:"start,omitempty"      jsonschema:"from when, as 2026-12-11T08:00:00; a day before end unless given"`
+		End        string   `json:"end,omitempty"        jsonschema:"to when; now unless given"`
 		Attributes bool     `json:"attributes,omitempty" jsonschema:"also each state's attributes: a light's brightness, a thermostat's target"`
 		pageIn
 	}
@@ -136,7 +138,8 @@ func registerDebugTools(r *registry) {
 		if len(in.Entities) == 0 {
 			return nil, historyOut{}, errors.New("give the entities to read the history of")
 		}
-		from, to, err := span(in.Start, in.End)
+		c := r.clock(ctx)
+		from, to, err := span(in.Start, in.End, c)
 		if err != nil {
 			return nil, historyOut{}, err
 		}
@@ -151,7 +154,7 @@ func registerDebugTools(r *registry) {
 		for _, id := range slices.Sorted(maps.Keys(got.Answer)) {
 			for _, s := range got.Answer[id] {
 				at := time.Unix(0, int64(s.Lu*float64(time.Second)))
-				rows = append(rows, historyRow{EntityID: id, At: stamp(at), State: s.S, Attributes: s.A})
+				rows = append(rows, historyRow{EntityID: id, At: c.stamp(at), State: s.S, Attributes: c.toldEach(s.A)})
 			}
 		}
 		if rows == nil {

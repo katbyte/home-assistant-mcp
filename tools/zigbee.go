@@ -46,7 +46,7 @@ type zigbeeRow struct {
 	Through      string                 `json:"through,omitempty"      jsonschema:"for a device that does not pass messages on: the router or coordinator it reaches the network through, as that one last told ZHA"`
 	ThroughLQI   *int                   `json:"through_lqi,omitempty"  jsonschema:"how well that router or coordinator hears it, 0 to 255; under 50 is weak"`
 	Connected    int                    `json:"connected,omitempty"    jsonschema:"for a router or the coordinator: how many devices reach the network through it"`
-	LastSeen     string                 `json:"last_seen,omitempty"    jsonschema:"when it was last heard from, in the Home Assistant machine's own time"`
+	LastSeen     string                 `json:"last_seen,omitempty"    jsonschema:"when it was last heard from"`
 	Available    bool                   `json:"available"              jsonschema:"it has been heard from lately enough: ZHA counts one as gone after quiet_after_mains or quiet_after_battery seconds"`
 	Quirk        string                 `json:"quirk,omitempty"        jsonschema:"the fix ZHA applies to a device that does not follow the Zigbee standard, when it applies one"`
 
@@ -255,7 +255,7 @@ func registerZigbeeTools(r *registry) {
 			return nil, out, fmt.Errorf("reading what ZHA keeps of %q: %w", d.Name, err)
 		}
 
-		out.Device, out.LastSeen, out.Clusters = d.Name, kept.LastSeen, kept.clusters(in.Cluster)
+		out.Device, out.LastSeen, out.Clusters = d.Name, r.clock(ctx).told(kept.LastSeen), kept.clusters(in.Cluster)
 		if in.Cluster != "" && len(out.Clusters) == 0 {
 			return nil, out, fmt.Errorf("%q has no cluster %q: without cluster, every one with a value is shown", d.Name, in.Cluster)
 		}
@@ -418,11 +418,11 @@ func (r *registry) zigbee(ctx context.Context, h *home) (*zigbee, error) {
 		}
 	}
 	if !newest.IsZero() {
-		n.NewestBackup = newest.Format(time.RFC3339)
+		n.NewestBackup = h.clock.stamp(newest)
 	}
 
 	for _, d := range devices.Answer {
-		row := zigbeeRow{ID: d.DeviceRegId, Name: d.Name, Address: d.Ieee, Manufacturer: d.Manufacturer, Model: d.Model, LastSeen: d.LastSeen, Available: d.Available, LQI: d.Lqi, RSSI: d.Rssi}
+		row := zigbeeRow{ID: d.DeviceRegId, Name: d.Name, Address: d.Ieee, Manufacturer: d.Manufacturer, Model: d.Model, LastSeen: h.clock.told(d.LastSeen), Available: d.Available, LQI: d.Lqi, RSSI: d.Rssi}
 		row.Role, row.Power = roleOf(d.DeviceType), "battery"
 		// ZHA says "Battery or Unknown" of every device that does not say it is on mains, and waits for it as for one on battery
 		if d.PowerSource == "Mains" {

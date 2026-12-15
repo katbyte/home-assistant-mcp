@@ -268,7 +268,7 @@ func registerZigbeeChanges(r *registry) {
 		if err := json.Unmarshal(made.Answer, &got); err != nil {
 			return nil, out, fmt.Errorf("reading ZHA's answer to backing up: %w", err)
 		}
-		out.Made, out.Complete = got.Backup.Time, got.Complete
+		out.Made, out.Complete = h.clock.told(got.Backup.Time), got.Complete
 		if all, err := r.ha.ZhaNetworkBackups.List(ctx); err == nil {
 			out.Backups = len(all.Answer)
 		}

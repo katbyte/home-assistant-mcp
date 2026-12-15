@@ -26,11 +26,14 @@ type home struct {
 	area       map[homeassistant.AreaID]*homeassistant.Area
 	floor      map[homeassistant.FloorID]*homeassistant.Floor
 	state      map[homeassistant.EntityID]*homeassistant.State
+
+	// clock tells the times read from it
+	clock clock
 }
 
 // home reads everything Home Assistant keeps about what it runs.
 func (r *registry) home(ctx context.Context) (*home, error) {
-	h := &home{}
+	h := &home{clock: r.clock(ctx)}
 
 	entries, err := r.ha.ConfigEntries.Get(ctx, homeassistant.ConfigEntriesGetFields{})
 	if err != nil {
@@ -225,7 +228,7 @@ func (h *home) entityRow(id homeassistant.EntityID) entityRow {
 	}
 
 	if s := h.state[id]; s != nil {
-		row.State, row.Changed = s.State, when(s.LastChanged)
+		row.State, row.Changed = s.State, h.clock.when(s.LastChanged)
 		row.Name = cmp.Or(text(s.Attributes["friendly_name"]), row.Name)
 		row.Unit, row.DeviceClass = text(s.Attributes["unit_of_measurement"]), text(s.Attributes["device_class"])
 	}

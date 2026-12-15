@@ -91,7 +91,7 @@ func TestTheESPHomeDevicesAreListed(t *testing.T) {
 	}
 
 	desk, gate, porch, shed := rows[0], rows[1], rows[2], rows[3]
-	if !acctest.IsBool(desk["online"], true) || desk["firmware"] != "2025.11.2" || desk["built"] != "Dec  1 2025, 10:00:00" || desk["area"] != "Kitchen" || desk["update_entity"] != "update.desk_plug_firmware" || desk["latest_version"] != "2025.12.0" || !acctest.IsBool(desk["update_waiting"], true) || !acctest.IsBool(desk["encrypted"], true) || !acctest.IsBool(desk["in_app"], true) {
+	if !acctest.IsBool(desk["online"], true) || desk["firmware"] != "2025.11.2" || desk["built"] != "2025-12-01T10:00:00Z" || desk["area"] != "Kitchen" || desk["update_entity"] != "update.desk_plug_firmware" || desk["latest_version"] != "2025.12.0" || !acctest.IsBool(desk["update_waiting"], true) || !acctest.IsBool(desk["encrypted"], true) || !acctest.IsBool(desk["in_app"], true) {
 		t.Errorf("the desk plug was listed as %v", desk)
 	}
 	if !acctest.IsBool(gate["online"], true) || !acctest.IsBool(gate["in_app"], false) || gate["latest_version"] != nil || !acctest.IsBool(gate["update_waiting"], false) {

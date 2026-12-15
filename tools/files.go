@@ -610,7 +610,7 @@ func registerFileTools(r *registry) {
 
 		shown, hidden := hide(got.text)
 
-		return nil, getOut{File: file, Text: shown, Hidden: len(hidden), Lines: lineCount(got.text), Modified: got.modified.Format(time.RFC3339)}, nil
+		return nil, getOut{File: file, Text: shown, Hidden: len(hidden), Lines: lineCount(got.text), Modified: r.clock(ctx).stamp(got.modified)}, nil
 	})
 
 	type updateIn struct {

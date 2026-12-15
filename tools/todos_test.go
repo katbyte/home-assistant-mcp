@@ -315,7 +315,7 @@ func TestCalendarsAreListedAndRead(t *testing.T) {
 	s := session(t, planned(t).Home)
 
 	rows := acctest.Rows(t, s.Call(t, "calendar_list", nil)["calendars"], "calendars")
-	if len(rows) != 2 || rows[0]["name"] != "Family" || rows[0]["next"] != "Dentist 2026-12-15 09:00:00" || !slices.Equal(acctest.Texts(rows[0]["can"]), []string{"make", "change", "remove"}) {
+	if len(rows) != 2 || rows[0]["name"] != "Family" || rows[0]["next"] != "Dentist 2026-12-15T09:00:00Z" || !slices.Equal(acctest.Texts(rows[0]["can"]), []string{"make", "change", "remove"}) {
 		t.Fatalf("the calendars are %v", rows)
 	}
 	if rows[1]["can"] != nil || !acctest.IsBool(rows[1]["on"], true) {

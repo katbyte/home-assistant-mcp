@@ -163,7 +163,7 @@ func (r *registry) machine(ctx context.Context) (*machineOut, error) {
 		out.OSLatest = system.VersionLatest
 	}
 	if host.BootTimestamp > 0 {
-		out.Started = time.UnixMicro(host.BootTimestamp).UTC().Format(time.RFC3339)
+		out.Started = r.clock(ctx).stamp(time.UnixMicro(host.BootTimestamp))
 	}
 
 	out.Interfaces = []machineInterface{}

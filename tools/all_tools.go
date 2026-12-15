@@ -9,11 +9,13 @@ package tools
 import (
 	"context"
 	"errors"
+	"fmt"
 	"maps"
 	"path"
 	"slices"
 	"strings"
 	"sync"
+	"time"
 
 	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant/homeassistantclient"
@@ -39,6 +41,8 @@ type Options struct {
 	Undo bool
 	// UndoDir is where the undo files are kept; home-assistant-mcp/undos under $XDG_STATE_HOME or ~/.local/state unless set.
 	UndoDir string
+	// TimeZone is the zone the answers tell their times in, as America/Vancouver or UTC; the home's own unless set.
+	TimeZone string
 }
 
 // Toolsets group the tools by the job someone is doing, so a client loads the part it needs and not all of them: every tool's definition is
@@ -153,6 +157,11 @@ type registry struct {
 	// icons is the list of icons Home Assistant offers, read the first time icon_suggest is called, under iconsOnce
 	icons     []icon
 	iconsOnce sync.Mutex
+
+	// zone is where the answers tell their times, from the options; nil for the home's own, which homesZone keeps once read, under homesZoneLock
+	zone          *time.Location
+	homesZone     *time.Location
+	homesZoneLock sync.Mutex
 }
 
 // toolHints are what a write tool tells a client about itself beyond its kind: additive when it only ever adds, idempotent when calling it
@@ -340,8 +349,25 @@ func (o *Options) check() error {
 	if o.EnableDelete && !o.EnableWrite {
 		return errors.New("--enable-delete needs --enable-write (HOME_ASSISTANT_ENABLE_WRITE=true) beside it: a delete is a change, and no change is made without that")
 	}
+	if _, err := o.zone(); err != nil {
+		return err
+	}
 
 	return nil
+}
+
+// zone is the time zone the options name, or nil for the home's own.
+func (o *Options) zone() (*time.Location, error) {
+	if o.TimeZone == "" {
+		return nil, nil //nolint:nilnil // no zone named is no error: the home's own is used
+	}
+
+	zone, err := time.LoadLocation(o.TimeZone)
+	if err != nil {
+		return nil, fmt.Errorf("--time-zone %q is no time zone: give one as America/Vancouver, or UTC", o.TimeZone)
+	}
+
+	return zone, nil
 }
 
 // askedByName are the tools all does not bring, each with the set and the family that bring it when named: an action does to the home what a
@@ -394,7 +420,11 @@ func RegisterAll(server *mcp.Server, conn *homeassistantws.Conn, web *homeassist
 	if err != nil {
 		return nil, err
 	}
-	r := &registry{conn: conn, ha: ha, web: web, opts: opts}
+	zone, err := opts.zone()
+	if err != nil {
+		return nil, err
+	}
+	r := &registry{conn: conn, ha: ha, web: web, opts: opts, zone: zone}
 	queueTools(r)
 
 	return r.queued().Register(server, opts.selection())

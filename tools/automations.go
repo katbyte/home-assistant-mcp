@@ -26,10 +26,10 @@ type runRow struct {
 }
 
 // runRowOf is a run as a list of them gives it.
-func runRowOf(t homeassistant.TraceListResultItem) runRow {
+func runRowOf(t homeassistant.TraceListResultItem, c clock) runRow {
 	row := runRow{RunID: t.RunId, Outcome: t.ScriptExecution, Error: t.Error, Trigger: t.Trigger, LastStep: t.LastStep}
 	if t.Timestamp != nil {
-		row.Started, row.Finished = when(t.Timestamp.Start), when(t.Timestamp.Finish)
+		row.Started, row.Finished = c.when(t.Timestamp.Start), c.when(t.Timestamp.Finish)
 	}
 	if row.Outcome == "" && t.State == "running" {
 		row.Outcome = "running"
@@ -55,22 +55,33 @@ func (r *registry) runs(ctx context.Context, s *saved) ([]runRow, error) {
 		return nil, fmt.Errorf("reading the runs of %s: %w", s.entity, err)
 	}
 
-	rows := make([]runRow, 0, len(listed.Answer))
+	// by when they started, not by the text of it, which an hour's change of the clocks would put out of order
+	slices.SortFunc(listed.Answer, func(a, b homeassistant.TraceListResultItem) int { return startOf(b).Compare(startOf(a)) })
+
+	c, rows := r.clock(ctx), make([]runRow, 0, len(listed.Answer))
 	for _, t := range listed.Answer {
-		rows = append(rows, runRowOf(t))
+		rows = append(rows, runRowOf(t, c))
 	}
-	slices.SortFunc(rows, func(a, b runRow) int { return cmp.Compare(b.Started, a.Started) })
 
 	return rows, nil
 }
 
+// startOf is when a run started, or no time for one that does not say.
+func startOf(t homeassistant.TraceListResultItem) time.Time {
+	if t.Timestamp == nil {
+		return time.Time{}
+	}
+
+	return t.Timestamp.Start.Time
+}
+
 // stepsOf is every step of a run in the order they were taken. A step taken more than once, in a loop, is there each time.
-func stepsOf(trace map[string][]homeassistant.TraceGetResultTraceValueItem) []stepRow {
+func stepsOf(trace map[string][]homeassistant.TraceGetResultTraceValueItem, c clock) []stepRow {
 	var steps []stepRow
 	var at []time.Time
 	for _, taken := range trace {
 		for _, step := range taken {
-			row := stepRow{Path: step.Path, At: when(step.Timestamp), Error: step.Error, Result: step.Result, Variables: quiet(step.ChangedVariables)}
+			row := stepRow{Path: step.Path, At: c.when(step.Timestamp), Error: step.Error, Result: c.toldAll(step.Result), Variables: c.toldAll(quiet(step.ChangedVariables))}
 			if c := step.ChildId; c != nil {
 				row.SetOff = c.Domain + "." + c.ItemId + " " + c.RunId
 			}
@@ -177,7 +188,7 @@ func registerAutomationTools(r *registry) {
 
 		out := getOut{EntityID: s.entity, ID: s.key, Name: s.name(), Editable: isEditable, Config: config}
 		if st := s.state; st != nil {
-			out.State, out.LastTriggered = st.State, text(st.Attributes["last_triggered"])
+			out.State, out.LastTriggered = st.State, r.clock(ctx).told(text(st.Attributes["last_triggered"]))
 			out.Running = int(number(st.Attributes["current"]))
 		}
 
@@ -234,7 +245,7 @@ func registerAutomationTools(r *registry) {
 		}
 		out.Run = &runs[i]
 		if t := got.Answer; t != nil {
-			out.Steps, out.Config = stepsOf(t.Trace), t.Config
+			out.Steps, out.Config = stepsOf(t.Trace, r.clock(ctx)), t.Config
 		}
 
 		return nil, out, nil

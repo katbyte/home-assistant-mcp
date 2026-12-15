@@ -280,10 +280,10 @@ func registerUndoTools(r *registry) {
 		case sameJSON(compare(now), compare(file.Before)):
 			return nil, out, nil
 		case !in.Force && !sameJSON(compare(now), compare(file.After)):
-			return nil, out, fmt.Errorf("%s was changed again after %s changed it at %s, so it is not put back: that would undo the later change too, which force does", cmp.Or(kind.called, file.Name), file.Tool, file.Made.Format(time.RFC3339))
+			return nil, out, fmt.Errorf("%s was changed again after %s changed it at %s, so it is not put back: that would undo the later change too, which force does", cmp.Or(kind.called, file.Name), file.Tool, r.clock(ctx).stamp(file.Made))
 		}
 
-		done, at, name := &changes{dry: in.DryRun}, file.Made.Format(time.RFC3339), cmp.Or(kind.called, file.Name)
+		done, at, name := &changes{dry: in.DryRun}, r.clock(ctx).stamp(file.Made), cmp.Or(kind.called, file.Name)
 		said := fmt.Sprintf("undid the change %s made to %s at %s", file.Tool, name, at)
 		switch {
 		case file.Before == nil:

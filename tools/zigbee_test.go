@@ -161,7 +161,7 @@ func TestTheZigbeeDevicesAreListed(t *testing.T) {
 	if bath["role"] != "end_device" || bath["power"] != "battery" || acctest.Num(t, bath["lqi"], "lqi") != 35 || acctest.Num(t, bath["rssi"], "rssi") != -89 || bath["quirk"] != "zhaquirks.acme.BathSensor" || bath["through"] != "Hall Plug" || acctest.Num(t, bath["through_lqi"], "through_lqi") != 35 {
 		t.Errorf("the bath sensor was listed as %v", bath)
 	}
-	if !acctest.IsBool(door["available"], false) || door["last_seen"] != "2026-12-13T03:15:34" || door["through"] != "Porch Bulb" || acctest.Num(t, door["through_lqi"], "through_lqi") != 120 {
+	if !acctest.IsBool(door["available"], false) || door["last_seen"] != "2026-12-13T03:15:34Z" || door["through"] != "Porch Bulb" || acctest.Num(t, door["through_lqi"], "through_lqi") != 120 {
 		t.Errorf("the door remote was listed as %v", door)
 	}
 	if hall["id"] != "d-hall" || hall["area"] != "Kitchen" || hall["role"] != "router" || hall["power"] != "mains" || hall["quirk"] != nil || !acctest.IsBool(hall["available"], true) || hall["through"] != nil || acctest.Num(t, hall["connected"], "connected") != 1 {
@@ -191,7 +191,7 @@ func TestWhatIsWrongWithTheZigbeeDevicesIsAudited(t *testing.T) {
 	if want := []string{"warning quiet d-door", "warning quiet d-porch", "notice weak_signal d-bath"}; !slices.Equal(said, want) {
 		t.Fatalf("found %v, want %v", said, want)
 	}
-	if found[0]["detail"] != `the Zigbee device "Door Remote" has not been heard from since 2026-12-13T03:15:34, longer than the 6 hours ZHA waits for a device on battery: its battery may be flat, or it is out of reach of the network. It reached the network through "Porch Bulb", which is gone too: bring that back first` {
+	if found[0]["detail"] != `the Zigbee device "Door Remote" has not been heard from since 2026-12-13T03:15:34Z, longer than the 6 hours ZHA waits for a device on battery: its battery may be flat, or it is out of reach of the network. It reached the network through "Porch Bulb", which is gone too: bring that back first` {
 		t.Errorf("the quiet remote was said as %q", found[0]["detail"])
 	}
 	if detail := acctest.Str(found[1]["detail"]); !strings.HasSuffix(detail, "it is off, unplugged, or out of reach of the network. 1 device reached the network through it") {
@@ -475,7 +475,7 @@ func TestAZigbeeDevicesValuesAreRead(t *testing.T) {
 		return strings.Join(out, "; ")
 	}
 	all := s.Call(t, "zigbee_attributes", map[string]any{"device": "Bath Sensor"})
-	if got := said(all); got != "1 in power battery_voltage=29,battery_percentage_remaining=140; 1 in temperature measured_value=2150; 1 out ota current_file_version=3" || all["last_seen"] != "2026-12-13T03:15:34" {
+	if got := said(all); got != "1 in power battery_voltage=29,battery_percentage_remaining=140; 1 in temperature measured_value=2150; 1 out ota current_file_version=3" || all["last_seen"] != "2026-12-13T03:15:34Z" {
 		t.Errorf("the bath sensor's values are %v", all)
 	}
 	for _, asked := range []string{"power", "0x0001", "1"} {
@@ -544,7 +544,7 @@ func TestTheZigbeeNetworkIsBackedUp(t *testing.T) {
 	key := map[string]any{"key": "6b:65:79:2d:64:6f:2d:6e:6f:74:2d:73:68:6f:77:21", "tx_counter": 1}
 	home.Answer("zha/network/backups/create", map[string]any{"backup": map[string]any{"version": 1, "backup_time": "2026-12-13T04:00:00+00:00", "network_info": map[string]any{"network_key": key}}, "is_complete": true})
 	got := session(t, home).Call(t, "zigbee_backup", nil)
-	if got["made"] != "2026-12-13T04:00:00+00:00" || !acctest.IsBool(got["complete"], true) || acctest.Num(t, got["backups"], "backups") != 2 || changesSaid(t, got) != "backed up the Zigbee network" {
+	if got["made"] != "2026-12-13T04:00:00Z" || !acctest.IsBool(got["complete"], true) || acctest.Num(t, got["backups"], "backups") != 2 || changesSaid(t, got) != "backed up the Zigbee network" {
 		t.Errorf("zigbee_backup answered %v", got)
 	}
 	if said := fmt.Sprint(got); strings.Contains(said, "6b:65") {

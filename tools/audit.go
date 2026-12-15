@@ -619,6 +619,7 @@ func auditBackups(ctx context.Context, r *registry, _ *home, o auditOptions) (*f
 		days = 7
 	}
 	f.checked = len(info.Answer.Backups)
+	c := r.clock(ctx)
 
 	for _, location := range slices.Sorted(maps.Keys(info.Answer.AgentErrors)) {
 		f.add(warning, "location_failed", "backup", location, location, "", fmt.Sprintf("the backup location %s could not be read, so the backups it holds are not counted here: %s", location, text(info.Answer.AgentErrors[location])))
@@ -631,7 +632,7 @@ func auditBackups(ctx context.Context, r *registry, _ *home, o auditOptions) (*f
 			newest = b
 		}
 		if failed := len(b.FailedAgentIds) + len(b.FailedAddons) + len(b.FailedFolders); failed > 0 {
-			f.add(warning, "incomplete", "backup", b.BackupId, b.Name, "", fmt.Sprintf("the backup %q of %s is not whole: %d of the places it was sent to or the things it was to hold failed", b.Name, when(b.Date), failed))
+			f.add(warning, "incomplete", "backup", b.BackupId, b.Name, "", fmt.Sprintf("the backup %q of %s is not whole: %d of the places it was sent to or the things it was to hold failed", b.Name, c.when(b.Date), failed))
 		}
 	}
 
@@ -639,12 +640,12 @@ func auditBackups(ctx context.Context, r *registry, _ *home, o auditOptions) (*f
 	case newest == nil:
 		f.add(warning, "none", "backup", allBackups, allBackups, "", "Home Assistant has no backup: nothing can be put back if its disk fails or an update goes wrong")
 	case time.Since(newest.Date.Time) > time.Duration(days)*24*time.Hour:
-		f.add(warning, "old", "backup", newest.BackupId, newest.Name, "", fmt.Sprintf("the newest backup, %q, is from %s, more than %d days ago", newest.Name, when(newest.Date), days))
+		f.add(warning, "old", "backup", newest.BackupId, newest.Name, "", fmt.Sprintf("the newest backup, %q, is from %s, more than %d days ago", newest.Name, c.when(newest.Date), days))
 	}
 
 	attempted, completed := text(info.Answer.LastAttemptedAutomaticBackup), text(info.Answer.LastCompletedAutomaticBackup)
 	if attempted != "" && attempted != completed && !before(attempted, completed) {
-		f.add(warning, "last_failed", "backup", allBackups, allBackups, "", fmt.Sprintf("the automatic backup tried at %s did not complete; the last one that did was at %s", attempted, cmp.Or(completed, "no time at all")))
+		f.add(warning, "last_failed", "backup", allBackups, allBackups, "", fmt.Sprintf("the automatic backup tried at %s did not complete; the last one that did was at %s", c.told(attempted), cmp.Or(c.told(completed), "no time at all")))
 	}
 	if info.Answer.NextAutomaticBackup == nil {
 		f.add(notice, "not_scheduled", "backup", allBackups, allBackups, "", "no automatic backup is scheduled, so one is only made when someone asks for it")

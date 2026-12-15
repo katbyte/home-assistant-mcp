@@ -6,6 +6,7 @@
 - **Weak Zigbee sensors judged by their own link.** `audit_zigbee` also says when the router a gone device went through is gone too.
 - **Pair and remove Zigbee devices.** `zigbee_permit` lets one join through a chosen router; `zigbee_remove` takes one off.
 - **More Zigbee care.** Set a device up again, bind a remote to a light, back up, read a device's settings, and change when one counts as gone.
+- **Times in the home's own zone.** Every time carries its offset; `--time-zone` picks another zone.
 - **SDK: ZHA's neighbours and routes typed.** A ZHA device's `Neighbors` and `Routes` hold records, not `[]any`.
 
 ## 0.2.0 (2026-12-13)

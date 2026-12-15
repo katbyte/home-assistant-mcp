@@ -319,7 +319,7 @@ func registerStatisticTools(r *registry) {
 
 	type getIn struct {
 		Statistics []string `json:"statistics"       jsonschema:"the statistics to read, by statistic_id or name"`
-		Start      string   `json:"start,omitempty"  jsonschema:"from when, as 2026-12-11T08:00:00Z; a day before end unless given"`
+		Start      string   `json:"start,omitempty"  jsonschema:"from when, as 2026-12-11T08:00:00; a day before end unless given"`
 		End        string   `json:"end,omitempty"    jsonschema:"to when; now unless given"`
 		Period     string   `json:"period,omitempty" jsonschema:"5minute, hour, day, week or month; hour unless given"`
 	}
@@ -332,14 +332,15 @@ func registerStatisticTools(r *registry) {
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "statistic_get",
-		Description: "Read statistics over a stretch of time, a value per period: the mean, min and max of something measured, or how much something that adds up went up and its running sum. A day of hours unless told. Times are UTC.",
+		Description: "Read statistics over a stretch of time, a value per period: the mean, min and max of something measured, or how much something that adds up went up and its running sum. A day of hours unless told.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in getIn) (*mcp.CallToolResult, getOut, error) {
 		period := cmp.Or(in.Period, "hour")
 		length, ok := statisticPeriods[period]
 		if !ok {
 			return nil, getOut{}, fmt.Errorf("period is 5minute, hour, day, week or month, not %s", period)
 		}
-		from, to, err := span(in.Start, in.End)
+		c := r.clock(ctx)
+		from, to, err := span(in.Start, in.End, c)
 		if err != nil {
 			return nil, getOut{}, err
 		}
@@ -381,7 +382,7 @@ func registerStatisticTools(r *registry) {
 			// a value is answered as 0 when it is not kept, so only the values of the statistic's own kind are given
 			mean, sum := strings.Contains(s.Kind, "mean"), strings.Contains(s.Kind, "sum")
 			for _, v := range got.Answer[s.Statistic] {
-				value := statisticValue{Start: v.Start.UTC().Format(time.RFC3339), End: v.End.UTC().Format(time.RFC3339)}
+				value := statisticValue{Start: c.stamp(v.Start.Time), End: c.stamp(v.End.Time)}
 				if mean {
 					value.Mean, value.Min, value.Max = new(v.Mean), new(v.Min), new(v.Max)
 				}
@@ -402,7 +403,7 @@ func registerStatisticTools(r *registry) {
 	type updateIn struct {
 		Statistic  string   `json:"statistic"             jsonschema:"the statistic to change, by statistic_id or name"`
 		Unit       string   `json:"unit,omitempty"        jsonschema:"the unit to keep it in: the unit a sensor reports now relabels what was kept without converting it, as Developer tools > Statistics does for a unit that changed; another unit converts what was kept"`
-		AdjustAt   string   `json:"adjust_at,omitempty"   jsonschema:"for a running sum, the hour from which adjust_by is added, as 2026-12-11T08:00:00Z"`
+		AdjustAt   string   `json:"adjust_at,omitempty"   jsonschema:"for a running sum, the hour from which adjust_by is added, as 2026-12-11T08:00:00"`
 		AdjustBy   *float64 `json:"adjust_by,omitempty"   jsonschema:"for a running sum, how much to add from adjust_at on; negative to take away, as for a meter that jumped"`
 		AdjustUnit string   `json:"adjust_unit,omitempty" jsonschema:"the unit adjust_by is in; the statistic's own unless given"`
 		dryRunIn
@@ -418,10 +419,11 @@ func registerStatisticTools(r *registry) {
 			return nil, statisticChanged{}, errors.New("adjust_by and adjust_at go together")
 		}
 		var at time.Time
+		c := r.clock(ctx)
 		if in.AdjustAt != "" {
 			var err error
-			if at, err = time.Parse(time.RFC3339, in.AdjustAt); err != nil {
-				return nil, statisticChanged{}, fmt.Errorf("adjust_at %q is not a time like 2026-12-11T08:00:00Z", in.AdjustAt)
+			if at, err = c.read(in.AdjustAt); err != nil {
+				return nil, statisticChanged{}, fmt.Errorf("adjust_at %w", err)
 			}
 		}
 
@@ -477,7 +479,7 @@ func registerStatisticTools(r *registry) {
 			if by < 0 {
 				by, adjust = -by, "took %g %s off the running sum of %s from %s on"
 			}
-			if done.did(adjust, by, cmp.Or(in.AdjustUnit, unitNow), s.Name, at.UTC().Format(time.RFC3339)) {
+			if done.did(adjust, by, cmp.Or(in.AdjustUnit, unitNow), s.Name, c.stamp(at)) {
 				if err := r.adjustSum(ctx, s, at, *in.AdjustBy, cmp.Or(in.AdjustUnit, unitNow)); err != nil {
 					return nil, out, err
 				}

@@ -111,7 +111,7 @@ func registerScriptTools(r *registry) {
 			out.Fields = fields
 		}
 		if st := s.state; st != nil {
-			out.State, out.LastTriggered, out.Running = st.State, text(st.Attributes["last_triggered"]), int(number(st.Attributes["current"]))
+			out.State, out.LastTriggered, out.Running = st.State, r.clock(ctx).told(text(st.Attributes["last_triggered"])), int(number(st.Attributes["current"]))
 		}
 
 		return nil, out, nil

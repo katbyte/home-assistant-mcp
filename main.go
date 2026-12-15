@@ -3,6 +3,8 @@ package main
 
 import (
 	"os"
+	// the time zones' rules, for a machine that has none of its own, such as Windows, to tell the home's times by
+	_ "time/tzdata"
 
 	"github.com/gookit/color"
 	"github.com/katbyte/go-kt/clog"

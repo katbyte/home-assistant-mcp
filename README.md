@@ -96,6 +96,7 @@ Each is a flag, an environment variable, or a line in `~/.home-assistant-mcp` (o
 | `--deny-tools` | `HOME_ASSISTANT_DENY_TOOLS` | tools to leave out |
 | `--undo` | `HOME_ASSISTANT_UNDO` | keep what each change changes in a file, which `undo` puts back; needs `--enable-write` |
 | `--undo-dir` | `HOME_ASSISTANT_UNDO_DIR` | where those files go, `~/.local/state/home-assistant-mcp/undos` by default |
+| `--time-zone` | `HOME_ASSISTANT_TIME_ZONE` | the zone answers give their times in, such as `UTC`; the home's own by default |
 | `--listen` | `HOME_ASSISTANT_LISTEN` | serve over HTTP at this address in place of stdio |
 | `--auth-token` | `HOME_ASSISTANT_AUTH_TOKEN` | the bearer token HTTP clients must send |
 

@@ -57,10 +57,10 @@ type eventRow struct {
 	Repeats     string `json:"repeats,omitempty"       jsonschema:"how it repeats, as a rule such as FREQ=WEEKLY;BYDAY=MO"`
 }
 
-// eventTime is a start or an end as Home Assistant's web API gives it: a date for an all-day event, else a date and time.
-func eventTime(at map[string]homeassistantweb.Time) string {
+// eventTime is a start or an end as Home Assistant's web API gives it: a date for an all-day event, else a date and time, in the clock's zone.
+func eventTime(at map[string]homeassistantweb.Time, times clock) string {
 	if t, ok := at["dateTime"]; ok {
-		return cmp.Or(t.UnreadDate(), t.Format(time.RFC3339))
+		return cmp.Or(t.UnreadDate(), times.stamp(t.Time))
 	}
 	if t, ok := at["date"]; ok {
 		return cmp.Or(t.UnreadDate(), t.Format(time.DateOnly))
@@ -75,6 +75,7 @@ func (r *registry) calendars(ctx context.Context) ([]calendarRow, error) {
 		return nil, fmt.Errorf("reading the states: %w", err)
 	}
 	var rows []calendarRow
+	times := r.clock(ctx)
 	for i := range states.Answer {
 		s := &states.Answer[i]
 		if domainOf(s.EntityId) != "calendar" {
@@ -82,7 +83,7 @@ func (r *registry) calendars(ctx context.Context) ([]calendarRow, error) {
 		}
 		c := calendarRow{Calendar: s.EntityId, Name: text(s.Attributes["friendly_name"]), On: s.State == "on", bits: features(s)}
 		if next := text(s.Attributes["message"]); next != "" {
-			c.Next = strings.TrimSpace(next + " " + text(s.Attributes["start_time"]))
+			c.Next = strings.TrimSpace(next + " " + times.told(text(s.Attributes["start_time"])))
 		}
 		for _, can := range []struct {
 			bit  int
@@ -122,9 +123,9 @@ func (r *registry) events(ctx context.Context, c *calendarRow, from, to time.Tim
 	if err != nil {
 		return nil, fmt.Errorf("reading the events of %s: %w", c.Name, err)
 	}
-	rows := []eventRow{}
+	rows, times := []eventRow{}, r.clock(ctx)
 	for _, e := range got.Answer {
-		rows = append(rows, eventRow{Event: text(e.Uid), Recurrence: text(e.RecurrenceId), Summary: e.Summary, Start: eventTime(e.Start), End: eventTime(e.End), Description: e.Description, Location: e.Location, Repeats: text(e.Rrule)})
+		rows = append(rows, eventRow{Event: text(e.Uid), Recurrence: text(e.RecurrenceId), Summary: e.Summary, Start: eventTime(e.Start, times), End: eventTime(e.End, times), Description: e.Description, Location: e.Location, Repeats: text(e.Rrule)})
 	}
 
 	return rows, nil
@@ -177,7 +178,7 @@ type eventChanged struct {
 // eventIn is what an event is made of, as calendar_event_create and calendar_event_update take it.
 type eventIn struct {
 	Summary     string `json:"summary,omitempty"     jsonschema:"what it is called"`
-	Start       string `json:"start,omitempty"       jsonschema:"a date as 2026-12-24 for an all-day event, else a date and time as 2026-12-24T18:00:00, in the home's time zone unless given"`
+	Start       string `json:"start,omitempty"       jsonschema:"a date as 2026-12-24 for an all-day event, else a date and time as 2026-12-24T18:00:00"`
 	End         string `json:"end,omitempty"         jsonschema:"the same kind as start: the day after the last for an all-day event"`
 	Description string `json:"description,omitempty"`
 	Location    string `json:"location,omitempty"`
@@ -238,7 +239,7 @@ func registerCalendarTools(r *registry) {
 
 	type getIn struct {
 		Calendar string `json:"calendar"        jsonschema:"the calendar, by entity_id or name"`
-		Start    string `json:"start,omitempty" jsonschema:"from when, as 2026-12-11T08:00:00Z; now unless given"`
+		Start    string `json:"start,omitempty" jsonschema:"from when, as 2026-12-11T08:00:00; now unless given"`
 		End      string `json:"end,omitempty"   jsonschema:"to when; a week after start unless given"`
 	}
 	type getOut struct {
@@ -249,18 +250,18 @@ func registerCalendarTools(r *registry) {
 		Name:        "calendar_get",
 		Description: "Read a calendar's events over a stretch of time, a week from now unless told, as its page does: each one's summary, start and end, description, place and how it repeats.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in getIn) (*mcp.CallToolResult, getOut, error) {
-		from := time.Now()
+		from, times := time.Now(), r.clock(ctx)
 		if in.Start != "" {
 			var err error
-			if from, err = time.Parse(time.RFC3339, in.Start); err != nil {
-				return nil, getOut{}, fmt.Errorf("start %q is not a time like 2026-12-11T08:00:00Z", in.Start)
+			if from, err = times.read(in.Start); err != nil {
+				return nil, getOut{}, fmt.Errorf("start %w", err)
 			}
 		}
 		to := from.Add(calendarAhead)
 		if in.End != "" {
 			var err error
-			if to, err = time.Parse(time.RFC3339, in.End); err != nil {
-				return nil, getOut{}, fmt.Errorf("end %q is not a time like 2026-12-18T08:00:00Z", in.End)
+			if to, err = times.read(in.End); err != nil {
+				return nil, getOut{}, fmt.Errorf("end %w", err)
 			}
 		}
 		if !from.Before(to) {
@@ -298,7 +299,8 @@ func registerCalendarTools(r *registry) {
 			return nil, eventChanged{}, fmt.Errorf("start %q is not a date like 2026-12-24 or a time like 2026-12-24T18:00:00", in.Start)
 		}
 
-		event := &homeassistant.FieldsEvent{Summary: in.Summary, Dtstart: in.Start, Dtend: in.End, Description: in.Description, Location: in.Location}
+		times := r.clock(ctx)
+		event := &homeassistant.FieldsEvent{Summary: in.Summary, Dtstart: times.sent(in.Start), Dtend: times.sent(in.End), Description: in.Description, Location: in.Location}
 		if in.Repeats != "" && in.Repeats != "none" {
 			event.Rrule = in.Repeats
 		}
@@ -346,7 +348,8 @@ func registerCalendarTools(r *registry) {
 			return nil, out, fmt.Errorf("%q repeats: give recurrence_id for one time of it, as calendar_get lists them, or a start and an end for the whole of it", was.Summary)
 		}
 
-		event := &homeassistant.FieldsEvent{Summary: cmp.Or(in.Summary, was.Summary), Dtstart: cmp.Or(in.Start, was.Start), Dtend: cmp.Or(in.End, was.End), Description: cmp.Or(in.Description, was.Description), Location: cmp.Or(in.Location, was.Location)}
+		times := r.clock(ctx)
+		event := &homeassistant.FieldsEvent{Summary: cmp.Or(in.Summary, was.Summary), Dtstart: cmp.Or(times.sent(in.Start), was.Start), Dtend: cmp.Or(times.sent(in.End), was.End), Description: cmp.Or(in.Description, was.Description), Location: cmp.Or(in.Location, was.Location)}
 		// one time of a repeating event is sent with no rule, and the whole of it, or a time and the later ones, with it
 		if repeats := cmp.Or(in.Repeats, was.Repeats); repeats != "none" && repeats != "" && (in.Recurrence == "" || in.AndLater) {
 			event.Rrule = repeats
