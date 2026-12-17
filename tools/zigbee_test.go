@@ -57,7 +57,7 @@ func meshedWith(t *testing.T, linked bool) *homeassistanttest.Home {
 	})
 
 	device := func(reg, ieee, name, kind, power string, lqi, rssi any, available bool) map[string]any {
-		return map[string]any{"ieee": ieee, "nwk": 1, "manufacturer": "Acme", "model": name, "name": "Acme " + name, "quirk_applied": false, "quirk_class": "zigpy.device.Device", "power_source": power, "lqi": lqi, "rssi": rssi, "last_seen": "2026-12-13T03:15:34", "available": available, "device_type": kind, "device_reg_id": reg, "area_id": nil, "user_given_name": nil}
+		return map[string]any{"ieee": ieee, "nwk": 1, "manufacturer": "Acme", "model": name, "name": "Acme " + name, "quirk_applied": false, "quirk_class": "zigpy.device.Device", "power_source": power, "lqi": lqi, "rssi": rssi, "last_seen": "2026-12-13T03:15:34", "available": available, "device_type": kind, "device_reg_id": reg, "area_id": nil, "user_given_name": nil, "active_coordinator": kind == "Coordinator"}
 	}
 	sensor := device("d-bath", "00:0b:00:00:00:00:00:02", "Bath Sensor", "EndDevice", "Battery", 35, -89, true)
 	sensor["quirk_applied"], sensor["quirk_class"] = true, "zhaquirks.acme.BathSensor"
@@ -435,6 +435,52 @@ func TestZigbeeDevicesAreRemoved(t *testing.T) {
 	}
 	if rows := acctest.Rows(t, s.Call(t, "zigbee_list", nil)["devices"], "devices"); slices.ContainsFunc(rows, func(d map[string]any) bool { return d["name"] == "Door Remote" }) {
 		t.Errorf("the door remote is still listed: %v", rows)
+	}
+}
+
+// ZHA keeps the radio it ran on before when it moves to a new one: that one is listed as old, the audit finds it left behind, and it can be
+// removed, while the radio ZHA runs on still cannot.
+func TestAnOldRadioIsLeftBehind(t *testing.T) {
+	t.Parallel()
+
+	home := meshed(t)
+	devices := []map[string]any{
+		{"ieee": "00:0b:00:00:00:00:00:00", "nwk": 0, "name": " SLZB-06M", "model": "SLZB-06M", "power_source": "Mains", "available": true, "device_type": "Coordinator", "device_reg_id": "d-coord", "active_coordinator": true, "last_seen": "2026-12-13T03:15:34"},
+		{"ieee": "00:0b:00:00:00:00:00:0f", "nwk": 0, "name": "unk_manufacturer unk_model", "manufacturer": "unk_manufacturer", "model": "unk_model", "power_source": "Mains", "available": false, "device_type": "Coordinator", "device_reg_id": "d-old", "active_coordinator": false, "last_seen": "2023-10-28T18:27:52"},
+	}
+	var mu sync.Mutex
+	home.Handle("zha/devices", func(map[string]json.RawMessage) (any, *homeassistanttest.Refusal) {
+		mu.Lock()
+		defer mu.Unlock()
+
+		return devices, nil
+	})
+	home.Handle("call_service", func(sent map[string]json.RawMessage) (any, *homeassistanttest.Refusal) {
+		if data, ok := recordOf(sent)["service_data"].(map[string]any); ok {
+			mu.Lock()
+			devices = slices.DeleteFunc(slices.Clone(devices), func(d map[string]any) bool { return d["ieee"] == data["ieee"] })
+			mu.Unlock()
+		}
+
+		return map[string]any{"context": map[string]any{"id": "c-zha"}}, nil
+	})
+	s := session(t, home)
+
+	rows := acctest.Rows(t, s.Call(t, "zigbee_list", nil)["devices"], "devices")
+	if len(rows) != 2 || rows[0]["role"] != "coordinator" || rows[1]["role"] != "old_coordinator" {
+		t.Errorf("the radios were listed as %v", rows)
+	}
+
+	found := acctest.Rows(t, s.Call(t, "audit_zigbee", nil)["findings"], "findings")
+	if len(found) != 1 || found[0]["check"] != "old_radio" || found[0]["id"] != "d-old" || found[0]["detail"] != `the Zigbee device "unk_manufacturer unk_model" is a radio ZHA ran on before, last heard 2023-10-28T18:27:52Z: it is left behind, and zigbee_remove takes it off` {
+		t.Errorf("the audit found %v", found)
+	}
+
+	if said := s.CallErr(t, "zigbee_remove", map[string]any{"devices": []string{"SLZB-06M"}}); !strings.Contains(said, "is the coordinator, the radio itself") {
+		t.Errorf("removing the radio ZHA runs on: %s", said)
+	}
+	if said := changesSaid(t, s.Call(t, "zigbee_remove", map[string]any{"devices": []string{"unk_manufacturer unk_model"}})); !strings.HasPrefix(said, "removed unk_manufacturer unk_model (00:0b:00:00:00:00:00:0f) from the Zigbee network") {
+		t.Errorf("zigbee_remove answered %v", said)
 	}
 }
 

@@ -326,4 +326,12 @@ func TestAConnectionThatOnlyReadsRefusesAChangeWithoutSendingIt(t *testing.T) {
 	if sent := home.Sent("supervisor/api"); len(sent) != 1 {
 		t.Fatalf("the Supervisor was sent %d commands, want only the get", len(sent))
 	}
+
+	// an app's page is found and opened to read it, as the File editor's is
+	for _, method := range []string{"supervisor/ingress/info", "supervisor/ingress/session"} {
+		home.Answer(method, map[string]any{})
+		if err := conn.Call(t.Context(), method, []any{map[string]any{"addon": "core_configurator"}}, nil); err != nil {
+			t.Errorf("%s on a connection that only reads: %v", method, err)
+		}
+	}
 }

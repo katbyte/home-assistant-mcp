@@ -453,3 +453,25 @@ func TestAnUpdateIsReadBackOnceItReportsTheNewVersion(t *testing.T) {
 		t.Errorf("installing the plug's firmware answered %v", installed)
 	}
 }
+
+// The web server's settings are read with which ones Home Assistant runs on, its own moved out of configuration.yaml or that file's.
+func TestTheWebServersSettingsAreRead(t *testing.T) {
+	t.Parallel()
+
+	home := lived(t)
+	stable := map[string]any{"cors_allowed_origins": []string{"https://cast.home-assistant.io"}, "created_at": "2026-09-21T19:08:12+00:00", "error": nil, "error_message": nil, "ip_ban_enabled": true, "login_attempts_threshold": 5, "server_port": 8123, "ssl_peer_certificate_remote": false, "ssl_profile": "modern", "trusted_proxies": []string{"172.30.33.0/24"}, "use_x_forwarded_for": true, "use_x_frame_options": true}
+	fallback := map[string]any{"cors_allowed_origins": []string{}, "created_at": "2026-09-21T19:08:12+00:00", "error": nil, "error_message": nil, "ip_ban_enabled": false, "login_attempts_threshold": -1, "server_port": 8123, "ssl_peer_certificate_remote": false, "ssl_profile": "modern", "use_x_frame_options": true}
+	home.Answer("http/config", map[string]any{"active_config_type": "stable", "default": fallback, "pending": nil, "revert_at": nil, "stable": stable})
+
+	got := session(t, home).Call(t, "server_http", nil)
+	if got["active"] != "stable" || got["pending"] != nil || got["revert_at"] != nil {
+		t.Errorf("server_http answered %v", got)
+	}
+	own := acctest.Object(t, got["stable"], "stable")
+	if acctest.Num(t, own["port"], "port") != 8123 || !acctest.IsBool(own["use_x_forwarded_for"], true) || !slices.Equal(acctest.Strs(t, own["trusted_proxies"], "trusted_proxies"), []string{"172.30.33.0/24"}) || own["saved"] != "2026-09-21T19:08:12Z" || own["error"] != nil {
+		t.Errorf("its own settings were read as %v", own)
+	}
+	if acctest.Num(t, acctest.Object(t, got["default"], "default")["login_attempts_threshold"], "login_attempts_threshold") != -1 {
+		t.Errorf("the settings with none set were read as %v", got["default"])
+	}
+}

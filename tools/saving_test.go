@@ -309,6 +309,34 @@ func TestAScriptIsMadeRunChangedAndRemoved(t *testing.T) {
 	}
 }
 
+// A device's trigger, condition or action names its entity by the id Home Assistant keeps for it, not its entity_id: one that is there is
+// not warned of, and one that is disabled is warned of by its entity_id.
+func TestAnEntityNamedByItsKeptIDIsFound(t *testing.T) {
+	t.Parallel()
+
+	k := keeping(t)
+	k.Answer("config/entity_registry/list", []map[string]any{
+		{"id": "5043668549e6d009fe662492808f40ff", "entity_id": "switch.kettle", "device_id": "d-plug", "platform": "mqtt", "config_entry_id": "e-mqtt", "unique_id": "u1"},
+		{"id": "9b1c0f2e7d4a4c8e8f3a6b5d2e1c0a9f", "entity_id": "sensor.spare_power", "device_id": "d-off", "platform": "mqtt", "config_entry_id": "e-mqtt", "disabled_by": "device", "unique_id": "u5"},
+	})
+
+	actions := []any{
+		map[string]any{"device_id": "d-plug", "domain": "switch", "entity_id": "5043668549e6d009fe662492808f40ff", "type": "turn_off"},
+		map[string]any{"condition": "device", "device_id": "d-off", "domain": "sensor", "entity_id": "9b1c0f2e7d4a4c8e8f3a6b5d2e1c0a9f", "type": "is_power", "above": 1},
+	}
+	config := map[string]any{"alias": "Kettle Off", "triggers": []any{map[string]any{"trigger": "event", "event_type": "go"}}, "actions": actions}
+	got := session(t, k.Home).Call(t, "automation_check", map[string]any{"config": config})
+
+	warnings := acctest.Rows(t, got["warnings"], "warnings")
+	warned := make([]string, 0, len(warnings))
+	for _, w := range warnings {
+		warned = append(warned, acctest.Str(w["message"]))
+	}
+	if !slices.Equal(warned, []string{"sensor.spare_power is disabled (by device), so it has no state to act on"}) {
+		t.Errorf("entities named by their kept ids warned %v", warned)
+	}
+}
+
 func TestAnAutomationIsCheckedBeforeItIsSaved(t *testing.T) {
 	t.Parallel()
 

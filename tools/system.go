@@ -151,6 +151,56 @@ func registerSystemTools(r *registry) {
 		return nil, checked, err
 	})
 
+	type httpSettings struct {
+		Port                   int      `json:"port"`
+		UseXForwardedFor       bool     `json:"use_x_forwarded_for"            jsonschema:"whether it takes a visitor's address from a proxy in front of it"`
+		TrustedProxies         []string `json:"trusted_proxies,omitempty"      jsonschema:"the proxies it takes that address from"`
+		IPBanEnabled           bool     `json:"ip_ban_enabled"                 jsonschema:"whether it bans an address after too many failed logins"`
+		LoginAttemptsThreshold int      `json:"login_attempts_threshold"       jsonschema:"how many failed logins ban an address"`
+		CorsAllowedOrigins     []string `json:"cors_allowed_origins,omitempty" jsonschema:"the web pages elsewhere let call it"`
+		SslProfile             string   `json:"ssl_profile,omitempty"`
+		UseXFrameOptions       bool     `json:"use_x_frame_options"            jsonschema:"whether it refuses to be shown inside another site's page"`
+		Saved                  string   `json:"saved,omitempty"`
+		Error                  string   `json:"error,omitempty"                jsonschema:"why Home Assistant could not use them"`
+	}
+	type httpOut struct {
+		Active   string        `json:"active"              jsonschema:"which settings it runs on, as Home Assistant names them: yaml for the http: block of configuration.yaml, stable for its own, pending for a change being tried, default for none"`
+		Stable   *httpSettings `json:"stable,omitempty"    jsonschema:"its own settings, which it keeps once they are moved out of configuration.yaml"`
+		Pending  *httpSettings `json:"pending,omitempty"   jsonschema:"a change being tried, put back at revert_at unless kept"`
+		RevertAt string        `json:"revert_at,omitempty"`
+		Default  *httpSettings `json:"default,omitempty"   jsonschema:"what it runs on with nothing set"`
+	}
+	add(r, readTool, &mcp.Tool{
+		Name:        "server_http",
+		Description: "Read the settings of the web server Home Assistant answers on: its port, the proxies it trusts, and whether it bans an address after failed logins. Says which it runs on, the http: block of configuration.yaml or its own, the way to see whether that block can come out. Changes nothing.",
+	}, func(ctx context.Context, _ *mcp.CallToolRequest, _ struct{}) (*mcp.CallToolResult, httpOut, error) {
+		got, err := r.ha.Http.Config(ctx)
+		if err != nil {
+			return nil, httpOut{}, fmt.Errorf("reading the web server's settings: %w", err)
+		}
+		a := got.Answer
+		if a == nil {
+			return nil, httpOut{}, errors.New("no settings came back for the web server")
+		}
+
+		c := r.clock(ctx)
+		out := httpOut{Active: a.ActiveConfigType}
+		if at, ok := a.RevertAt.(string); ok {
+			out.RevertAt = c.told(at)
+		}
+		if s := a.Stable; s != nil {
+			out.Stable = &httpSettings{Port: s.ServerPort, UseXForwardedFor: s.UseXForwardedFor, TrustedProxies: s.TrustedProxies, IPBanEnabled: s.IpBanEnabled, LoginAttemptsThreshold: s.LoginAttemptsThreshold, CorsAllowedOrigins: s.CorsAllowedOrigins, SslProfile: s.SslProfile, UseXFrameOptions: s.UseXFrameOptions, Saved: c.stamp(s.CreatedAt.Time), Error: cmp.Or(s.ErrorMessage, s.Error)}
+		}
+		if s := a.Pending; s != nil {
+			out.Pending = &httpSettings{Port: s.ServerPort, IPBanEnabled: s.IpBanEnabled, LoginAttemptsThreshold: s.LoginAttemptsThreshold, CorsAllowedOrigins: s.CorsAllowedOrigins, SslProfile: s.SslProfile, UseXFrameOptions: s.UseXFrameOptions, Saved: c.stamp(s.CreatedAt.Time), Error: cmp.Or(s.ErrorMessage, s.Error)}
+		}
+		if s := a.Default; s != nil {
+			out.Default = &httpSettings{Port: s.ServerPort, IPBanEnabled: s.IpBanEnabled, LoginAttemptsThreshold: s.LoginAttemptsThreshold, CorsAllowedOrigins: s.CorsAllowedOrigins, SslProfile: s.SslProfile, UseXFrameOptions: s.UseXFrameOptions}
+		}
+
+		return nil, out, nil
+	})
+
 	type reloadIn struct {
 		Parts []string `json:"parts,omitempty" jsonschema:"what to reload, by the integration that reads it: automation, script, scene, group, template, input_boolean and more; core for the name, units and customizations; themes; custom_templates; all of it unless given"`
 		dryRunIn

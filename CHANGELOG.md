@@ -6,7 +6,12 @@
 - **Weak Zigbee sensors judged by their own link.** `audit_zigbee` also says when the router a gone device went through is gone too.
 - **Pair and remove Zigbee devices.** `zigbee_permit` lets one join through a chosen router; `zigbee_remove` takes one off.
 - **More Zigbee care.** Set a device up again, bind a remote to a light, back up, read a device's settings, and change when one counts as gone.
+- **An old Zigbee radio left behind.** `audit_zigbee` finds one, and `zigbee_remove` takes it off.
 - **Times in the home's own zone.** Every time carries its offset; `--time-zone` picks another zone.
+- **No false warning for a device step.** A check no longer says an entity named by its internal id does not exist.
+- **The web server's settings.** `server_http` says whether they still come from `configuration.yaml`.
+- **Hubs and bridges are not leftovers.** `audit_devices` no longer calls a working integration's own device left behind.
+- **`file_get` reads without `--enable-write`.**
 - **SDK: ZHA's neighbours and routes typed.** A ZHA device's `Neighbors` and `Routes` hold records, not `[]any`.
 
 ## 0.2.0 (2026-12-13)

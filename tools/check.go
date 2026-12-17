@@ -142,15 +142,22 @@ func (r *registry) missing(ctx context.Context, config map[string]any) ([]proble
 		return nil, fmt.Errorf("reading the actions: %w", err)
 	}
 
+	// a device's trigger, condition or action names its entity by the id Home Assistant keeps for it, which stays the same through a rename
+	kept := byKey(h.entities, func(e *homeassistant.ConfigEntityRegistryListResultItem) string { return e.Id })
+
 	var out []problem
 	for _, name := range slices.Sorted(maps.Keys(refs.entities)) {
 		id := homeassistant.EntityID(name)
+		if e := kept[name]; e != nil {
+			id = e.EntityId
+		}
+
 		e, s := h.registered[id], h.state[id]
 		switch {
 		case e == nil && s == nil:
 			out = append(out, problem{Part: "entity", At: refs.entities[name][0], Message: name + " does not exist"})
 		case e != nil && e.DisabledBy != "":
-			out = append(out, problem{Part: "entity", At: refs.entities[name][0], Message: name + " is disabled (by " + e.DisabledBy + "), so it has no state to act on"})
+			out = append(out, problem{Part: "entity", At: refs.entities[name][0], Message: string(id) + " is disabled (by " + e.DisabledBy + "), so it has no state to act on"})
 		}
 	}
 	for _, name := range slices.Sorted(maps.Keys(refs.devices)) {

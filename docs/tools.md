@@ -268,6 +268,7 @@ Look after Home Assistant itself, as Settings > System and Developer tools > YAM
 | Tool | What it does |
 |---|---|
 | `server_check` | Check the configuration files, and say what is wrong. |
+| `server_http` | Read the web server's settings, and whether they come from `configuration.yaml` or Home Assistant's own copy. |
 | `server_reload` | Reload configuration.yaml, all of it or some parts. |
 | `server_restart` | Restart Home Assistant and wait for it to come back. |
 | `server_update` | Change the home's name, place, units, time zone, currency, country, language and addresses. |

@@ -54,7 +54,8 @@ func WithAnswers(heard func(method string, answer json.RawMessage)) Option {
 }
 
 // ReadsOnly has the connection refuse, unsent, every command isRead does not say changes nothing: homeassistant.IsRead is the generated
-// client's word on each. A get from the Supervisor through supervisor/api is let through as the read it is. It is a second lock for a caller that means to change nothing, whatever code is written over the connection.
+// client's word on each. A get from the Supervisor through supervisor/api, and finding and opening an app's page, are let through as the
+// reads they are. It is a second lock for a caller that means to change nothing, whatever code is written over the connection.
 func ReadsOnly(isRead func(method string) bool) Option {
 	return func(c *Conn) { c.isRead = isRead }
 }
@@ -421,8 +422,13 @@ func record(method string, params []any) (map[string]json.RawMessage, error) {
 }
 
 // supervisorRead reports whether a command only asks the Supervisor for something: supervisor/api reads with the method get and changes with
-// any other, so its name alone cannot say.
+// any other, so its name alone cannot say. Finding an app's page and opening it, as reading a file through the File editor does, change
+// nothing in the home.
 func supervisorRead(method string, message map[string]json.RawMessage) bool {
+	if method == "supervisor/ingress/info" || method == "supervisor/ingress/session" {
+		return true
+	}
+
 	var asked string
 
 	return method == "supervisor/api" && json.Unmarshal(message["method"], &asked) == nil && strings.EqualFold(asked, "get")

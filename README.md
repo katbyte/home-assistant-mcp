@@ -50,7 +50,7 @@ Use an administrator's token. Home Assistant refuses other users most of what th
 | `zigbee` | 12 | the Zigbee network ZHA runs: its radio and channel, how well each device is heard, what it goes through and its settings; pairing, removing, setting up again and binding devices, backups, and how long before a device counts as gone |
 | `machine` | 3 | the Home Assistant OS machine: its disk, network and storage, and with writes on rename it, set its addresses and restart it |
 | `apps` | 8 | the apps Home Assistant OS runs, once called add-ons: read them and their logs, and with writes on install, set up, start, stop and remove them |
-| `server` | 10 | check the configuration and read its YAML files, and with writes on change those files, reload or restart, change the home's settings, turn on debug logging, install or skip updates and ignore repairs |
+| `server` | 11 | check the configuration, read its web server's settings and its YAML files, and with writes on change those files, reload or restart, change the home's settings, turn on debug logging, install or skip updates and ignore repairs |
 | `backups` | 3 | the backups, and with writes on make one; restoring one needs deletes on, and `all` does not bring it |
 | `actions` | 2 | the actions there are, and with writes on run one, such as turning a light on; `all` does not bring that |
 
@@ -69,7 +69,7 @@ Use an administrator's token. Home Assistant refuses other users most of what th
 | `audit_batteries` | batteries under 20 percent, or under the level you give |
 | `audit_updates` | updates that are waiting |
 | `audit_esphome` | ESPHome devices offline, unencrypted, behind, or missing from the ESPHome app |
-| `audit_zigbee` | Zigbee devices gone quiet or heard weakly |
+| `audit_zigbee` | Zigbee devices gone quiet or heard weakly, and old radios left behind |
 | `audit_machine` | the Home Assistant OS machine's disk filling or worn, no internet, its clock, or weak Wi-Fi |
 | `audit_automations` | automations that did not load, are turned off, or never ran |
 | `audit_references` | automations, scripts, scenes and dashboards that name an entity that is gone |

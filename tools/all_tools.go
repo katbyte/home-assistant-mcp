@@ -118,7 +118,7 @@ var Toolsets = map[string][]string{
 	// look after Home Assistant itself, as Settings > System and Developer tools > YAML do: check, reload and restart it, change its name,
 	// place and units, raise one integration's logging, install or skip updates and ignore repairs; and read and change the YAML files in
 	// the configuration folder, as configuration.yaml, through the File editor app, credentials hidden
-	"server": {"server_check", "server_reload", "server_restart", "server_update", "log_level", "update_install", "update_skip", "repair_ignore", "file_get", "file_update"},
+	"server": {"server_check", "server_http", "server_reload", "server_restart", "server_update", "log_level", "update_install", "update_skip", "repair_ignore", "file_get", "file_update"},
 	// the backups, as Settings > System > Backups does: listed and made; all does not bring backup_restore, which is there only when this set
 	// is asked for by name
 	backupsSet: {"backup_list", "backup_create", "backup_restore"},

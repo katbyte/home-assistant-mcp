@@ -289,6 +289,22 @@ func found(t *testing.T, s *acctest.Suite, audit string, args map[string]any) []
 	return out
 }
 
+// A service, as a hub or a bridge, has no entities of its own, so one of an integration that is there is not called left behind, working
+// or not; a device that is not a service still is.
+func TestAServiceWithNoEntitiesIsNotLeftBehind(t *testing.T) {
+	t.Parallel()
+
+	home := lived(t)
+	home.Answer("config/device_registry/list", []map[string]any{
+		{"id": "d-broker", "name": "Broker", "entry_type": "service", "area_id": "kitchen", "primary_config_entry": "e-mqtt", "config_entries": []string{"e-mqtt"}},
+		{"id": "d-bridge", "name": "Bridge", "entry_type": "service", "area_id": "kitchen", "primary_config_entry": "e-hue", "config_entries": []string{"e-hue"}},
+		{"id": "d-gone", "name": "Old Bulb", "area_id": "kitchen", "primary_config_entry": "e-mqtt", "config_entries": []string{"e-mqtt"}},
+	})
+	if got := found(t, session(t, home), "audit_devices", nil); !slices.Equal(got, []string{"notice no_entities d-gone"}) {
+		t.Errorf("audit_devices found %v, want only the old bulb", got)
+	}
+}
+
 func TestTheAuditsFindWhatIsWrongAndOnlyThat(t *testing.T) {
 	t.Parallel()
 

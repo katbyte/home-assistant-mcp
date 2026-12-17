@@ -39,7 +39,7 @@ type zigbeeRow struct {
 	Address      string                 `json:"address"                jsonschema:"its Zigbee address, which never changes"`
 	Manufacturer string                 `json:"manufacturer,omitempty"`
 	Model        string                 `json:"model,omitempty"`
-	Role         string                 `json:"role"                   jsonschema:"coordinator: the radio itself; router: passes messages on for the devices near it, as most on mains do; end_device: talks only through a router or the coordinator, as most on battery do"`
+	Role         string                 `json:"role"                   jsonschema:"coordinator: the radio itself; old_coordinator: a radio ZHA ran on before, left behind; router: passes messages on for the devices near it, as most on mains do; end_device: talks only through a router or the coordinator, as most on battery do"`
 	Power        string                 `json:"power"                  jsonschema:"mains, or battery for any device that does not say it is on mains"`
 	LQI          *int                   `json:"lqi,omitempty"          jsonschema:"how well the radio heard its last message, 0 to 255; under 50 is weak. For a device that reaches the network through a router, this is the router's link, and through_lqi its own"`
 	RSSI         *int                   `json:"rssi,omitempty"         jsonschema:"how strong its last message was as the radio heard it, in dBm; under -80 is weak"`
@@ -424,6 +424,10 @@ func (r *registry) zigbee(ctx context.Context, h *home) (*zigbee, error) {
 	for _, d := range devices.Answer {
 		row := zigbeeRow{ID: d.DeviceRegId, Name: d.Name, Address: d.Ieee, Manufacturer: d.Manufacturer, Model: d.Model, LastSeen: h.clock.told(d.LastSeen), Available: d.Available, LQI: d.Lqi, RSSI: d.Rssi}
 		row.Role, row.Power = roleOf(d.DeviceType), "battery"
+		// ZHA keeps the radio it ran on before when it moves to a new one
+		if row.Role == "coordinator" && !d.ActiveCoordinator {
+			row.Role = "old_coordinator"
+		}
 		// ZHA says "Battery or Unknown" of every device that does not say it is on mains, and waits for it as for one on battery
 		if d.PowerSource == "Mains" {
 			row.Power = "mains"
@@ -441,7 +445,7 @@ func (r *registry) zigbee(ctx context.Context, h *home) (*zigbee, error) {
 		row.Name = strings.TrimSpace(row.Name)
 		z.devices = append(z.devices, row)
 
-		if row.Role == "coordinator" {
+		if row.Role == "coordinator" || row.Role == "old_coordinator" {
 			continue
 		}
 		n.Devices++
@@ -687,7 +691,12 @@ func auditZigbee(ctx context.Context, r *registry, h *home, _ auditOptions) (*fi
 
 	f := &findings{checked: z.network.Devices}
 	for _, d := range z.devices {
-		if d.Role == "coordinator" {
+		switch d.Role {
+		case "coordinator":
+			continue
+		case "old_coordinator":
+			f.add(notice, "old_radio", "device", string(d.ID), d.Name, d.Area, fmt.Sprintf("the Zigbee device %q is a radio ZHA ran on before, last heard %s: it is left behind, and zigbee_remove takes it off", d.Name, cmp.Or(d.LastSeen, "never")))
+
 			continue
 		}
 
