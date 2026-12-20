@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **What an integration gives for debugging.** `integration_diagnostics` reads a setup's or a device's, as Download diagnostics does; `path` picks one part.
+
 ## 0.3.1 (2026-12-19)
 
 - **Built with go-kt v0.9.8.** Nothing changes in what the tools do.

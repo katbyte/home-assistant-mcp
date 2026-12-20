@@ -84,9 +84,9 @@ var Toolsets = map[string][]string{
 		"category_list", "category_create", "category_update", "category_delete",
 	},
 	// add, set up and change integrations as Settings > Devices & services does: what was found, the questions a setup asks, its options,
-	// and whether it is enabled; and reload, ignore and remove them
+	// and whether it is enabled; reload, ignore and remove them; and read what one gives for debugging
 	"integrations": {
-		"integration_discovered", "integration_add", "integration_flow", "integration_options", "integration_update", "integration_reload", "integration_ignore", "integration_delete",
+		"integration_discovered", "integration_diagnostics", "integration_add", "integration_flow", "integration_options", "integration_update", "integration_reload", "integration_ignore", "integration_delete",
 	},
 	// the helpers made in the app: toggles, numbers, dropdowns, texts, dates and times, buttons, counters, timers and schedules, listed, made,
 	// changed and removed
@@ -335,6 +335,7 @@ func queueTools(r *registry) {
 	registerZoneTools(r)
 	registerCategoryTools(r)
 	registerIntegrationWriteTools(r)
+	registerDiagnosticsTools(r)
 	registerHelperTools(r)
 	registerDashboardTools(r)
 	registerTodoTools(r)

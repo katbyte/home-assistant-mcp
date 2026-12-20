@@ -128,6 +128,7 @@ Add, set up and change integrations as Settings > Devices & services does.
 | Tool | What it does |
 |---|---|
 | `integration_discovered` | What Home Assistant found and offers to set up, and setups that need signing in again. |
+| `integration_diagnostics` | What an integration gives for debugging a setup or one device, as Download diagnostics does; `path` picks one part. |
 | `integration_add` | Start setting up an integration, and see the questions it asks. |
 | `integration_flow` | Answer a setup's questions, pick from its menu, or stop it. |
 | `integration_options` | Start changing a setup's options, or what it was set up with. |

@@ -39,7 +39,7 @@ Use an administrator's token. Home Assistant refuses other users most of what th
 | `automations` | 22 | automations, scripts, scenes and blueprints: read them, trace their runs, check them, and with writes on make, fix, run and remove them |
 | `devices` | 6 | find what uses an entity, and with writes on, name, move, label, enable and disable devices and entities, give them icons, and remove what is left behind |
 | `areas` | 19 | areas, floors, labels, zones and categories: list them, and with writes on make, change and remove them |
-| `integrations` | 8 | what was found to set up, and with writes on add integrations by answering their questions, change their options, and enable, reload, ignore and remove them |
+| `integrations` | 9 | what was found to set up and what one gives for debugging, and with writes on add integrations by answering their questions, change their options, and enable, reload, ignore and remove them |
 | `helpers` | 4 | the toggles, numbers, dropdowns, counters, timers, schedules and other helpers, and with writes on make, change and remove them |
 | `dashboards` | 10 | dashboards and their cards: read them, and with writes on make, change and remove them, a view or a card at a time |
 | `todos` | 6 | the to-do lists and their items, and with writes on add, change, tick off, move and remove items |
