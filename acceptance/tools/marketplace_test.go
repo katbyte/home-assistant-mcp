@@ -17,6 +17,29 @@ import (
 // marketCard is a dashboard card on the Marketplace's own list, small and long kept, which the journey installs and uninstalls.
 const marketCard = "RomRider/apexcharts-card"
 
+// marketAway is why GitHub turned the Marketplace away, as it does a shared test machine that asks too often: "" while it has not. The
+// Marketplace's tools are then left out of the suite's check that every tool answered.
+var marketAway string
+
+// market calls a Marketplace tool that reaches GitHub, failing the test on an error and skipping it when GitHub turns the Marketplace away.
+func market(t *testing.T, tool string, args map[string]any) map[string]any {
+	t.Helper()
+
+	if !suite.Ready {
+		t.Skip(suite.NotReady)
+	}
+	out, err := suite.Invoke(tool, args)
+	if err != nil && strings.Contains(err.Error(), "GitHub limits how often") {
+		marketAway = err.Error()
+		t.Skip(marketAway)
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	return out
+}
+
 // Journey: the suite finds a dashboard card in the Marketplace, is held to its first-run warning, installs the card, finds it installed and
 // reads it, is told a second install changes nothing, and uninstalls it. The throwaway home has no GitHub account, so adding a repository is
 // refused and says why, and one from the Marketplace's own list cannot be taken off it.
@@ -26,7 +49,7 @@ func TestJourneyAMarketplaceCardIsInstalledAndUninstalled(t *testing.T) {
 		t.Skip(why)
 	}
 
-	found := call(t, "marketplace_list", map[string]any{"query": marketCard, "category": "plugin"})
+	found := market(t, "marketplace_list", map[string]any{"query": marketCard, "category": "plugin"})
 	rows := acctest.Rows(t, found["repositories"], "repositories")
 	if len(rows) != 1 || rows[0]["repository"] != marketCard || rows[0]["category"] != "plugin" || rows[0]["available_version"] == nil {
 		t.Fatalf("looking for %s found %v", marketCard, rows)
@@ -36,7 +59,7 @@ func TestJourneyAMarketplaceCardIsInstalledAndUninstalled(t *testing.T) {
 		t.Fatalf("the Marketplace was said to be %v", found["marketplace"])
 	}
 	if acctest.IsBool(rows[0]["installed"], true) {
-		call(t, "marketplace_uninstall", map[string]any{"repositories": []string{marketCard}})
+		market(t, "marketplace_uninstall", map[string]any{"repositories": []string{marketCard}})
 	}
 	t.Cleanup(func() {
 		_, _ = suite.Invoke("marketplace_uninstall", map[string]any{"repositories": []string{marketCard}})
@@ -47,26 +70,26 @@ func TestJourneyAMarketplaceCardIsInstalledAndUninstalled(t *testing.T) {
 			t.Errorf("installing before the warning said %q", said)
 		}
 	}
-	dry := call(t, "marketplace_install", map[string]any{"repository": marketCard, "accept_warning": true, "dry_run": true})
+	dry := market(t, "marketplace_install", map[string]any{"repository": marketCard, "accept_warning": true, "dry_run": true})
 	if said := strings.Join(acctest.Strs(t, dry["changes"], "changes"), "; "); !strings.Contains(said, "would have installed") || !strings.Contains(said, marketCard) {
 		t.Errorf("a dry run said %q", said)
 	}
-	if got := acctest.Rows(t, call(t, "marketplace_list", map[string]any{"installed": true, "query": marketCard})["repositories"], "repositories"); len(got) != 0 {
+	if got := acctest.Rows(t, market(t, "marketplace_list", map[string]any{"installed": true, "query": marketCard})["repositories"], "repositories"); len(got) != 0 {
 		t.Fatalf("after a dry run %v is installed", got)
 	}
 
-	installed := call(t, "marketplace_install", map[string]any{"repository": marketCard, "accept_warning": true})
+	installed := market(t, "marketplace_install", map[string]any{"repository": marketCard, "accept_warning": true})
 	now, ok := installed["repository"].(map[string]any)
 	if said := strings.Join(acctest.Strs(t, installed["changes"], "changes"), "; "); !ok || !strings.Contains(said, "installed") || !acctest.IsBool(now["installed"], true) || now["installed_version"] != rows[0]["available_version"] {
 		t.Fatalf("installing said %q and read back %v", said, installed["repository"])
 	}
-	if again := call(t, "marketplace_install", map[string]any{"repository": marketCard}); !acctest.IsBool(again["changed"], false) {
+	if again := market(t, "marketplace_install", map[string]any{"repository": marketCard}); !acctest.IsBool(again["changed"], false) {
 		t.Errorf("installing it again answered %v", again)
 	}
-	if got := acctest.Rows(t, call(t, "marketplace_list", map[string]any{"installed": true, "query": marketCard})["repositories"], "repositories"); len(got) != 1 || got[0]["repository"] != marketCard {
+	if got := acctest.Rows(t, market(t, "marketplace_list", map[string]any{"installed": true, "query": marketCard})["repositories"], "repositories"); len(got) != 1 || got[0]["repository"] != marketCard {
 		t.Errorf("the installed are listed as %v", got)
 	}
-	read := call(t, "marketplace_get", map[string]any{"repository": marketCard, "readme": true})
+	read := market(t, "marketplace_get", map[string]any{"repository": marketCard, "readme": true})
 	if read["repository"] != marketCard || len(acctest.Strs(t, read["versions"], "versions")) == 0 || read["readme"] == nil || read["installed_at"] == nil || read["default_branch"] == nil || read["left_out"] != nil {
 		t.Errorf("the installed card was read as %v", read)
 	}
@@ -91,7 +114,7 @@ func TestJourneyAMarketplaceCardIsInstalledAndUninstalled(t *testing.T) {
 			t.Errorf("adding without GitHub said %q", said)
 		}
 	}
-	if there := call(t, "marketplace_repository_add", map[string]any{"repository": "https://github.com/" + marketCard}); !acctest.IsBool(there["changed"], false) {
+	if there := market(t, "marketplace_repository_add", map[string]any{"repository": "https://github.com/" + marketCard}); !acctest.IsBool(there["changed"], false) {
 		t.Errorf("adding one that is listed answered %v", there)
 	}
 	remover, err := served(t.Context(), planting, tools.Options{Allow: []string{"marketplace_repository_remove"}, EnableWrite: true, EnableDelete: true})
@@ -105,11 +128,11 @@ func TestJourneyAMarketplaceCardIsInstalledAndUninstalled(t *testing.T) {
 	if said := refused(t, "marketplace_uninstall", map[string]any{"repositories": []string{"homeassistant-ai/ha-mcp"}}); !strings.Contains(said, "is not installed") {
 		t.Errorf("uninstalling what is not installed said %q", said)
 	}
-	gone := call(t, "marketplace_uninstall", map[string]any{"repositories": []string{marketCard}})
+	gone := market(t, "marketplace_uninstall", map[string]any{"repositories": []string{marketCard}})
 	if said := strings.Join(acctest.Strs(t, gone["changes"], "changes"), "; "); !strings.Contains(said, "uninstalled "+marketCard) {
 		t.Errorf("uninstalling said %q", said)
 	}
-	if got := acctest.Rows(t, call(t, "marketplace_list", map[string]any{"installed": true, "query": marketCard})["repositories"], "repositories"); len(got) != 0 {
+	if got := acctest.Rows(t, market(t, "marketplace_list", map[string]any{"installed": true, "query": marketCard})["repositories"], "repositories"); len(got) != 0 {
 		t.Errorf("after uninstalling %v is installed", got)
 	}
 }

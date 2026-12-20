@@ -3,6 +3,7 @@
 package tools_test
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -83,10 +84,10 @@ func runSuite(m *testing.M) int {
 	return code
 }
 
-// coverage is what the suite says of the tools no test saw answer: "" when every one did. While the Home Assistant under test has no internet
-// the Marketplace's are left out, as what it lists comes from GitHub.
+// coverage is what the suite says of the tools no test saw answer: "" when every one did. While the Home Assistant under test has no internet,
+// or GitHub turned it away, the Marketplace's are left out, as what it lists comes from GitHub.
 func coverage() (string, error) {
-	why := testenv.Offline()
+	why := cmp.Or(testenv.Offline(), marketAway)
 	if why == "" {
 		return suite.CoverageReport()
 	}
