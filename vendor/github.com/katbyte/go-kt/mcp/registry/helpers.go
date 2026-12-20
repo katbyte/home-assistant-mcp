@@ -54,6 +54,11 @@ func Window[T any](in PageIn, fetch func(page, size int) ([]T, int, error)) ([]T
 		return nil, PageOut{}, err
 	}
 
+	// some servers, such as Technitium, answer a page past the end with their last one, which would be answered again
+	if offset >= total {
+		return rows[:0], Paged(offset, 0, total), nil
+	}
+
 	if skip := offset - first*limit; skip > 0 {
 		if (first+1)*limit < total {
 			more, _, err := fetch(first+2, limit)

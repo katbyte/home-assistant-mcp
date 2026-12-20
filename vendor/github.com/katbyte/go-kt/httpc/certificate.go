@@ -46,7 +46,7 @@ func (c Certificate) TLS() (*tls.Config, error) {
 		}
 
 		// the name and the authority are not what is checked: the certificate itself is, in VerifyConnection, which is called all the same
-		config.InsecureSkipVerify = true
+		config.InsecureSkipVerify = true //nolint:gosec // G402: the certificate is held to its fingerprint in VerifyConnection
 		config.VerifyConnection = func(cs tls.ConnectionState) error { return matches(cs, want) }
 	case c.CAFile != "":
 		pool, err := x509.SystemCertPool()
@@ -63,7 +63,7 @@ func (c Certificate) TLS() (*tls.Config, error) {
 		}
 		config.RootCAs = pool
 	case c.SkipCheck:
-		config.InsecureSkipVerify = true // asked for, and the caller's to say so where it starts
+		config.InsecureSkipVerify = true //nolint:gosec // G402: asked for, and the caller's to say so where it starts
 	}
 
 	return config, nil

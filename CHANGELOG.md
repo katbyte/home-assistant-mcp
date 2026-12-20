@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 (2026-12-19)
+
+- **Built with go-kt v0.9.8.** Nothing changes in what the tools do.
+
 ## 0.3.0 (2026-12-19)
 
 - **Which device a Zigbee sensor goes through.** `zigbee_list` and `zigbee_links` show who reaches the network through whom; `zigbee_scan` looks again now.
