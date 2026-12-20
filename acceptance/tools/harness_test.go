@@ -8,6 +8,8 @@ import (
 	"fmt"
 	"maps"
 	"os"
+	"slices"
+	"strings"
 	"testing"
 
 	"github.com/katbyte/go-kt/mcp/acctest"
@@ -59,7 +61,7 @@ func runSuite(m *testing.M) int {
 	// every registered tool must have answered something above, not only refused it. Only a whole run can say that, so a -run or -skip
 	// filter skips the check
 	if acctest.WholeRun() {
-		report, err := suite.CoverageReport()
+		report, err := coverage()
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "\n"+err.Error())
 			code = 1
@@ -79,6 +81,37 @@ func runSuite(m *testing.M) int {
 	}
 
 	return code
+}
+
+// coverage is what the suite says of the tools no test saw answer: "" when every one did. While the Home Assistant under test has no internet
+// the Marketplace's are left out, as what it lists comes from GitHub.
+func coverage() (string, error) {
+	why := testenv.Offline()
+	if why == "" {
+		return suite.CoverageReport()
+	}
+
+	never, onlyFailed, err := suite.Uncovered()
+	if err != nil {
+		return "", fmt.Errorf("tool coverage: could not list tools: %w", err)
+	}
+	online := func(name string) bool { return strings.HasPrefix(name, "marketplace_") }
+	never, onlyFailed = slices.DeleteFunc(never, online), slices.DeleteFunc(onlyFailed, online)
+	if len(never)+len(onlyFailed) == 0 {
+		return "", nil
+	}
+
+	var b strings.Builder
+	fmt.Fprintf(&b, "\nthese tools did not answer in this suite, leaving out the Marketplace's (%s):\n", why)
+	for _, name := range never {
+		fmt.Fprintf(&b, "  %s was never called\n", name)
+	}
+	for _, name := range onlyFailed {
+		fmt.Fprintf(&b, "  %s only ever failed\n", name)
+	}
+	fmt.Fprintln(&b, "every tool needs a test that it answers; add one or remove the tool")
+
+	return b.String(), nil
 }
 
 // start connects the suite to an MCP server registering every tool on the Home Assistant, and makes the suite's own connection.
