@@ -13,10 +13,11 @@ import (
 // The broker's setup gives its diagnostics, the door sensor its own, and a path picks one part out of them.
 func TestDiagnosticsAreReadForASetupAndADevice(t *testing.T) {
 	whole := call(t, "integration_diagnostics", map[string]any{"integration": "mqtt"})
-	if data := acctest.Object(t, whole["data"], "data"); whole["domain"] != "mqtt" || data["connected"] != true {
+	if connected, ok := acctest.Object(t, whole["data"], "data")["connected"].(bool); whole["domain"] != "mqtt" || !ok || !connected {
 		t.Errorf("the broker's diagnostics are %v", whole)
 	}
-	if part := call(t, "integration_diagnostics", map[string]any{"integration": "mqtt", "path": "connected"}); part["data"] != true {
+	part := call(t, "integration_diagnostics", map[string]any{"integration": "mqtt", "path": "connected"})
+	if connected, ok := part["data"].(bool); !ok || !connected {
 		t.Errorf("the broker's connected part is %v", part)
 	}
 
