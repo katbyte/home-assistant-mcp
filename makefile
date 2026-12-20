@@ -227,7 +227,7 @@ test-tools: ## Run the tool tests (acceptance/tools) against a Home Assistant .s
 # suite expects to find. A suite runs on the container (.scripts/testenv.sh) or, named haos-, on Home Assistant OS in a QEMU machine
 # (.scripts/haosenv.sh). The SDK suite's ports sit 100 above the tool suite's, and the OS's 200 above the container's, so all four run at once.
 # live SUITE [EXTRA ENV] [GO TEST ARGS] - start its Home Assistant, run one suite (sdk is acceptance/homeassistant, tools is acceptance/tools),
-# remove it
+# remove it. The clean-up is set before the start, so a start that fails takes down what it got running too.
 define live
 	@echo "==> $(1)..."
 	@set -e; \
@@ -235,8 +235,8 @@ define live
 		case "$(1)" in haos-*) script=.scripts/haosenv.sh; offset=200 ;; *) script=.scripts/testenv.sh; offset=0 ;; esac; \
 		case "$(1)" in *sdk) offset=$$((offset + 100)); folder=homeassistant ;; *) folder=tools ;; esac; \
 		export HOME_ASSISTANT_TEST_CONTAINER=home-assistant-mcp-$(1) HOME_ASSISTANT_TEST_DATA=$${HOME}/.cache/home-assistant-mcp/testenv/$(1) HOME_ASSISTANT_TEST_PORT=$$((18123 + offset)) $(2); \
-		$$script up | grep '^export' > "$$env"; \
 		trap 'st=$$?; [ $$st -eq 0 ] || '"$$script"' logs; '"$$script"' down; rm -f '"$$env"'; exit $$st' EXIT; \
+		$$script up | grep '^export' > "$$env"; \
 		. ./"$$env"; \
 		go test -tags acceptance -count=1 ./acceptance/$$folder/... -timeout ${TEST_TIMEOUT} -v $(3)
 endef

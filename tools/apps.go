@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 	"github.com/katbyte/pandorest/client"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
@@ -44,7 +45,7 @@ func (r *registry) supervisor(ctx context.Context, method, endpoint string, data
 	defer cancel()
 
 	got, err := r.ha.Supervisor.Api(ctx, homeassistant.SupervisorApiFields{Endpoint: endpoint, Method: method, Data: data, Timeout: client.NullableOf(wait.Seconds())})
-	if refused := new(client.CallError); errors.As(err, &refused) {
+	if refused := client.CallErrorOf(err); refused != nil {
 		if refused.ErrName == "unknown_command" {
 			return errNoSupervisor
 		}
@@ -337,11 +338,11 @@ func registerAppTools(r *registry) {
 	type listIn struct {
 		Store bool   `json:"store,omitempty" jsonschema:"list what the store offers, installed or not, rather than what is installed"`
 		Query string `json:"query,omitempty" jsonschema:"only apps whose name, slug or description has this"`
-		pageIn
+		mcpregistry.PageIn
 	}
 	type listOut struct {
 		Apps []appRow `json:"apps"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "app_list",
@@ -358,7 +359,7 @@ func registerAppTools(r *registry) {
 			}
 		}
 		out := listOut{}
-		out.Apps, out.pageOut = pageRows(rows, in.pageIn)
+		out.Apps, out.PageOut = mcpregistry.Page(rows, in.PageIn)
 
 		return nil, out, nil
 	})

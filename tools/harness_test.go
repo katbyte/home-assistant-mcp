@@ -7,6 +7,7 @@ import (
 
 	"github.com/katbyte/go-kt/mcp/acctest"
 	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
+	"github.com/katbyte/go-kt/mcp/server"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistanttest"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistantweb/homeassistantwebclient"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistantws"
@@ -44,7 +45,7 @@ func session(t *testing.T, home *homeassistanttest.Home) *acctest.Suite {
 func sessionWith(t *testing.T, home *homeassistanttest.Home, opts Options) *acctest.Suite {
 	t.Helper()
 
-	srv := mcp.NewServer(&mcp.Implementation{Name: "t", Version: "0"}, nil)
+	srv := mcp.NewServer(&mcp.Implementation{Name: "t", Version: "0"}, &mcp.ServerOptions{Capabilities: server.FixedTools()})
 	web, err := homeassistantwebclient.New(home.Address(), homeassistanttest.Token)
 	if err != nil {
 		t.Fatal(err)
@@ -131,7 +132,7 @@ func lived(t *testing.T) *homeassistanttest.Home {
 		"state":                           "idle",
 	})
 	home.Answer("repairs/list_issues", map[string]any{"issues": []map[string]any{
-		{"issue_id": "old_yaml", "domain": "mqtt", "severity": "warning", "translation_key": "deprecated_yaml", "breaks_in_ha_version": "2027.6.0", "is_fixable": false, "ignored": false},
+		{"issue_id": "old_yaml", "domain": "mqtt", "severity": "warning", "translation_key": "deprecated_yaml", "breaks_in_ha_version": "2027.6.0", "is_fixable": false, "ignored": false, "translation_placeholders": map[string]any{"platform": "sensor", "line": 12, "left_empty": nil}},
 		{"issue_id": "ignored_one", "domain": "hue", "severity": "error", "translation_key": "old_bridge", "is_fixable": true, "ignored": true},
 		{"issue_id": "no_disk", "domain": "homeassistant", "issue_domain": "recorder", "severity": "critical", "translation_key": "disk_full", "is_fixable": true, "ignored": false},
 	}})

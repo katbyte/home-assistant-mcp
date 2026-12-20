@@ -17,45 +17,6 @@ var Instructions = []string{
 	"Times are RFC 3339 with their offset, in the home's time zone unless the server is set to another; a time given with no offset is taken to be in that zone. An entity's state is text as Home Assistant holds it: unavailable is a device that cannot be reached, unknown one that has not reported yet.",
 }
 
-const (
-	// defaultLimit is a page of a list asked for with no limit.
-	defaultLimit = 100
-	// maxLimit caps a page: a limit of a million is one call reading a whole home into a client's context.
-	maxLimit = 1000
-)
-
-// pageIn is how every list is paged: the same limit and offset whatever is listed.
-type pageIn struct {
-	Limit  int `json:"limit,omitempty"  jsonschema:"rows to return, default 100, at most 1000"`
-	Offset int `json:"offset,omitempty" jsonschema:"rows to skip: a previous page's next_offset"`
-}
-
-// pageOut is what every list answers beside its rows: how many there are in all, where this page starts, and where the next one does.
-type pageOut struct {
-	Total      int `json:"total"                 jsonschema:"rows there are in all, of which this page is a slice"`
-	Offset     int `json:"offset"                jsonschema:"where this page starts"`
-	NextOffset int `json:"next_offset,omitempty" jsonschema:"pass back as offset for the next page; absent on the last"`
-}
-
-// pageRows is one page of a list held whole: at most limit rows from offset, and where they sit in the whole.
-func pageRows[T any](all []T, in pageIn) ([]T, pageOut) {
-	limit := in.Limit
-	if limit <= 0 {
-		limit = defaultLimit
-	}
-	limit, offset := min(limit, maxLimit), max(in.Offset, 0)
-
-	from := min(offset, len(all))
-	rows := all[from:min(from+limit, len(all))]
-
-	out := pageOut{Total: len(all), Offset: offset}
-	if len(rows) > 0 && offset+len(rows) < len(all) {
-		out.NextOffset = offset + len(rows)
-	}
-
-	return rows, out
-}
-
 // clock tells the times an answer gives, all in one zone, and reads the times given to a tool with no offset in it. home is the home's own
 // zone, which Home Assistant writes some times in without saying so.
 type clock struct {

@@ -3,12 +3,12 @@ package tools
 import (
 	"cmp"
 	"context"
-	"errors"
 	"fmt"
 	"slices"
 	"strings"
 	"time"
 
+	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
@@ -37,11 +37,11 @@ func registerESPHomeTools(r *registry) {
 	type in struct {
 		Query string `json:"query,omitempty" jsonschema:"only devices with this in their name, whatever its case"`
 		Area  string `json:"area,omitempty"  jsonschema:"only devices in this area, by its name or area_id; none for devices in no area"`
-		pageIn
+		mcpregistry.PageIn
 	}
 	type out struct {
 		Devices []esphomeRow `json:"devices"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "esphome_list",
@@ -64,7 +64,7 @@ func registerESPHomeTools(r *registry) {
 		}
 
 		var o out
-		o.Devices, o.pageOut = pageRows(rows, in.pageIn)
+		o.Devices, o.PageOut = mcpregistry.Page(rows, in.PageIn)
 
 		return nil, o, nil
 	})
@@ -172,7 +172,7 @@ func fromApp(s *homeassistant.State) bool {
 // Home Assistant would not say, which it tells only an administrator. The key is read and dropped here, and never answered.
 func (r *registry) encrypted(ctx context.Context, entry homeassistant.ConfigEntryID) (on, known bool, err error) {
 	got, err := r.ha.Esphome.GetEncryptionKey(ctx, homeassistant.EsphomeGetEncryptionKeyFields{EntryId: entry})
-	if refused := new(client.CallError); errors.As(err, &refused) {
+	if client.IsRefusedCall(err) {
 		return false, false, nil
 	}
 	if err != nil {

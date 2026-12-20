@@ -273,7 +273,7 @@ func registerFlowTools(r *registry) {
 
 	type flowIn struct {
 		FlowID  string         `json:"flow_id"           jsonschema:"the flow to go on with, from integration_add, integration_options or integration_discovered"`
-		Answers map[string]any `json:"answers,omitempty" jsonschema:"a form's answers, by each question's name; a section's are an object under its name; {} for a step that asks nothing, such as a confirmation"`
+		Answers map[string]any `json:"answers,omitempty" jsonschema:"a form's answers, by each question's name; a section's are an object under its name; {} for a step that asks nothing, such as a confirmation; one left out keeps what is suggested, and \"\" clears it"`
 		Pick    string         `json:"pick,omitempty"    jsonschema:"the menu option to go on to"`
 		Stop    bool           `json:"stop,omitempty"    jsonschema:"stop it, so that nothing is set up or changed"`
 		dryRunIn
@@ -338,10 +338,14 @@ func registerFlowTools(r *registry) {
 				return nil, stepAnswer{}, fmt.Errorf("the %s step of %s is a %s, which takes no answers", step.Step, what, step.Kind)
 			}
 			names := answered(in.Answers)
-			if err := unanswerable(step.Fields, in.Answers); err != nil {
+			var kept []string
+			if kept, err = answerable(step.Fields, in.Answers); err != nil {
 				return nil, stepAnswer{}, fmt.Errorf("nothing was sent: %w", err)
 			}
 			done.did("answered the %s step of %s with %s", step.Step, what, names)
+			if len(kept) > 0 {
+				done.did("kept what it suggests for %s", strings.Join(kept, ", "))
+			}
 			body = in.Answers
 		}
 		if in.DryRun {

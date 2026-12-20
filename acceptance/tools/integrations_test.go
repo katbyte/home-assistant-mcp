@@ -99,16 +99,25 @@ func TestJourneyATemplateSensorIsSetUpChangedAndRemoved(t *testing.T) {
 	}
 	stateSoon(t, entity, "21")
 
-	// its options are changed the same way
+	// a template is a helper set up as an integration, listed with the helpers and changed through its options
+	if listed := acctest.Rows(t, call(t, "helper_list", map[string]any{"kind": "template", "query": name})["helpers"], "helpers"); len(listed) != 1 || listed[0]["id"] != entry || listed[0]["entity_id"] != string(entity) || !acctest.IsBool(listed[0]["integration"], true) {
+		t.Errorf("the template sensor is listed with the helpers as %v", listed)
+	}
+	if said := refused(t, "helper_update", map[string]any{"helper": string(entity), "name": "Other"}); !strings.Contains(said, "integration_options "+entry) {
+		t.Errorf("changing the template sensor as a helper: %s", said)
+	}
+
+	// its options are changed the same way, and what is left out keeps what the form suggests
 	options := acctest.Object(t, call(t, "integration_options", map[string]any{"integration": entry})["step"], "step")
 	asked := acctest.Rows(t, options["fields"], "fields")
 	if i := slices.IndexFunc(asked, func(f map[string]any) bool { return f["name"] == "state" }); i < 0 || asked[i]["default"] != "{{ 21 }}" {
 		t.Fatalf("the sensor's options are %v", options)
 	}
 	delete(answers, "name")
+	delete(answers, "unit_of_measurement")
 	answers["state"] = "{{ 22 }}"
 	changed := call(t, "integration_flow", map[string]any{"flow_id": options["flow_id"], "answers": answers})
-	if want := "answered the sensor step of changing the options of " + name + " with device_class, state, state_class, unit_of_measurement; changed the options of " + name; changesOf(changed) != want {
+	if want := "answered the sensor step of changing the options of " + name + " with device_class, state, state_class; kept what it suggests for unit_of_measurement; changed the options of " + name; changesOf(changed) != want {
 		t.Errorf("changing the options answered %v, want %q", changed, want)
 	}
 	stateSoon(t, entity, "22")

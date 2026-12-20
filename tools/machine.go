@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"math"
 	"net/netip"
 	"slices"
 	"strings"
@@ -89,7 +90,21 @@ type (
 			State  string `json:"state"`
 		} `json:"mounts"`
 	}
+	// what Home Assistant itself or the Supervisor uses, its memory in bytes; the limit is the machine's memory, as neither is held to less
+	statsAnswer struct {
+		CPU         float64 `json:"cpu_percent"`
+		Memory      float64 `json:"memory_usage"`
+		MemoryLimit float64 `json:"memory_limit"`
+		Percent     float64 `json:"memory_percent"`
+	}
 )
+
+// machineUse is how much of the machine Home Assistant itself or the Supervisor uses.
+type machineUse struct {
+	CPU      float64 `json:"cpu_percent"    jsonschema:"of the machine's processor"`
+	MemoryMB float64 `json:"memory_mb"`
+	Memory   float64 `json:"memory_percent" jsonschema:"of the machine's memory"`
+}
 
 // machineIP is one interface's IPv4 or IPv6 settings, as machine_get gives them and machine_update takes them.
 type machineIP struct {
@@ -135,6 +150,9 @@ type machineOut struct {
 	DiskGB      float64            `json:"disk_gb"                jsonschema:"the size of the disk Home Assistant keeps its data on, in gigabytes"`
 	DiskFreeGB  float64            `json:"disk_free_gb"`
 	DiskWorn    *float64           `json:"disk_worn,omitempty"    jsonschema:"how much of its life the disk has used up, as a percent, where the disk says"`
+	MemoryGB    float64            `json:"memory_gb,omitempty"    jsonschema:"the machine's memory, in gigabytes"`
+	Core        *machineUse        `json:"core,omitempty"         jsonschema:"what Home Assistant itself uses; app_get gives what an app uses"`
+	Supervisor  *machineUse        `json:"supervisor,omitempty"   jsonschema:"what the Supervisor uses"`
 	Internet    *bool              `json:"internet,omitempty"     jsonschema:"the machine reaches the internet"`
 	Interfaces  []machineInterface `json:"interfaces"`
 	Mounts      []machineMount     `json:"mounts"                 jsonschema:"the network storage it reaches, set up in Settings > System > Storage"`
@@ -413,11 +431,20 @@ var _ = undoable(&undoKind{
 func registerMachineTools(r *registry) {
 	add(r, readTool, &mcp.Tool{
 		Name:        "machine_get",
-		Description: "Describe the Home Assistant OS machine, as Settings > System > Hardware and Network do: its name, system and board, when it started, its disk and how full and worn it is, whether it reaches the internet, each network interface with its addresses and Wi-Fi, and the network storage it reaches.",
+		Description: "Describe the Home Assistant OS machine, as Settings > System > Hardware and Network do: its name, system and board, when it started, its disk and how full and worn it is, its memory and how much Home Assistant and the Supervisor use of it and of its processor, whether it reaches the internet, each network interface with its addresses and Wi-Fi, and the network storage it reaches.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, _ struct{}) (*mcp.CallToolResult, machineOut, error) {
 		m, err := r.machine(ctx)
 		if err != nil {
 			return nil, machineOut{}, err
+		}
+
+		for endpoint, use := range map[string]**machineUse{"/core/stats": &m.Core, "/supervisor/stats": &m.Supervisor} {
+			var stats statsAnswer
+			if err := r.machineRead(ctx, endpoint, &stats); err != nil {
+				return nil, machineOut{}, err
+			}
+			*use = &machineUse{CPU: stats.CPU, MemoryMB: math.Round(stats.Memory/(1<<20)*10) / 10, Memory: stats.Percent}
+			m.MemoryGB = math.Round(stats.MemoryLimit/(1<<30)*10) / 10
 		}
 
 		return nil, *m, nil

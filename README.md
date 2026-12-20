@@ -44,8 +44,9 @@ Use an administrator's token. Home Assistant refuses other users most of what th
 | `dashboards` | 10 | dashboards and their cards: read them, and with writes on make, change and remove them, a view or a card at a time |
 | `todos` | 6 | the to-do lists and their items, and with writes on add, change, tick off, move and remove items |
 | `calendars` | 5 | the calendars and their events, and with writes on make, change and remove events |
-| `statistics` | 4 | the long-term statistics, and with writes on fix their units and sums or remove them |
+| `statistics` | 5 | the long-term statistics, and with writes on fix their units and sums, write past hours in or remove them |
 | `energy` | 2 | the energy dashboard's settings, and with writes on set it up |
+| `marketplace` | 6 | what the Marketplace offers and has installed, and with writes on install, update and remove it |
 | `esphome` | 1 | the ESPHome devices: online or not, their firmware, updates waiting, and encryption |
 | `zigbee` | 12 | the Zigbee network ZHA runs: its radio and channel, how well each device is heard, what it goes through and its settings; pairing, removing, setting up again and binding devices, backups, and how long before a device counts as gone |
 | `machine` | 3 | the Home Assistant OS machine: its disk, network and storage, and with writes on rename it, set its addresses and restart it |
@@ -91,7 +92,7 @@ Each is a flag, an environment variable, or a line in `~/.home-assistant-mcp` (o
 | `--token` | `HOME_ASSISTANT_TOKEN` | the long-lived access token |
 | `--enable-write` | `HOME_ASSISTANT_ENABLE_WRITE` | register tools that change something |
 | `--enable-delete` | `HOME_ASSISTANT_ENABLE_DELETE` | register tools that delete; needs `--enable-write` |
-| `--toolsets` | `HOME_ASSISTANT_TOOLSETS` | which groups to load: `all`, `core`, `audit`, `automations`, `devices`, `areas`, `integrations`, `helpers`, `dashboards`, `todos`, `calendars`, `statistics`, `energy`, `esphome`, `zigbee`, `apps`, `machine`, `server`, `backups`, `actions`, or a family such as `script` |
+| `--toolsets` | `HOME_ASSISTANT_TOOLSETS` | which groups to load: `all`, `core`, `audit`, `automations`, `devices`, `areas`, `integrations`, `helpers`, `dashboards`, `todos`, `calendars`, `statistics`, `energy`, `marketplace`, `esphome`, `zigbee`, `apps`, `machine`, `server`, `backups`, `actions`, or a family such as `script` |
 | `--allow-tools` | `HOME_ASSISTANT_ALLOW_TOOLS` | tools to add by name or pattern |
 | `--deny-tools` | `HOME_ASSISTANT_DENY_TOOLS` | tools to leave out |
 | `--undo` | `HOME_ASSISTANT_UNDO` | keep what each change changes in a file, which `undo` puts back; needs `--enable-write` |

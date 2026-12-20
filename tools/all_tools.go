@@ -106,8 +106,12 @@ var Toolsets = map[string][]string{
 	"todos": {"todo_list", "todo_get", "todo_item_add", "todo_item_update", "todo_item_move", "todo_item_remove"},
 	// the calendars, as the app's Calendar page does: listed, their events read over a stretch of time, made, changed and removed
 	"calendars": {"calendar_list", "calendar_get", "calendar_event_create", "calendar_event_update", "calendar_event_delete"},
-	// the long-term statistics, as Developer tools > Statistics does: listed, read over a stretch of time, and put right or removed
-	"statistics": {"statistic_list", "statistic_get", "statistic_update", "statistic_delete"},
+	// the long-term statistics, as Developer tools > Statistics does: listed, read over a stretch of time, put right or removed, and hours of
+	// one written in
+	"statistics": {"statistic_list", "statistic_get", "statistic_update", "statistic_import", "statistic_delete"},
+	// the Marketplace, which took HACS's place in 2026.11: what other people publish on GitHub as integrations, dashboard cards, templates and
+	// themes, listed, read, installed and uninstalled, and repositories of one's own added to its list and taken off
+	"marketplace": {"marketplace_list", "marketplace_get", "marketplace_install", "marketplace_uninstall", "marketplace_repository_add", "marketplace_repository_remove"},
 	// the energy dashboard's settings, as Settings > Dashboards > Energy keeps them: read and set
 	"energy": {"energy_get", "energy_update"},
 	// the ESPHome devices, as Home Assistant knows them: online or not, the firmware they run and what is waiting, and whether they are encrypted
@@ -127,7 +131,7 @@ var Toolsets = map[string][]string{
 }
 
 // ToolsetOrder is the order a listing shows the sets in: the base first.
-var ToolsetOrder = []string{mcpregistry.Core, "audit", "automations", "devices", "areas", "integrations", "helpers", "dashboards", "todos", "calendars", "statistics", "energy", "esphome", "zigbee", "apps", "machine", "server", backupsSet, actionsSet}
+var ToolsetOrder = []string{mcpregistry.Core, "audit", "automations", "devices", "areas", "integrations", "helpers", "dashboards", "todos", "calendars", "statistics", "energy", "marketplace", "esphome", "zigbee", "apps", "machine", "server", backupsSet, actionsSet}
 
 // EssentialTools is the preset --allow-tools essential asks for: enough to know which Home Assistant this is and find a device or an entity.
 var EssentialTools = []string{
@@ -231,8 +235,13 @@ var toolHints = map[string]mcpregistry.Hints{
 	"calendar_event_update": {Idempotent: true},
 	// relabels or converts to the unit given, which a second time changes nothing more; an adjustment adds again each time
 	"statistic_update": {},
+	// writes the hours given, which a second time changes nothing more
+	"statistic_import": {Idempotent: true},
 	// sets the lists given, which a second time changes nothing more
 	"energy_update": {Idempotent: true},
+	// installs the version asked for, and adds the repository named, which a second time changes nothing more
+	"marketplace_install":        {Idempotent: true},
+	"marketplace_repository_add": {Idempotent: true},
 	// puts back what was, or is refused once it has
 	"undo": {Idempotent: true},
 	// reloading or setting the same again changes nothing more
@@ -269,6 +278,9 @@ func (r *registry) queued() *mcpregistry.Registry {
 			CleanAnswers:   answerLength,
 			LeaveAsIs:      handles,
 			BlankAddresses: serverSaid,
+			// most of what an idle server holds is its tools' schemas, so each is built when first called; the server is made with
+			// server.FixedTools, and TestCheckSchemas builds them all
+			SchemasOnFirstCall: true,
 		})
 	}
 
@@ -328,6 +340,7 @@ func queueTools(r *registry) {
 	registerTodoTools(r)
 	registerCalendarTools(r)
 	registerStatisticTools(r)
+	registerMarketplaceTools(r)
 	registerEnergyTools(r)
 	registerESPHomeTools(r)
 	registerZigbeeTools(r)

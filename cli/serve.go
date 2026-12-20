@@ -55,11 +55,12 @@ Home Assistant is not called at start: one that is down is something the tools r
 				return err
 			}
 
+			// the tools never change while it runs, and tools that take or answer the same type share its schema
 			srv := mcp.NewServer(&mcp.Implementation{
 				Name:    "home-assistant",
 				Title:   "Home Assistant",
 				Version: version.Version,
-			}, &mcp.ServerOptions{Instructions: server.Instructions(tools.Instructions...)})
+			}, &mcp.ServerOptions{Instructions: server.Instructions(tools.Instructions...), Capabilities: server.FixedTools(), SchemaCache: mcp.NewSchemaCache()})
 
 			registered, err := tools.RegisterAll(srv, ha, web, opts)
 			if err != nil {

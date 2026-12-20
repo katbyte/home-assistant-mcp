@@ -3,7 +3,6 @@ package tools
 import (
 	"cmp"
 	"context"
-	"errors"
 	"fmt"
 	"maps"
 	"slices"
@@ -12,6 +11,7 @@ import (
 	"time"
 	"unicode"
 
+	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
@@ -50,7 +50,7 @@ type auditOut struct {
 	Findings []auditFinding `json:"findings"`
 	ByCheck  map[string]int `json:"by_check" jsonschema:"how many findings there are of each check, on this page or not"`
 	Checked  int            `json:"checked"  jsonschema:"how many things the audit looked at: no findings beside nothing checked says there was nothing to look at, not that all is well"`
-	pageOut
+	mcpregistry.PageOut
 }
 
 // findings collects what an audit finds, and answers it paged.
@@ -121,7 +121,7 @@ func many(n int, one, more string) string {
 }
 
 // answer is what was found, the gravest first and then by what it is about, one page of it, counted by check.
-func (f *findings) answer(in pageIn) auditOut {
+func (f *findings) answer(in mcpregistry.PageIn) auditOut {
 	slices.SortStableFunc(f.all, func(a, b auditFinding) int {
 		return cmp.Or(cmp.Compare(slices.Index(severities, a.Severity), slices.Index(severities, b.Severity)), cmp.Compare(a.Check, b.Check), cmp.Compare(a.Name, b.Name), cmp.Compare(a.ID, b.ID))
 	})
@@ -130,7 +130,7 @@ func (f *findings) answer(in pageIn) auditOut {
 	for _, found := range f.all {
 		out.ByCheck[found.Check]++
 	}
-	out.Findings, out.pageOut = pageRows(f.all, in)
+	out.Findings, out.PageOut = mcpregistry.Page(f.all, in)
 
 	return out
 }
@@ -170,7 +170,7 @@ var audits = []audit{
 func registerAudits(r *registry) {
 	type in struct {
 		auditOptions
-		pageIn
+		mcpregistry.PageIn
 	}
 
 	for _, a := range audits {
@@ -184,7 +184,7 @@ func registerAudits(r *registry) {
 				return nil, auditOut{}, err
 			}
 
-			return nil, found.answer(in.pageIn), nil
+			return nil, found.answer(in.PageIn), nil
 		})
 	}
 
@@ -230,7 +230,7 @@ func registerAudits(r *registry) {
 			all.checked += ran[i].checked
 		}
 
-		return nil, allOut{auditOut: all.answer(in.pageIn), ByAudit: by}, nil
+		return nil, allOut{auditOut: all.answer(in.PageIn), ByAudit: by}, nil
 	})
 }
 
@@ -287,6 +287,9 @@ func auditRepairs(ctx context.Context, r *registry, _ *home, _ auditOptions) (*f
 		}
 
 		detail := fmt.Sprintf("%s raised the repair %s, which Home Assistant rates %s", repair.Domain, repair.Key, repair.Severity)
+		if about := repair.about(); about != "" {
+			detail += ", about " + about
+		}
 		if repair.BreaksIn != "" {
 			detail += "; what it warns of stops working in " + repair.BreaksIn
 		}
@@ -604,7 +607,7 @@ func auditBackups(ctx context.Context, r *registry, _ *home, o auditOptions) (*f
 
 	info, err := r.ha.Backup.Info(ctx)
 	// a Home Assistant that does not know the command does not run what makes backups
-	if refused := new(client.CallError); errors.As(err, &refused) && refused.ErrName == "unknown_command" {
+	if client.IsRefusedCall(err, "unknown_command") {
 		f.add(notice, "not_set_up", "backup", allBackups, allBackups, "", "Home Assistant does not run its backup integration, so it makes no backups and has none to list")
 
 		return f, nil

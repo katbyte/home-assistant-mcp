@@ -5,17 +5,21 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"math"
+	"regexp"
 	"slices"
 	"strings"
 	"time"
 
+	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 	"github.com/katbyte/pandorest/client"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
 // The long-term statistics Home Assistant keeps, as Developer tools > Statistics shows them: what is kept, read over a stretch of time, and
-// the problems it finds put right by relabelling or converting a unit, adjusting a running sum, or removing what was kept.
+// the problems it finds put right by relabelling or converting a unit, adjusting a running sum, or removing what was kept; and hours of
+// one written in, as for a meter read somewhere else before Home Assistant read it.
 
 const (
 	// statisticSettle is how long a change the recorder makes in the background is waited for, before it is read back
@@ -36,6 +40,9 @@ type statisticRow struct {
 	Source    string `json:"source"         jsonschema:"recorder for a sensor Home Assistant records, else the integration that brings it"`
 
 	unitClass string
+	// keptName is the name Home Assistant keeps for it, which a sensor's has none of, and meanType how its mean is worked out
+	keptName string
+	meanType int
 }
 
 func statisticID(s *statisticRow) string   { return s.Statistic }
@@ -43,7 +50,7 @@ func statisticName(s *statisticRow) string { return s.Name }
 
 // statisticOf is a statistic as Home Assistant describes it, named as the entity it is kept for is named when there is one.
 func (h *home) statisticOf(m *homeassistant.StatisticMetadata) statisticRow {
-	row := statisticRow{Statistic: m.StatisticId, Name: cmp.Or(m.Name, m.StatisticId), Unit: m.StatisticsUnitOfMeasurement, Source: m.Source, unitClass: m.UnitClass}
+	row := statisticRow{Statistic: m.StatisticId, Name: cmp.Or(m.Name, m.StatisticId), Unit: m.StatisticsUnitOfMeasurement, Source: m.Source, unitClass: m.UnitClass, keptName: m.Name, meanType: m.MeanType}
 	if s := h.state[homeassistant.EntityID(m.StatisticId)]; s != nil && m.Source == "recorder" {
 		row.Name = h.entityRow(s.EntityId).Name
 	}
@@ -131,7 +138,7 @@ func (r *registry) statisticIssues(ctx context.Context) (map[string][]statisticI
 func auditStatistics(ctx context.Context, r *registry, h *home, _ auditOptions) (*findings, error) {
 	issues, err := r.statisticIssues(ctx)
 	// a Home Assistant that does not know the command does not run its recorder, so keeps no statistics to check
-	if refused := new(client.CallError); errors.As(err, &refused) && refused.ErrName == "unknown_command" {
+	if client.IsRefusedCall(err, "unknown_command") {
 		return &findings{}, nil
 	}
 	if err != nil {
@@ -268,6 +275,36 @@ func (r *registry) adjustSum(ctx context.Context, s *statisticRow, at time.Time,
 	return err
 }
 
+// newStatistic is the statistic_id a new statistic can have: a sensor's entity_id, or source:name for one an integration brings.
+var newStatistic = regexp.MustCompile(`^[a-z0-9_]+[.:][a-z0-9_]+$`)
+
+// hours is a count of hours, said.
+func hours(n int) string {
+	if n == 1 {
+		return "1 hour"
+	}
+
+	return fmt.Sprintf("%d hours", n)
+}
+
+// near reports whether a value read back is the one written, whatever is lost keeping it.
+func near(got, want float64) bool {
+	return math.Abs(got-want) <= 1e-6*max(1, math.Abs(want))
+}
+
+// hourKept is what is kept of a statistic for the hour from at: its mean and running sum, and whether anything is.
+func (r *registry) hourKept(ctx context.Context, id string, at time.Time) (mean, sum float64, kept bool, err error) {
+	got, err := r.ha.Recorder.StatisticsDuringPeriod(ctx, homeassistant.RecorderStatisticsDuringPeriodFields{StartTime: homeassistant.Time{Time: at}, EndTime: homeassistant.Time{Time: at.Add(time.Hour)}, Period: "hour", StatisticIds: []string{id}, Types: []string{"mean", "sum"}})
+	if err != nil {
+		return 0, 0, false, fmt.Errorf("reading %s back: %w", id, err)
+	}
+	if values := got.Answer[id]; len(values) > 0 {
+		return values[0].Mean, values[0].Sum, true, nil
+	}
+
+	return 0, 0, false, nil
+}
+
 // details is what each issue says.
 func details(issues []statisticIssue) []string {
 	out := make([]string, 0, len(issues))
@@ -283,11 +320,11 @@ func registerStatisticTools(r *registry) {
 		Query  string `json:"query,omitempty"  jsonschema:"only statistics whose id or name has this"`
 		Kind   string `json:"kind,omitempty"   jsonschema:"mean or sum"`
 		Source string `json:"source,omitempty" jsonschema:"recorder for the sensors Home Assistant records, or an integration's domain"`
-		pageIn
+		mcpregistry.PageIn
 	}
 	type listOut struct {
 		Statistics []statisticRow `json:"statistics" jsonschema:"sorted by statistic_id"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "statistic_list",
@@ -312,7 +349,7 @@ func registerStatisticTools(r *registry) {
 			}
 		}
 		var out listOut
-		out.Statistics, out.pageOut = pageRows(kept, in.pageIn)
+		out.Statistics, out.PageOut = mcpregistry.Page(kept, in.PageIn)
 
 		return nil, out, nil
 	})
@@ -500,6 +537,173 @@ func registerStatisticTools(r *registry) {
 			out.Statistic, out.Issues = *row, details(left)
 		}
 		out.Changed, out.Changes = len(done.said) > 0, done.list()
+
+		return nil, out, nil
+	})
+
+	type importValue struct {
+		Start string   `json:"start"           jsonschema:"the hour it is for, as 2026-12-11T08:00:00"`
+		Mean  *float64 `json:"mean,omitempty"  jsonschema:"for something measured, its mean over the hour"`
+		Min   *float64 `json:"min,omitempty"`
+		Max   *float64 `json:"max,omitempty"`
+		Sum   *float64 `json:"sum,omitempty"   jsonschema:"for something that adds up, the running sum at the end of the hour"`
+		State *float64 `json:"state,omitempty" jsonschema:"what the meter read at the end of the hour"`
+	}
+	type importIn struct {
+		Statistic string        `json:"statistic"            jsonschema:"the statistic to write hours of, by statistic_id or name; or the statistic_id of a new one, a sensor's entity_id or source:name, with unit"`
+		Unit      string        `json:"unit,omitempty"       jsonschema:"for a new one, the unit its values are in"`
+		UnitClass string        `json:"unit_class,omitempty" jsonschema:"for a new one, what its unit measures, as energy, power, temperature or volume, so that it can be converted later; nothing unless given"`
+		Name      string        `json:"name,omitempty"       jsonschema:"for a new one an integration would bring, what to call it"`
+		Values    []importValue `json:"values"               jsonschema:"one per hour, each with a mean or each with a sum; an hour already kept is written over"`
+		dryRunIn
+	}
+	add(r, writeTool, &mcp.Tool{
+		Name:        "statistic_import",
+		Description: "Write hours of a statistic in, as for a meter that was read somewhere else before Home Assistant read it: a mean, or a running sum, for each hour. An hour already kept is written over, and a running sum has to join the one kept after it, or the hour between shows the jump. Answers the statistic read back.",
+	}, func(ctx context.Context, _ *mcp.CallToolRequest, in importIn) (*mcp.CallToolResult, statisticChanged, error) {
+		if len(in.Values) == 0 {
+			return nil, statisticChanged{}, errors.New("give the values to write, one per hour")
+		}
+		if len(in.Values) > statisticPoints {
+			return nil, statisticChanged{}, fmt.Errorf("that is %d hours: write at most %d at once", len(in.Values), statisticPoints)
+		}
+
+		c := r.clock(ctx)
+		stats := make([]homeassistant.RecorderImportStatisticsFieldsStats, 0, len(in.Values))
+		means, sums := 0, 0
+		for i, v := range in.Values {
+			at, err := c.read(v.Start)
+			if err != nil {
+				return nil, statisticChanged{}, fmt.Errorf("the start of value %d: %w", i+1, err)
+			}
+			if at.Minute() != 0 || at.Second() != 0 || at.Nanosecond() != 0 {
+				return nil, statisticChanged{}, fmt.Errorf("value %d starts at %s, which is not on the hour: statistics are kept an hour at a time", i+1, c.stamp(at))
+			}
+			if v.Mean == nil && v.Sum == nil {
+				return nil, statisticChanged{}, fmt.Errorf("value %d (%s) has neither a mean nor a sum", i+1, c.stamp(at))
+			}
+			if v.Mean != nil {
+				means++
+			}
+			if v.Sum != nil {
+				sums++
+			}
+			stats = append(stats, homeassistant.RecorderImportStatisticsFieldsStats{Start: homeassistant.Time{Time: at}, Mean: v.Mean, Min: v.Min, Max: v.Max, Sum: v.Sum, State: v.State})
+		}
+		if (means != 0 && means != len(stats)) || (sums != 0 && sums != len(stats)) {
+			return nil, statisticChanged{}, errors.New("some values have a mean or a sum and some do not: give every hour the same")
+		}
+		slices.SortFunc(stats, func(a, b homeassistant.RecorderImportStatisticsFieldsStats) int { return a.Start.Compare(b.Start.Time) })
+		for i := 1; i < len(stats); i++ {
+			if stats[i].Start.Equal(stats[i-1].Start.Time) {
+				return nil, statisticChanged{}, fmt.Errorf("two values are for the hour from %s", c.stamp(stats[i].Start.Time))
+			}
+		}
+		var kinds []string
+		if means > 0 {
+			kinds = append(kinds, "mean")
+		}
+		if sums > 0 {
+			kinds = append(kinds, "sum")
+		}
+		kind := strings.Join(kinds, " and ")
+
+		h, err := r.home(ctx)
+		if err != nil {
+			return nil, statisticChanged{}, err
+		}
+		rows, err := r.statistics(ctx, h)
+		if err != nil {
+			return nil, statisticChanged{}, err
+		}
+
+		s, isNew := statisticRow{Statistic: in.Statistic, Name: cmp.Or(in.Name, in.Statistic), Unit: in.Unit, Kind: kind, Source: "recorder", unitClass: in.UnitClass, meanType: min(means, 1)}, false
+		switch kept, err := pick("statistic", "statistic_list", rows, in.Statistic, statisticID, statisticName); {
+		case err == nil && kept != nil:
+			s = *kept
+		case in.Unit == "":
+			return nil, statisticChanged{}, fmt.Errorf("%w; a new one is made by giving its statistic_id and unit", err)
+		case !newStatistic.MatchString(in.Statistic):
+			return nil, statisticChanged{}, fmt.Errorf("%q is not kept, and is not the statistic_id of a new one: that is a sensor's entity_id, or source:name", in.Statistic)
+		default:
+			isNew = true
+			if source, name, brought := strings.Cut(in.Statistic, ":"); brought {
+				s.Source, s.keptName = source, cmp.Or(in.Name, name)
+				s.Name = s.keptName
+			}
+		}
+		if !isNew && in.Unit != "" && in.Unit != s.Unit {
+			return nil, statisticChanged{}, fmt.Errorf("%s is kept in %s: give its values in that, not in %s", s.Name, cmp.Or(s.Unit, "no unit"), in.Unit)
+		}
+		if !isNew && s.Kind != kind {
+			return nil, statisticChanged{}, fmt.Errorf("%s is kept as a %s, so each value needs a %s, and these have a %s", s.Name, s.Kind, s.Kind, kind)
+		}
+
+		first, last := stats[0].Start.Time, stats[len(stats)-1].Start.Time
+		over := 0
+		if !isNew {
+			kept, err := r.ha.Recorder.StatisticsDuringPeriod(ctx, homeassistant.RecorderStatisticsDuringPeriodFields{StartTime: homeassistant.Time{Time: first}, EndTime: homeassistant.Time{Time: last.Add(time.Hour)}, Period: "hour", StatisticIds: []string{s.Statistic}, Types: []string{"mean", "sum"}})
+			if err != nil {
+				return nil, statisticChanged{}, fmt.Errorf("reading what is kept of %s: %w", s.Name, err)
+			}
+			given := make(map[int64]bool, len(stats))
+			for _, v := range stats {
+				given[v.Start.UnixMilli()] = true
+			}
+			for _, v := range kept.Answer[s.Statistic] {
+				if given[v.Start.UnixMilli()] {
+					over++
+				}
+			}
+		}
+
+		out := statisticChanged{Statistic: s}
+		done := &changes{dry: in.DryRun}
+		said := fmt.Sprintf("%s of %s, from %s to %s", hours(len(stats)), s.Name, c.stamp(first), c.stamp(last.Add(time.Hour)))
+		switch {
+		case isNew:
+			said += ", which is new"
+		case over > 0:
+			said += fmt.Sprintf(", %d of them over what was kept", over)
+		}
+		if done.did("brought in %s", said) {
+			meta := &homeassistant.RecorderImportStatisticsFieldsMetadata{HasMean: new(means > 0), HasSum: sums > 0, MeanType: s.meanType, Name: client.Null[string](), Source: s.Source, StatisticId: s.Statistic, UnitClass: client.Null[string](), UnitOfMeasurement: client.Null[string]()}
+			if s.keptName != "" {
+				meta.Name = client.NullableOf(s.keptName)
+			}
+			if s.unitClass != "" {
+				meta.UnitClass = client.NullableOf(s.unitClass)
+			}
+			if s.Unit != "" {
+				meta.UnitOfMeasurement = client.NullableOf(s.Unit)
+			}
+			if _, err := r.ha.Recorder.ImportStatistics(ctx, homeassistant.RecorderImportStatisticsFields{Metadata: meta, Stats: stats}); err != nil {
+				return nil, out, fmt.Errorf("bringing in the hours of %s: %w", s.Name, err)
+			}
+
+			// the recorder writes them in the background, the last hour last
+			want := stats[len(stats)-1]
+			shown, err := recorderDone(ctx, func() (bool, error) {
+				mean, sum, kept, readErr := r.hourKept(ctx, s.Statistic, last)
+				return kept && (want.Sum == nil || near(sum, *want.Sum)) && (want.Mean == nil || near(mean, *want.Mean)), readErr
+			})
+			if err != nil {
+				return nil, out, err
+			}
+			if !shown {
+				return nil, out, fmt.Errorf("the hours were taken, and the last of them did not show for %s after %s: Home Assistant's log may say why", s.Name, statisticSettle)
+			}
+
+			row, left, err := r.statisticNow(ctx, s.Statistic, func(now *statisticRow) bool { return now != nil })
+			if err != nil {
+				return nil, out, err
+			}
+			if row == nil {
+				return nil, out, fmt.Errorf("%s was not listed afterwards", s.Name)
+			}
+			out.Statistic, out.Issues = *row, details(left)
+		}
+		out.Changed, out.Changes = true, done.list()
 
 		return nil, out, nil
 	})

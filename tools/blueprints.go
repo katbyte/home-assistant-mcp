@@ -9,6 +9,7 @@ import (
 	"maps"
 	"slices"
 
+	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
@@ -99,11 +100,11 @@ func domainsAsked(domain string) ([]string, error) {
 func registerBlueprintTools(r *registry) {
 	type listIn struct {
 		Domain string `json:"domain,omitempty" jsonschema:"automation or script; both when not given"`
-		pageIn
+		mcpregistry.PageIn
 	}
 	type listOut struct {
 		Blueprints []blueprintRow `json:"blueprints"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "blueprint_list",
@@ -119,7 +120,7 @@ func registerBlueprintTools(r *registry) {
 		}
 
 		var out listOut
-		out.Blueprints, out.pageOut = pageRows(rows, in.pageIn)
+		out.Blueprints, out.PageOut = mcpregistry.Page(rows, in.PageIn)
 
 		return nil, out, nil
 	})

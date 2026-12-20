@@ -2,7 +2,6 @@ package tools
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"slices"
 	"time"
@@ -52,7 +51,7 @@ func pluggedInto(ctx context.Context, r *registry, h *home, settings energySetti
 	now := time.Now()
 	got, err := r.ha.Recorder.StatisticsDuringPeriod(ctx, homeassistant.RecorderStatisticsDuringPeriodFields{StartTime: homeassistant.Time{Time: now.Add(-pluggedLookBack)}, EndTime: homeassistant.Time{Time: now}, Period: "5minute", StatisticIds: ids, Types: []string{"mean"}, Units: &homeassistant.DuringPeriodFieldsUnits{Power: "W"}})
 	// a Home Assistant that does not know the command keeps no statistics
-	if refused := new(client.CallError); errors.As(err, &refused) && refused.ErrName == "unknown_command" {
+	if client.IsRefusedCall(err, "unknown_command") {
 		return nil
 	}
 	if err != nil {

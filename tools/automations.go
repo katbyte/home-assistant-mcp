@@ -198,7 +198,7 @@ func registerAutomationTools(r *registry) {
 	type traceIn struct {
 		Automation string `json:"automation"       jsonschema:"the automation's entity_id or id; or a script's entity_id (script.morning), whose runs are kept the same way"`
 		RunID      string `json:"run_id,omitempty" jsonschema:"one run to read step by step; without it, the runs are listed"`
-		pageIn
+		mcpregistry.PageIn
 	}
 	type traceOut struct {
 		EntityID homeassistant.EntityID `json:"entity_id"`
@@ -206,7 +206,7 @@ func registerAutomationTools(r *registry) {
 		Run      *runRow                `json:"run,omitempty"    jsonschema:"the run asked for"`
 		Steps    []stepRow              `json:"steps,omitempty"  jsonschema:"what each step of it did, in order"`
 		Config   map[string]any         `json:"config,omitempty" jsonschema:"what the automation or script was set up as when it ran, which may differ from now"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "automation_trace",
@@ -230,7 +230,7 @@ func registerAutomationTools(r *registry) {
 			return nil, traceOut{}, err
 		}
 		if in.RunID == "" {
-			out.Runs, out.pageOut = pageRows(runs, in.pageIn)
+			out.Runs, out.PageOut = mcpregistry.Page(runs, in.PageIn)
 
 			return nil, out, nil
 		}

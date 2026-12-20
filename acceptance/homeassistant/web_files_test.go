@@ -16,6 +16,7 @@ import (
 	ktenv "github.com/katbyte/go-kt/test/env"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistantweb"
+	"github.com/katbyte/pandorest/client"
 )
 
 // A file is sent for a flow to use and taken back, and one is put among the home's media.
@@ -224,9 +225,10 @@ func TestAPhoneRegistersAndItsWebhookAnswersOverTheWebAPI(t *testing.T) {
 		t.Fatalf("registering answered %d and no webhook", registered.HttpResponse.StatusCode)
 	}
 
-	// asked by either verb for the home's settings, the webhook sends them
+	// asked by either verb for the home's settings, the webhook sends them; its answers are read raw, which a decoded answer is not kept for unasked
+	kept := client.KeepAnswers(ctx)
 	ask := func() io.Reader { return strings.NewReader(`{"type": "get_config"}`) }
-	posted, err := api.Webhook.PostWebhookByWebhookId(ctx, hook, ask(), "application/json")
+	posted, err := api.Webhook.PostWebhookByWebhookId(kept, hook, ask(), "application/json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -234,14 +236,14 @@ func TestAPhoneRegistersAndItsWebhookAnswersOverTheWebAPI(t *testing.T) {
 	if body, _ := io.ReadAll(posted.HttpResponse.Body); !bytes.Contains(body, []byte(`"version":"2026.12.1"`)) {
 		t.Errorf("the webhook answered %.200s, want the home's settings", body)
 	}
-	put, err := api.Webhook.PutWebhookByWebhookId(ctx, hook, ask(), "application/json")
+	put, err := api.Webhook.PutWebhookByWebhookId(kept, hook, ask(), "application/json")
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer func() { _ = put.HttpResponse.Body.Close() }()
 
 	// one nothing listens on is answered as done, with nothing
-	nothing, err := api.Webhook.PostWebhookByWebhookId(ctx, "suite-none", ask(), "application/json")
+	nothing, err := api.Webhook.PostWebhookByWebhookId(kept, "suite-none", ask(), "application/json")
 	if err != nil {
 		t.Fatal(err)
 	}

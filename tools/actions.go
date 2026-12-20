@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strings"
 
+	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
@@ -191,11 +192,11 @@ func registerActionTools(r *registry) {
 	type listIn struct {
 		Domain string `json:"domain,omitempty" jsonschema:"only this integration's actions: light, notify, script"`
 		Query  string `json:"query,omitempty"  jsonschema:"only actions with this in their id, name or description"`
-		pageIn
+		mcpregistry.PageIn
 	}
 	type listOut struct {
 		Actions []actionRow `json:"actions" jsonschema:"sorted by action"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "service_list",
@@ -259,7 +260,7 @@ func registerActionTools(r *registry) {
 		slices.SortFunc(rows, func(a, b actionRow) int { return cmp.Compare(a.Action, b.Action) })
 
 		var out listOut
-		out.Actions, out.pageOut = pageRows(rows, in.pageIn)
+		out.Actions, out.PageOut = mcpregistry.Page(rows, in.PageIn)
 
 		return nil, out, nil
 	})

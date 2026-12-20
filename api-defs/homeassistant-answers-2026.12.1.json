@@ -3063,8 +3063,14 @@
                 },
                 "key": {
                   "kinds": [
+                    "array",
                     "string"
-                  ]
+                  ],
+                  "items": {
+                    "kinds": [
+                      "string"
+                    ]
+                  }
                 },
                 "version": {
                   "kinds": [

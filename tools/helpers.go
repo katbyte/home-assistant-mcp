@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strings"
 
+	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
@@ -220,6 +221,8 @@ type helperOut struct {
 	Icon     string                 `json:"icon,omitempty"`
 	State    string                 `json:"state,omitempty"     jsonschema:"what it is now"`
 	Settings map[string]any         `json:"settings,omitempty"  jsonschema:"what it was made with beyond its name and icon, as helper_create takes them"`
+
+	Integration bool `json:"integration,omitempty" jsonschema:"set up as an integration, as a group or a template is: its kind is the integration and its id the setup, which integration_options changes and integration_delete removes"`
 }
 
 func (h *home) helperOut(row helperRow) helperOut {
@@ -265,6 +268,59 @@ func (r *registry) helpersOf(ctx context.Context, h *home, kinds []helperKind) (
 	return rows, nil
 }
 
+// setUpHelpers are the helpers set up as an integration, as a group, a template or a utility meter is: one for each of its entities, as the
+// app's Helpers page lists them. Their settings are its options, which only integration_options reads, so none are given.
+func (r *registry) setUpHelpers(ctx context.Context, h *home) ([]helperOut, error) {
+	got, err := r.ha.ConfigEntries.Get(ctx, homeassistant.ConfigEntriesGetFields{TypeFilter: []string{"helper"}})
+	if err != nil {
+		return nil, fmt.Errorf("reading the helpers set up as integrations: %w", err)
+	}
+
+	var out []helperOut
+	for _, e := range got.Answer {
+		if e.Source == "ignore" {
+			continue
+		}
+
+		row := helperOut{Kind: e.Domain, ID: string(e.EntryId), Name: e.Title, Integration: true}
+		entities := 0
+		for _, entity := range h.entities {
+			if entity.ConfigEntryId != e.EntryId {
+				continue
+			}
+			one := row
+			one.EntityID = entity.EntityId
+			if s := h.state[entity.EntityId]; s != nil {
+				one.State = s.State
+			}
+			out, entities = append(out, one), entities+1
+		}
+		if entities == 0 {
+			out = append(out, row)
+		}
+	}
+
+	return out, nil
+}
+
+// setUpAsked says how to change a helper set up as an integration, when that is what was asked for; nil when none goes by it.
+func (r *registry) setUpAsked(ctx context.Context, h *home, asked string) error {
+	setUp, err := r.setUpHelpers(ctx, h)
+	if err != nil {
+		return err
+	}
+	i := slices.IndexFunc(setUp, func(row helperOut) bool {
+		return string(row.EntityID) == asked || row.ID == asked || sameName(row.Name, asked)
+	})
+	if i < 0 {
+		return nil
+	}
+
+	row := setUp[i]
+
+	return fmt.Errorf("the %s %q is set up as an integration: integration_options %s changes it and integration_delete removes it", row.Kind, row.Name, row.ID)
+}
+
 // helperAsked is the one helper asked for, by entity_id, name or id. An entity_id names its kind, so only that kind is read.
 func (r *registry) helperAsked(ctx context.Context, h *home, asked string) (helperRow, error) {
 	kinds := r.helperKinds()
@@ -289,6 +345,10 @@ func (r *registry) helperAsked(ctx context.Context, h *home, asked string) (help
 	}
 	switch len(named) {
 	case 0:
+		if err := r.setUpAsked(ctx, h, asked); err != nil {
+			return helperRow{}, err
+		}
+
 		return helperRow{}, fmt.Errorf("no helper made in the app goes by %q: helper_list lists them", asked)
 	case 1:
 		return named[0], nil
@@ -336,22 +396,19 @@ const helperSettings = "by kind: toggle initial (true or false; left out, it kee
 
 func registerHelperTools(r *registry) {
 	type listIn struct {
-		Kind  string `json:"kind,omitempty"  jsonschema:"only this kind: toggle, button, number, dropdown, text, datetime, counter, timer or schedule"`
+		Kind  string `json:"kind,omitempty"  jsonschema:"only this kind: toggle, button, number, dropdown, text, datetime, counter, timer or schedule, or the integration of one set up as one, such as group"`
 		Query string `json:"query,omitempty" jsonschema:"only those whose name or entity_id has this in it"`
-		pageIn
+		mcpregistry.PageIn
 	}
 	type listOut struct {
-		Helpers []helperOut `json:"helpers" jsonschema:"by kind, then by name"`
-		pageOut
+		Helpers []helperOut `json:"helpers" jsonschema:"by kind, then by name; those set up as integrations last"`
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "helper_list",
-		Description: "List the helpers made in the app: toggles, buttons, numbers, dropdowns, texts, dates and times, counters, timers and schedules, each with its entity, what it is now and its settings. A helper set up as an integration, such as a template, is in integration_list.",
+		Description: "List the helpers, as Settings > Devices & services > Helpers does: toggles, buttons, numbers, dropdowns, texts, dates and times, counters, timers and schedules, each with its entity, what it is now and its settings, and those set up as an integration, such as a group, a template or a utility meter, whose settings are that integration's options.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in listIn) (*mcp.CallToolResult, listOut, error) {
-		kinds, err := r.helperKindsAsked(in.Kind)
-		if err != nil {
-			return nil, listOut{}, err
-		}
+		kinds, unknown := r.helperKindsAsked(in.Kind)
 		h, err := r.home(ctx)
 		if err != nil {
 			return nil, listOut{}, err
@@ -371,12 +428,34 @@ func registerHelperTools(r *registry) {
 				found = append(found, h.helperOut(row))
 			}
 		}
+
+		if in.Kind == "" || unknown != nil {
+			setUp, err := r.setUpHelpers(ctx, h)
+			if err != nil {
+				return nil, listOut{}, err
+			}
+			domains := map[string]bool{}
+			for _, row := range setUp {
+				domains[row.Kind] = true
+				if (unknown == nil || strings.EqualFold(row.Kind, in.Kind)) && has(in.Query, row.Name, string(row.EntityID)) {
+					order[row.Kind] = len(kinds)
+					found = append(found, row)
+				}
+			}
+			if unknown != nil && !slices.ContainsFunc(slices.Collect(maps.Keys(domains)), func(d string) bool { return strings.EqualFold(d, in.Kind) }) {
+				if len(domains) == 0 {
+					return nil, listOut{}, unknown
+				}
+
+				return nil, listOut{}, fmt.Errorf("%w; or the integration of one set up as one: %s", unknown, joined(slices.Sorted(maps.Keys(domains))))
+			}
+		}
 		slices.SortFunc(found, func(a, b helperOut) int {
-			return cmp.Or(cmp.Compare(order[a.Kind], order[b.Kind]), cmp.Compare(strings.ToLower(a.Name), strings.ToLower(b.Name)), cmp.Compare(a.ID, b.ID))
+			return cmp.Or(cmp.Compare(order[a.Kind], order[b.Kind]), cmp.Compare(a.Kind, b.Kind), cmp.Compare(strings.ToLower(a.Name), strings.ToLower(b.Name)), cmp.Compare(a.EntityID, b.EntityID), cmp.Compare(a.ID, b.ID))
 		})
 
 		var out listOut
-		out.Helpers, out.pageOut = pageRows(found, in.pageIn)
+		out.Helpers, out.PageOut = mcpregistry.Page(found, in.PageIn)
 
 		return nil, out, nil
 	})

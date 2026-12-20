@@ -29,26 +29,25 @@ func sumsRead(t *testing.T, id string, from time.Time) []float64 {
 	return sums
 }
 
-// Journey: the suite brings three hours of an energy meter of its own, which has no sensor, and finds it listed, read and audited as gone;
-// converts it to Wh, takes a jump off its running sum, and removes it. Then the kitchen sink's sensor whose unit changed from cats to dogs is
-// found and relabelled, as Home Assistant asks.
+// Journey: the suite brings three hours of an energy meter of its own in, which has no sensor, and finds it listed, read and audited as gone;
+// brings in the hour before, converts it to Wh, takes a jump off its running sum, and removes it. Then the kitchen sink's sensor whose unit
+// changed from cats to dogs is found and relabelled, as Home Assistant asks.
 func TestJourneyStatisticsArePutRightAndRemoved(t *testing.T) {
 	run := strconv.FormatInt(time.Now().UnixMilli(), 36)
 	id := "sensor.tools_suite_meter_" + run
 	from := time.Now().UTC().Truncate(time.Hour).Add(-4 * time.Hour)
 
-	stats := make([]homeassistant.RecorderImportStatisticsFieldsStats, 0, 3)
+	values := make([]map[string]any, 0, 3)
 	for i := range 3 {
-		sum := float64(10 * (i + 1))
-		stats = append(stats, homeassistant.RecorderImportStatisticsFieldsStats{Start: homeassistant.Time{Time: from.Add(time.Duration(i) * time.Hour)}, Sum: new(sum), State: new(sum)})
-	}
-	meta := &homeassistant.RecorderImportStatisticsFieldsMetadata{HasSum: true, MeanType: 0, Name: client.Null[string](), Source: "recorder", StatisticId: id, UnitClass: client.NullableOf("energy"), UnitOfMeasurement: client.NullableOf("kWh")}
-	if _, err := ha.Recorder.ImportStatistics(t.Context(), homeassistant.RecorderImportStatisticsFields{Metadata: meta, Stats: stats}); err != nil {
-		t.Fatal(err)
+		values = append(values, map[string]any{"start": from.Add(time.Duration(i) * time.Hour).Format(time.RFC3339), "sum": 10 * (i + 1), "state": 10 * (i + 1)})
 	}
 	t.Cleanup(func() {
 		_, _ = ha.Recorder.ClearStatistics(ktenv.CleanupContext(t), homeassistant.RecorderClearStatisticsFields{StatisticIds: []string{id}})
 	})
+	brought := call(t, "statistic_import", map[string]any{"statistic": id, "unit": "kWh", "unit_class": "energy", "values": values})
+	if said := strings.Join(acctest.Strs(t, brought["changes"], "changes"), "; "); !strings.HasPrefix(said, "brought in 3 hours of "+id) || !strings.HasSuffix(said, "which is new") {
+		t.Errorf("bringing the meter in said %q", said)
+	}
 
 	// the recorder brings them in the background
 	var listed []map[string]any
@@ -63,6 +62,16 @@ func TestJourneyStatisticsArePutRightAndRemoved(t *testing.T) {
 	}
 	if sums := sumsRead(t, id, from); !slices.Equal(sums, []float64{10, 20, 30}) {
 		t.Errorf("the meter was read as %v", sums)
+	}
+
+	// the hour before is added and the first hour written again, which leaves the rest as they were
+	earlier := []map[string]any{{"start": from.Add(-time.Hour).Format(time.RFC3339), "sum": 4, "state": 4}, values[0]}
+	again := call(t, "statistic_import", map[string]any{"statistic": id, "values": earlier})
+	if said := strings.Join(acctest.Strs(t, again["changes"], "changes"), "; "); !strings.Contains(said, "brought in 2 hours of") || !strings.HasSuffix(said, "1 of them over what was kept") {
+		t.Errorf("bringing an earlier hour in said %q", said)
+	}
+	if sums := sumsRead(t, id, from.Add(-time.Hour)); !slices.Equal(sums, []float64{4, 10, 20}) {
+		t.Errorf("with the hour before, the meter was read as %v", sums)
 	}
 
 	gone := false

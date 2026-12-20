@@ -5,6 +5,6 @@ package homeassistant
 // ConfigEntriesFlowProgressResultItemContextDiscoveryKey is what a real server was seen to answer, which the document does not say.
 type ConfigEntriesFlowProgressResultItemContextDiscoveryKey struct {
 	Domain  string `json:"domain"`
-	Key     string `json:"key"`
+	Key     any    `json:"key"`
 	Version int    `json:"version"`
 }

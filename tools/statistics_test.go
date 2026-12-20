@@ -3,6 +3,7 @@ package tools
 import (
 	"encoding/json"
 	"fmt"
+	"maps"
 	"slices"
 	"strings"
 	"sync"
@@ -23,6 +24,8 @@ type recording struct {
 	issues map[string][]map[string]any
 	// sums are the meter's running sum at the end of each hour from 08:00
 	sums []float64
+	// brought are the hours written in, by statistic and then by when each starts
+	brought map[string]map[time.Time]map[string]any
 }
 
 // recordedFrom is the first hour the stand-in keeps the meter's sum for.
@@ -31,7 +34,7 @@ var recordedFrom = time.Date(2026, 12, 12, 8, 0, 0, 0, time.UTC)
 func recorded(t *testing.T) *recording {
 	t.Helper()
 
-	r := &recording{Home: lived(t), sums: []float64{29.5, 35.5, 41.5}, kept: map[string]map[string]any{
+	r := &recording{Home: lived(t), sums: []float64{29.5, 35.5, 41.5}, brought: map[string]map[time.Time]map[string]any{}, kept: map[string]map[string]any{
 		"sensor.meter":     {"statistic_id": "sensor.meter", "source": "recorder", "statistics_unit_of_measurement": "kWh", "unit_class": "energy", "has_sum": true, "has_mean": false, "mean_type": 0},
 		"sensor.pool_temp": {"statistic_id": "sensor.pool_temp", "source": "recorder", "statistics_unit_of_measurement": "m³", "unit_class": "volume", "has_sum": false, "has_mean": true, "mean_type": 1},
 		"sensor.gone":      {"statistic_id": "sensor.gone", "source": "recorder", "statistics_unit_of_measurement": "°C", "has_sum": false, "has_mean": true, "mean_type": 1},
@@ -74,26 +77,55 @@ func recorded(t *testing.T) *recording {
 		defer r.mu.Unlock()
 		out := map[string][]map[string]any{}
 		for _, id := range acctest.Texts(asked["statistic_ids"]) {
+			hours := map[time.Time]map[string]any{}
 			for i, sum := range r.sums {
 				start := recordedFrom.Add(time.Duration(i) * time.Hour)
+				switch id {
+				case "sensor.meter":
+					hours[start] = map[string]any{"sum": sum, "state": sum, "change": 6.0}
+				case "sensor.pool_temp":
+					hours[start] = map[string]any{"mean": 2.5, "min": 2.0, "max": 3.0}
+				}
+			}
+			// an hour written in takes the place of the one kept
+			maps.Copy(hours, r.brought[id])
+
+			for _, start := range slices.SortedFunc(maps.Keys(hours), time.Time.Compare) {
 				if start.Before(from) || !start.Before(to) {
 					continue
 				}
-
-				value := map[string]any{"start": start.UnixMilli(), "end": start.Add(time.Hour).UnixMilli()}
-				switch id {
-				case "sensor.meter":
-					value["sum"], value["state"], value["change"] = sum, sum, 6.0
-				case "sensor.pool_temp":
-					value["mean"], value["min"], value["max"] = 2.5, 2.0, 3.0
-				default:
-					continue
-				}
+				value := maps.Clone(hours[start])
+				value["start"], value["end"] = start.UnixMilli(), start.Add(time.Hour).UnixMilli()
 				out[id] = append(out[id], value)
 			}
 		}
 
 		return out, nil
+	})
+	r.Handle("recorder/import_statistics", func(sent map[string]json.RawMessage) (any, *homeassistanttest.Refusal) {
+		asked := recordOf(sent)
+		meta := objectOf(asked["metadata"])
+		id := fmt.Sprint(meta["statistic_id"])
+
+		r.mu.Lock()
+		defer r.mu.Unlock()
+		if r.kept[id] == nil {
+			r.kept[id] = map[string]any{"statistic_id": id, "source": meta["source"], "name": meta["name"], "statistics_unit_of_measurement": meta["unit_of_measurement"], "unit_class": meta["unit_class"], "has_sum": meta["has_sum"], "has_mean": meta["has_mean"], "mean_type": meta["mean_type"]}
+		}
+		if r.brought[id] == nil {
+			r.brought[id] = map[time.Time]map[string]any{}
+		}
+		for _, s := range acctest.Rows(t, asked["stats"], "stats") {
+			value := maps.Clone(s)
+			start, err := time.Parse(time.RFC3339, fmt.Sprint(value["start"]))
+			if err != nil {
+				return nil, &homeassistanttest.Refusal{Code: "invalid_format", Message: err.Error()}
+			}
+			delete(value, "start")
+			r.brought[id][start.UTC()] = value
+		}
+
+		return nil, nil
 	})
 	r.Handle("recorder/update_statistics_metadata", func(sent map[string]json.RawMessage) (any, *homeassistanttest.Refusal) {
 		asked := recordOf(sent)
@@ -254,5 +286,68 @@ func TestStatisticsArePutRightAndRemoved(t *testing.T) {
 	}
 	if left := s.Call(t, "statistic_list", map[string]any{}); statisticsListed(t, left) != "kitchen_sink:gas, sensor.meter, sensor.pool_temp" {
 		t.Errorf("after removing: %v", left)
+	}
+}
+
+func TestHoursOfAStatisticAreWrittenIn(t *testing.T) {
+	t.Parallel()
+
+	home := recorded(t)
+	s := session(t, home.Home)
+
+	hour := func(at string, fields map[string]any) map[string]any {
+		fields["start"] = "2026-12-12T" + at + ":00Z"
+		return fields
+	}
+	for _, c := range []struct {
+		args map[string]any
+		want string
+	}{
+		{map[string]any{"statistic": "Meter", "values": []any{}}, "give the values to write, one per hour"},
+		{map[string]any{"statistic": "Meter", "values": []any{hour("08:30", map[string]any{"sum": 1})}}, "value 1 starts at 2026-12-12T08:30:00Z, which is not on the hour"},
+		{map[string]any{"statistic": "Meter", "values": []any{hour("08:00", map[string]any{"state": 1})}}, "value 1 (2026-12-12T08:00:00Z) has neither a mean nor a sum"},
+		{map[string]any{"statistic": "Meter", "values": []any{hour("08:00", map[string]any{"sum": 1}), hour("09:00", map[string]any{"mean": 1})}}, "give every hour the same"},
+		{map[string]any{"statistic": "Meter", "values": []any{hour("08:00", map[string]any{"sum": 1}), hour("08:00", map[string]any{"sum": 2})}}, "two values are for the hour from 2026-12-12T08:00:00Z"},
+		{map[string]any{"statistic": "Water", "values": []any{hour("08:00", map[string]any{"sum": 1})}}, "a new one is made by giving its statistic_id and unit"},
+		{map[string]any{"statistic": "Water", "unit": "L", "values": []any{hour("08:00", map[string]any{"sum": 1})}}, `"Water" is not kept, and is not the statistic_id of a new one`},
+		{map[string]any{"statistic": "Pool", "values": []any{hour("08:00", map[string]any{"sum": 1})}}, "Pool is kept as a mean, so each value needs a mean, and these have a sum"},
+		{map[string]any{"statistic": "Meter", "unit": "Wh", "values": []any{hour("08:00", map[string]any{"sum": 1})}}, "Meter is kept in kWh: give its values in that, not in Wh"},
+	} {
+		if said := s.CallErr(t, "statistic_import", c.args); !strings.Contains(said, c.want) {
+			t.Errorf("statistic_import %v: %s, want %q", c.args, said, c.want)
+		}
+	}
+
+	dry := s.Call(t, "statistic_import", map[string]any{"statistic": "Meter", "dry_run": true, "values": []any{hour("09:00", map[string]any{"sum": 30}), hour("10:00", map[string]any{"sum": 40})}})
+	if changesSaid(t, dry) != "would have brought in 2 hours of Meter, from 2026-12-12T09:00:00Z to 2026-12-12T11:00:00Z, 2 of them over what was kept" || len(home.Sent("recorder/import_statistics")) != 0 {
+		t.Errorf("a dry run answered %v", dry)
+	}
+
+	// the hour before what is kept and the first one kept, given the later first
+	if said := changesSaid(t, s.Call(t, "statistic_import", map[string]any{"statistic": "Meter", "values": []any{hour("08:00", map[string]any{"sum": 28, "state": 128}), hour("07:00", map[string]any{"sum": 22, "state": 122})}})); said != "brought in 2 hours of Meter, from 2026-12-12T07:00:00Z to 2026-12-12T09:00:00Z, 1 of them over what was kept" {
+		t.Errorf("bringing in said %q", said)
+	}
+	sent := sentLast(t, home.Home, "recorder/import_statistics")
+	meta, stats := objectOf(sent["metadata"]), acctest.Rows(t, sent["stats"], "stats")
+	if meta["statistic_id"] != "sensor.meter" || meta["source"] != "recorder" || !acctest.IsBool(meta["has_sum"], true) || !acctest.IsBool(meta["has_mean"], false) || meta["mean_type"] != 0.0 || meta["name"] != nil || meta["unit_of_measurement"] != "kWh" || meta["unit_class"] != "energy" {
+		t.Errorf("the meter was described as %v", meta)
+	}
+	if len(stats) != 2 || stats[0]["sum"] != 22.0 || stats[1]["state"] != 128.0 || !strings.HasPrefix(fmt.Sprint(stats[0]["start"]), "2026-12-12T07:00:00") {
+		t.Errorf("the hours were sent as %v", stats)
+	}
+	got := s.Call(t, "statistic_get", map[string]any{"statistics": []string{"Meter"}, "start": "2026-12-12T07:00:00Z", "end": "2026-12-12T10:00:00Z"})
+	if values := acctest.Rows(t, acctest.Rows(t, got["statistics"], "statistics")[0]["values"], "values"); len(values) != 3 || values[0]["sum"] != 22.0 || values[1]["sum"] != 28.0 || values[2]["sum"] != 35.5 {
+		t.Errorf("after bringing in the meter was read as %v", values)
+	}
+
+	made := s.Call(t, "statistic_import", map[string]any{"statistic": "suite:water", "name": "Water", "unit": "L", "unit_class": "volume", "values": []any{hour("08:00", map[string]any{"mean": 4, "min": 3, "max": 5})}})
+	if said := changesSaid(t, made); said != "brought in 1 hour of Water, from 2026-12-12T08:00:00Z to 2026-12-12T09:00:00Z, which is new" {
+		t.Errorf("a new one said %q", said)
+	}
+	if meta = objectOf(sentLast(t, home.Home, "recorder/import_statistics")["metadata"]); meta["source"] != "suite" || meta["name"] != "Water" || !acctest.IsBool(meta["has_mean"], true) || !acctest.IsBool(meta["has_sum"], false) || meta["mean_type"] != 1.0 || meta["unit_class"] != "volume" {
+		t.Errorf("the new one was described as %v", meta)
+	}
+	if kept := objectOf(made["statistic"]); kept["statistic"] != "suite:water" || kept["name"] != "Water" || kept["kind"] != "mean" || kept["source"] != "suite" || kept["unit"] != "L" {
+		t.Errorf("the new one answered %v", made)
 	}
 }

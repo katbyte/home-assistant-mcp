@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistantws"
 	"github.com/katbyte/pandorest/client"
@@ -82,11 +83,11 @@ func (r *registry) backups(ctx context.Context) (*homeassistant.BackupInfoResult
 func registerBackupTools(r *registry) {
 	type listIn struct {
 		Query string `json:"query,omitempty" jsonschema:"only backups whose name has this"`
-		pageIn
+		mcpregistry.PageIn
 	}
 	type listOut struct {
 		Backups []backupRow `json:"backups" jsonschema:"newest first"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "backup_list",
@@ -103,7 +104,7 @@ func registerBackupTools(r *registry) {
 			}
 		}
 		out := listOut{}
-		out.Backups, out.pageOut = pageRows(rows, in.pageIn)
+		out.Backups, out.PageOut = mcpregistry.Page(rows, in.PageIn)
 
 		return nil, out, nil
 	})

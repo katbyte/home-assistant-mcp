@@ -49,6 +49,9 @@ func TestJourneyTheMachineIsRenamedReaddressedAndRestarted(t *testing.T) {
 	if !strings.HasPrefix(acctest.Str(machine["system"]), "Home Assistant OS") || acctest.Decimal(t, machine["disk_gb"], "disk_gb") == 0 || !acctest.IsBool(machine["internet"], false) {
 		t.Errorf("the machine is described as %v", machine)
 	}
+	if core := acctest.Object(t, machine["core"], "core"); acctest.Decimal(t, machine["memory_gb"], "memory_gb") == 0 || acctest.Decimal(t, core["memory_mb"], "memory_mb") == 0 || machine["supervisor"] == nil {
+		t.Errorf("the machine's memory is %v, with Home Assistant using %v and the Supervisor %v", machine["memory_gb"], core, machine["supervisor"])
+	}
 	if found := findings(t, "audit_machine", nil); len(found["no_internet"]) != 1 {
 		t.Errorf("audit_machine found %v on a machine that reaches only the broker", found)
 	}

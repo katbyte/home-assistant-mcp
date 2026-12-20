@@ -136,7 +136,7 @@ func (r *registry) energy(ctx context.Context) (*energyRead, error) {
 	var prefs map[string]any
 	got, err := r.ha.Energy.GetPrefs(ctx)
 	// a Home Assistant whose energy dashboard was never set up has nothing to answer
-	if refused := new(client.CallError); errors.As(err, &refused) && refused.ErrName == "not_found" {
+	if client.IsRefusedCall(err, "not_found") {
 		err = nil
 	} else if err == nil {
 		err = json.Unmarshal(got.Answer, &prefs)
@@ -252,7 +252,7 @@ func energySame(a, b map[string]any) bool {
 func auditEnergy(ctx context.Context, r *registry, h *home, _ auditOptions) (*findings, error) {
 	read, err := r.energy(ctx)
 	// a Home Assistant that does not know the command does not run its energy dashboard
-	if refused := new(client.CallError); errors.As(err, &refused) && refused.ErrName == "unknown_command" {
+	if client.IsRefusedCall(err, "unknown_command") {
 		return &findings{}, nil
 	}
 	if err != nil {

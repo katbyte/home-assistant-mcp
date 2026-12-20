@@ -3,7 +3,6 @@ package tools
 import (
 	"cmp"
 	"context"
-	"errors"
 	"fmt"
 	"maps"
 	"regexp"
@@ -150,7 +149,7 @@ func auditReferences(ctx context.Context, r *registry, h *home, _ auditOptions) 
 
 	boards, err := r.boards(ctx)
 	// a Home Assistant that does not know the command shows no dashboards
-	if refused := new(client.CallError); errors.As(err, &refused) && refused.ErrName == "unknown_command" {
+	if client.IsRefusedCall(err, "unknown_command") {
 		return f, nil
 	}
 	if err != nil {

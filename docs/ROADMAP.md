@@ -21,8 +21,9 @@
 - The server: check, reload, restart, settings, debug logging, updates and repairs.
 - Backups: list, make and restore them, restoring off unless asked for by name.
 - Running any action, off unless asked for by name.
-- Long-term statistics: read, fix and remove them.
+- Long-term statistics: read, fix and remove them, and write past hours in.
 - The energy dashboard: read and set it up.
+- The Marketplace: find, install, update and remove what it offers.
 - ESPHome devices: list and audit them, tested against a pretend plug ESPHome builds.
 - Zigbee: ZHA's radio and devices, those gone quiet or heard weakly, which device each reaches the network through, and pairing, removing, setting up again and binding devices, backups and settings, tested against a pretend radio.
 - The Home Assistant OS machine: its disk, network and storage, renamed, readdressed and restarted.

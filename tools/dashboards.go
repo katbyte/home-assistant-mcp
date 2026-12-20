@@ -12,6 +12,7 @@ import (
 	"strconv"
 	"strings"
 
+	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 	"github.com/katbyte/pandorest/client"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
@@ -91,7 +92,7 @@ func (r *registry) findBoard(ctx context.Context, asked string) (*board, error) 
 // boardConfig is what is saved for a dashboard, its views and cards, and whether anything is: nothing is while Home Assistant makes it.
 func (r *registry) boardConfig(ctx context.Context, b *board) (config map[string]any, saved bool, err error) {
 	got, err := r.ha.Lovelace.Config(ctx, homeassistant.LovelaceConfigFields{UrlPath: b.url()})
-	if refused := new(client.CallError); errors.As(err, &refused) && refused.ErrName == "config_not_found" {
+	if client.IsRefusedCall(err, "config_not_found") {
 		return nil, false, nil
 	}
 	if err != nil {
@@ -448,20 +449,20 @@ func registerDashboardTools(r *registry) {
 func registerDashboardReadTools(r *registry) {
 	type listOut struct {
 		Dashboards []dashboardOut `json:"dashboards" jsonschema:"the Overview first, then the rest by title"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "dashboard_list",
 		Description: "List the dashboards, as Settings > Dashboards does: each one's url, title, icon, whether it is in the sidebar and for administrators only, and its views with how many cards each has. A dashboard with no views saved is made by Home Assistant, or by a strategy such as map. dashboard_get reads one's cards.",
-	}, func(ctx context.Context, _ *mcp.CallToolRequest, in pageIn) (*mcp.CallToolResult, listOut, error) {
+	}, func(ctx context.Context, _ *mcp.CallToolRequest, in mcpregistry.PageIn) (*mcp.CallToolResult, listOut, error) {
 		all, err := r.boards(ctx)
 		if err != nil {
 			return nil, listOut{}, err
 		}
 
 		var out listOut
-		page, paged := pageRows(all, in)
-		out.Dashboards, out.pageOut = make([]dashboardOut, 0, len(page)), paged
+		page, paged := mcpregistry.Page(all, in)
+		out.Dashboards, out.PageOut = make([]dashboardOut, 0, len(page)), paged
 		for i := range page {
 			config, saved, err := r.boardConfig(ctx, &page[i])
 			if err != nil {

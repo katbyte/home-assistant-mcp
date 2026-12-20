@@ -14,6 +14,15 @@ import (
 )
 
 // Every tool belongs to exactly one toolset, every toolset names only real tools and has its place in the order a listing shows them.
+// TestCheckSchemas builds every tool whole, as its first call does, so a schema that only building faults fails here and not on a caller.
+func TestCheckSchemas(t *testing.T) {
+	t.Parallel()
+
+	if err := described(Options{}).CheckSchemas(); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestEveryToolIsInExactlyOneToolset(t *testing.T) {
 	t.Parallel()
 
@@ -259,6 +268,12 @@ func TestRepairsAndTheLogAreListedTheGravestAndLatestFirst(t *testing.T) {
 	if len(repairs) != 2 || repairs[0]["issue_id"] != "no_disk" || repairs[0]["about"] != "recorder" || repairs[1]["breaks_in"] != "2027.6.0" {
 		t.Errorf("repair_list: %v", repairs)
 	}
+	if names := acctest.Object(t, repairs[1]["names"], "names"); len(names) != 2 || names["platform"] != "sensor" || names["line"] != "12" {
+		t.Errorf("a repair names %v, want its platform and line", names)
+	}
+	if _, named := repairs[0]["names"]; named {
+		t.Errorf("a repair that names nothing was given names: %v", repairs[0])
+	}
 	if with := acctest.Rows(t, s.Call(t, "repair_list", map[string]any{"ignored": true})["repairs"], "repairs"); len(with) != 3 {
 		t.Errorf("repair_list with the ignored ones: %v", with)
 	}
@@ -319,6 +334,13 @@ func TestTheAuditsFindWhatIsWrongAndOnlyThat(t *testing.T) {
 	} {
 		if got := found(t, s, audit, nil); !slices.Equal(got, want) {
 			t.Errorf("%s found\n  %v\nwant\n  %v", audit, got, want)
+		}
+	}
+
+	// a repair's finding says what the repair is about, so one of several the same can be told apart
+	for _, finding := range acctest.Rows(t, s.Call(t, "audit_repairs", nil)["findings"], "findings") {
+		if detail := acctest.Str(finding["detail"]); finding["id"] == "old_yaml" && !strings.Contains(detail, `, about line "12", platform "sensor"`) {
+			t.Errorf("the finding for a repair does not say what it is about: %q", detail)
 		}
 	}
 

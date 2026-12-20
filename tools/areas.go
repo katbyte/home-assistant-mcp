@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strings"
 
+	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 	"github.com/katbyte/pandorest/client"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
@@ -430,12 +431,12 @@ func registerAreaWriteTools(r *registry) {
 func registerFloorTools(r *registry) {
 	type listOut struct {
 		Floors []floorOut `json:"floors" jsonschema:"from the lowest level up; floors given no level last"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "floor_list",
 		Description: "List the floors of the home: each one's level, icon and how many areas are on it, from the lowest up.",
-	}, func(ctx context.Context, _ *mcp.CallToolRequest, in pageIn) (*mcp.CallToolResult, listOut, error) {
+	}, func(ctx context.Context, _ *mcp.CallToolRequest, in mcpregistry.PageIn) (*mcp.CallToolResult, listOut, error) {
 		h, err := r.home(ctx)
 		if err != nil {
 			return nil, listOut{}, err
@@ -450,7 +451,7 @@ func registerFloorTools(r *registry) {
 		})
 
 		var out listOut
-		out.Floors, out.pageOut = pageRows(rows, in)
+		out.Floors, out.PageOut = mcpregistry.Page(rows, in)
 
 		return nil, out, nil
 	})

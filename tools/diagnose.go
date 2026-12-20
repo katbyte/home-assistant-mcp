@@ -4,12 +4,18 @@ import (
 	"cmp"
 	"context"
 	"fmt"
+	"maps"
 	"slices"
+	"strconv"
 	"strings"
 
+	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
+
+// repairNameLength is how much of each thing a repair names a finding says; repair_list says all of it.
+const repairNameLength = 200
 
 // repairRow is one repair Home Assistant has raised.
 type repairRow struct {
@@ -23,6 +29,8 @@ type repairRow struct {
 	BreaksIn string `json:"breaks_in,omitempty"      jsonschema:"the release in which what it warns of stops working"`
 	Created  string `json:"created,omitempty"`
 	LearnURL string `json:"learn_more_url,omitempty"`
+
+	Names map[string]string `json:"names,omitempty" jsonschema:"what it is about, as the integration fills in its message: a name, a reason, an entity"`
 }
 
 // repairs is every repair Home Assistant has raised, the gravest first.
@@ -38,7 +46,7 @@ func (r *registry) repairs(ctx context.Context) ([]repairRow, error) {
 	}
 	c := r.clock(ctx)
 	for _, i := range listed.Answer.Issues {
-		rows = append(rows, repairRow{IssueID: i.IssueId, Domain: i.Domain, About: differs(i.IssueDomain, i.Domain), Severity: string(i.Severity), Key: i.TranslationKey, Fixable: i.IsFixable, Ignored: i.Ignored, BreaksIn: text(i.BreaksInHaVersion), Created: c.told(text(i.Created)), LearnURL: text(i.LearnMoreUrl)})
+		rows = append(rows, repairRow{IssueID: i.IssueId, Domain: i.Domain, About: differs(i.IssueDomain, i.Domain), Severity: string(i.Severity), Key: i.TranslationKey, Fixable: i.IsFixable, Ignored: i.Ignored, BreaksIn: text(i.BreaksInHaVersion), Created: c.told(text(i.Created)), LearnURL: text(i.LearnMoreUrl), Names: namesOf(i.TranslationPlaceholders)})
 	}
 	order := []string{"critical", "error", "warning"}
 	slices.SortFunc(rows, func(a, b repairRow) int {
@@ -46,6 +54,35 @@ func (r *registry) repairs(ctx context.Context) ([]repairRow, error) {
 	})
 
 	return rows, nil
+}
+
+// namesOf is what a repair's message is filled in with, as text, without the ones left empty.
+func namesOf(filled map[string]any) map[string]string {
+	names := map[string]string{}
+	for name, value := range filled {
+		if said := text(value); said != "" {
+			names[name] = said
+		}
+	}
+	if len(names) == 0 {
+		return nil
+	}
+
+	return names
+}
+
+// about is what a repair names, as one line for a finding: each kept short, since some hold a whole list.
+func (row repairRow) about() string {
+	parts := make([]string, 0, len(row.Names))
+	for _, name := range slices.Sorted(maps.Keys(row.Names)) {
+		said := row.Names[name]
+		if len(said) > repairNameLength {
+			said = strings.ToValidUTF8(said[:repairNameLength], "") + "…"
+		}
+		parts = append(parts, name+" "+strconv.Quote(said))
+	}
+
+	return strings.Join(parts, ", ")
 }
 
 // differs is a value when it is not the one it is told beside, and "" when it only repeats it.
@@ -61,11 +98,11 @@ func registerDiagnoseTools(r *registry) {
 	type repairsIn struct {
 		Domain  string `json:"domain,omitempty"  jsonschema:"only repairs this integration raised"`
 		Ignored bool   `json:"ignored,omitempty" jsonschema:"list the ignored repairs too"`
-		pageIn
+		mcpregistry.PageIn
 	}
 	type repairsOut struct {
 		Repairs []repairRow `json:"repairs"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "repair_list",
@@ -79,7 +116,7 @@ func registerDiagnoseTools(r *registry) {
 		rows := slices.DeleteFunc(all, func(row repairRow) bool { return !same(in.Domain, row.Domain) || (row.Ignored && !in.Ignored) })
 
 		var out repairsOut
-		out.Repairs, out.pageOut = pageRows(rows, in.pageIn)
+		out.Repairs, out.PageOut = mcpregistry.Page(rows, in.PageIn)
 
 		return nil, out, nil
 	})
@@ -97,11 +134,11 @@ func registerDiagnoseTools(r *registry) {
 	type logIn struct {
 		Query string `json:"query,omitempty" jsonschema:"only lines with this in their name or message, whatever its case"`
 		Level string `json:"level,omitempty" jsonschema:"only lines at this level: ERROR, WARNING or CRITICAL"`
-		pageIn
+		mcpregistry.PageIn
 	}
 	type logOut struct {
 		Lines []logRow `json:"lines"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "log_list",
@@ -125,7 +162,7 @@ func registerDiagnoseTools(r *registry) {
 		}
 
 		var out logOut
-		out.Lines, out.pageOut = pageRows(rows, in.pageIn)
+		out.Lines, out.PageOut = mcpregistry.Page(rows, in.PageIn)
 
 		return nil, out, nil
 	})

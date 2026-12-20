@@ -12,6 +12,7 @@ import (
 	"strings"
 	"time"
 
+	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 	"github.com/katbyte/pandorest/client"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
@@ -59,7 +60,7 @@ func registerDebugTools(r *registry) {
 		Start    string   `json:"start,omitempty"    jsonschema:"from when, as 2026-12-11T08:00:00; a day before end unless given"`
 		End      string   `json:"end,omitempty"      jsonschema:"to when; now unless given"`
 		Context  string   `json:"context,omitempty"  jsonschema:"only what one context did: a context id from a trace or an earlier row"`
-		pageIn
+		mcpregistry.PageIn
 	}
 	type logbookRow struct {
 		When     string `json:"when"`
@@ -73,7 +74,7 @@ func registerDebugTools(r *registry) {
 	}
 	type logbookOut struct {
 		Rows []logbookRow `json:"rows" jsonschema:"latest first"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "logbook_list",
@@ -109,7 +110,7 @@ func registerDebugTools(r *registry) {
 		}
 
 		var out logbookOut
-		out.Rows, out.pageOut = pageRows(rows, in.pageIn)
+		out.Rows, out.PageOut = mcpregistry.Page(rows, in.PageIn)
 
 		return nil, out, nil
 	})
@@ -119,7 +120,7 @@ func registerDebugTools(r *registry) {
 		Start      string   `json:"start,omitempty"      jsonschema:"from when, as 2026-12-11T08:00:00; a day before end unless given"`
 		End        string   `json:"end,omitempty"        jsonschema:"to when; now unless given"`
 		Attributes bool     `json:"attributes,omitempty" jsonschema:"also each state's attributes: a light's brightness, a thermostat's target"`
-		pageIn
+		mcpregistry.PageIn
 	}
 	type historyRow struct {
 		EntityID   string         `json:"entity_id"`
@@ -129,7 +130,7 @@ func registerDebugTools(r *registry) {
 	}
 	type historyOut struct {
 		Rows []historyRow `json:"rows" jsonschema:"each entity's states oldest first, the first being what it was at start"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "history_get",
@@ -162,7 +163,7 @@ func registerDebugTools(r *registry) {
 		}
 
 		var out historyOut
-		out.Rows, out.pageOut = pageRows(rows, in.pageIn)
+		out.Rows, out.PageOut = mcpregistry.Page(rows, in.PageIn)
 
 		return nil, out, nil
 	})

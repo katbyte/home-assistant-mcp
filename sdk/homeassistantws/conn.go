@@ -82,9 +82,10 @@ type link struct {
 
 // answer is what Home Assistant says of one call.
 type answer struct {
-	Success bool            `json:"success"`
-	Result  json.RawMessage `json:"result"`
-	Error   struct {
+	Success bool `json:"success"`
+	// Result is the frame's result cut out of it, not copied: a big answer is most of its frame
+	Result json.RawMessage `json:"-"`
+	Error  struct {
 		Code    string `json:"code"`
 		Message string `json:"message"`
 	} `json:"error"`
@@ -320,9 +321,8 @@ func (l *link) listen() {
 		}
 
 		var message struct {
-			ID    int             `json:"id"`
-			Type  string          `json:"type"`
-			Event json.RawMessage `json:"event"`
+			ID   int    `json:"id"`
+			Type string `json:"type"`
 			answer
 		}
 		if json.Unmarshal(data, &message) != nil {
@@ -332,6 +332,7 @@ func (l *link) listen() {
 		// a ping is answered with a pong and nothing else, where every other command is answered with a result
 		switch message.Type {
 		case "result":
+			message.Result = client.Member(data, "result")
 		case "pong":
 			message.answer = answer{Success: true, Result: json.RawMessage("null")}
 		case "event":
@@ -340,7 +341,7 @@ func (l *link) listen() {
 			l.mu.Unlock()
 
 			if sub != nil {
-				sub.push(message.Event)
+				sub.push(client.Member(data, "event"))
 			}
 
 			continue
@@ -393,7 +394,7 @@ func (c *Conn) Call(ctx context.Context, method string, params []any, into any) 
 	if into == nil || len(got.Result) == 0 {
 		return nil
 	}
-	if err := json.Unmarshal(got.Result, into); err != nil {
+	if err := client.ReadAnswer(got.Result, into); err != nil {
 		return fmt.Errorf("%s: reading the answer: %w", method, err)
 	}
 

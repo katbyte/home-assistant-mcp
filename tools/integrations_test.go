@@ -46,7 +46,7 @@ func integrating(t *testing.T) *homeassistanttest.Home {
 	home.Answer("config_entries/ignore_flow", nil)
 	home.Answer("config_entries/flow/progress", []map[string]any{
 		{"flow_id": "f-reauth", "handler": "tuya", "step_id": "reauth_confirm", "context": map[string]any{"source": "reauth", "entry_id": "e-bad", "unique_id": "u-tuya"}},
-		{"flow_id": "f-found", "handler": "hue", "step_id": "link", "context": map[string]any{"source": "zeroconf", "unique_id": "u-hue", "title_placeholders": map[string]any{"name": "Hall Bridge"}}},
+		{"flow_id": "f-found", "handler": "hue", "step_id": "link", "context": map[string]any{"source": "zeroconf", "unique_id": "u-hue", "title_placeholders": map[string]any{"name": "Hall Bridge"}, "discovery_key": map[string]any{"domain": "zeroconf", "key": []string{"_hue._tcp.local.", "Hall Bridge._hue._tcp.local."}, "version": 1}}},
 	})
 	home.Handle("frontend/get_translations", func(fields map[string]json.RawMessage) (any, *homeassistanttest.Refusal) {
 		var category string
@@ -300,6 +300,21 @@ func TestOptionsAreChangedWithoutShowingSecrets(t *testing.T) {
 	}
 	if sent := webSentOnce(t, home, http.MethodPost, "/api/config/config_entries/options/flow/f-opt"); sent["password"] != "s3cret" {
 		t.Errorf("the options sent are %v", sent)
+	}
+
+	// what a form suggests is sent when left out, as the app's form does, and "" clears it
+	if said := changesSaid(t, s.Call(t, "integration_flow", map[string]any{"flow_id": "f-opt", "answers": map[string]any{"qos": 1}, "dry_run": true})); !strings.Contains(said, "would have kept what it suggests for broker, password") {
+		t.Errorf("a dry run leaving out what is suggested said %q", said)
+	}
+	if data, _ := json.Marshal(s.Call(t, "integration_flow", map[string]any{"flow_id": "f-opt", "answers": map[string]any{"qos": 1}})); strings.Contains(string(data), "hunter2") {
+		t.Errorf("keeping the password showed it: %s", data)
+	}
+	s.Call(t, "integration_flow", map[string]any{"flow_id": "f-opt", "answers": map[string]any{"qos": 1, "password": ""}})
+	sent := home.WebSent(http.MethodPost, "/api/config/config_entries/options/flow/f-opt")
+	var kept, cleared map[string]any
+	_, _ = json.Unmarshal(sent[1], &kept), json.Unmarshal(sent[2], &cleared)
+	if kept["broker"] != "core-broker" || kept["password"] != "hunter2" || cleared["broker"] != "core-broker" || cleared["password"] != nil {
+		t.Errorf("leaving out what is suggested sent %v, and clearing the password sent %v", kept, cleared)
 	}
 
 	again := s.Call(t, "integration_options", map[string]any{"integration": "Broker", "reconfigure": true})

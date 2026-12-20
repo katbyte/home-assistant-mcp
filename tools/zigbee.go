@@ -12,6 +12,7 @@ import (
 	"strings"
 	"time"
 
+	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
@@ -117,11 +118,11 @@ func registerZigbeeTools(r *registry) {
 	type in struct {
 		Query string `json:"query,omitempty" jsonschema:"only devices with this in their name, whatever its case"`
 		Area  string `json:"area,omitempty"  jsonschema:"only devices in this area, by its name or area_id; none for devices in no area"`
-		pageIn
+		mcpregistry.PageIn
 	}
 	type out struct {
 		Devices []zigbeeRow `json:"devices"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "zigbee_list",
@@ -148,7 +149,7 @@ func registerZigbeeTools(r *registry) {
 		}
 
 		var o out
-		o.Devices, o.pageOut = pageRows(rows, in.pageIn)
+		o.Devices, o.PageOut = mcpregistry.Page(rows, in.PageIn)
 
 		return nil, o, nil
 	})
@@ -365,7 +366,7 @@ type zigbee struct {
 // zigbee reads ZHA's network, its settings and its devices; errNoZHA when it does not run.
 func (r *registry) zigbee(ctx context.Context, h *home) (*zigbee, error) {
 	devices, err := r.ha.Zha.Devices(ctx)
-	if refused := new(client.CallError); errors.As(err, &refused) && refused.ErrName == "unknown_command" {
+	if client.IsRefusedCall(err, "unknown_command") {
 		return nil, errNoZHA
 	}
 	if err != nil {

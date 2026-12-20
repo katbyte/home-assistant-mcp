@@ -12,6 +12,14 @@
 - **The web server's settings.** `server_http` says whether they still come from `configuration.yaml`.
 - **Hubs and bridges are not leftovers.** `audit_devices` no longer calls a working integration's own device left behind.
 - **`file_get` reads without `--enable-write`.**
+- **`integration_discovered` no longer fails** when a found device's key is a list.
+- **Past readings can be written in.** `statistic_import` writes hours of a statistic, as for a meter read elsewhere first.
+- **The Marketplace.** Find, install, update and remove integrations, cards and themes with the `marketplace` toolset.
+- **A form's suggestions are kept.** An answer left out sends what the form suggests, as the app does; `""` clears it.
+- **Every helper listed.** `helper_list` also shows groups, templates and other helpers set up as integrations.
+- **What Home Assistant uses of the machine.** `machine_get` gives its memory and what Home Assistant and the Supervisor use.
+- **Repairs say what they are about.** `repair_list` and `audit_repairs` give the name and reason behind each.
+- **Less memory.** An idle server holds a quarter less, from start-up on, and a big answer takes less to read and to send.
 - **SDK: ZHA's neighbours and routes typed.** A ZHA device's `Neighbors` and `Routes` hold records, not `[]any`.
 
 ## 0.2.0 (2026-12-13)

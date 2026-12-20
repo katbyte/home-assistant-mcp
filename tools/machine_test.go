@@ -53,6 +53,10 @@ func machined(t *testing.T) *homeassistanttest.Home {
 			return map[string]any{"hostname": hostname, "operating_system": "Home Assistant OS 16.3", "kernel": "6.12.47-haos-raspi", "chassis": "embedded", "timezone": "Europe/Amsterdam", "disk_total": 32.0, "disk_used": 29.0, "disk_free": 3.0, "disk_life_time": 92.0, "boot_timestamp": 1796774400000000, "dt_synchronized": false}, nil
 		case "get /os/info":
 			return map[string]any{"version": "16.3", "version_latest": "16.4", "update_available": true, "board": "rpi5-64"}, nil
+		case "get /core/stats":
+			return map[string]any{"cpu_percent": 2.4, "memory_usage": 1073741824, "memory_limit": 8589934592, "memory_percent": 12.5, "network_rx": 0, "network_tx": 0, "blk_read": 0, "blk_write": 0}, nil
+		case "get /supervisor/stats":
+			return map[string]any{"cpu_percent": 0.3, "memory_usage": 157286400, "memory_limit": 8589934592, "memory_percent": 1.83, "network_rx": 0, "network_tx": 0, "blk_read": 0, "blk_write": 0}, nil
 		case "get /network/info":
 			return map[string]any{
 				"interfaces": []map[string]any{
@@ -99,6 +103,10 @@ func TestTheMachineIsDescribed(t *testing.T) {
 		if got[field] != value {
 			t.Errorf("%s = %v, want %v", field, got[field], value)
 		}
+	}
+	core, supervisor := anyRecord(got["core"]), anyRecord(got["supervisor"])
+	if got["memory_gb"] != 8.0 || core["memory_mb"] != 1024.0 || core["memory_percent"] != 12.5 || core["cpu_percent"] != 2.4 || supervisor["memory_mb"] != 150.0 {
+		t.Errorf("the machine's memory is %v, with Home Assistant using %v and the Supervisor %v", got["memory_gb"], core, supervisor)
 	}
 	if !acctest.IsBool(got["internet"], false) || !acctest.IsBool(got["clock_synced"], false) {
 		t.Errorf("the machine was said to reach the internet %v, with its clock kept right %v", got["internet"], got["clock_synced"])

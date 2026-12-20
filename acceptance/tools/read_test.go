@@ -9,6 +9,7 @@ import (
 
 	"github.com/katbyte/go-kt/mcp/acctest"
 	ktenv "github.com/katbyte/go-kt/test/env"
+	"github.com/katbyte/home-assistant-mcp/lib/testenv"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 )
 
@@ -276,5 +277,22 @@ func TestRepairsAndTheLogAreListed(t *testing.T) {
 	}
 	if none := everyRow(t, "log_list", "lines", map[string]any{"query": "no log line says this at all"}); len(none) != 0 {
 		t.Errorf("lines matching nothing: %v", none)
+	}
+}
+
+// The web server's settings are read: which it runs on, and the port Home Assistant answers on with nothing set, 8123 on its own and 80 under
+// the Supervisor.
+func TestTheWebServersSettingsAreRead(t *testing.T) {
+	got := call(t, "server_http", nil)
+	if acctest.Str(got["active"]) == "" {
+		t.Errorf("the web server runs on %v", got["active"])
+	}
+	port := 8123
+	if testenv.App() != "" {
+		port = 80
+	}
+	settings, ok := got["default"].(map[string]any)
+	if !ok || acctest.Num(t, settings["port"], "port") != port {
+		t.Errorf("with nothing set the web server is said to be %v", got["default"])
 	}
 }

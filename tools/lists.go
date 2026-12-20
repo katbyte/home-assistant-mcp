@@ -8,6 +8,7 @@ import (
 	"strconv"
 	"strings"
 
+	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
@@ -27,11 +28,11 @@ func registerIntegrationTools(r *registry) {
 	type in struct {
 		Domain string `json:"domain,omitempty" jsonschema:"only this integration's setups, e.g. mqtt"`
 		State  string `json:"state,omitempty"  jsonschema:"only setups in this state, e.g. setup_error"`
-		pageIn
+		mcpregistry.PageIn
 	}
 	type out struct {
 		Integrations []row `json:"integrations"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "integration_list",
@@ -57,7 +58,7 @@ func registerIntegrationTools(r *registry) {
 		})
 
 		var o out
-		o.Integrations, o.pageOut = pageRows(rows, in.pageIn)
+		o.Integrations, o.PageOut = mcpregistry.Page(rows, in.PageIn)
 
 		return nil, o, nil
 	})
@@ -154,11 +155,11 @@ func registerDeviceTools(r *registry) {
 		Area         string `json:"area,omitempty"         jsonschema:"only devices in this area, by its name or area_id; none for devices in no area"`
 		Integration  string `json:"integration,omitempty"  jsonschema:"only devices from this integration, by domain"`
 		Manufacturer string `json:"manufacturer,omitempty" jsonschema:"only devices from this manufacturer"`
-		pageIn
+		mcpregistry.PageIn
 	}
 	type listOut struct {
 		Devices []deviceRow `json:"devices"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "device_list",
@@ -184,7 +185,7 @@ func registerDeviceTools(r *registry) {
 		})
 
 		var out listOut
-		out.Devices, out.pageOut = pageRows(rows, in.pageIn)
+		out.Devices, out.PageOut = mcpregistry.Page(rows, in.PageIn)
 
 		return nil, out, nil
 	})
@@ -248,11 +249,11 @@ func registerEntityTools(r *registry) {
 		Integration string `json:"integration,omitempty"  jsonschema:"only entities from this integration, by domain"`
 		DeviceClass string `json:"device_class,omitempty" jsonschema:"only entities of this device class, e.g. battery, temperature"`
 		Disabled    *bool  `json:"disabled,omitempty"     jsonschema:"true for disabled entities only, false to leave them out; both when not given"`
-		pageIn
+		mcpregistry.PageIn
 	}
 	type listOut struct {
 		Entities []entityRow `json:"entities"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "entity_list",
@@ -279,7 +280,7 @@ func registerEntityTools(r *registry) {
 		}
 
 		var out listOut
-		out.Entities, out.pageOut = pageRows(rows, in.pageIn)
+		out.Entities, out.PageOut = mcpregistry.Page(rows, in.PageIn)
 
 		return nil, out, nil
 	})
@@ -347,12 +348,12 @@ func registerAreaTools(r *registry) {
 	}
 	type out struct {
 		Areas []row `json:"areas"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "area_list",
 		Description: "List the areas of the home: each one's name, the floor it is on, and how many devices and entities are in it. An entity counts by its own area, or its device's when it has none of its own. Sorted by name.",
-	}, func(ctx context.Context, _ *mcp.CallToolRequest, in pageIn) (*mcp.CallToolResult, out, error) {
+	}, func(ctx context.Context, _ *mcp.CallToolRequest, in mcpregistry.PageIn) (*mcp.CallToolResult, out, error) {
 		h, err := r.home(ctx)
 		if err != nil {
 			return nil, out{}, err
@@ -383,7 +384,7 @@ func registerAreaTools(r *registry) {
 		})
 
 		var o out
-		o.Areas, o.pageOut = pageRows(rows, in)
+		o.Areas, o.PageOut = mcpregistry.Page(rows, in)
 
 		return nil, o, nil
 	})

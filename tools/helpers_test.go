@@ -32,7 +32,24 @@ func helping(t *testing.T) *homeassistanttest.Home {
 		"schedule":      {{"id": "heating", "name": "Heating", "monday": []any{map[string]any{"from": "06:00:00", "to": "08:00:00"}}}},
 	}
 
-	base := []map[string]any{{"entity_id": "switch.kettle", "device_id": "d-plug", "platform": "mqtt", "config_entry_id": "e-mqtt", "original_name": "Kettle", "unique_id": "u1"}}
+	// a power sum set up as a group, which only a read of the helper integrations answers
+	setups := []map[string]any{
+		{"entry_id": "e-mqtt", "domain": "mqtt", "title": "Broker", "state": "loaded", "source": "user"},
+		{"entry_id": "e-sum", "domain": "group", "title": "Plugs Power", "state": "loaded", "source": "user", "supports_options": true},
+	}
+	home.Handle("config_entries/get", func(fields map[string]json.RawMessage) (any, *homeassistanttest.Refusal) {
+		if strings.Contains(string(fields["type_filter"]), `"helper"`) {
+			return setups[1:], nil
+		}
+
+		return setups, nil
+	})
+	home.Answer("get_states", []map[string]any{{"entity_id": "input_boolean.guest_mode", "state": "off", "attributes": map[string]any{}}, {"entity_id": "counter.cups", "state": "3", "attributes": map[string]any{}}, {"entity_id": "sensor.plugs_power", "state": "412.5", "attributes": map[string]any{}}})
+
+	base := []map[string]any{
+		{"entity_id": "switch.kettle", "device_id": "d-plug", "platform": "mqtt", "config_entry_id": "e-mqtt", "original_name": "Kettle", "unique_id": "u1"},
+		{"entity_id": "sensor.plugs_power", "platform": "group", "config_entry_id": "e-sum", "unique_id": "e-sum"},
+	}
 	home.Handle("config/entity_registry/list", func(map[string]json.RawMessage) (any, *homeassistanttest.Refusal) {
 		mu.Lock()
 		defer mu.Unlock()
@@ -45,7 +62,6 @@ func helping(t *testing.T) *homeassistanttest.Home {
 
 		return entities, nil
 	})
-	home.Answer("get_states", []map[string]any{{"entity_id": "input_boolean.guest_mode", "state": "off", "attributes": map[string]any{}}, {"entity_id": "counter.cups", "state": "3", "attributes": map[string]any{}}})
 
 	for _, domain := range helperDomains {
 		home.Handle(domain+"/list", func(map[string]json.RawMessage) (any, *homeassistanttest.Refusal) {
@@ -128,8 +144,11 @@ func TestHelpersAreListedByKindWithTheirEntities(t *testing.T) {
 	for _, row := range rows {
 		order = append(order, acctest.Str(row["kind"])+" "+acctest.Str(row["name"]))
 	}
-	if want := []string{"toggle Guest Mode", "button Spare", "number Target", "counter Cups", "timer Spare", "schedule Heating"}; !slices.Equal(order, want) {
+	if want := []string{"toggle Guest Mode", "button Spare", "number Target", "counter Cups", "timer Spare", "schedule Heating", "group Plugs Power"}; !slices.Equal(order, want) {
 		t.Errorf("listed %v, want %v", order, want)
+	}
+	if sum := rows[6]; sum["id"] != "e-sum" || sum["entity_id"] != "sensor.plugs_power" || sum["state"] != "412.5" || !acctest.IsBool(sum["integration"], true) {
+		t.Errorf("the group set up as an integration is listed as %v", sum)
 	}
 	if toggle := rows[0]; toggle["entity_id"] != "input_boolean.guest_mode" || toggle["state"] != "off" || toggle["icon"] != "mdi:account" || toggle["settings"] != nil {
 		t.Errorf("the toggle is listed as %v", toggle)
@@ -144,8 +163,14 @@ func TestHelpersAreListedByKindWithTheirEntities(t *testing.T) {
 	if got := acctest.Rows(t, s.Call(t, "helper_list", map[string]any{"query": "guest"})["helpers"], "helpers"); len(got) != 1 || got[0]["kind"] != "toggle" {
 		t.Errorf("the helpers called guest are %v", got)
 	}
-	if said := s.CallErr(t, "helper_list", map[string]any{"kind": "slider"}); !strings.Contains(said, "it is one of toggle, button, number") {
+	if got := acctest.Rows(t, s.Call(t, "helper_list", map[string]any{"kind": "group"})["helpers"], "helpers"); len(got) != 1 || got[0]["name"] != "Plugs Power" {
+		t.Errorf("the groups are %v", got)
+	}
+	if said := s.CallErr(t, "helper_list", map[string]any{"kind": "slider"}); !strings.Contains(said, "it is one of toggle, button, number") || !strings.Contains(said, "set up as one: group") {
 		t.Errorf("a kind there is none of: %s", said)
+	}
+	if said := s.CallErr(t, "helper_update", map[string]any{"helper": "plugs power", "name": "All"}); !strings.Contains(said, "integration_options e-sum changes it") {
+		t.Errorf("changing a group set up as an integration: %s", said)
 	}
 }
 
@@ -269,7 +294,7 @@ func TestHelpersAreRemovedOnlyWhenEveryOneIsFound(t *testing.T) {
 	if sent := sentLast(t, home, "input_boolean/delete"); sent["input_boolean_id"] != "guest_mode" {
 		t.Errorf("sent %v", sent)
 	}
-	if left := acctest.Rows(t, s.Call(t, "helper_list", map[string]any{})["helpers"], "helpers"); len(left) != 4 {
-		t.Errorf("%d helpers are left, want 4", len(left))
+	if left := acctest.Rows(t, s.Call(t, "helper_list", map[string]any{})["helpers"], "helpers"); len(left) != 5 {
+		t.Errorf("%d helpers are left, want 4 made in the app and the group", len(left))
 	}
 }

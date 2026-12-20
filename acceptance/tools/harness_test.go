@@ -12,6 +12,7 @@ import (
 
 	"github.com/katbyte/go-kt/mcp/acctest"
 	"github.com/katbyte/go-kt/mcp/registry"
+	"github.com/katbyte/go-kt/mcp/server"
 	ktenv "github.com/katbyte/go-kt/test/env"
 	"github.com/katbyte/home-assistant-mcp/lib/testenv"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
@@ -130,6 +131,8 @@ func start(ctx context.Context) (*homeassistantws.Conn, error) {
 	if testenv.ZigbeeContainer() == "" {
 		everything.Deny = append(everything.Deny, "zigbee_*")
 	}
+	// only a repository added by hand can be taken off the Marketplace's list, and adding one needs a GitHub account the throwaway home has not
+	everything.Deny = append(everything.Deny, "marketplace_repository_remove")
 	connected, err := served(ctx, conn, everything)
 	if err != nil {
 		return nil, err
@@ -144,7 +147,7 @@ func start(ctx context.Context) (*homeassistantws.Conn, error) {
 
 // served is a client session to an MCP server registering the tools the options ask for on a connection.
 func served(ctx context.Context, conn *homeassistantws.Conn, opts tools.Options) (*acctest.Suite, error) {
-	srv := mcp.NewServer(&mcp.Implementation{Name: "home-assistant-mcp-acceptance", Version: "test"}, nil)
+	srv := mcp.NewServer(&mcp.Implementation{Name: "home-assistant-mcp-acceptance", Version: "test"}, &mcp.ServerOptions{Capabilities: server.FixedTools()})
 	web, err := env.Web()
 	if err != nil {
 		return nil, err

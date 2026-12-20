@@ -23,7 +23,7 @@ It covers automations, scripts, scenes, dashboards, helpers, areas, floors, labe
 | `entity_list` | Entities with state, unit, integration, device and area; disabled ones too. Filter by name, domain, state, area, integration, device class or disabled. |
 | `entity_get` | One entity with every attribute it reports and what Home Assistant records about it. |
 | `area_list` | Areas with their floor and how many devices and entities are in each. |
-| `repair_list` | The repairs Home Assistant has raised, the gravest first. |
+| `repair_list` | The repairs Home Assistant has raised, the gravest first, each with what it is about. |
 | `log_list` | The warnings and errors logged since it started, the latest first. |
 | `undo` | Put back what a change made with `--undo` changed, from its file. Loads with `--enable-write`. |
 
@@ -198,6 +198,7 @@ Long-term statistics, as Developer tools > Statistics does.
 | `statistic_list` | The statistics kept, with their unit and where they come from. |
 | `statistic_get` | Statistics over a time, a value per 5 minutes, hour, day, week or month. |
 | `statistic_update` | Fix the unit a statistic is kept in, or adjust a running sum from an hour on. |
+| `statistic_import` | Write hours of a statistic in, as for a meter read elsewhere before Home Assistant read it. |
 | `statistic_delete` | Remove the statistics kept for something. |
 
 ## energy
@@ -208,6 +209,19 @@ The energy dashboard's settings, as Settings > Dashboards > Energy does.
 |---|---|
 | `energy_get` | The grid, solar panels, batteries, meters and devices set up, each with what is wrong with it. |
 | `energy_update` | Replace any of those lists; the rest are kept. |
+
+## marketplace
+
+The Marketplace, which took the place of HACS in 2026.11: integrations, dashboard cards, templates and themes other people publish on GitHub.
+
+| Tool | What it does |
+|---|---|
+| `marketplace_list` | What it offers and what is installed, with versions, waiting updates and what was taken off its list. |
+| `marketplace_get` | One repository: what it needs, and with `--enable-write` its versions and readme. |
+| `marketplace_install` | Install one, or another version of it; says when a restart is needed. |
+| `marketplace_uninstall` | Uninstall what was installed. |
+| `marketplace_repository_add` | Add a GitHub repository of your own to its list. |
+| `marketplace_repository_remove` | Take one added by hand off the list. |
 
 ## esphome
 

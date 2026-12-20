@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strings"
 
+	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 	"github.com/katbyte/pandorest/client"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
@@ -104,12 +105,12 @@ func cleared(asked, now, what string, said *[]string) client.Nullable[string] {
 func registerLabelTools(r *registry) {
 	type listOut struct {
 		Labels []labelOut `json:"labels" jsonschema:"sorted by name"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "label_list",
 		Description: "List the labels: each one's color, icon and description, and how many devices, entities and areas it is on. Sorted by name.",
-	}, func(ctx context.Context, _ *mcp.CallToolRequest, in pageIn) (*mcp.CallToolResult, listOut, error) {
+	}, func(ctx context.Context, _ *mcp.CallToolRequest, in mcpregistry.PageIn) (*mcp.CallToolResult, listOut, error) {
 		h, err := r.home(ctx)
 		if err != nil {
 			return nil, listOut{}, err
@@ -128,7 +129,7 @@ func registerLabelTools(r *registry) {
 		})
 
 		var out listOut
-		out.Labels, out.pageOut = pageRows(rows, in)
+		out.Labels, out.PageOut = mcpregistry.Page(rows, in)
 
 		return nil, out, nil
 	})

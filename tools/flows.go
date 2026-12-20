@@ -28,11 +28,15 @@ type questionOut struct {
 	Kind        string         `json:"kind"                  jsonschema:"what it takes, as Home Assistant names it: text, number, boolean, entity, select, template, duration, section and more"`
 	Choices     []choiceOut    `json:"choices,omitempty"     jsonschema:"what it may be, when it is one of a few"`
 	Settings    map[string]any `json:"settings,omitempty"    jsonschema:"the rest of what it takes: a number's min, max and unit, the kind of entity, whether several may be given"`
-	Default     any            `json:"default,omitempty"     jsonschema:"what it is if not answered, or what is suggested"`
+	Default     any            `json:"default,omitempty"     jsonschema:"what it is if not answered; a suggestion is sent as it is unless answered \"\", which clears it"`
 	Secret      bool           `json:"secret,omitempty"      jsonschema:"a password or a key: what it is now is never shown"`
 
 	// defaulted is whether it has a default, shown or not, so that it need not be answered
 	defaulted bool
+
+	// suggestion is what the form fills its box with, shown or not, and sends when it is left alone; suggested is whether it has one
+	suggestion any
+	suggested  bool
 }
 
 // fieldOut is one question a step asks, or a section of more questions.
@@ -234,6 +238,7 @@ func (w *flowWords) field(item map[string]any, prefix string) fieldOut {
 	value, has := item["default"]
 	if described, ok := item["description"].(map[string]any); ok && described["suggested_value"] != nil {
 		value, has = described["suggested_value"], true
+		f.suggestion, f.suggested = value, true
 	}
 	f.defaulted = has
 	if !f.Secret {
@@ -318,15 +323,23 @@ func (w *flowWords) errors(errs map[string]any) []string {
 	return out
 }
 
-// unanswerable refuses answers a step would: a question it does not ask, one it needs left out, a choice it does not offer. A section left
-// out is answered empty, as the app does, so that its own defaults hold.
-func unanswerable(fields []fieldOut, answers map[string]any) error {
+// answerable refuses answers a step would: a question it does not ask, one it needs left out, a choice it does not offer. It fills them in as
+// the app's form does: an answer of "" or null is left out, which clears what was suggested, and a question left out is sent its suggestion,
+// named in what it answers. A section left out is answered empty, so that its own defaults hold.
+func answerable(fields []fieldOut, answers map[string]any) ([]string, error) {
 	asks := make([]string, 0, len(fields))
 	for _, f := range fields {
 		asks = append(asks, f.Name)
 	}
+	cleared := map[string]bool{}
+	for name, value := range answers {
+		if value == nil || value == "" {
+			delete(answers, name)
+			cleared[name] = true
+		}
+	}
 
-	var wrong []string
+	var kept, wrong []string
 	for _, name := range slices.Sorted(maps.Keys(answers)) {
 		if !slices.Contains(asks, name) {
 			wrong = append(wrong, fmt.Sprintf("%s is not one of its questions, which are %s", name, strings.Join(asks, ", ")))
@@ -350,11 +363,19 @@ func unanswerable(fields []fieldOut, answers map[string]any) error {
 			for _, q := range f.Fields {
 				questions = append(questions, fieldOut{questionOut: q})
 			}
-			if err := unanswerable(questions, inner); err != nil {
+			filled, err := answerable(questions, inner)
+			for _, name := range filled {
+				kept = append(kept, f.Name+"."+name)
+			}
+			if err != nil {
 				wrong = append(wrong, f.Name+": "+err.Error())
 			}
 		case !given:
-			if f.Required && !f.defaulted {
+			switch {
+			case f.suggested && !cleared[f.Name]:
+				answers[f.Name] = f.suggestion
+				kept = append(kept, f.Name)
+			case f.Required && !f.defaulted:
 				wrong = append(wrong, f.Name+" is required")
 			}
 		case len(f.Choices) > 0 && !isTrue(f.Settings["custom_value"]):
@@ -374,10 +395,10 @@ func unanswerable(fields []fieldOut, answers map[string]any) error {
 		}
 	}
 	if len(wrong) == 0 {
-		return nil
+		return kept, nil
 	}
 
-	return errors.New(strings.Join(wrong, "; "))
+	return nil, errors.New(strings.Join(wrong, "; "))
 }
 
 // answered is what was answered, named but not shown, since an answer may be a password.

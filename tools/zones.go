@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strings"
 
+	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
@@ -58,12 +59,12 @@ func placed(latitude, longitude, radius *float64) error {
 func registerZoneTools(r *registry) {
 	type listOut struct {
 		Zones []zoneOut `json:"zones" jsonschema:"sorted by name"`
-		pageOut
+		mcpregistry.PageOut
 	}
 	add(r, readTool, &mcp.Tool{
 		Name:        "zone_list",
 		Description: "List the zones made in the app, the places whose comings and goings Home Assistant follows: each one's name, radius, icon and whether it is passive. Not where each is on the map. The home's own zone is set in the general settings and is not listed.",
-	}, func(ctx context.Context, _ *mcp.CallToolRequest, in pageIn) (*mcp.CallToolResult, listOut, error) {
+	}, func(ctx context.Context, _ *mcp.CallToolRequest, in mcpregistry.PageIn) (*mcp.CallToolResult, listOut, error) {
 		zones, err := r.zones(ctx)
 		if err != nil {
 			return nil, listOut{}, err
@@ -78,7 +79,7 @@ func registerZoneTools(r *registry) {
 		})
 
 		var out listOut
-		out.Zones, out.pageOut = pageRows(rows, in)
+		out.Zones, out.PageOut = mcpregistry.Page(rows, in)
 
 		return nil, out, nil
 	})

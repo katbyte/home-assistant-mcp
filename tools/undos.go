@@ -190,7 +190,7 @@ var _ = undoable(&undoKind{
 
 		if orNil(thing.Config) == nil {
 			_, err = r.ha.LovelaceConfig.Delete(ctx, homeassistant.LovelaceConfigDeleteFields{UrlPath: b.url()})
-			if refused := new(client.CallError); errors.As(err, &refused) && refused.ErrName == "config_not_found" {
+			if client.IsRefusedCall(err, "config_not_found") {
 				return nil
 			}
 
@@ -683,7 +683,7 @@ var _ = undoable(&undoKind{
 	name: "integration",
 	read: func(ctx context.Context, r *registry, id string) (json.RawMessage, error) {
 		got, err := r.ha.ConfigEntries.GetSingle(ctx, homeassistant.ConfigEntriesGetSingleFields{EntryId: homeassistant.ConfigEntryID(id)})
-		if refused := new(client.CallError); errors.As(err, &refused) && refused.ErrName == "not_found" {
+		if client.IsRefusedCall(err, "not_found") {
 			return nil, nil
 		}
 		if err != nil {
@@ -956,7 +956,7 @@ var _ = undoable(&undoKind{
 	read: func(ctx context.Context, r *registry, _ string) (json.RawMessage, error) {
 		var prefs map[string]any
 		err := r.conn.Call(ctx, "energy/get_prefs", nil, &prefs)
-		if refused := new(client.CallError); errors.As(err, &refused) && refused.ErrName == "not_found" {
+		if client.IsRefusedCall(err, "not_found") {
 			err = nil
 		}
 		if err != nil {
