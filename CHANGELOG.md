@@ -1,11 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-19)
 
 - **Which device a Zigbee sensor goes through.** `zigbee_list` and `zigbee_links` show who reaches the network through whom; `zigbee_scan` looks again now.
 - **Weak Zigbee sensors judged by their own link.** `audit_zigbee` also says when the router a gone device went through is gone too.
 - **Pair and remove Zigbee devices.** `zigbee_permit` lets one join through a chosen router; `zigbee_remove` takes one off.
-- **More Zigbee care.** Set a device up again, bind a remote to a light, back up, read a device's settings, and change when one counts as gone.
+- **More Zigbee care.** Set a device up again, bind a remote to a light, back up, read settings, and set when one counts as gone.
 - **An old Zigbee radio left behind.** `audit_zigbee` finds one, and `zigbee_remove` takes it off.
 - **Times in the home's own zone.** Every time carries its offset; `--time-zone` picks another zone.
 - **No false warning for a device step.** A check no longer says an entity named by its internal id does not exist.
