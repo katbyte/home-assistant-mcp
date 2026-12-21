@@ -189,6 +189,26 @@ func (r *registry) marketNow(ctx context.Context, id string) (*marketRow, error)
 	return nil, nil
 }
 
+// installedAs reports whether the Marketplace lists a repository at the version asked for: a release by its own name, and a branch or a commit
+// by the commit it was at.
+func installedAs(listed, asked string) bool {
+	switch {
+	case listed == asked:
+		return true
+	case !isCommit(listed):
+		return false
+	case isCommit(asked):
+		return strings.HasPrefix(asked, listed) || strings.HasPrefix(listed, asked)
+	}
+
+	return true
+}
+
+// isCommit reports whether a version is a git commit, as the Marketplace lists a branch's: 7 to 40 lower-case hex digits.
+func isCommit(version string) bool {
+	return len(version) >= 7 && len(version) <= 40 && strings.Trim(version, "0123456789abcdef") == ""
+}
+
 // warned reports that the Marketplace's first-run warning stands accepted, accepting it when told to; otherwise it says what to do.
 func (r *registry) warned(ctx context.Context, state marketState, accept bool, done *changes) error {
 	if state.WarningAccepted {
@@ -402,8 +422,11 @@ func registerMarketplaceTools(r *registry) {
 			if now == nil || !now.Installed {
 				return nil, out, fmt.Errorf("the Marketplace took the install, and does not list %s as installed", m.Repository)
 			}
-			if in.Version != "" && now.InstalledVersion != in.Version {
+			if in.Version != "" && !installedAs(now.InstalledVersion, in.Version) {
 				return nil, out, fmt.Errorf("the Marketplace took the install, and lists %s at %s, not %s", m.Repository, now.InstalledVersion, in.Version)
+			}
+			if in.Version != "" && now.InstalledVersion != in.Version && !isCommit(in.Version) {
+				done.said = append(done.said, fmt.Sprintf("%s is at %s", in.Version, now.InstalledVersion))
 			}
 			out.Repository = *now
 			if now.RestartNeeded {

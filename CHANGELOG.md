@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **What an integration gives for debugging.** `integration_diagnostics` reads a setup's or a device's, as Download diagnostics does; `path` picks one part.
+- **Installing a branch no longer says it failed.** `marketplace_install` with `version: main` says which commit it got.
 
 ## 0.3.1 (2026-12-19)
 

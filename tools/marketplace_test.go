@@ -113,6 +113,14 @@ func marketed(t *testing.T) *market {
 		r["installed"], r["installed_version"], r["pending_upgrade"], r["status"] = true, r["available_version"], false, "installed"
 		if version, given := asked["version"]; given {
 			r["installed_version"] = version
+			switch v := fmt.Sprint(version); {
+			case v == "main" || strings.HasPrefix(v, "3db3905"):
+				// as the real one does, a branch or a commit is listed by its short commit
+				r["installed_version"] = "3db3905"
+			case v == "9.9.9":
+				// one it takes but installs something else of
+				r["installed_version"] = r["available_version"]
+			}
 		}
 		if r["category"] == "integration" {
 			r["status"] = "pending-restart"
@@ -313,6 +321,18 @@ func TestMarketplaceRepositoriesAreInstalledAndUninstalled(t *testing.T) {
 	if said := changesSaid(t, s.Call(t, "marketplace_install", map[string]any{"repository": "Bubble", "version": "1.0.0"})); said != "installed 1.0.0 of cards/bubble, which was at 2.0.0" || sentLast(t, home.Home, "marketplace/repository/install")["version"] != "1.0.0" {
 		t.Errorf("going back a version said %q", said)
 	}
+
+	// a branch and a commit are listed by the commit, which is no error; a release listed as another version is
+	if said := changesSaid(t, s.Call(t, "marketplace_install", map[string]any{"repository": "Bubble", "version": "main"})); said != "installed main of cards/bubble, which was at 1.0.0; main is at 3db3905" {
+		t.Errorf("installing a branch said %q", said)
+	}
+	if said := changesSaid(t, s.Call(t, "marketplace_install", map[string]any{"repository": "Bubble", "version": "3db3905c0ffee"})); said != "installed 3db3905c0ffee of cards/bubble, which was at 3db3905" {
+		t.Errorf("installing a commit said %q", said)
+	}
+	if said := s.CallErr(t, "marketplace_install", map[string]any{"repository": "Bubble", "version": "9.9.9"}); !strings.Contains(said, "lists cards/bubble at 2.0.0, not 9.9.9") {
+		t.Errorf("a release listed as another version said %q", said)
+	}
+	s.Call(t, "marketplace_install", map[string]any{"repository": "Bubble", "version": "1.0.0"})
 
 	hydro := s.Call(t, "marketplace_install", map[string]any{"repository": "meters/hydro", "replace_built_in": true})
 	if said := changesSaid(t, hydro); said != "installed 2.0.0 of meters/hydro; Home Assistant has to restart before this takes effect" || !acctest.IsBool(objectOf(hydro["repository"])["restart_needed"], true) || !acctest.IsBool(sentLast(t, home.Home, "marketplace/repository/install")["confirm_replace_built_in"], true) {
