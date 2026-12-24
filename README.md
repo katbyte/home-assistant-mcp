@@ -92,6 +92,7 @@ Each is a flag, an environment variable, or a line in `~/.home-assistant-mcp` (o
 | `--token` | `HOME_ASSISTANT_TOKEN` | the long-lived access token |
 | `--enable-write` | `HOME_ASSISTANT_ENABLE_WRITE` | register tools that change something |
 | `--enable-delete` | `HOME_ASSISTANT_ENABLE_DELETE` | register tools that delete; needs `--enable-write` |
+| `--ask` | `HOME_ASSISTANT_ASK` | ask the person at the client before each change or delete those two load; needs `--enable-write` |
 | `--toolsets` | `HOME_ASSISTANT_TOOLSETS` | which groups to load: `all`, `core`, `audit`, `automations`, `devices`, `areas`, `integrations`, `helpers`, `dashboards`, `todos`, `calendars`, `statistics`, `energy`, `marketplace`, `esphome`, `zigbee`, `apps`, `machine`, `server`, `backups`, `actions`, or a family such as `script` |
 | `--allow-tools` | `HOME_ASSISTANT_ALLOW_TOOLS` | tools to add by name or pattern |
 | `--deny-tools` | `HOME_ASSISTANT_DENY_TOOLS` | tools to leave out |

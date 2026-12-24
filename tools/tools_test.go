@@ -116,7 +116,7 @@ func TestASessionReadsUntilItIsToldItMayChange(t *testing.T) {
 		t.Errorf("deletes enabled without writes: %v", err)
 	}
 
-	// every tool that changes something says how in its hints, and no hint is for a tool that is not there
+	// every tool that changes something says how in its hints, and no hint is for a tool that is not there or only reads
 	all, err := Describe(everything)
 	if err != nil {
 		t.Fatal(err)
@@ -129,8 +129,8 @@ func TestASessionReadsUntilItIsToldItMayChange(t *testing.T) {
 		}
 	}
 	for name := range toolHints {
-		if kinds[name] != "write" {
-			t.Errorf("there are hints for %s, which is no write tool", name)
+		if kinds[name] != "write" && kinds[name] != "delete" {
+			t.Errorf("there are hints for %s, which is no write or delete tool", name)
 		}
 	}
 }

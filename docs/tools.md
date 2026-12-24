@@ -1,6 +1,6 @@
 # Tools
 
-Tools that change something load only with `--enable-write`, and ones that remove something only with `--enable-delete` as well. Each takes `dry_run`, which says what it would do and does nothing, and answers what it changed and what Home Assistant holds afterwards.
+Tools that change something load only with `--enable-write`, and ones that remove something only with `--enable-delete` as well; with `--ask` too, each asks the person at the client first. Each takes `dry_run`, which says what it would do and does nothing, and answers what it changed and what Home Assistant holds afterwards.
 
 Lists take `limit` (100 by default, 1000 at most) and `offset`, and answer `total` and, while there is more, `next_offset`.
 

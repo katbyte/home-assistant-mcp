@@ -25,6 +25,7 @@ type FlagData struct {
 	ReadOnly     bool     `mapstructure:"read-only"`
 	EnableWrite  bool     `mapstructure:"enable-write"`
 	EnableDelete bool     `mapstructure:"enable-delete"`
+	Ask          bool     `mapstructure:"ask"`
 	Toolsets     []string `mapstructure:"toolsets"`
 	AllowTools   []string `mapstructure:"allow-tools"`
 	DenyTools    []string `mapstructure:"deny-tools"`
@@ -46,6 +47,7 @@ var envNames = map[string]string{
 	"read-only":     "HOME_ASSISTANT_READ_ONLY",
 	"enable-write":  "HOME_ASSISTANT_ENABLE_WRITE",
 	"enable-delete": "HOME_ASSISTANT_ENABLE_DELETE",
+	"ask":           "HOME_ASSISTANT_ASK",
 	"toolsets":      "HOME_ASSISTANT_TOOLSETS",
 	"allow-tools":   "HOME_ASSISTANT_ALLOW_TOOLS",
 	"deny-tools":    "HOME_ASSISTANT_DENY_TOOLS",
@@ -65,9 +67,10 @@ func configureFlags(root *cobra.Command) error {
 
 	pflags.Bool("enable-write", false, "register the tools that change something; without it every tool only reads")
 	pflags.Bool("enable-delete", false, "register the tools that delete as well; needs --enable-write")
+	pflags.Bool("ask", false, "ask the person at the client before each call of a tool that changes or deletes, refusing a client that cannot ask; needs --enable-write")
 	pflags.Bool("undo", false, "have each change keep what it changed in a file first and answer the file, which the undo tool takes to put it back; needs --enable-write")
 	pflags.String("undo-dir", "", "where the undo files are kept (default ~/.local/state/home-assistant-mcp/undos)")
-	pflags.Bool("read-only", false, "register only tools that never change anything: the default, said out loud, and refused beside --enable-write")
+	pflags.Bool("read-only", false, "register only tools that never change anything: the default, said out loud, and refused beside --enable-write or --ask")
 	pflags.StringSlice("toolsets", nil, "groups of tools to register: all, "+strings.Join(tools.ToolsetOrder, ", ")+" (core and audit by default; core is always included; all leaves out service_call and backup_restore, which actions and backups add), or a resource family like device")
 	pflags.StringSlice("allow-tools", nil, "tools to register by name, prefix globs like device_*, or the essential preset: added to the --toolsets given, or with no --toolsets the only tools registered")
 	pflags.StringSlice("deny-tools", nil, "never register these tools: names or prefix globs like *_delete; it is how a toolset is narrowed")
@@ -177,10 +180,13 @@ var DefaultToolsets = []string{"core", "audit"}
 // tools to load, so the default set is not added to it.
 //
 // A session only reads unless --enable-write says otherwise. --read-only is taken because the other katbyte MCP servers are started with it,
-// and here says what is already so: beside --enable-write it is a contradiction, and refused.
+// and here says what is already so: beside --enable-write or --ask it is a contradiction, and refused.
 func (f *FlagData) ToolOptions() (tools.Options, error) {
 	if f.ReadOnly && f.EnableWrite {
 		return tools.Options{}, errors.New("--read-only and --enable-write contradict each other: give one")
+	}
+	if f.ReadOnly && f.Ask {
+		return tools.Options{}, errors.New("--read-only and --ask contradict each other: give one")
 	}
 
 	sets := f.Toolsets
@@ -191,6 +197,7 @@ func (f *FlagData) ToolOptions() (tools.Options, error) {
 	return tools.Options{
 		EnableWrite:  f.EnableWrite,
 		EnableDelete: f.EnableDelete,
+		Ask:          f.Ask,
 		Toolsets:     sets,
 		Allow:        f.AllowTools,
 		Deny:         f.DenyTools,

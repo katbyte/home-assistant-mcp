@@ -4,6 +4,8 @@
 
 - **What an integration gives for debugging.** `integration_diagnostics` reads a setup's or a device's, as Download diagnostics does; `path` picks one part.
 - **Installing a branch no longer says it failed.** `marketplace_install` with `version: main` says which commit it got.
+- **Ask before a change.** With `--ask` beside `--enable-write`, each change and delete waits for a yes at the client.
+- **Built with go-kt v0.10.0.** Over HTTP it also serves clients on the newest MCP version.
 
 ## 0.3.1 (2026-12-19)
 

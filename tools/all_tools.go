@@ -30,6 +30,9 @@ type Options struct {
 	EnableWrite bool
 	// EnableDelete registers the tools that delete. A delete is a change, so it needs EnableWrite too, and is refused without it.
 	EnableDelete bool
+	// Ask has each call of a tool that changes or deletes, as EnableWrite and EnableDelete load them, wait for the person at the client to say yes
+	// first. It needs EnableWrite: with nothing loaded that changes, there is nothing to ask about. A client that cannot ask its user is refused.
+	Ask bool
 	// Toolsets, when set, limits registration to the named groups (see Toolsets). Core is always included.
 	Toolsets []string
 	// Allow asks for tools by name: exact names, a pattern with one "*" at either end (device_*, *_list), or the essential preset. Beside
@@ -168,8 +171,34 @@ type registry struct {
 	homesZoneLock sync.Mutex
 }
 
+// secretArguments are argument names, at any depth, whose values are blanked where a call is shown or written down.
+var secretArguments = []string{"code", "pin", "passcode", "otp", "pass", "pwd", "key", "psk", "noise_psk", "pre_shared_key", "preshared_key", "network_key", "encryption_key", "auth_key", "access_key", "master_key"}
+
+// undoneDeletes are the deletes that keep what they remove in a file with --undo, which undo takes to put it back.
+var undoneDeletes = []string{
+	"automation_delete", "script_delete", "scene_delete", "dashboard_delete", "dashboard_card_remove", "helper_delete", "area_delete", "floor_delete",
+	"label_delete", "zone_delete", "category_delete", "calendar_event_delete", "todo_item_remove",
+}
+
+// hints are toolHints, and with --undo the deletes undo can put back say so to the person asked whether to run one (--ask).
+func (r *registry) hints() map[string]mcpregistry.Hints {
+	if !r.opts.Undo {
+		return toolHints
+	}
+
+	hints := maps.Clone(toolHints)
+	for _, tool := range undoneDeletes {
+		h := hints[tool]
+		h.Risk = "It deletes, and undo can put it back."
+		hints[tool] = h
+	}
+
+	return hints
+}
+
 // toolHints are what a write tool tells a client about itself beyond its kind: additive when it only ever adds, idempotent when calling it
-// again with the same arguments changes nothing more. Every write tool has an entry (TestEveryWriteToolIsHinted).
+// again with the same arguments changes nothing more. Every write tool has an entry (TestEveryWriteToolIsHinted). A risk is what the person is
+// told is at stake with --ask, where the words for the tool's kind would mislead.
 var toolHints = map[string]mcpregistry.Hints{
 	// replaces what is saved, and makes a new one each time it is not told which
 	"automation_save":   {},
@@ -179,8 +208,8 @@ var toolHints = map[string]mcpregistry.Hints{
 	// replaces a blueprint only when told to, and saves another each time it is given a new path
 	"blueprint_import": {},
 	// its actions really run, and do whatever they do
-	"automation_run": {},
-	"script_run":     {},
+	"automation_run": {Risk: "Its actions run now."},
+	"script_run":     {Risk: "Its actions run now."},
 	// sets each entity to what the scene says, which a second time changes nothing more
 	"scene_apply": {Idempotent: true},
 	// set what they are given, which a second time changes nothing more
@@ -191,45 +220,45 @@ var toolHints = map[string]mcpregistry.Hints{
 	"label_update":    {Idempotent: true},
 	"zone_update":     {Idempotent: true},
 	"category_update": {Idempotent: true},
-	// make one more each time, or refuse a name already taken
-	"area_create":     {},
-	"floor_create":    {},
-	"label_create":    {},
-	"zone_create":     {},
-	"category_create": {},
+	// make one more each time, or refuse a name already taken, and so only ever add
+	"area_create":     {Additive: true},
+	"floor_create":    {Additive: true},
+	"label_create":    {Additive: true},
+	"zone_create":     {Additive: true},
+	"category_create": {Additive: true},
 	// start or move a setup along a step, which a second time starts another or answers the next step
 	"integration_add":     {},
 	"integration_flow":    {},
 	"integration_options": {},
 	"integration_update":  {Idempotent: true},
-	"integration_reload":  {Idempotent: true},
+	"integration_reload":  {Idempotent: true, Risk: "The integration stops for a moment."},
 	"integration_ignore":  {Idempotent: true},
-	// makes one more each time; sets what it is given, which a second time changes nothing more
-	"helper_create": {},
+	// makes one more each time, only adding; sets what it is given, which a second time changes nothing more
+	"helper_create": {Additive: true},
 	"helper_update": {Idempotent: true},
 	// make a dashboard or add a card each time, or refuse a url already taken; a save adds a view each time it is told to, and a move a second
 	// time moves whatever is then at the place named
-	"dashboard_create":    {},
+	"dashboard_create":    {Additive: true},
 	"dashboard_save":      {},
-	"dashboard_card_add":  {},
+	"dashboard_card_add":  {Additive: true},
 	"dashboard_card_move": {},
 	// set what they are given, which a second time changes nothing more
 	"dashboard_update":      {Idempotent: true},
 	"dashboard_card_update": {Idempotent: true},
 	// installs one, or refuses one installed already; a restart stops it for a while each time
 	"app_install": {},
-	"app_restart": {},
+	"app_restart": {Risk: "The app stops until it comes back."},
 	// sets what it is given, which a second time changes nothing more; a restart restarts again
 	"machine_update":  {Idempotent: true},
-	"machine_restart": {},
+	"machine_restart": {Risk: "The machine stops until it comes back."},
 	// set what they are given, or leave one as asked, which a second time changes nothing more
 	"app_update": {Idempotent: true},
 	"app_start":  {Idempotent: true},
-	"app_stop":   {Idempotent: true},
+	"app_stop":   {Idempotent: true, Risk: "The app stops until it is started again."},
 	// adds one more item or event each time, and a move a second time moves whatever is then at the place named
-	"todo_item_add":         {},
+	"todo_item_add":         {Additive: true},
 	"todo_item_move":        {},
-	"calendar_event_create": {},
+	"calendar_event_create": {Additive: true},
 	// set what they are given, which a second time changes nothing more
 	"todo_item_update":      {Idempotent: true},
 	"calendar_event_update": {Idempotent: true},
@@ -241,7 +270,7 @@ var toolHints = map[string]mcpregistry.Hints{
 	"energy_update": {Idempotent: true},
 	// installs the version asked for, and adds the repository named, which a second time changes nothing more
 	"marketplace_install":        {Idempotent: true},
-	"marketplace_repository_add": {Idempotent: true},
+	"marketplace_repository_add": {Idempotent: true, Additive: true},
 	// puts back what was, or is refused once it has
 	"undo": {Idempotent: true},
 	// reloading or setting the same again changes nothing more
@@ -251,13 +280,13 @@ var toolHints = map[string]mcpregistry.Hints{
 	"update_skip":   {Idempotent: true},
 	"repair_ignore": {Idempotent: true},
 	// each stops everything for a while, or makes one more
-	"server_restart": {},
-	"update_install": {},
-	"backup_create":  {},
+	"server_restart": {Risk: "Home Assistant stops until it comes back."},
+	"update_install": {Risk: "What it updates can stop for a while."},
+	"backup_create":  {Additive: true},
 	// an action does whatever it does, and many do more each time they are run
 	"service_call": {},
 	// lets devices join, and backs up, which only ever add
-	"zigbee_permit":      {Additive: true},
+	"zigbee_permit":      {Additive: true, Risk: "Any Zigbee device nearby can join for a while."},
 	"zigbee_backup":      {Additive: true},
 	"zigbee_reconfigure": {Idempotent: true},
 	"zigbee_update":      {Idempotent: true},
@@ -265,6 +294,8 @@ var toolHints = map[string]mcpregistry.Hints{
 	"zigbee_unbind":      {Idempotent: true},
 	// replaces text that is there, which a second time is not; a whole file given again changes nothing more, but a part is not told apart
 	"file_update": {},
+	// a restore is a delete, as it replaces what is there, and the words for a delete would mislead
+	"backup_restore": {Risk: "It replaces the whole setup with the backup's."},
 }
 
 // queued is every tool queued so far, in go-kt's registry, which is made when the first tool is.
@@ -273,7 +304,7 @@ func (r *registry) queued() *mcpregistry.Registry {
 		r.tools = mcpregistry.New(mcpregistry.Config{
 			Toolsets:       Toolsets,
 			Essential:      EssentialTools,
-			Hints:          toolHints,
+			Hints:          r.hints(),
 			LogError:       r.errorLog,
 			CleanAnswers:   answerLength,
 			LeaveAsIs:      handles,
@@ -281,6 +312,12 @@ func (r *registry) queued() *mcpregistry.Registry {
 			// most of what an idle server holds is its tools' schemas, so each is built when first called; the server is made with
 			// server.FixedTools, and TestCheckSchemas builds them all
 			SchemasOnFirstCall: true,
+			// every tool that changes something takes dry_run, and one given it changes nothing, so with --ask it is run without asking;
+			// TestEveryChangeTakesDryRun keeps it so
+			DryRun: "dry_run",
+			// a setup's answers, an app's options and an action's data hold these under names that do not read as a credential: an alarm's or
+			// a lock's code, a PIN, and keys such as a Zigbee network's or an ESPHome device's
+			SecretArguments: secretArguments,
 		})
 	}
 
@@ -357,6 +394,9 @@ func queueTools(r *registry) {
 
 // check refuses options that contradict each other.
 func (o *Options) check() error {
+	if o.Ask && !o.EnableWrite {
+		return errors.New("--ask needs --enable-write (HOME_ASSISTANT_ENABLE_WRITE=true) beside it: it asks before each change that loads, and with none there is nothing to ask about")
+	}
 	if o.Undo && !o.EnableWrite {
 		return errors.New("--undo needs --enable-write (HOME_ASSISTANT_ENABLE_WRITE=true) beside it: with nothing changed there is nothing to undo")
 	}
@@ -419,7 +459,7 @@ func (o *Options) selection() mcpregistry.Selection {
 		}
 	}
 
-	return mcpregistry.Selection{ReadOnly: !o.EnableWrite, EnableDelete: o.EnableDelete, Toolsets: o.Toolsets, Allow: o.Allow, Deny: deny}
+	return mcpregistry.Selection{ReadOnly: !o.EnableWrite, EnableDelete: o.EnableDelete, Toolsets: o.Toolsets, Allow: o.Allow, Deny: deny, Ask: o.Ask}
 }
 
 // RegisterAll adds every tool the options permit to the MCP server and returns the names registered, the tools calling Home Assistant over

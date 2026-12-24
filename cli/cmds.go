@@ -128,6 +128,7 @@ Needs no Home Assistant: it reports what would be registered, not what a Home As
   home-assistant-mcp tools                               # the default sets (core and audit), reads only
   home-assistant-mcp tools --toolsets all                # every tool that only reads
   home-assistant-mcp tools --toolsets all --enable-write # and the ones that change something
+  home-assistant-mcp tools --toolsets all --enable-write --ask # those, each asking first
   home-assistant-mcp tools -q                            # names only`,
 		Args:          cobra.NoArgs,
 		SilenceErrors: true,
@@ -156,9 +157,13 @@ Needs no Home Assistant: it reports what would be registered, not what a Home As
 
 			byset := map[string][]tools.ToolInfo{}
 			counts := map[string]int{}
+			asked := 0
 			for _, t := range list {
 				byset[t.Toolset] = append(byset[t.Toolset], t)
 				counts[t.Kind]++
+				if t.Asks {
+					asked++
+				}
 			}
 
 			for _, set := range tools.ToolsetOrder {
@@ -168,13 +173,20 @@ Needs no Home Assistant: it reports what would be registered, not what a Home As
 				}
 				_, _ = fmt.Fprintf(out, "\n%s (%d)\n", set, len(in))
 				for _, t := range in {
-					_, _ = fmt.Fprintf(out, "  %-32s %-6s %s\n", t.Name, t.Kind, firstSentence(t.Description))
+					kind := t.Kind
+					if t.Asks {
+						kind += " (asks)"
+					}
+					_, _ = fmt.Fprintf(out, "  %-32s %-6s %s\n", t.Name, kind, firstSentence(t.Description))
 				}
 			}
 			_, _ = fmt.Fprintf(out, "\n%d tools: %d read, %d write, %d delete\n", len(list), counts["read"], counts["write"], counts["delete"])
+			if f.Ask {
+				_, _ = fmt.Fprintf(out, "%d ask the person at the client before each call, and are refused to a client that cannot ask\n", asked)
+			}
 			switch {
 			case !f.EnableWrite:
-				_, _ = fmt.Fprintln(out, "only tools that read are listed; --enable-write registers the ones that change something, and --enable-delete beside it the ones that delete")
+				_, _ = fmt.Fprintln(out, "only tools that read are listed; --enable-write registers the ones that change something, and --enable-delete beside it the ones that delete; --ask beside them has each ask the person at the client first")
 			case !f.EnableDelete:
 				_, _ = fmt.Fprintln(out, "delete tools are hidden; --enable-delete registers them")
 			default:

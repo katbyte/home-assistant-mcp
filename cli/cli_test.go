@@ -182,6 +182,12 @@ func TestToolOptionsReadUntilToldOtherwise(t *testing.T) {
 	if opts, err = (&FlagData{ReadOnly: true}).ToolOptions(); err != nil || opts.EnableWrite {
 		t.Errorf("--read-only on its own: %+v, %v", opts, err)
 	}
+	if _, err := (&FlagData{ReadOnly: true, Ask: true}).ToolOptions(); err == nil || !strings.Contains(err.Error(), "--read-only and --ask contradict") {
+		t.Errorf("--read-only beside --ask: %v", err)
+	}
+	if opts, err = (&FlagData{EnableWrite: true, Ask: true}).ToolOptions(); err != nil || !opts.Ask || !opts.EnableWrite {
+		t.Errorf("--enable-write --ask: %+v, %v", opts, err)
+	}
 
 	for _, set := range DefaultToolsets {
 		if !slices.Contains(tools.ToolsetOrder, set) {
@@ -205,6 +211,14 @@ func TestToolsListsWhatWouldBeRegisteredWithNothingConfigured(t *testing.T) {
 	out, err = run(t, toolsCommand, "-q", "--toolsets", "core", "--deny-tools", "*_get")
 	if err != nil || strings.Contains(out, "device_get") || !strings.Contains(out, "device_list\n") || strings.Contains(out, "audit_all") {
 		t.Errorf("tools -q for core without *_get: %q, %v", out, err)
+	}
+
+	out, err = run(t, toolsCommand, "--toolsets", "devices", "--enable-write", "--ask")
+	if err != nil || !strings.Contains(out, "device_update                    write (asks)") || strings.Contains(out, "device_delete") || !strings.Contains(out, "3 ask the person at the client before each call") || !strings.Contains(out, "delete tools are hidden") {
+		t.Errorf("tools with --enable-write --ask: %q, %v", out, err)
+	}
+	if _, err := run(t, toolsCommand, "--ask"); err == nil || !strings.Contains(err.Error(), "--ask needs --enable-write") {
+		t.Errorf("--ask on its own: %v", err)
 	}
 
 	for want, args := range map[string][]string{"nosuchset": {toolsCommand, "--toolsets", "nosuchset"}, "--enable-delete needs --enable-write": {toolsCommand, "--enable-delete"}, "contradict": {toolsCommand, "--read-only", "--enable-write"}} {
