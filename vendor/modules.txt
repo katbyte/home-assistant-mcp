@@ -1,4 +1,4 @@
-# github.com/coder/websocket v1.8.16
+# github.com/coder/websocket v1.8.17
 ## explicit; go 1.26
 github.com/coder/websocket
 github.com/coder/websocket/internal/bpool
@@ -35,7 +35,7 @@ github.com/katbyte/go-kt/outside
 github.com/katbyte/go-kt/test/env
 github.com/katbyte/go-kt/test/replayproxy
 github.com/katbyte/go-kt/version
-# github.com/katbyte/pandorest v0.17.0
+# github.com/katbyte/pandorest v0.20.2
 ## explicit; go 1.27.0
 github.com/katbyte/pandorest
 github.com/katbyte/pandorest/client
@@ -50,6 +50,7 @@ github.com/katbyte/pandorest/openapi
 github.com/katbyte/pandorest/proxmox
 github.com/katbyte/pandorest/python
 github.com/katbyte/pandorest/shapes
+github.com/katbyte/pandorest/swagger
 github.com/katbyte/pandorest/sweep
 # github.com/modelcontextprotocol/go-sdk v1.9.1
 ## explicit; go 1.25.0

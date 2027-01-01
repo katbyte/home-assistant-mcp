@@ -14,7 +14,7 @@
 //	var service = client.Service{
 //		Name:      "Radarr",
 //		UserAgent: "radarr-mcp/" + version.Version,
-//		Example:   "http://nas:7878",
+//		Example:   "https://nas:7878",
 //		Messages:  arrMessages,
 //		Note:      note,
 //	}
@@ -49,6 +49,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
+	"net"
 	"net/http"
 	"net/url"
 	"slices"
@@ -140,8 +142,7 @@ type Service struct {
 	UserAgent string
 	// Example is an address of the kind the server answers on, for New to
 	// show beside a server url it refuses. A host alone, "nas:7878", is
-	// shown as http://nas:7878, which is how a server on a home network is
-	// reached; a hosted API gives its whole address.
+	// shown as https://nas:7878; a hosted API gives its whole address.
 	Example string
 
 	// SendDateAs picks the layout a date goes out in for one query or path parameter, where the server
@@ -166,6 +167,9 @@ type Service struct {
 	// answer puts what it answers in ("data" on Proxmox), which a call
 	// then reads straight through; empty reads the answer as it is.
 	AnswerIn string
+	// BareAnswers reads an answer without AnswerIn's member as it is, for a server that wraps most answers but not all, as Technitium's login
+	// answers beside its status. A list read item by item still looks inside the member.
+	BareAnswers bool
 
 	// FollowRedirects follows a redirect no operation documents, without
 	// the credentials when it leaves the server's host or goes from https
@@ -240,7 +244,7 @@ func (s Service) example() string {
 	case strings.Contains(s.Example, "://"):
 		return ", e.g. " + s.Example
 	default:
-		return ", e.g. http://" + s.Example
+		return ", e.g. https://" + s.Example
 	}
 }
 
@@ -262,11 +266,49 @@ type Retry = httpc.Retry
 type Option func(c *settings)
 
 type settings struct {
-	http    httpc.Options
-	cookies http.CookieJar
-	calls   *Calls
-	secrets []string
-	misfits func(where string, places []string)
+	http      httpc.Options
+	cookies   http.CookieJar
+	calls     *Calls
+	secrets   []string
+	misfits   func(where string, places []string)
+	plainHTTP bool
+}
+
+// ErrPlainHTTP is why New refuses a server url that is plain http, and why a redirect down to one is not followed: errors.Is finds it, so an
+// application can add the name of its own switch to the refusal. WithPlainHTTP allows such a server.
+var ErrPlainHTTP = errors.New("plain http would send the key or token across the network, where anything on the way can read it: use https")
+
+// WithPlainHTTP lets the client talk to a server over plain http, for one that offers nothing else on a network its user trusts. Without it only
+// a server on this machine may be plain http, since nothing on the way can read that.
+func WithPlainHTTP() Option {
+	return func(c *settings) { c.plainHTTP = true }
+}
+
+// thisMachine reports whether a host is this machine: localhost, or an address that never leaves it (127.0.0.1, ::1).
+func thisMachine(host string) bool {
+	if host == "localhost" || strings.HasSuffix(host, ".localhost") {
+		return true
+	}
+
+	ip := net.ParseIP(host)
+
+	return ip != nil && ip.IsLoopback()
+}
+
+// overNetwork reports whether an address is plain http on another machine, which only WithPlainHTTP allows.
+func overNetwork(u *url.URL) bool {
+	return u.Scheme == "http" && !thisMachine(u.Hostname())
+}
+
+// httpsOnly is a redirect rule that refuses a redirect to plain http on another machine and otherwise asks the rule it is given.
+func httpsOnly(next func(req *http.Request, via []*http.Request) error) func(req *http.Request, via []*http.Request) error {
+	return func(req *http.Request, via []*http.Request) error {
+		if overNetwork(req.URL) {
+			return fmt.Errorf("redirected to %s: %w", httpc.RedactURL(req.URL.String()), ErrPlainHTTP)
+		}
+
+		return next(req, via)
+	}
 }
 
 // WithLog has the client say what it sends and is sent to a logger, each
@@ -322,6 +364,8 @@ type Client struct {
 	// retries is how HTTPClient was made, kept so an answer read whole is
 	// asked again for the same failures a request is
 	retries *httpc.Client
+	// retry is the rule retries was made with, for a read refused in the body, which httpc never sees
+	retry httpc.Retry
 	// redirects is the service's redirect rule, for an HTTPClient put in
 	// its place that has none, and follow the rule for an operation that
 	// documents a redirect on the way to its answer
@@ -338,7 +382,9 @@ func New(baseURL string, authorizer Authorizer, opts ...Option) (*Client, error)
 }
 
 // New returns a client for the service at baseURL: scheme and host, and a
-// path when the server is set up under one, such as http://nas:7878/radarr.
+// path when the server is set up under one, such as https://nas:7878/radarr.
+// A plain http address is refused with ErrPlainHTTP unless it is this
+// machine's or WithPlainHTTP is given.
 func (s Service) New(baseURL string, authorizer Authorizer, opts ...Option) (*Client, error) {
 	if baseURL == "" {
 		return nil, errors.New("a server url is required")
@@ -367,10 +413,18 @@ func (s Service) New(baseURL string, authorizer Authorizer, opts ...Option) (*Cl
 		opt(&cfg)
 	}
 
+	if overNetwork(u) && !cfg.plainHTTP {
+		return nil, fmt.Errorf("server url %q: %w", httpc.RedactURL(baseURL), ErrPlainHTTP)
+	}
+
 	retries := httpc.New(cfg.http)
 	retries.Timeout = s.timeout()
 	retries.Jar = cfg.cookies
 	follow := httpc.KeepCredentialsOnHost(s.secretHeaders()...)
+	if !cfg.plainHTTP {
+		follow = httpsOnly(follow)
+	}
+
 	retries.CheckRedirect = httpc.RefuseRedirects(cmp.Or(s.RedirectAdvice, defaultAdvice))
 	if s.FollowRedirects {
 		retries.CheckRedirect = follow
@@ -381,7 +435,7 @@ func (s Service) New(baseURL string, authorizer Authorizer, opts ...Option) (*Cl
 		secrets = append(secrets, holder.Secrets()...)
 	}
 
-	return &Client{BaseURL: strings.TrimRight(baseURL, "/"), HTTPClient: retries.Client, Authorizer: authorizer, service: s, calls: cfg.calls, misfits: cfg.misfits, secrets: secrets, retries: retries, redirects: retries.CheckRedirect, follow: follow}, nil
+	return &Client{BaseURL: strings.TrimRight(baseURL, "/"), HTTPClient: retries.Client, Authorizer: authorizer, service: s, calls: cfg.calls, misfits: cfg.misfits, secrets: secrets, retries: retries, retry: cfg.http.Retry, redirects: retries.CheckRedirect, follow: follow}, nil
 }
 
 // AnswersIn is the service reading every answer from inside the member named, as AnswerIn says; a generated New calls it for a service
@@ -544,6 +598,15 @@ type Outcome struct {
 	Field    string
 	Failures map[string]string
 	Message  string
+
+	// Details are other fields of a refusal worth keeping, such as its cause or which server of a cluster answered.
+	Details []string
+	// Describe words a refused call's error the service's own way, from the refusal's parts, for one whose users already know its words;
+	// nil keeps pandorest's.
+	Describe func(e *OutcomeError) string
+	// Again says a refused read is worth asking again, as one refused while the server is busy changing what it reads; the read is sent again
+	// with the service's Retry tries and waits. A write is never sent again.
+	Again func(e *OutcomeError) bool
 }
 
 // OutcomeError is a call the server refused in the body of a 200: the
@@ -554,12 +617,32 @@ type OutcomeError struct {
 	Value        string
 	Meaning      string
 	Message      string
+
+	// Details are the fields the service names in its Outcome's Details that the refusal has, by name.
+	Details map[string]string
+
+	describe func(e *OutcomeError) string
 }
 
 func (e *OutcomeError) Error() string {
+	if e.describe != nil {
+		return e.describe(e)
+	}
+
 	msg := fmt.Sprintf("%s %s: the server answered %s %q", e.Method, e.Path, e.Value, e.Meaning)
 	if e.Message != "" {
 		msg += ": " + e.Message
+	}
+
+	// each detail once, and none that only says the message again
+	var details []string
+	for _, name := range slices.Sorted(maps.Keys(e.Details)) {
+		if said := e.Details[name]; said != "" && said != e.Message {
+			details = append(details, name+": "+said)
+		}
+	}
+	if len(details) > 0 {
+		msg += " (" + strings.Join(details, ", ") + ")"
 	}
 
 	return msg
@@ -591,9 +674,17 @@ func (r *Request) outcomeError(body []byte) error {
 	if !failed {
 		return nil
 	}
-	e := &OutcomeError{Method: r.Method, Path: r.URL.Path, Value: value, Meaning: meaning}
+	e := &OutcomeError{Method: r.Method, Path: r.URL.Path, Value: value, Meaning: meaning, describe: o.Describe}
 	if msg, ok := textAt(top, o.Message); ok {
 		e.Message = r.client.redact(msg)
+	}
+	for _, name := range o.Details {
+		if said, ok := textAt(top, name); ok {
+			if e.Details == nil {
+				e.Details = map[string]string{}
+			}
+			e.Details[name] = r.client.redact(said)
+		}
 	}
 
 	return e
