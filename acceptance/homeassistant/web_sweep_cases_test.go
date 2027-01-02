@@ -329,6 +329,7 @@ func webFixtures(p webPlanted) sweep.Fixtures {
 // webSweepCases are the addresses that cannot simply answer, and why.
 func webSweepCases(p webPlanted) map[string]sweep.Case {
 	onboarded := "the pretend home has an owner, and this is asked only while it has none"
+	movedSprites := "OpenStreetMap moved its map icons to sprites/base, so the sprites/{set}/sprites address Home Assistant asks it for finds nothing"
 
 	cases := map[string]sweep.Case{
 		"GetCalendarsByEntityId":      {Options: map[string]any{"Start": time.Now().AddDate(0, 0, -1).UTC().Format(time.RFC3339), "End": time.Now().AddDate(0, 0, 7).UTC().Format(time.RFC3339)}},
@@ -346,8 +347,8 @@ func webSweepCases(p webPlanted) map[string]sweep.Case {
 		"GetMapTilesRasterByZByXByYPng":           {Path: map[string]string{"z": "0", "x": "0", "y": "0"}},
 		"GetMapTilesVectorByZByXByYMvt":           {Path: map[string]string{"z": "0", "x": "0", "y": "0"}},
 		"GetMapTilesFontsByFontstackByGlyphRange": {Path: map[string]string{"fontstack": "noto_sans_regular", "glyph_range": "0-255.pbf"}},
-		"GetMapTilesSpritesBySpriteSetByNameJson": {Path: map[string]string{"sprite_set": "basics", "name": "sprites"}},
-		"GetMapTilesSpritesBySpriteSetByNamePng":  {Path: map[string]string{"sprite_set": "basics", "name": "sprites"}},
+		"GetMapTilesSpritesBySpriteSetByNameJson": {Path: map[string]string{"sprite_set": "basics", "name": "sprites"}, Status: 502, Sometimes: true, Why: movedSprites},
+		"GetMapTilesSpritesBySpriteSetByNamePng":  {Path: map[string]string{"sprite_set": "basics", "name": "sprites"}, Status: 502, Sometimes: true, Why: movedSprites},
 
 		"GetOnboardingBackupInfo":       {Status: 401, Why: onboarded},
 		"GetOnboardingCloudStatus":      {Status: 401, Why: onboarded},

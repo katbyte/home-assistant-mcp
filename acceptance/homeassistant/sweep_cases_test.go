@@ -312,6 +312,7 @@ func sweepCases(t *testing.T, conn *homeassistantws.Conn, ha *homeassistantclien
 		cases["ZhaDevicesClustersAttributes"] = with(onOff)
 		cases["ZhaDevicesClustersCommands"] = with(homeassistant.ZhaDevicesClustersCommandsFields(onOff))
 		cases["ZhaGroup"] = with(homeassistant.ZhaGroupFields{GroupId: p.zigbeeGroup})
+		cases["ZhaTopologyUpdate"] = sweep.Case{Skip: "it starts a scan of the Zigbee network and is never answered, so the sweep would only wait out its time"}
 	}
 
 	return cases
