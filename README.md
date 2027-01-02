@@ -19,6 +19,13 @@ Built for Home Assistant 2026.12.1. `server_info` says so when the one it reache
 go install github.com/katbyte/home-assistant-mcp@latest
 ```
 
+Every release is signed with cosign and carries a record of how it was built. To check a download, or the image:
+
+```sh
+gh attestation verify home-assistant-mcp_*_linux_amd64.tar.gz --repo katbyte/home-assistant-mcp
+gh attestation verify oci://ghcr.io/katbyte/home-assistant-mcp:latest --repo katbyte/home-assistant-mcp
+```
+
 ## Quick start
 
 Make a long-lived access token in Home Assistant: your profile, Security, Long-lived access tokens. Put it and the address in `~/.home-assistant-mcp`:

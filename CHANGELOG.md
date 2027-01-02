@@ -13,6 +13,7 @@
 - **`--read-only` is gone.** Breaking: drop it, as every tool only reads unless `--enable-write` is given.
 - **How much is logged is a setting.** `--log debug`, or `LOG=debug` in the settings file.
 - **A Go program can name itself to Home Assistant.** `WithUserAgent` sets what the generated clients send.
+- **Signed releases**, each with a record of how it was built. `gh attestation verify` checks a download or the image.
 
 ## 0.3.1 (2026-12-19)
 
