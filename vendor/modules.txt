@@ -1,4 +1,4 @@
-# github.com/coder/websocket v1.8.16
+# github.com/coder/websocket v1.8.17
 ## explicit; go 1.26
 github.com/coder/websocket
 github.com/coder/websocket/internal/bpool
