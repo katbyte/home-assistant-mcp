@@ -1,5 +1,12 @@
 # home-assistant-mcp - a Home Assistant MCP server, CLI and Go SDK
 
+[![GitHub release](https://img.shields.io/github/v/release/katbyte/home-assistant-mcp?color=blueviolet)](https://github.com/katbyte/home-assistant-mcp/releases/latest)
+[![Go Version](https://img.shields.io/github/go-mod/go-version/katbyte/home-assistant-mcp?color=00ADD8)](https://github.com/katbyte/home-assistant-mcp/blob/main/go.mod)
+![build](https://github.com/katbyte/home-assistant-mcp/actions/workflows/build.yaml/badge.svg)
+![tests](https://github.com/katbyte/home-assistant-mcp/actions/workflows/pr-acceptance.yaml/badge.svg)
+![lint](https://github.com/katbyte/home-assistant-mcp/actions/workflows/pr-golangci-lint.yaml/badge.svg)
+[![coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/katbyte/home-assistant-mcp/badges/coverage.json)](https://github.com/katbyte/home-assistant-mcp/actions/workflows/coverage.yaml)
+
 An MCP server for looking after a Home Assistant from an AI client such as Claude Code. It is for checking and administering a home first: what is set up, what is broken, what is unreachable, what is running low. With writes on, it also makes, fixes and runs automations, scripts and scenes, names, moves and tidies devices and entities, lays out areas, floors, labels, zones and categories, adds and sets up integrations, makes helpers, builds dashboards, keeps to-do lists and calendars, fixes statistics, sets up the energy dashboard, installs and runs apps, installs updates, makes and restores backups, restarts Home Assistant, and runs any action it is asked to. With `--undo` as well, most changes can be put back.
 
 It only reads unless told otherwise. Every tool is tested against a real Home Assistant.
@@ -32,6 +39,21 @@ Use an administrator's token. Home Assistant refuses other users most of what th
 
 ## What is here
 
+| | |
+|---|---|
+| `sdk/homeassistant` | a typed client with a method for every command Home Assistant takes over its socket, generated from its source |
+| `sdk/homeassistantws` | the socket connection that client calls through |
+| `sdk/homeassistantweb` | a typed client with a method for every address of its web API |
+| `sdk/homeassistanttest` | a stand-in Home Assistant for tests |
+| `tools` | the MCP tools, and which of them a session gets |
+| `home-assistant-mcp serve` | the MCP server, over stdio or HTTP |
+| `home-assistant-mcp tools` | lists the tools the flags would load, with no server |
+| `home-assistant-mcp info` | checks the address and the token, and says which release it reaches |
+
+## Toolsets
+
+A session loads `core` and `audit` unless `--toolsets` names others, or `all`, which leaves out running actions and restoring backups: `--toolsets all,actions,backups` adds them. It only reads until `--enable-write` is given, and deletes nothing until `--enable-delete` is given as well. [docs/tools.md](docs/tools.md) lists every tool.
+
 | Toolset | Tools | For |
 |---|---|---|
 | `core` | 10 | which Home Assistant this is, its integrations, devices, entities and areas, the repairs it has raised and the errors it has logged, and with writes on undoing a change |
@@ -54,8 +76,6 @@ Use an administrator's token. Home Assistant refuses other users most of what th
 | `server` | 11 | check the configuration, read its web server's settings and its YAML files, and with writes on change those files, reload or restart, change the home's settings, turn on debug logging, install or skip updates and ignore repairs |
 | `backups` | 3 | the backups, and with writes on make one; restoring one needs deletes on, and `all` does not bring it |
 | `actions` | 2 | the actions there are, and with writes on run one, such as turning a light on; `all` does not bring that |
-
-`core` and `audit` load by default; `--toolsets all` loads the rest but running actions and restoring backups, which `--toolsets all,actions,backups` adds. [docs/tools.md](docs/tools.md) lists every tool, and `home-assistant-mcp tools` prints what the current settings would register.
 
 ## Audits
 
@@ -119,6 +139,14 @@ devices, err := ha.ConfigDeviceRegistry.List(ctx)
 `ReadsOnly` makes the connection refuse any command that changes something. Leave it out to write.
 
 [docs/sdk.md](docs/sdk.md) says how both are generated and how far they are typed.
+
+## How this is built
+
+- I set the design, the scope and the rules, and decide what stays.
+- Both clients are generated with [pandorest](https://github.com/katbyte/pandorest) from Home Assistant's own source at the release.
+- The SDK and the tools are each tested against a real Home Assistant in Docker, with an MQTT broker, a pretend ESPHome plug and a pretend Zigbee radio, started clean for every run, and again on Home Assistant OS in a virtual machine. Every tool must be called in that run, and none may show a secret, or the run fails.
+- Every read the socket and the web API have is called and checked against what the source says it answers.
+- CI runs on every push to main: build, unit tests, the live tests, coverage, golangci-lint, CodeQL, govulncheck, a Trivy scan of the binary, zizmor, actionlint, yamllint, shellcheck, typos, markdownlint, and a check of the vendored dependencies.
 
 ## More
 
