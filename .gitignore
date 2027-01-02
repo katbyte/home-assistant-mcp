@@ -7,7 +7,6 @@ home-assistant-mcp
 .tools/venv/
 .tools/npm/
 .env
-.home-assistant-mcp
 .testenv*.sh
 .testacc-*.log
 .coverage/

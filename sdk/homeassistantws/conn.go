@@ -30,6 +30,10 @@ var ErrLost = errors.New("the connection to Home Assistant went away before the 
 // ErrOnlyReads is a command that changes something, refused unsent by a connection made ReadsOnly.
 var ErrOnlyReads = errors.New("this connection only reads, and the command changes something")
 
+// ErrPlainHTTP is why New refuses a plain http address on another machine: the token would cross the network where anything on the way can
+// read it. It is the web client's own, so errors.Is finds either. WithPlainHTTP allows such an address, and WithPlainHTTPFor only those it names.
+var ErrPlainHTTP = client.ErrPlainHTTP
+
 // Conn is a connection to one Home Assistant. It is safe to call from many goroutines at once.
 type Conn struct {
 	server  string
@@ -39,6 +43,8 @@ type Conn struct {
 	heard     func(method string, answer json.RawMessage)
 	isRead    func(method string) bool
 	keepAlive time.Duration
+	plainHTTP bool
+	plainFor  []string
 
 	mu   sync.Mutex
 	link *link
@@ -58,6 +64,18 @@ func WithAnswers(heard func(method string, answer json.RawMessage)) Option {
 // reads they are. It is a second lock for a caller that means to change nothing, whatever code is written over the connection.
 func ReadsOnly(isRead func(method string) bool) Option {
 	return func(c *Conn) { c.isRead = isRead }
+}
+
+// WithPlainHTTP lets the connection reach a Home Assistant over plain http, for one that offers nothing else on a network its user trusts.
+// Without it only one on this machine may be plain http.
+func WithPlainHTTP() Option {
+	return func(c *Conn) { c.plainHTTP = true }
+}
+
+// WithPlainHTTPFor lets the connection reach the Home Assistants at these addresses over plain http, and no other: each a server url or a host
+// and port, matched by host and port as the web client matches them. One that is not a plain http address fails New.
+func WithPlainHTTPFor(addresses ...string) Option {
+	return func(c *Conn) { c.plainFor = append(c.plainFor, addresses...) }
 }
 
 // KeepAlive has the connection ping Home Assistant every so often while it is up, and close it when a ping goes unanswered for as long again.
@@ -91,8 +109,9 @@ type answer struct {
 	} `json:"error"`
 }
 
-// New makes a connection to the Home Assistant at server, an address as a browser takes it (http://homeassistant.local:8123), logged in with
-// a long-lived access token. Nothing is dialled until the first call.
+// New makes a connection to the Home Assistant at server, an address as a browser takes it (https://homeassistant.local:8123), logged in with
+// a long-lived access token. Nothing is dialled until the first call. A plain http address is refused with ErrPlainHTTP unless it is this
+// machine, WithPlainHTTP is given, or WithPlainHTTPFor names it.
 func New(server, token string, opts ...Option) (*Conn, error) {
 	if token == "" {
 		return nil, errors.New("a Home Assistant is logged into with a long-lived access token, and none was given")
@@ -106,6 +125,15 @@ func New(server, token string, opts ...Option) (*Conn, error) {
 	c := &Conn{server: strings.TrimSuffix(strings.TrimSuffix(address, "/api/websocket"), "/"), address: address, token: token}
 	for _, opt := range opts {
 		opt(c)
+	}
+
+	for _, listed := range c.plainFor {
+		if err := plainAddress(listed); err != nil {
+			return nil, err
+		}
+	}
+	if u, err := url.Parse(address); err == nil && client.OverNetwork(u) && !c.plainHTTP && !client.PlainHTTPFor(u, c.plainFor...) {
+		return nil, fmt.Errorf("%s: %w", c.server, ErrPlainHTTP)
 	}
 
 	return c, nil
@@ -122,7 +150,7 @@ func socketAddress(server string) (string, error) {
 
 	u, err := url.Parse(server)
 	if err != nil || u.Host == "" {
-		return "", fmt.Errorf("%q is not the address of a Home Assistant: want one like http://homeassistant.local:8123", server)
+		return "", fmt.Errorf("%q is not the address of a Home Assistant: want one like https://homeassistant.local:8123", server)
 	}
 
 	switch u.Scheme {
@@ -136,6 +164,24 @@ func socketAddress(server string) (string, error) {
 	u.Path = strings.TrimSuffix(u.Path, "/") + "/api/websocket"
 
 	return u.String(), nil
+}
+
+// plainAddress refuses an address plain http is allowed for that is not a plain http one: the same test the web client puts it to.
+func plainAddress(listed string) error {
+	written := listed
+	if !strings.Contains(written, "://") {
+		written = "http://" + written
+	}
+
+	u, err := url.Parse(written)
+	if err != nil {
+		return errors.New("plain http is allowed for an address that cannot be read: give a server url that starts http://, or a host and port")
+	}
+	if !client.PlainHTTPFor(u, listed) {
+		return fmt.Errorf("plain http is allowed for %q, which is not a plain http address: give a server url that starts http://, or a host and port", u.Redacted())
+	}
+
+	return nil
 }
 
 // Connect dials and logs in now, where a call would do it when first made.

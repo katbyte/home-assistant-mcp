@@ -5,7 +5,14 @@
 - **What an integration gives for debugging.** `integration_diagnostics` reads a setup's or a device's, as Download diagnostics does; `path` picks one part.
 - **Installing a branch no longer says it failed.** `marketplace_install` with `version: main` says which commit it got.
 - **Ask before a change.** With `--ask` beside `--enable-write`, each change and delete waits for a yes at the client.
-- **Built with go-kt v0.10.0.** Over HTTP it also serves clients on the newest MCP version.
+- **Built with go-kt v0.12.1.** Over HTTP it also serves clients on the newest MCP version.
+- **The token never crosses the network as plain text.** A Home Assistant over `http://` is refused unless `--allow-http-for` names it or `--allow-http` allows any.
+- **A mistyped settings line is no longer logged.** The error names the file, not the line, which may hold a key.
+- **One settings file, in your home folder.** Breaking: one in the current folder is no longer read; `--config` names another.
+- **A name in the settings file that is no setting stops the start.** Before, it did nothing.
+- **`--read-only` is gone.** Breaking: drop it, as every tool only reads unless `--enable-write` is given.
+- **How much is logged is a setting.** `--log debug`, or `LOG=debug` in the settings file.
+- **A Go program can name itself to Home Assistant.** `WithUserAgent` sets what the generated clients send.
 
 ## 0.3.1 (2026-12-19)
 

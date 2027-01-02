@@ -18,7 +18,11 @@ import (
 // What the tests below say more than twice.
 const (
 	someToken = "a-token"
-	deviceID  = "abc"
+	// plainAddress is a Home Assistant on another machine over plain http
+	plainAddress = "http://homeassistant.local:8123"
+	// bareAddress is the same, written with no scheme
+	bareAddress = "homeassistant.local:8123"
+	deviceID    = "abc"
 )
 
 // connected is a connection to a stand-in, closed when the test ends.
@@ -38,19 +42,51 @@ func TestAnAddressIsTakenAsABrowserTakesIt(t *testing.T) {
 	t.Parallel()
 
 	for server, want := range map[string]string{
-		"http://homeassistant.local:8123":   "ws://homeassistant.local:8123",
+		plainAddress:                        "ws://homeassistant.local:8123",
 		"https://ha.example.net/":           "wss://ha.example.net",
-		"homeassistant.local:8123":          "ws://homeassistant.local:8123",
+		bareAddress:                         "ws://homeassistant.local:8123",
 		"https://example.net/homeassistant": "wss://example.net/homeassistant",
 	} {
-		conn, err := homeassistantws.New(server, someToken)
+		conn, err := homeassistantws.New(server, someToken, homeassistantws.WithPlainHTTP())
 		if err != nil || conn.Address() != want {
 			t.Errorf("%s is asked at %v (%v), want %s", server, conn, err, want)
 		}
 	}
 
+	// plain http would send the token across the network, so it is refused unless the Home Assistant is this machine or it is allowed
+	for _, server := range []string{plainAddress, bareAddress, "ws://192.168.1.10:8123"} {
+		if _, err := homeassistantws.New(server, someToken); !errors.Is(err, homeassistantws.ErrPlainHTTP) || !errors.Is(err, client.ErrPlainHTTP) {
+			t.Errorf("%s: %v, want it refused as plain http", server, err)
+		}
+	}
+	for _, server := range []string{"http://localhost:8123", "http://127.0.0.1:8123", "http://[::1]:8123", "https://homeassistant.local:8123"} {
+		if _, err := homeassistantws.New(server, someToken); err != nil {
+			t.Errorf("%s: %v", server, err)
+		}
+	}
+
+	// WithPlainHTTPFor allows the Home Assistants it names, by host and port whatever the path, and no other
+	for _, listed := range []string{plainAddress, bareAddress, "http://homeassistant.local:8123/somewhere"} {
+		if _, err := homeassistantws.New(plainAddress+"/ha", someToken, homeassistantws.WithPlainHTTPFor("http://other.local", listed)); err != nil {
+			t.Errorf("%s listed: %v", listed, err)
+		}
+	}
+	for _, server := range []string{"http://homeassistant.local:8124", "http://192.168.1.10:8123", "http://homeassistant.local"} {
+		if _, err := homeassistantws.New(server, someToken, homeassistantws.WithPlainHTTPFor(plainAddress)); !errors.Is(err, homeassistantws.ErrPlainHTTP) {
+			t.Errorf("%s with only %s listed: %v, want it refused as plain http", server, plainAddress, err)
+		}
+	}
+	for _, listed := range []string{"https://homeassistant.local:8123", "ftp://homeassistant.local", "http://"} {
+		if _, err := homeassistantws.New("https://ha.example.net", someToken, homeassistantws.WithPlainHTTPFor(listed)); err == nil || !strings.Contains(err.Error(), "not a plain http address") {
+			t.Errorf("listing %s: %v, want it refused as no plain http address", listed, err)
+		}
+	}
+	if _, err := homeassistantws.New("https://ha.example.net", someToken, homeassistantws.WithPlainHTTPFor("http://user:"+someToken+"@homeassistant.local")); err == nil || strings.Contains(err.Error(), someToken) {
+		t.Errorf("listing an address with a password in it: %v, want it refused without the password", err)
+	}
+
 	for name, c := range map[string]struct{ server, token, want string }{
-		"no token":           {"http://homeassistant.local:8123", "", "long-lived access token"},
+		"no token":           {plainAddress, "", "long-lived access token"},
 		"not http":           {"ftp://homeassistant.local", someToken, "reached over http or https"},
 		"no address":         {"http://", someToken, "is not the address of a Home Assistant"},
 		"nothing an address": {"http://[::1", someToken, "is not the address of a Home Assistant"},

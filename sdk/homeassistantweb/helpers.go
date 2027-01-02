@@ -53,6 +53,18 @@ func WithRetry(retry client.Retry) Option { return client.WithRetry(retry) }
 // WithCookies has the client keep the cookies a server gives it.
 func WithCookies(jar http.CookieJar) Option { return client.WithCookies(jar) }
 
+// WithUserAgent sends a program's own name and version with every request, in place of the package's.
+func WithUserAgent(agent string) Option { return client.WithUserAgent(agent) }
+
+// WithPlainHTTP lets the client talk to a server over plain http, which New otherwise refuses unless the server is on this machine.
+func WithPlainHTTP() Option { return client.WithPlainHTTP() }
+
+// WithPlainHTTPFor lets the client talk over plain http to the servers at these addresses and to no other.
+func WithPlainHTTPFor(addresses ...string) Option { return client.WithPlainHTTPFor(addresses...) }
+
+// ErrPlainHTTP is why New refuses a server url that is plain http, for errors.Is.
+var ErrPlainHTTP = client.ErrPlainHTTP
+
 // StatusCode is the status of an error for a status the operation does not document, and 0 for any other error.
 func StatusCode(err error) int { return client.StatusCode(err) }
 

@@ -2,7 +2,7 @@
 // subscriptions share. It is written by hand, where the calls themselves are generated in sdk/homeassistant, because how a Home Assistant is
 // reached is not in its source's list of commands.
 //
-//	conn, err := homeassistantws.New("http://homeassistant.local:8123", token)
+//	conn, err := homeassistantws.New("https://homeassistant.local:8123", token)
 //	ha, err := homeassistantclient.New(conn)
 //	devices, err := ha.ConfigDeviceRegistry.List(ctx)
 //

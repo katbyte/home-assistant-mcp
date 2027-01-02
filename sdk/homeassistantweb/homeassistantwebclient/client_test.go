@@ -7,13 +7,13 @@ import "testing"
 func TestNew(t *testing.T) {
 	t.Parallel()
 
-	if _, err := New("http://server", ""); err == nil {
+	if _, err := New("https://server", ""); err == nil {
 		t.Error("New without a credential succeeded")
 	}
 	if _, err := New("server", "test-token"); err == nil {
 		t.Error("New with a server url that has no scheme succeeded")
 	}
-	c, err := New("http://server", "test-token")
+	c, err := New("https://server", "test-token")
 	if err != nil {
 		t.Fatal(err)
 	}

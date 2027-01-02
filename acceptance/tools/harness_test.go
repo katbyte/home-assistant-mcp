@@ -46,6 +46,7 @@ func runSuite(m *testing.M) int {
 
 		return 1
 	}
+	binary.Secrets = []string{env.Token}
 
 	conn, err := start(context.Background())
 	if err != nil {
@@ -56,7 +57,7 @@ func runSuite(m *testing.M) int {
 	defer func() { _, _ = conn.Close(), planting.Close() }()
 
 	code := m.Run()
-	removeBinary()
+	binary.Remove()
 	_ = os.RemoveAll(undos)
 
 	// every registered tool must have answered something above, not only refused it. Only a whole run can say that, so a -run or -skip

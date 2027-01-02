@@ -24,9 +24,11 @@ go install github.com/katbyte/home-assistant-mcp@latest
 Make a long-lived access token in Home Assistant: your profile, Security, Long-lived access tokens. Put it and the address in `~/.home-assistant-mcp`:
 
 ```sh
-SERVER=http://homeassistant.local:8123
+SERVER=https://homeassistant.local:8123
 TOKEN=<the token>
 ```
+
+A plain `http://` address is refused unless it is this machine, as the token would cross the network readable. For a Home Assistant reached no other way, add `ALLOW_HTTP_FOR=` and its address, or `ALLOW_HTTP=true` for any.
 
 Check it connects, then register it with your client:
 
@@ -104,12 +106,14 @@ An audit reports and leaves the judgement to whoever asked. [docs/audits.md](doc
 
 ## Settings
 
-Each is a flag, an environment variable, or a line in `~/.home-assistant-mcp` (or `./.home-assistant-mcp`, which wins).
+Each is a flag, an environment variable, or a line in `~/.home-assistant-mcp`, or in the one file `--config` names in its place. A name in the file that is no setting stops the start.
 
 | Flag | Environment | What it does |
 |---|---|---|
 | `--server` | `HOME_ASSISTANT_SERVER` | the address, as a browser takes it |
 | `--token` | `HOME_ASSISTANT_TOKEN` | the long-lived access token |
+| `--allow-http` | `HOME_ASSISTANT_ALLOW_HTTP` | allow a Home Assistant over plain `http://`, which sends the token where anyone on the way can read it; one on this machine needs nothing |
+| `--allow-http-for` | `HOME_ASSISTANT_ALLOW_HTTP_FOR` | allow plain `http://` for these addresses alone, each a url or a host and port |
 | `--enable-write` | `HOME_ASSISTANT_ENABLE_WRITE` | register tools that change something |
 | `--enable-delete` | `HOME_ASSISTANT_ENABLE_DELETE` | register tools that delete; needs `--enable-write` |
 | `--ask` | `HOME_ASSISTANT_ASK` | ask the person at the client before each change or delete those two load; needs `--enable-write` |
@@ -121,6 +125,9 @@ Each is a flag, an environment variable, or a line in `~/.home-assistant-mcp` (o
 | `--time-zone` | `HOME_ASSISTANT_TIME_ZONE` | the zone answers give their times in, such as `UTC`; the home's own by default |
 | `--listen` | `HOME_ASSISTANT_LISTEN` | serve over HTTP at this address in place of stdio |
 | `--auth-token` | `HOME_ASSISTANT_AUTH_TOKEN` | the bearer token HTTP clients must send |
+| `--allow-no-auth` | `HOME_ASSISTANT_ALLOW_NO_AUTH` | serve HTTP with no token, so anyone who can reach the port can use every tool |
+| `--config` | `HOME_ASSISTANT_CONFIG` | read settings from this file and not `~/.home-assistant-mcp` |
+| `--log` | `HOME_ASSISTANT_LOG` | how much to log: `info`, `debug` or `trace`; warnings and errors alone by default |
 
 Without `--enable-write` the connections themselves also refuse every command that changes something, whatever tool asked. Every tool that changes something takes `dry_run`.
 
@@ -129,7 +136,7 @@ Without `--enable-write` the connections themselves also refuse every command th
 `sdk/homeassistant` has a method for every one of the 629 commands Home Assistant takes over its socket. `sdk/homeassistantws` is the connection it calls through. `sdk/homeassistantweb` has one for each of the 194 verbs of its web API.
 
 ```go
-conn, _ := homeassistantws.New("http://homeassistant.local:8123", token, homeassistantws.ReadsOnly(homeassistant.IsRead))
+conn, _ := homeassistantws.New("https://homeassistant.local:8123", token, homeassistantws.ReadsOnly(homeassistant.IsRead))
 defer conn.Close()
 
 ha, _ := homeassistantclient.New(conn)

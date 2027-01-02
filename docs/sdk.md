@@ -5,7 +5,7 @@ Home Assistant publishes no complete description of its API. Its documentation n
 ## Using it
 
 ```go
-conn, _ := homeassistantws.New("http://homeassistant.local:8123", token)
+conn, _ := homeassistantws.New("https://homeassistant.local:8123", token)
 ha, _ := homeassistantclient.New(conn)
 
 entities, err := ha.ConfigEntityRegistry.List(ctx)   // config/entity_registry/list
@@ -66,7 +66,7 @@ Other tests write: the registries, one item in every kept list, a field set and 
 Setting an integration up, the automation, script and scene files, logging in, uploads and downloads do not go over the socket. They are plain web addresses, and `sdk/homeassistantweb` has a method for each: 194 verbs at 163 addresses.
 
 ```go
-api, _ := homeassistantwebclient.New("http://homeassistant.local:8123", token)
+api, _ := homeassistantwebclient.New("https://homeassistant.local:8123", token)
 
 entries, err := api.Config.GetConfigConfigEntriesEntry(ctx)        // GET /api/config/config_entries/entry
 flow, err := api.Config.PostConfigConfigEntriesFlow(ctx, body)     // POST /api/config/config_entries/flow

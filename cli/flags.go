@@ -3,172 +3,143 @@ package cli
 import (
 	"errors"
 	"fmt"
-	"os"
-	"path/filepath"
 	"strings"
 
-	"github.com/katbyte/go-kt/clog"
+	"github.com/katbyte/go-kt/mcp/registry"
 	"github.com/katbyte/go-kt/mcp/server"
+	"github.com/katbyte/go-kt/settings"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistant"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistantweb"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistantweb/homeassistantwebclient"
 	"github.com/katbyte/home-assistant-mcp/sdk/homeassistantws"
 	"github.com/katbyte/home-assistant-mcp/tools"
 	"github.com/spf13/cobra"
-	"github.com/spf13/viper"
+	"github.com/spf13/pflag"
 )
 
+const (
+	toolName = "home-assistant-mcp"
+	// envPrefix starts every environment variable the tool reads: HOME_ASSISTANT_SERVER for --server
+	envPrefix = "HOME_ASSISTANT"
+)
+
+// FlagData is every setting the tool takes. The command line fills what was typed, and load the rest from the environment and the settings file.
 type FlagData struct {
-	Server string `mapstructure:"server"`
-	Token  string `mapstructure:"token"`
+	Server string
+	Token  string
+	// Plain is how far the token may cross the network as plain http: --allow-http and --allow-http-for, declared by go-kt
+	Plain settings.PlainHTTP
 
-	ReadOnly     bool     `mapstructure:"read-only"`
-	EnableWrite  bool     `mapstructure:"enable-write"`
-	EnableDelete bool     `mapstructure:"enable-delete"`
-	Ask          bool     `mapstructure:"ask"`
-	Toolsets     []string `mapstructure:"toolsets"`
-	AllowTools   []string `mapstructure:"allow-tools"`
-	DenyTools    []string `mapstructure:"deny-tools"`
-	Listen       string   `mapstructure:"listen"`
-	AuthToken    string   `mapstructure:"auth-token"`
-	AllowNoAuth  bool     `mapstructure:"allow-no-auth"`
-	Undo         bool     `mapstructure:"undo"`
-	UndoDir      string   `mapstructure:"undo-dir"`
-	TimeZone     string   `mapstructure:"time-zone"`
+	Undo     bool
+	UndoDir  string
+	TimeZone string
+
+	// Tools is which tools a session gets and Serve is how the server is reached: the settings every server shares, declared by go-kt
+	Tools registry.Selection
+	Serve server.Options
+
+	// flags holds every setting, and from says where one not typed comes from
+	flags *pflag.FlagSet
+	from  settings.From
 }
 
-// configName is the settings file read from $HOME and from the working directory.
-const configName = ".home-assistant-mcp"
-
-// envNames binds each flag to its environment variable.
-var envNames = map[string]string{
-	"server":        "HOME_ASSISTANT_SERVER",
-	"token":         "HOME_ASSISTANT_TOKEN",
-	"read-only":     "HOME_ASSISTANT_READ_ONLY",
-	"enable-write":  "HOME_ASSISTANT_ENABLE_WRITE",
-	"enable-delete": "HOME_ASSISTANT_ENABLE_DELETE",
-	"ask":           "HOME_ASSISTANT_ASK",
-	"toolsets":      "HOME_ASSISTANT_TOOLSETS",
-	"allow-tools":   "HOME_ASSISTANT_ALLOW_TOOLS",
-	"deny-tools":    "HOME_ASSISTANT_DENY_TOOLS",
-	"listen":        "HOME_ASSISTANT_LISTEN",
-	"auth-token":    "HOME_ASSISTANT_AUTH_TOKEN",
-	"allow-no-auth": "HOME_ASSISTANT_ALLOW_NO_AUTH",
-	"undo":          "HOME_ASSISTANT_UNDO",
-	"undo-dir":      "HOME_ASSISTANT_UNDO_DIR",
-	"time-zone":     "HOME_ASSISTANT_TIME_ZONE",
-}
-
-func configureFlags(root *cobra.Command) error {
+func configureFlags(root *cobra.Command) *FlagData {
 	pflags := root.PersistentFlags()
+	f := &FlagData{Plain: settings.PlainHTTP{Server: "Home Assistant", Secret: "the token"}, Serve: server.Options{Name: toolName, EnvPrefix: envPrefix}, flags: pflags, from: settings.From{Prefix: envPrefix, File: "." + toolName}}
 
-	pflags.StringP("server", "s", "", "the Home Assistant's address as a browser takes it, e.g. http://homeassistant.local:8123")
-	pflags.StringP("token", "t", "", "a long-lived access token, made on the Security page of a Home Assistant user's profile (consider exporting to HOME_ASSISTANT_TOKEN instead)")
+	pflags.StringVarP(&f.Server, "server", "s", "", "the Home Assistant's address as a browser takes it, e.g. https://homeassistant.local:8123")
+	pflags.StringVarP(&f.Token, "token", "t", "", "a long-lived access token, made on the Security page of a Home Assistant user's profile (consider exporting to HOME_ASSISTANT_TOKEN instead)")
+	settings.PlainHTTPFlags(pflags, &f.Plain)
 
-	pflags.Bool("enable-write", false, "register the tools that change something; without it every tool only reads")
-	pflags.Bool("enable-delete", false, "register the tools that delete as well; needs --enable-write")
-	pflags.Bool("ask", false, "ask the person at the client before each call of a tool that changes or deletes, refusing a client that cannot ask; needs --enable-write")
-	pflags.Bool("undo", false, "have each change keep what it changed in a file first and answer the file, which the undo tool takes to put it back; needs --enable-write")
-	pflags.String("undo-dir", "", "where the undo files are kept (default ~/.local/state/home-assistant-mcp/undos)")
-	pflags.Bool("read-only", false, "register only tools that never change anything: the default, said out loud, and refused beside --enable-write or --ask")
-	pflags.StringSlice("toolsets", nil, "groups of tools to register: all, "+strings.Join(tools.ToolsetOrder, ", ")+" (core and audit by default; core is always included; all leaves out service_call and backup_restore, which actions and backups add), or a resource family like device")
-	pflags.StringSlice("allow-tools", nil, "tools to register by name, prefix globs like device_*, or the essential preset: added to the --toolsets given, or with no --toolsets the only tools registered")
-	pflags.StringSlice("deny-tools", nil, "never register these tools: names or prefix globs like *_delete; it is how a toolset is narrowed")
-	pflags.String("listen", "", "serve MCP over HTTP on this address (e.g. :8080) instead of stdio")
-	pflags.String("auth-token", "", "bearer token required on the HTTP endpoint (consider exporting to HOME_ASSISTANT_AUTH_TOKEN instead)")
-	pflags.Bool("allow-no-auth", false, "serve HTTP with no bearer token: anyone who can reach the port can use every tool")
-	pflags.String("time-zone", "", "the time zone answers give their times in, as America/Vancouver or UTC (default the home's own)")
+	pflags.BoolVar(&f.Undo, "undo", false, "have each change keep what it changed in a file first and answer the file, which the undo tool takes to put it back; needs --enable-write")
+	pflags.StringVar(&f.UndoDir, "undo-dir", "", "where the undo files are kept (default ~/.local/state/home-assistant-mcp/undos)")
+	pflags.StringVar(&f.TimeZone, "time-zone", "", "the time zone answers give their times in, as America/Vancouver or UTC (default the home's own)")
 
-	for name, env := range envNames {
-		if err := viper.BindPFlag(name, pflags.Lookup(name)); err != nil {
-			return fmt.Errorf("error binding '%s' flag: %w", name, err)
-		}
+	registry.Flags(pflags, &f.Tools, "groups of tools to register: all, "+strings.Join(tools.ToolsetOrder, ", ")+" (core and audit by default; core is always included; all leaves out service_call and backup_restore, which actions and backups add), or a resource family like device")
+	server.Flags(pflags, &f.Serve)
+	settings.Flags(pflags, f.from)
 
-		if err := viper.BindEnv(name, env); err != nil {
-			return fmt.Errorf("error binding '%s' to env '%s' : %w", name, env, err)
-		}
-	}
+	return f
+}
 
-	readConfigFiles()
+// load fills every setting not typed on the command line from the environment, or else from the settings file. A command that reads a setting
+// calls it first; one that reads none, as version, still runs beside a settings file that is wrong. A setting that is wrong is said alone, with no
+// list of every flag after it.
+func (f *FlagData) load(cmd *cobra.Command) error {
+	if err := settings.Load(f.flags, f.from); err != nil {
+		cmd.SilenceUsage = true
 
-	// a config file spells a setting the way the environment does, with or without the prefix - ENABLE_WRITE or HOME_ASSISTANT_ENABLE_WRITE for
-	// --enable-write - and viper only matches a key spelled as the flag is, so every two-word setting would be ignored. Carried across as
-	// defaults, they still lose to a flag or the environment.
-	for name, env := range envNames {
-		for _, alt := range []string{strings.ReplaceAll(name, "-", "_"), strings.ToLower(env)} {
-			if alt != name && viper.InConfig(alt) {
-				viper.SetDefault(name, viper.Get(alt))
-
-				break
-			}
-		}
+		return err
 	}
 
 	return nil
 }
 
-// readConfigFiles reads ~/.home-assistant-mcp and then ./.home-assistant-mcp over it, setting by setting: the home file holds the usual settings
-// and a project's file changes the ones it names. viper on its own reads only the first file it finds, so a project file that set one thing
-// would lose the address and token from home.
-func readConfigFiles() {
-	viper.SetConfigType("env")
-
-	var files []string
-	if home, err := os.UserHomeDir(); err == nil {
-		files = append(files, filepath.Join(home, configName))
+// connection fills the settings, and refuses a command that talks to a Home Assistant without an address and a token, or with plain http
+// settings that contradict each other, before anything is dialled.
+func (f *FlagData) connection(cmd *cobra.Command) error {
+	if err := f.load(cmd); err != nil {
+		return err
 	}
-	if wd, err := os.Getwd(); err == nil && (len(files) == 0 || filepath.Join(wd, configName) != files[0]) {
-		files = append(files, filepath.Join(wd, configName))
+	if err := f.Plain.Check(f.from); err != nil {
+		return err
 	}
 
-	read := false
-	for _, f := range files {
-		if _, err := os.Stat(f); err != nil {
-			continue
-		}
-		viper.SetConfigFile(f)
-		merge := viper.ReadInConfig
-		if read {
-			merge = viper.MergeInConfig
-		}
-		if err := merge(); err != nil {
-			clog.Log.Errorf("Error reading config file %s: %v", f, err)
-
-			continue
-		}
-		read = true
-	}
-}
-
-// GetFlags returns the fully populated FlagData. It is read from viper, not from the flags themselves, because the flags hold only what was
-// typed on the command line and viper lays the environment and the config file over that.
-func GetFlags() *FlagData {
-	var f FlagData
-	if err := viper.Unmarshal(&f); err != nil {
-		clog.Log.Fatalf("failed to unmarshal configuration: %v", err)
+	switch {
+	case f.Server == "":
+		return errors.New("no Home Assistant to reach: give --server (HOME_ASSISTANT_SERVER), as https://homeassistant.local:8123")
+	case f.Token == "":
+		return errors.New("no token to sign in with: give --token (HOME_ASSISTANT_TOKEN), a long-lived access token from a Home Assistant user's profile")
 	}
 
-	return &f
+	return nil
 }
 
 // NewConn is a connection to the configured Home Assistant. Nothing is dialled until it is first called on. Without --enable-write the
 // connection itself refuses every command that changes something, whatever tool asked for it.
 func (f *FlagData) NewConn() (*homeassistantws.Conn, error) {
-	if !f.EnableWrite {
-		return homeassistantws.New(f.Server, f.Token, homeassistantws.ReadsOnly(homeassistant.IsRead))
+	var opts []homeassistantws.Option
+	if !f.Tools.EnableWrite {
+		opts = append(opts, homeassistantws.ReadsOnly(homeassistant.IsRead))
+	}
+	if f.Plain.Allow {
+		opts = append(opts, homeassistantws.WithPlainHTTP())
+	}
+	if len(f.Plain.For) > 0 {
+		opts = append(opts, homeassistantws.WithPlainHTTPFor(f.Plain.For...))
 	}
 
-	return homeassistantws.New(f.Server, f.Token)
+	conn, err := homeassistantws.New(f.Server, f.Token, opts...)
+
+	return conn, f.plainSaid(err)
 }
 
 // NewWeb is a client of the configured Home Assistant's web API, which the tools use for what the socket cannot do, such as saving an
 // automation. Like the connection, without --enable-write it refuses every request that changes something.
 func (f *FlagData) NewWeb() (*homeassistantwebclient.Client, error) {
-	if !f.EnableWrite {
-		return homeassistantwebclient.New(f.Server, f.Token, homeassistantweb.ReadsOnly(nil))
+	var opts []homeassistantweb.Option
+	if !f.Tools.EnableWrite {
+		opts = append(opts, homeassistantweb.ReadsOnly(nil))
+	}
+	if f.Plain.Allow {
+		opts = append(opts, homeassistantweb.WithPlainHTTP())
+	}
+	if len(f.Plain.For) > 0 {
+		opts = append(opts, homeassistantweb.WithPlainHTTPFor(f.Plain.For...))
 	}
 
-	return homeassistantwebclient.New(f.Server, f.Token)
+	web, err := homeassistantwebclient.New(f.Server, f.Token, opts...)
+
+	return web, f.plainSaid(err)
+}
+
+// plainSaid is a refusal of a plain http address that says how to allow this one, or any; any other error is as it was.
+func (f *FlagData) plainSaid(err error) error {
+	if errors.Is(err, homeassistantws.ErrPlainHTTP) {
+		return fmt.Errorf("%w; %s", err, f.Plain.Hint(settings.From{Prefix: envPrefix}, f.Server))
+	}
+
+	return err
 }
 
 // DefaultToolsets is what the binary registers when neither --toolsets nor --allow-tools is given: enough to know which Home Assistant this
@@ -178,43 +149,21 @@ var DefaultToolsets = []string{"core", "audit"}
 
 // ToolOptions maps the flags onto the tool registration options. An allow list with no --toolsets is the whole choice: it already says which
 // tools to load, so the default set is not added to it.
-//
-// A session only reads unless --enable-write says otherwise. --read-only is taken because the other katbyte MCP servers are started with it,
-// and here says what is already so: beside --enable-write or --ask it is a contradiction, and refused.
 func (f *FlagData) ToolOptions() (tools.Options, error) {
-	if f.ReadOnly && f.EnableWrite {
-		return tools.Options{}, errors.New("--read-only and --enable-write contradict each other: give one")
+	if err := f.Tools.Check(envPrefix); err != nil {
+		return tools.Options{}, err
 	}
-	if f.ReadOnly && f.Ask {
-		return tools.Options{}, errors.New("--read-only and --ask contradict each other: give one")
-	}
-
-	sets := f.Toolsets
-	if len(sets) == 0 && len(f.AllowTools) == 0 {
-		sets = DefaultToolsets
-	}
+	sel := f.Tools.WithDefaultSets(DefaultToolsets...)
 
 	return tools.Options{
-		EnableWrite:  f.EnableWrite,
-		EnableDelete: f.EnableDelete,
-		Ask:          f.Ask,
-		Toolsets:     sets,
-		Allow:        f.AllowTools,
-		Deny:         f.DenyTools,
+		EnableWrite:  sel.EnableWrite,
+		EnableDelete: sel.EnableDelete,
+		Ask:          sel.Ask,
+		Toolsets:     sel.Toolsets,
+		Allow:        sel.Allow,
+		Deny:         sel.Deny,
 		Undo:         f.Undo,
 		UndoDir:      f.UndoDir,
 		TimeZone:     f.TimeZone,
 	}, nil
-}
-
-// serveOptions is how this tool serves: stdio, or HTTP at --listen behind --auth-token, with the health probe a container asks outside the
-// check.
-func (f *FlagData) serveOptions() server.Options {
-	return server.Options{
-		Listen:      f.Listen,
-		AuthToken:   f.AuthToken,
-		AllowNoAuth: f.AllowNoAuth,
-		Name:        "home-assistant-mcp",
-		EnvPrefix:   "HOME_ASSISTANT",
-	}
 }

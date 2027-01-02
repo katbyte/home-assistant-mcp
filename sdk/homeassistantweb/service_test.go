@@ -1,6 +1,7 @@
 package homeassistantweb
 
 import (
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"slices"
@@ -92,7 +93,13 @@ func TestARefusalSaysWhatHomeAssistantSaidAndNotTheToken(t *testing.T) {
 	if _, err := New(server.URL, ""); err == nil || !strings.Contains(err.Error(), "access token is required") {
 		t.Errorf("no token given: %v", err)
 	}
-	if _, err := New("homeassistant.local:8123", token); err == nil || !strings.Contains(err.Error(), "http://homeassistant.local:8123") {
+	if _, err := New("homeassistant.local:8123", token); err == nil || !strings.Contains(err.Error(), "https://homeassistant.local:8123") {
 		t.Errorf("an address with no scheme: %v", err)
+	}
+	if _, err := New("http://homeassistant.local:8123", token); !errors.Is(err, ErrPlainHTTP) || strings.Contains(err.Error(), token) {
+		t.Errorf("plain http across the network: %v", err)
+	}
+	if _, err := New("http://homeassistant.local:8123", token, WithPlainHTTP()); err != nil {
+		t.Errorf("plain http allowed: %v", err)
 	}
 }

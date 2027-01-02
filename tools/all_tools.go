@@ -459,7 +459,7 @@ func (o *Options) selection() mcpregistry.Selection {
 		}
 	}
 
-	return mcpregistry.Selection{ReadOnly: !o.EnableWrite, EnableDelete: o.EnableDelete, Toolsets: o.Toolsets, Allow: o.Allow, Deny: deny, Ask: o.Ask}
+	return mcpregistry.Selection{EnableWrite: o.EnableWrite, EnableDelete: o.EnableDelete, Toolsets: o.Toolsets, Allow: o.Allow, Deny: deny, Ask: o.Ask}
 }
 
 // RegisterAll adds every tool the options permit to the MCP server and returns the names registered, the tools calling Home Assistant over
